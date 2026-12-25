@@ -1,0 +1,127 @@
+============================== buildLlmChatFn ==============================
+function buildLlmChatFn(userGeminiKey, userOpenRouterKey) {
+  const geminiClients = getGeminiClients(userGeminiKey);
+  if (geminiClients.length > 0) {
+    return async (messages, _model) => {
+      for (const { client: ai, keyName } of geminiClients) {
+        for (const model of GEMINI_MODELS) {
+          if (!isModelAvailable(model)) continue;
+          try {
+            const response = await ai.models.generateContent({
+              model,
+              contents: messages,
+              config: { responseMimeType: "application/json", temperature: 0.4 }
+            });
+            const text = response.text || "";
+            if (text.trim()) return text.trim();
+          } catch (err) {
+            checkAndTripGemini(err, model);
+            console.warn(`[LLMChatFn] Gemini ${model} (${keyName}) notice:`, err?.message);
+          }
+        }
+      }
+      return null;
+    };
+  }
+  const nvidiaKey = DEFAULT_NVIDIA_KEY;
+  if (nvidiaKey) {
+    return async (messages, _model) => {
+      const result = await callNVIDIAChat(messages, nvidiaKey);
+      return result ? result.content : null;
+    };
+  }
+  const openRouterKey = userOpenRouterKey || DEFAULT_OPENROUTER_KEY;
+  if (openRouterKey) {
+    return async (messages, _model) => {
+      for (const m of OPENROUTER_FREE_MODELS) {
+        try {
+          const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${openRouterKey}`,
+              "Content-Type": "application/json",
+              "HTTP-Referer": "https://ai.studio",
+              "X-Title": "Manga Recap Studio"
+            },
+            body: JSON.stringify({ model: m, messages, temperature: 0.4 })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const content = data?.choices?.[0]?.message?.content;
+            if (content && content.trim()) return content.trim();
+          }
+        } catch (err) {
+          console.warn(`[LLMChatFn] OpenRouter ${m} notice:`, err?.message);
+        }
+      }
+      return null;
+    };
+  }
+  return void 0;
+}
+var modelBackoff = {};
+============================== callNVIDIAChat ==============================
+async function callNVIDIAChat(messages, userKey, modelOverride) {
+  const apiKey = userKey || DEFAULT_NVIDIA_KEY;
+  if (!apiKey) return null;
+  const models = modelOverride ? [modelOverride] : NVIDIA_FREE_MODELS;
+  for (const model of models) {
+    try {
+      const res = await fetch(`${NVIDIA_BASE_URL}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "User-Agent": "Manga-Recap-Studio"
+        },
+        body: JSON.stringify({
+          model,
+          messages,
+          temperature: 0.4,
+          max_tokens: 1500
+        })
+      });
+      if (!res.ok) {
+        const errText = await res.text().catch(() => "");
+        console.warn(`[NVIDIA] ${model} returned HTTP ${res.status}:`, errText.slice(0, 150));
+        if (res.status === 429 || res.status === 402 || res.status === 404) continue;
+        continue;
+      }
+      const data = await res.json();
+      const content = data?.choices?.[0]?.message?.content;
+      if (content && content.trim()) {
+        return { content: content.trim(), model };
+      }
+    } catch (err) {
+      console.warn(`[NVIDIA] ${model} notice:`, err?.message);
+    }
+  }
+  return null;
+}
+============================== nvidia consts ==============================
+var NVIDIA_FREE_MODELS = [
+  "nvidia/llama-3.1-70b-instruct",
+  "mistralai/mistral-7b-instruct",
+  "qwen/qwen2.5-72b-instruct",
+  "google/gemma-2-9b-it",
+  "nemotron-3-nano-omni-30b-a3b-reasoning",
+  "nvidia/llama-3.3-70b-instruct"
+];
+var NVIDIA_BASE_URL = "https://integrate.api.nvidia.com/v1";
+async function callNVIDIAChat(messages, userKey, modelOverride) {
+  const apiKey = userKey || DEFAULT_NVIDIA_KEY;
+  if (!apiKey) return null;
+  const models = modelOverride ? [modelOverride] : NVIDIA_FREE_MODELS;
+  for (const model of models) {
+    try {
+      const res = await fetch(`${NVIDIA_BASE_URL}/chat/completions`, {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+          "User-Agent": "Manga-Recap-Studio"
+        },
+        body: JSON.stringify({
+          model,
+          messages,
+          temperat

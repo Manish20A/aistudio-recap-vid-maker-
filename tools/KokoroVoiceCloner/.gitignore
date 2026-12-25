@@ -1,0 +1,9 @@
+assets/
+voices/
+inputs/
+outputs/
+*.wav
+*.pt
+__pycache__/
+.venv/
+.DS_Store

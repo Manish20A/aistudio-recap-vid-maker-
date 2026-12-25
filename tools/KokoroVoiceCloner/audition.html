@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kokoro Voice Clone — Audition</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px 60px;
+    background: radial-gradient(1200px 600px at 20% -10%, #1e293b 0%, #0b0c10 55%);
+    color: #e5e7eb; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.02em; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 30px; }
+  .badge {
+    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .06em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 999px;
+    background: #14532d; color: #86efac; border: 1px solid #166534; margin-left: 8px;
+    vertical-align: middle;
+  }
+  .card {
+    background: linear-gradient(180deg, #111827 0%, #0f1117 100%);
+    border: 1px solid #1f2937; border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 14px;
+    transition: border-color .15s ease;
+  }
+  .card:hover { border-color: #334155; }
+  .card.ref { border-color: #3f2d12; background: linear-gradient(180deg, #1c150c 0%, #12100b 100%); }
+  .card.best { border-color: #2563eb; box-shadow: 0 0 0 1px #1d4ed855; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h2 { font-size: 15px; margin: 0 0 2px; font-weight: 700; }
+  .meta { color: #64748b; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .line { margin: 10px 0 14px; color: #cbd5e1; font-size: 13px; line-height: 1.55; font-style: italic; }
+  audio { width: 100%; height: 38px; filter: saturate(.9); }
+  .note {
+    margin-top: 30px; padding: 16px 18px; border-radius: 12px;
+    background: #0f172a; border: 1px solid #1e293b; color: #94a3b8;
+    font-size: 12px; line-height: 1.7;
+  }
+  .note b { color: #e2e8f0; }
+  code { background: #1e293b; padding: 1px 5px; border-radius: 4px; color: #93c5fd; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Kokoro Voice Clone — Audition</h1>
+  <div class="sub">Kokoro-82M + inno-kokoro clone tuner · 26s reference except where noted · CPU synthesis</div>
+
+  <div class="card ref">
+    <div class="row">
+      <h2>Reference — your original recording</h2>
+      <span class="meta">26.3s · MP3 44.1 kHz</span>
+    </div>
+    <div class="line">“voice_preview_man.mp3” — the source used to enroll the voice.</div>
+    <audio controls preload="metadata" src="outputs/reference_original.mp3"></audio>
+  </div>
+
+  <div class="card best">
+    <div class="row">
+      <h2>Clone — full recap paragraph <span class="badge">start here</span></h2>
+      <span class="meta">14.8s · 26s reference</span>
+    </div>
+    <div class="line">“Betrayed by the people he trusted most, Kael was left to rot in the abyss. But the abyss had other plans. When the system finally spoke, it offered him a choice: die as a pawn, or rise as something the world had never seen. He chose to rise.”</div>
+    <audio controls preload="metadata" src="outputs/test_recap.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2>Clone — action hook</h2>
+      <span class="meta">8.3s · 26s reference</span>
+    </div>
+    <div class="line">“Betrayed and left for dead, he was supposed to die in that dungeon. Instead, he woke up with a power no hunter had ever seen.”</div>
+    <audio controls preload="metadata" src="outputs/test_action.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2>Clone — reveal / suspense</h2>
+      <span class="meta">7.5s · 26s reference</span>
+    </div>
+    <div class="line">“The gate shattered, and from the darkness stepped a creature that should not exist. Every hunter in the plaza turned and ran.”</div>
+    <audio controls preload="metadata" src="outputs/test_reveal.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2>Clone — intense / short bursts</h2>
+      <span class="meta">5.7s · 26s reference</span>
+    </div>
+    <div class="line">“He had one chance. One strike. If he missed, the city would burn before sunrise.”</div>
+    <audio controls preload="metadata" src="outputs/test_intense.mp3"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2>Clone — action hook (12s reference)</h2>
+      <span class="meta">8.4s · 12s reference</span>
+    </div>
+    <div class="line">Same line as the action hook, but enrolled from only the first 12 seconds — compare identity and stability.</div>
+    <audio controls preload="metadata" src="outputs/test_action_12s.mp3"></audio>
+  </div>
+
+  <div class="note">
+    <b>What to listen for:</b> timbre/identity (does it sound like you?), natural pauses and sentence rhythm,
+    and pronunciation of names. Kokoro is a shallow tuner — the model card claims roughly <b>one-third</b> of speaker identity,
+    so expect “in the neighbourhood” rather than a dead-ringer. If it is not close enough, the next options are
+    stronger zero-shot cloners (XTTS-v2 / F5-TTS / Chatterbox) which are heavier and slower on CPU.<br><br>
+    <b>Files:</b> <code>D:\manga-video-recap-studio\tools\KokoroVoiceCloner\outputs\</code> · voice pack:
+    <code>voices\cloned_voice.pt</code> · rerun: <code>.\.venv\Scripts\python.exe clone_test.py --text "..." --out outputs\new.wav</code>
+  </div>
+</div>
+</body>
+</html>

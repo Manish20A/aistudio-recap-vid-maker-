@@ -1,0 +1,3111 @@
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import { NavigationStepper, AppStep } from './components/NavigationStepper';
+const Step1Upload = lazy(() => import('./components/steps/Step1Upload').then(m => ({ default: m.Step1Upload })));
+const Step2ChapterSelect = lazy(() => import('./components/steps/Step2ChapterSelect').then(m => ({ default: m.Step2ChapterSelect })));
+const Step3PanelSlicing = lazy(() => import('./components/steps/Step3PanelSlicing').then(m => ({ default: m.Step3PanelSlicing })));
+const Step4Scripting = lazy(() => import('./components/steps/Step4Scripting').then(m => ({ default: m.Step4Scripting })));
+const Step5Export = lazy(() => import('./components/steps/Step5Export').then(m => ({ default: m.Step5Export })));
+import { GlobalSettingsDrawer } from './components/GlobalSettingsDrawer';
+import { RecapProject, RecapScene, YouTubePackaging, CameraMotion, SceneTransition, SfxType, SceneLedgerItem } from './types/recap';
+import type { PageTextMap } from './types/recap';
+import { 
+  createDefaultProject, 
+  clearProjectStorage,
+  loadProjectSnapshot,
+  saveProjectToStorage, 
+  loadProjectFromStorage, 
+  loadProjectFromIDB,
+  exportProjectToFile, 
+  importProjectFromFile 
+} from './utils/projectStorage';
+import { 
+  processAndSliceImages, 
+  splitSceneAtPoint, 
+  mergeConsecutiveScenes,
+  isImageUrlFillerOrEmpty,
+  autoSliceAllProjectStrips
+} from './utils/panelSlicer';
+import { cleanAndCropScenePanel, trimPanelMargins, trimBlankDialogueEdges } from './utils/speechBubbleCleaner';
+import { clearProjectFromIDB } from './utils/indexedDbStorage';
+import { findNearDuplicatePanels } from './utils/panelDedupe';
+import { 
+  isScanlationCreditImage, 
+  isScanlationOrPromoText, 
+  autoPruneAndFormatScenes,
+  sanitizeOcrText,
+  sanitizeRecapNarration,
+  removeWatermarkBand
+} from './utils/scanlationCleaner';
+import { createAllStoryboardComposites } from './utils/storyboardGrid';
+import { buildPageTextRequests, fetchPageTextMaps, mergePageTextMaps, buildPageTextPayload, pageTextCoverageWarnings, pageTextMapsNeedRefresh, pageTextRequestUrls, setupTextFromOrphanLines } from './utils/pageTextMapClient';
+import { isPrintedSetupMarker, printedSetupText } from './utils/printedSetup';
+import { studioAudio } from './utils/audioSynthesizer';
+import { detectSmartCameraMotion } from './utils/cameraMotionDetector';
+import { seedPronunciations } from './utils/pronunciation';
+import { resilientFetch } from './utils/resilientFetch';
+import { buildPackagingTimeline } from './utils/packaging';
+import { discoverAndTrackCharacters } from './server/aiCharacterLearner.js';
+import { CheckCircle2, Clock, Bell, Sparkles } from 'lucide-react';
+
+// Keys come from localStorage (user-entered in settings) or from environment variables.
+// No credentials are embedded in source — set RECAP_OPENROUTER_KEY / RECAP_GEMINI_KEY / RECAP_NVIDIA_KEY in your shell.
+const USER_OPENROUTER_KEY = (typeof process !== 'undefined' && process.env?.RECAP_OPENROUTER_KEY) || '';
+const USER_GEMINI_KEY = (typeof process !== 'undefined' && process.env?.RECAP_GEMINI_KEY) || '';
+const USER_NVIDIA_KEY = (typeof process !== 'undefined' && process.env?.RECAP_NVIDIA_KEY) || '';
+
+/**
+ * Stable series identity from the source URL slug.
+ *
+ * https://roliascan.com/read/bad-business/ch1-152532/ -> "bad-business"
+ *
+ * Every chapter of a series shares the slug; a new manhwa changes it. The page
+ * title ("Manga Recap") is not an identity: using it merged every import into
+ * one series and carried the wrong cast into the next manhwa.
+ */
+function seriesKeyFromUrl(value?: string): string {
+  const raw = (value || '').trim();
+  if (!raw) return '';
+  try {
+    const parsed = new URL(raw);
+    // Images arrive through /api/proxy-image?url=<real source>. The route word
+    // ("api") is never a series identity, so unwrap the real URL first. Without
+    // this every proxied manhwa shared the key "api" and inherited the previous
+    // series' cast and unresolved threads (Johnny's car key in a sword-saint
+    // chapter).
+    const embedded = parsed.searchParams.get('url');
+    let source = parsed;
+    if (embedded) {
+      try {
+        source = new URL(embedded);
+      } catch {
+        source = parsed;
+      }
+    }
+
+    const routeWords = new Set([
+      'api', 'proxy-image', 'storage', 'chapters', 'chapter', 'images', 'img',
+      'uploads', 'static', 'content', 'read', 'series', 'manhwa', 'manga',
+      'comic', 'comics', 'viewer', 'reader'
+    ]);
+    const parts = source.pathname
+      .split('/')
+      .filter(Boolean)
+      .map((part) => part.toLowerCase());
+
+    let slug = '';
+    // Reader layout: /read/<slug>/chapter-1 or /series/<slug>/...
+    const readIdx = parts.findIndex((part) =>
+      ['read', 'series', 'manhwa', 'manga', 'comic', 'comics'].includes(part)
+    );
+    if (readIdx >= 0 && parts[readIdx + 1]) slug = parts[readIdx + 1];
+    // Roliascan layout: /storage/chapters/manhwa_320636_1/0001.webp. The folder
+    // is chapter-scoped, so strip the trailing chapter number to keep one key
+    // for the whole series.
+    if (!slug) {
+      const chaptersIdx = parts.findIndex((part) => part === 'chapters');
+      if (chaptersIdx >= 0 && parts[chaptersIdx + 1]) {
+        slug = parts[chaptersIdx + 1].replace(/_\d+$/, '');
+      }
+    }
+    if (!slug) slug = parts.find((part) => part && !routeWords.has(part)) || '';
+
+    const key = (slug || '').replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    // These are route words, not series identities. Treating them as a slug
+    // merged every import under one key and carried the wrong cast forward.
+    if (!key || routeWords.has(key) || isGenericSeriesKey(key)) return '';
+    return key;
+  } catch {
+    return '';
+  }
+}
+
+const GENERIC_SERIES_KEYS = new Set([
+  '', 'read', 'series', 'manga', 'manhwa', 'manga recap', 'recap', 'comic', 'comics',
+  'chapter', 'ch', 'unknown', 'untitled', 'default project', 'project'
+]);
+
+function isGenericSeriesKey(value?: string): boolean {
+  return GENERIC_SERIES_KEYS.has((value || '').toLowerCase().replace(/\s+/g, ' ').trim());
+}
+
+/**
+ * Downsamples high-resolution panel images to lightweight 512px JPEGs (~30KB)
+ * Prevents network timeouts, payload-too-large errors, and speeds up local vision models.
+ */
+async function downsampleImageForVision(imageUrl: string, maxDim = 512): Promise<string> {
+  if (!imageUrl || !imageUrl.startsWith('data:image')) return imageUrl;
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const w = img.naturalWidth || img.width;
+      const h = img.naturalHeight || img.height;
+      const scale = Math.min(1.0, maxDim / Math.max(w, h));
+      canvas.width = Math.max(32, Math.round(w * scale));
+      canvas.height = Math.max(32, Math.round(h * scale));
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      } else {
+        resolve(imageUrl);
+      }
+    };
+    img.onerror = () => resolve(imageUrl);
+    img.src = imageUrl;
+  });
+}
+
+type DetectedSceneType =
+  | 'intense'
+  | 'emotional'
+  | 'suspense'
+  | 'comedy'
+  | 'action'
+  | 'dramatic'
+  | 'normal';
+
+/**
+ * Pick a delivery style from the narration text. This only drives the prosody
+ * hints forwarded to the TTS service (speed/pitch emphasis per scene) - the
+ * actual voice and processing chain are fixed to the approved cloned voice.
+ */
+function detectSceneTypeFromNarration(narration: string): DetectedSceneType {
+  const s = (narration || '').toLowerCase();
+  if (s.includes('shock') || s.includes('surpris') || s.includes('realiz') || s.includes('reveal')) return 'suspense';
+  if (s.includes('sad') || s.includes('tear') || s.includes('emotion')) return 'emotional';
+  if (s.includes('fight') || s.includes('charge') || s.includes('attack') || s.includes('slash')) return 'action';
+  if (s.includes('laugh') || s.includes('smiles')) return 'comedy';
+  if (s.includes('intense') || s.includes('final') || s.includes('peak') || s.includes('climax')) return 'intense';
+  if (s.includes('struggles') || s.includes('conflict') || s.includes('battle') || s.includes('dramatic')) return 'dramatic';
+  return 'normal';
+}
+
+/** Audio produced for one scene by the cloned-voice server. */
+interface SynthResult {
+  sceneId: string;
+  audioUrl: string;
+  duration: number;
+  wordTimings?: RecapScene['wordTimings'];
+  voiceUsed?: string;
+  /**
+   * Fingerprint of the exact text that was rendered. Audio is valid only for the
+   * words it was made from; editing a line must not reuse the old take.
+   */
+  narrationHash: string;
+}
+
+/** Small stable string hash — enough to tell "same line" from "edited line". */
+function narrationHash(text?: string): string {
+  const s = (text || '').replace(/\s+/g, ' ').trim();
+  let h = 5381;
+  for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+  return `${h}:${s.length}`;
+}
+
+interface SynthOutcome {
+  rendered: SynthResult[];
+  failed: string[];
+  fallback: string[];
+  /** True when the run never really started (voice server offline, or died mid-run). */
+  blocked: boolean;
+  reason: string;
+}
+
+/** Per-image watchdog for the bubble-clean pass. */
+const CLEAN_TIMEOUT_MS = 25_000;
+
+/**
+ * Resolves with `fallback` if the promise neither resolves nor rejects in time.
+ * The clean pass has hung for hours on a non-settling promise; a timeout keeps
+ * a single bad panel from taking the whole chapter with it.
+ */
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return new Promise<T>((resolve) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        resolve(fallback);
+      }
+    }, ms);
+    promise
+      .then((value) => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(value);
+        }
+      })
+      .catch(() => {
+        if (!settled) {
+          settled = true;
+          clearTimeout(timer);
+          resolve(fallback);
+        }
+      });
+  });
+}
+
+export default function App() {
+  // Step Navigation: 1 (Upload) -> 2 (Chapters) -> 3 (Slice & Edit) -> 4 (Script & Voice) -> 5 (Export & YouTube)
+  const [currentStep, setCurrentStep] = useState<AppStep>(() => {
+    try {
+      const savedStep = localStorage.getItem('recap_current_step');
+      if (savedStep) {
+        const parsed = parseInt(savedStep, 10);
+        if (parsed >= 1 && parsed <= 5) return parsed as AppStep;
+      }
+    } catch {}
+    return 1;
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('recap_current_step', String(currentStep));
+    } catch {}
+  }, [currentStep]);
+
+  // Main Project State: clean blank slate initially (no template dummy story)
+  const [project, setProject] = useState<RecapProject>(() => {
+    const saved = loadProjectFromStorage();
+    if (saved && saved.scenes && saved.scenes.length > 0) {
+      // Discard any legacy demo data
+      const isLegacyDemo = saved.scenes.some(s => s.imageUrl?.includes('unsplash.com')) ||
+                           saved.seriesTitle?.toLowerCase().includes('divine monarch') ||
+                           saved.seriesTitle?.toLowerCase().includes('solo leveling');
+      if (!isLegacyDemo) {
+        return {
+          ...saved,
+          scenes: saved.scenes.map(s => ({ ...s, sfx: 'none' as const }))
+        };
+      }
+    }
+    return createDefaultProject();
+  });
+
+  // Handlers that start a long pipeline read the freshest project through this
+  // ref: a reload boots from the stripped localStorage mirror and the artwork
+  // only lands after IndexedDB / the disk snapshot is read.
+  const projectRef = useRef(project);
+  /** Resolves once the IndexedDB / disk-snapshot restore has finished. */
+  const hydrationPromiseRef = useRef<Promise<void>>(Promise.resolve());
+  /** Guards the hydration wait so a double click cannot start two script runs. */
+  const scriptStartInFlightRef = useRef(false);
+
+  // If a full saved project with high-resolution artwork exists in IndexedDB, restore it
+  const [projectHydrated, setProjectHydrated] = useState(false);
+  useEffect(() => {
+    const run = (async () => {
+      try {
+        const idbProj = await loadProjectFromIDB();
+        if (idbProj && idbProj.scenes && idbProj.scenes.length > 0) {
+          // Only adopt the IndexedDB copy when it actually holds artwork. The
+          // localStorage mirror strips data URLs, so a stripped copy must never
+          // overwrite scenes that still have their images.
+          const idbArtwork = idbProj.scenes.filter(s => s.imageUrl).length;
+          const localArtwork = (loadProjectFromStorage()?.scenes || []).filter(s => s.imageUrl).length;
+          if (idbArtwork > 0 || localArtwork === 0) {
+            const hydrated: RecapProject = {
+              ...idbProj,
+              scenes: idbProj.scenes.map(s => ({ ...s, sfx: 'none' as const }))
+            };
+            // Publish the slice before the awaited promise resolves: React state
+            // lands on a later render, so a handler waiting on hydration would
+            // otherwise still read the stripped pre-hydration project.
+            projectRef.current = hydrated;
+            setProject(hydrated);
+            if (hydrated.youtubePackaging) setPackaging(hydrated.youtubePackaging);
+            const savedStep = localStorage.getItem('recap_current_step');
+            if (!savedStep && idbProj.scenes.some(s => s.narration)) {
+              setCurrentStep(4);
+            }
+            return;
+          }
+        }
+        // The browser store is empty: a renderer crash or the error screen's
+        // reset takes the whole origin with it. The disk snapshot still holds
+        // the artwork and the script, so the chapter is not lost.
+        const snapshot = await loadProjectSnapshot();
+        if (snapshot) {
+          const hydrated: RecapProject = {
+            ...snapshot,
+            scenes: snapshot.scenes.map(s => ({ ...s, sfx: 'none' as const }))
+          };
+          projectRef.current = hydrated;
+          setProject(hydrated);
+          if (hydrated.youtubePackaging) setPackaging(hydrated.youtubePackaging);
+          setCurrentStep(4);
+          setStatusMessage('Restored the last saved chapter from the disk snapshot.');
+        }
+      } catch {
+      } finally {
+        // Release the autosave guard on every path. The old `return` above
+        // skipped this line, so after a successful IndexedDB hydration the
+        // guard stayed closed and no later change (page text, re-slicing, an
+        // edit) was ever saved.
+        setProjectHydrated(true);
+      }
+    })();
+    hydrationPromiseRef.current = run;
+  }, []);
+
+  // Keep the ref in step with every state update so long async handlers see the
+  // freshest project.
+  useEffect(() => {
+    projectRef.current = project;
+  }, [project]);
+
+  // Multi-chapter queue
+  const [detectedChapters, setDetectedChapters] = useState<{ title: string; url: string }[]>([]);
+  const [rawScrapedImages, setRawScrapedImages] = useState<string[]>([]);
+
+  // AI Provider Status
+  const [aiProviderStatus, setAiProviderStatus] = useState<{
+    gemini: boolean;
+    nvidia: boolean;
+    openrouter: boolean;
+    checking: boolean;
+  }>({ gemini: false, nvidia: false, openrouter: false, checking: true });
+
+  // Check AI provider status
+  useEffect(() => {
+    const checkStatus = async () => {
+      try {
+        const res = await fetch('/api/ai-status');
+        if (res.ok) {
+          const data = await res.json();
+          setAiProviderStatus({
+            gemini: data.hasAvailable || data.providers?.some((p: any) => p.name === 'gemini' && p.healthy),
+            nvidia: data.hasAvailable || data.providers?.some((p: any) => p.name === 'nvidia' && p.healthy),
+            openrouter: data.hasAvailable || data.providers?.some((p: any) => p.name === 'openrouter' && p.healthy),
+            checking: false
+          });
+        }
+      } catch {
+        // Silent fail - providers may just be unavailable
+      }
+    };
+    checkStatus();
+    const interval = setInterval(checkStatus, 30000); // Check every 30s
+    return () => clearInterval(interval);
+  }, []);
+
+  // Processing & Status states
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [statusMessage, setStatusMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isGeneratingTTS, setIsGeneratingTTS] = useState(false);
+  const [isGeneratingPackaging, setIsGeneratingPackaging] = useState(false);
+
+  // Dynamic Progress Timer & Estimated Time Remaining
+  const [processingTimer, setProcessingTimer] = useState<{
+    startTime: number;
+    current: number;
+    total: number;
+    taskName: string;
+  } | null>(null);
+
+  // Completion Toast Notification
+  const [toastNotification, setToastNotification] = useState<{
+    id: string;
+    title: string;
+    message: string;
+    type: 'success' | 'info';
+  } | null>(null);
+
+  // Packaging & AI Settings. The generated packaging is persisted on the
+  // project (`youtubePackaging`) so titles/description survive a reload and are
+  // what gets uploaded to YouTube.
+  const [packaging, setPackaging] = useState<YouTubePackaging | null>(() => project.youtubePackaging ?? null);
+  const packagingRef = useRef<YouTubePackaging | null>(packaging);
+  useEffect(() => {
+    packagingRef.current = packaging;
+  }, [packaging]);
+  const [openRouterKey, setOpenRouterKey] = useState<string>(() => {
+    return localStorage.getItem('recap_openrouter_key') || USER_OPENROUTER_KEY;
+  });
+  const [geminiKey, setGeminiKey] = useState<string>(() => {
+    return localStorage.getItem('recap_gemini_key') || USER_GEMINI_KEY;
+  });
+  const [nvidiaKey, setNvidiaKey] = useState<string>(() => {
+    return localStorage.getItem('recap_nvidia_key') || USER_NVIDIA_KEY;
+  });
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  // Ticking effect to update elapsed time & recalculate ETA
+  useEffect(() => {
+    if (!isProcessing && !isGeneratingTTS && !isGeneratingPackaging) {
+      setProcessingTimer(null);
+      return;
+    }
+    const interval = setInterval(() => {
+      setProcessingTimer(prev => prev ? { ...prev } : null);
+    }, 500);
+    return () => clearInterval(interval);
+  }, [isProcessing, isGeneratingTTS, isGeneratingPackaging]);
+
+  // Completion alert trigger (Audio Chime + Toast + Browser Notification)
+  const triggerCompletionNotification = (title: string, message: string) => {
+    try {
+      studioAudio.playSuccessChime();
+    } catch {}
+
+    setToastNotification({
+      id: String(Date.now()),
+      title,
+      message,
+      type: 'success'
+    });
+    setTimeout(() => setToastNotification(null), 5000);
+
+    if (typeof window !== 'undefined' && 'Notification' in window) {
+      if (Notification.permission === 'granted') {
+        new Notification(title, { body: message });
+      } else if (Notification.permission === 'default') {
+        Notification.requestPermission().then(perm => {
+          if (perm === 'granted') {
+            new Notification(title, { body: message });
+          }
+        }).catch(() => {});
+      }
+    }
+  };
+
+  // ---------------------------------------------------------------------------
+  // Voice synthesis plumbing
+  //
+  // Every scene audio request funnels through `synthesizeScenes`, which renders
+  // one scene at a time (the cloned-voice server serialises internally, so
+  // parallel batches only pile up). Two refs matter here:
+  //   • projectRef        - freshest project inside long async loops
+  //   • renderedVoiceRef  - audio that is done but not yet committed to state
+  //                         (React state updates land later than the await)
+  // ---------------------------------------------------------------------------
+  const renderedVoiceRef = useRef<Map<string, SynthResult>>(new Map());
+  const synthQueueRef = useRef<Promise<unknown>>(Promise.resolve());
+  const ttsRunRef = useRef(0);
+  const pageTextRunRef = useRef(false);
+  /**
+   * The in-flight page-text read. A second caller (vision import background run
+   * vs. the script pass) awaits the same promise instead of getting a stale,
+   * half-filled map back.
+   */
+  const pageTextPromiseRef = useRef<Promise<PageTextMap[]> | null>(null);
+
+  const beginTts = () => {
+    ttsRunRef.current += 1;
+    setIsGeneratingTTS(true);
+  };
+
+  const endTts = () => {
+    ttsRunRef.current = Math.max(0, ttsRunRef.current - 1);
+    if (ttsRunRef.current === 0) {
+      setIsGeneratingTTS(false);
+      setStatusMessage('');
+      setProcessingTimer(null);
+    }
+  };
+
+  // Helper to format progress counter and ETA text
+  const getFormattedProgressTimer = () => {
+    if (!processingTimer) return null;
+    const elapsedSec = Math.max(1, Math.round((Date.now() - processingTimer.startTime) / 1000));
+    const { current, total } = processingTimer;
+    
+    let estRemainingText = '';
+    if (total > 0 && current > 0) {
+      const rate = current / elapsedSec; // items per sec
+      const remainingItems = Math.max(0, total - current);
+      const estSec = Math.round(remainingItems / rate);
+      estRemainingText = estSec > 0 ? ` • Est. remaining: ~${estSec}s` : ' • Finalizing...';
+    }
+
+    const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
+    const ss = String(elapsedSec % 60).padStart(2, '0');
+
+    return {
+      elapsed: `${mm}:${ss}`,
+      estRemaining: estRemainingText,
+      counter: total > 0 ? `(${current}/${total})` : ''
+    };
+  };
+
+  /**
+   * Synthesize narration audio for scenes using the cloned voice.
+   *
+   * Runs sequentially behind a promise queue so that concurrent callers (the
+   * background pass after scripting, "Voice All Panels", and the export gate)
+   * never double-render the same line or fight over progress state.
+   *
+   * Returns the scenes rendered in this run, plus the ids that failed and any
+   * that came back from the Edge fallback because the clone server was down.
+   */
+  const synthesizeScenes = async (
+    options: {
+      force?: boolean;
+      sceneIds?: string[];
+      label?: string;
+      /** Explicit scene snapshot. Required when state has not committed yet. */
+      scenes?: RecapScene[];
+    } = {}
+  ): Promise<SynthOutcome> => {
+    const execute = async (): Promise<SynthOutcome> => {
+      const { force = false, sceneIds, label = 'Voice synthesis' } = options;
+      const scenes = options.scenes ?? projectRef.current.scenes;
+      const settings = projectRef.current.settings;
+      const pronunciations = projectRef.current.pronunciations;
+
+      const targets = (sceneIds ?? scenes.map((s) => s.id))
+        .map((id) => scenes.find((s) => s.id === id))
+        .filter((s): s is RecapScene => !!s && !!(s.narration || '').trim())
+        .filter((s) => {
+          if (force) return true;
+          if (s.audioUrl) return false;
+          const pending = renderedVoiceRef.current.get(s.id);
+          // A cached render is only reusable while the line is unchanged.
+          return !pending || pending.narrationHash !== narrationHash(s.narration);
+        });
+
+      const rendered: SynthResult[] = [];
+      const failed: string[] = [];
+      const fallback: string[] = [];
+
+      if (targets.length === 0) {
+        return { rendered, failed, fallback, blocked: false, reason: '' };
+      }
+
+      // Hard gate: never start against a dead voice server. The old path silently
+      // substituted Edge TTS and then the browser's own voice, so a broken server
+      // looked like a working render until you heard it.
+      const voiceStatus = await fetch('/api/local-tts/status')
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+      if (!voiceStatus?.online) {
+        const reason =
+          'The cloned-voice server is offline on port 8880. Run "npm run tts:voice" (or restart "npm run dev"), then generate again.';
+        setErrorMessage(reason);
+        return { rendered, failed: targets.map((t) => t.id), fallback, blocked: true, reason };
+      }
+
+      setProcessingTimer({
+        startTime: Date.now(),
+        current: 0,
+        total: targets.length,
+        taskName: label
+      });
+
+      // Three failures in a row means the server died mid-run. Stop immediately
+      // instead of burning 100s per remaining scene (that is how a 2 minute job
+      // turned into 45 minutes).
+      let consecutiveFailures = 0;
+
+      for (let n = 0; n < targets.length; n++) {
+        const scene = targets[n];
+        const sceneText = (scene.narration || '').trim();
+        const words = sceneText.split(/\s+/).filter(Boolean);
+        const preview = words.slice(0, 7).join(' ');
+        setStatusMessage(
+          `${label}: scene ${n + 1} of ${targets.length} — “${preview}${words.length > 7 ? '…' : ''}”`
+        );
+
+        let result: SynthResult | null = null;
+
+        // One retry: a cold model or a transient timeout must not leave a scene
+        // silently mute in the final render.
+        for (let attempt = 0; attempt < 2 && !result; attempt++) {
+          try {
+            const controller = new AbortController();
+            // Kokoro on CPU runs near realtime and the server adds the preset
+            // chain + loudness pass on top, so a long line needs a real budget.
+            const timeoutId = setTimeout(() => controller.abort(), 100000);
+            try {
+              const sceneType = detectSceneTypeFromNarration(sceneText);
+              const res = await fetch('/api/generate-tts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: controller.signal,
+                body: JSON.stringify({
+                  text: sceneText,
+                  voice: settings.voice,
+                  speed: settings.voiceSpeed,
+                  pitch: settings.voicePitch,
+                  sceneType,
+                  pronunciations,
+                  emphasis: sceneType === 'suspense' || sceneType === 'intense' ? 'strong' : 'moderate'
+                })
+              });
+
+              if (!res.ok) {
+                const detail = await res.json().catch(() => ({} as any));
+                throw new Error(detail?.error || `HTTP ${res.status}`);
+              }
+
+              const data = await res.json();
+              if (!data?.audioDataUri) throw new Error('No audio returned');
+
+              result = {
+                sceneId: scene.id,
+                audioUrl: data.audioDataUri,
+                // The clip already ends with ~0.3s of silence from the voice
+                // chain, so the extra gap is kept small: one breath between
+                // shots. 0.2s on top keeps a 160 wpm read from dragging.
+                duration: Math.max(2.5, (Number(data.duration) || 4.5) + 0.2),
+                wordTimings: data.wordTimings,
+                voiceUsed: data.voiceUsed,
+                narrationHash: narrationHash(sceneText)
+              };
+            } finally {
+              clearTimeout(timeoutId);
+            }
+          } catch (err: any) {
+            if (attempt === 0) {
+              await new Promise((resolve) => setTimeout(resolve, 1500));
+            } else {
+              console.warn(`[TTS] Scene ${n + 1} failed:`, err?.message || err);
+            }
+          }
+        }
+
+        if (!result) {
+          failed.push(scene.id);
+          consecutiveFailures += 1;
+        } else {
+          consecutiveFailures = 0;
+          rendered.push(result);
+          renderedVoiceRef.current.set(scene.id, result);
+
+          setProject((prev) => {
+            const scs = [...prev.scenes];
+            const idx = scs.findIndex((s) => s.id === scene.id);
+            if (idx >= 0) {
+              scs[idx] = {
+                ...scs[idx],
+                audioUrl: result!.audioUrl,
+                duration: result!.duration,
+                wordTimings: result!.wordTimings
+              };
+            }
+            return { ...prev, scenes: scs };
+          });
+        }
+
+        setProcessingTimer((prev) => (prev ? { ...prev, current: n + 1 } : null));
+
+        if (consecutiveFailures >= 3) {
+          const reason =
+            'Voice synthesis stopped: three scenes in a row failed. The cloned-voice server on port 8880 is not responding.';
+          targets.slice(n + 1).forEach((t) => failed.push(t.id));
+          setErrorMessage(reason);
+          return { rendered, failed, fallback, blocked: true, reason };
+        }
+      }
+
+      return { rendered, failed, fallback, blocked: false, reason: '' };
+    };
+
+    // Serialise runs. A rejected run must not poison the queue for the next one.
+    const run = synthQueueRef.current.then(execute, execute);
+    synthQueueRef.current = run.then(() => undefined, () => undefined);
+    return run as ReturnType<typeof execute>;
+  };
+
+  /**
+   * Render any narration audio that is still missing. Used by the export gate
+   * and the "generate missing audio" action on the export screen.
+   */
+  const handleEnsureAudio = async () => {
+    beginTts();
+    try {
+      const { failed, blocked } = await synthesizeScenes({ label: 'Generating narration audio' });
+      if (blocked) return;
+      if (failed.length > 0) {
+        setErrorMessage(
+          `Narration audio is still missing for ${failed.length} scene${failed.length === 1 ? '' : 's'}. ` +
+          `Check that the cloned-voice server is running (npm run tts:voice, port 8880) and try again.`
+        );
+      } else {
+        triggerCompletionNotification('Narration Audio Ready', 'Every narrated scene now has cloned-voice audio.');
+      }
+    } finally {
+      endTts();
+    }
+  };
+
+  // Auto-save project whenever it changes. Skipped until IndexedDB hydration
+  // finishes, otherwise the stripped localStorage copy is written over the
+  // full copy and every panel image is lost.
+  useEffect(() => {
+    if (!projectHydrated) return;
+    saveProjectToStorage(project);
+  }, [project, projectHydrated]);
+
+  const handleUpdateOpenRouterKey = (key: string) => {
+    setOpenRouterKey(key);
+    localStorage.setItem('recap_openrouter_key', key);
+  };
+
+  const handleUpdateGeminiKey = (key: string) => {
+    setGeminiKey(key);
+    localStorage.setItem('recap_gemini_key', key);
+  };
+
+  const handleUpdateNvidiaKey = (key: string) => {
+    setNvidiaKey(key);
+    localStorage.setItem('recap_nvidia_key', key);
+  };
+
+  // Compute maximum step the user can jump to based on pipeline progress
+  const getMaxAccessibleStep = (): AppStep => {
+    if (project.scenes.length > 0 && project.scenes.some(s => s.narration)) return 5;
+    if (project.scenes.length > 0) return 4;
+    if (detectedChapters.length > 0) return 2;
+    return 1;
+  };
+
+  /**
+   * STEP 1 -> STEP 2: Scrapes initial URL to discover chapters & artwork
+   */
+  const handleProcessUrl = async (url: string) => {
+    setIsProcessing(true);
+    setErrorMessage(null);
+    setStatusMessage('Connecting to manga source and analyzing chapters...');
+
+    try {
+      const scrapeRes = await fetch('/api/scrape', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url })
+      });
+
+      const rawText = await scrapeRes.text();
+      let scraped: any;
+      try {
+        scraped = JSON.parse(rawText);
+      } catch {
+        throw new Error('Could not parse response from server. Check that the server is running and try again.');
+      }
+
+      if (!scrapeRes.ok) {
+        const code = (scraped as any)?.code;
+        let friendlyMsg = scraped.error || 'Failed to extract content from link';
+        if (code === 'CLOUDFLARE_BLOCK') {
+          friendlyMsg = 'Cloudflare protection detected. Upload chapter images directly instead.';
+        } else if (code === 'BOT_PROTECTION') {
+          friendlyMsg = 'Site blocks automated access. Try uploading chapter images directly.';
+        } else if (code === 'NO_IMAGES_EXTRACTED') {
+          friendlyMsg = 'No chapter images found. Try a different manga source or upload images manually.';
+        }
+        throw new Error(friendlyMsg);
+      }
+
+      const sTitle = scraped.seriesTitle || 'Manga Recap';
+      const cTitle = scraped.chapterTitle || 'Chapter 1';
+
+      setProject(prev => ({
+        ...prev,
+        seriesTitle: sTitle,
+        chapterTitle: cTitle,
+        sourceUrl: url
+      }));
+
+      // Cache raw scraped images if available
+      if (scraped.imageUrls && scraped.imageUrls.length > 0) {
+        setRawScrapedImages(scraped.imageUrls);
+      }
+
+      // Always route to Step 2 so the user is asked whether to Auto-Generate or Manual Edit
+      if (scraped.allChapters && scraped.allChapters.length > 0) {
+        setDetectedChapters(scraped.allChapters);
+        setCurrentStep(2);
+      } else if (scraped.imageUrls && scraped.imageUrls.length > 0) {
+        setDetectedChapters([{ title: cTitle, url }]);
+        setCurrentStep(2);
+      } else {
+        throw new Error('No chapter images could be extracted from this page. Try another link or upload image files directly.');
+      }
+    } catch (err: any) {
+      console.error('Scraping Error:', err);
+      setErrorMessage(err?.message || 'Unable to extract chapters from this link.');
+    } finally {
+      setIsProcessing(false);
+      setStatusMessage('');
+    }
+  };
+
+  /**
+   * Failsafe: Batch direct upload of local images or unzipped comic panels
+   */
+  const handleBatchUploadFiles = async (files: File[]) => {
+    setIsProcessing(true);
+    setStatusMessage(`Loading ${files.length} comic panels...`);
+
+    try {
+      const dataUrls: string[] = [];
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        const dataUrl = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => resolve(e.target?.result as string);
+          reader.readAsDataURL(f);
+        });
+        dataUrls.push(dataUrl);
+      }
+
+      const inferredTitle = files[0].name.replace(/\.[^/.]+$/, '').replace(/[-_]/g, ' ');
+      setProject(prev => ({
+        ...prev,
+        seriesTitle: inferredTitle,
+        chapterTitle: 'Uploaded Chapter'
+      }));
+
+      await executeSlicing(dataUrls, inferredTitle, 'Uploaded Chapter');
+    } catch (e: any) {
+      setErrorMessage(`Upload error: ${e.message}`);
+    } finally {
+      setIsProcessing(false);
+      setStatusMessage('');
+    }
+  };
+
+  /**
+   * AI Agent Mode -> Step 4: opens a finalized agent session's validated project.
+   * Panel images stay on the session routes (/api/agent/sessions/<id>/panels/…)
+   * so the project JSON is tiny; autosave persists it like any other project.
+   */
+  const handleLoadAgentProject = async (sessionId: string): Promise<boolean> => {
+    setErrorMessage(null);
+    try {
+      const res = await fetch(`/api/agent/sessions/${encodeURIComponent(sessionId)}/project`, {
+        cache: 'no-store'
+      });
+      const raw = await res.text();
+      let data: any = null;
+      try {
+        data = raw ? JSON.parse(raw) : null;
+      } catch {
+        data = null;
+      }
+      if (!res.ok) {
+        if (data?.error === 'not_finalized') {
+          throw new Error(
+            'That agent session is not finalized yet. Have the agent validate and finalize it, then press Load in Studio.'
+          );
+        }
+        if (data?.error === 'session_not_found') {
+          throw new Error('That agent session no longer exists on disk.');
+        }
+        throw new Error(data?.message || data?.error || `Could not load the agent project (HTTP ${res.status}).`);
+      }
+      if (!data || !Array.isArray(data.scenes) || data.scenes.length === 0) {
+        throw new Error('The finalized agent project has no scenes to load.');
+      }
+
+      // Let startup hydration finish first so a late IndexedDB restore cannot
+      // overwrite the project we publish below.
+      await hydrationPromiseRef.current;
+
+      const loaded: RecapProject = {
+        ...data,
+        seriesTitle: data.seriesTitle || 'Manga Recap',
+        chapterTitle: data.chapterTitle || 'Chapter 1',
+        settings: { ...createDefaultProject().settings, ...(data.settings || {}) },
+        scenes: data.scenes.map((s: RecapScene) => ({ ...s, sfx: s.sfx || 'none' })),
+        updatedAt: Date.now()
+      };
+
+      projectRef.current = loaded;
+      setProject(loaded);
+      setDetectedChapters([]);
+      setRawScrapedImages([]);
+      setCurrentStep(4);
+      return true;
+    } catch (err: any) {
+      setErrorMessage(err?.message || 'Could not load the agent project.');
+      return false;
+    }
+  };
+
+  /**
+   * STEP 2 -> STEP 3 (or STEP 4 directly if autoGenerateScript is true): Multi-chapter selection confirmed
+   */
+  const handleConfirmChapters = async (selectedUrls: string[], autoGenerateScript: boolean = false) => {
+    setIsProcessing(true);
+    setErrorMessage(null);
+    setStatusMessage(`Retrieving artwork across ${selectedUrls.length} chapters...`);
+
+    try {
+      const allImageUrls: string[] = [];
+      let finalSeriesTitle = project.seriesTitle || 'Manga Recap';
+
+      // Fast-path: If user only selected 1 chapter and we already scraped images for it in Step 1
+      const isCachedInitialChapter = selectedUrls.length === 1 && (
+        selectedUrls[0] === project.sourceUrl || 
+        (detectedChapters.length === 1 && detectedChapters[0].url === selectedUrls[0])
+      );
+      if (isCachedInitialChapter && rawScrapedImages.length > 0) {
+        allImageUrls.push(...rawScrapedImages);
+      } else {
+        for (let i = 0; i < selectedUrls.length; i++) {
+          setStatusMessage(`Scraping chapter ${i + 1} of ${selectedUrls.length}...`);
+          try {
+            const res = await fetch('/api/scrape', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url: selectedUrls[i] })
+            });
+            if (res.ok) {
+              const data = await res.json();
+              if (data.seriesTitle) finalSeriesTitle = data.seriesTitle;
+              if (data.imageUrls && data.imageUrls.length > 0) {
+                allImageUrls.push(...data.imageUrls);
+              }
+            }
+          } catch (fetchErr) {
+            console.warn(`Scrape error on chapter ${i + 1}:`, fetchErr);
+          }
+        }
+      }
+
+      // If network scrape didn't return images, check if rawScrapedImages can be used
+      if (allImageUrls.length === 0 && rawScrapedImages.length > 0) {
+        allImageUrls.push(...rawScrapedImages);
+      }
+
+      if (allImageUrls.length === 0) {
+        throw new Error('No artwork images could be retrieved from the selected chapter(s).');
+      }
+
+      await executeSlicing(
+        allImageUrls,
+        finalSeriesTitle,
+        selectedUrls.length > 1 ? `${selectedUrls.length} Chapters Merged` : project.chapterTitle,
+        autoGenerateScript
+      );
+    } catch (e: any) {
+      console.error('Chapter confirmation error:', e);
+      setErrorMessage(`Could not proceed to slicing: ${e.message}`);
+    } finally {
+      setIsProcessing(false);
+      setStatusMessage('');
+    }
+  };
+
+  /**
+   * Panel Slicing Execution:
+   * Analyzes raw chapter screens with AI Vision BEFORE slicing, then slices vertical strips into panels
+   */
+  const executeSlicing = async (imageUrls: string[], seriesTitle: string, chapterTitle: string, autoGenerateScript: boolean = false) => {
+    // 1. AI Pre-Slicing Analysis: Evaluate all screens across the chapter
+    setStatusMessage('AI Pre-Slicing: Analyzing all chapter screens, character roster & story arc...');
+    let detectedArc: any = project.chapterStoryArc || null;
+    try {
+      const pagesPayload = imageUrls.map((url, idx) => ({ index: idx, imageUrl: url }));
+      const arcRes = await resilientFetch('/api/analyze-chapter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pages: pagesPayload,
+          seriesTitle: seriesTitle || project.seriesTitle,
+          openRouterKey,
+          geminiKey
+        })
+      }, { onStatus: (message) => setStatusMessage(message) });
+      if (arcRes.ok) {
+        detectedArc = await arcRes.json();
+      }
+    } catch (arcErr) {
+      console.warn('Pre-slicing chapter analysis warning:', arcErr);
+    }
+
+    // 2. Panel Slicing Execution
+    const sliceStartTime = Date.now();
+    setProcessingTimer({ startTime: sliceStartTime, current: 0, total: imageUrls.length, taskName: 'Slicing Panels' });
+    setStatusMessage('Slicing comic panels and preparing visual canvas...');
+    
+    let sliced;
+    try {
+      sliced = await processAndSliceImages(imageUrls, (cur, tot, msg) => {
+        setProcessingTimer(prev => prev ? { ...prev, current: cur, total: tot } : { startTime: sliceStartTime, current: cur, total: tot, taskName: 'Slicing Panels' });
+        setStatusMessage(msg);
+      });
+    } catch (err) {
+      console.warn('Panel slicing process warning:', err);
+    }
+
+    const rawPanels = (sliced && sliced.panels && sliced.panels.length > 0)
+      ? sliced.panels
+      : imageUrls.map((url, idx) => ({
+          id: 'panel-' + idx + '-' + Math.random().toString(36).substring(2, 7),
+          originalUrl: url,
+          proxiedUrl: url,
+          width: 1080,
+          height: 1920,
+          aspectRatio: 9 / 16,
+          isVerticalStrip: true
+        }));
+
+    // Wide frames are kept. The old gate deleted any panel at/about the
+    // operator's 2.38:1 reference before it could reach the story; the slicer
+    // now keeps such a source as one panel and records an `aspectWarning`, and
+    // the renderer crops it like any other frame.
+
+    // 3. Automated Curation: Automatically purge scanlation promo slides and empty void fillers
+    setStatusMessage('Auto-curating panels: Purging promo slides and empty void fillers...');
+    const candidatePanels = [];
+    const nonCreditPanels = rawPanels.filter(p => !isScanlationCreditImage(p.proxiedUrl || p.originalUrl));
+    
+    // Concurrently verify void/empty panels in fast batches
+    const CHECK_BATCH = 8;
+    for (let i = 0; i < nonCreditPanels.length; i += CHECK_BATCH) {
+      const chunk = nonCreditPanels.slice(i, i + CHECK_BATCH);
+      const results = await Promise.all(chunk.map(async p => {
+        try {
+          const isVoid = await isImageUrlFillerOrEmpty(p.proxiedUrl || p.originalUrl);
+          return isVoid ? null : p;
+        } catch {
+          return p;
+        }
+      }));
+      for (const res of results) {
+        if (res) candidatePanels.push(res);
+      }
+    }
+    const filteredPanels = candidatePanels.length > 0 ? candidatePanels : rawPanels;
+
+    // 4. Automated Trimming & Margin Curation in concurrent chunks
+    setStatusMessage(`Trimming margins for ${filteredPanels.length} panels...`);
+    const initialScenes: RecapScene[] = [];
+    const CLEAN_BATCH = 8;
+
+    for (let i = 0; i < filteredPanels.length; i += CLEAN_BATCH) {
+      const chunk = filteredPanels.slice(i, i + CLEAN_BATCH);
+      const chunkResults = await Promise.all(chunk.map(async (panel, offset) => {
+        const idx = i + offset;
+        const original = panel.originalUrl || panel.proxiedUrl;
+        let finalUrl = panel.proxiedUrl;
+
+        try {
+          finalUrl = await trimPanelMargins(panel.proxiedUrl);
+        } catch {
+          finalUrl = panel.proxiedUrl;
+        }
+
+        const panelCount = filteredPanels.length;
+        // Arc panel summaries are indexed against whatever images the analysis
+        // was shown. When the count does not match the real slices, the text
+        // belongs to a different panel, so it is not attached (it was painting
+        // hallway dialogue onto title cards).
+        const summariesUsable =
+          Array.isArray(detectedArc?.panelSummaries) &&
+          detectedArc.panelSummaries.length === panelCount;
+        const summary = summariesUsable
+          ? detectedArc.panelSummaries.find((s: any) => s.panelIndex === idx)
+          : undefined;
+        return {
+          id: 'scene-' + idx + '-' + Math.random().toString(36).substring(2, 6),
+          panelId: panel.id,
+          panelIndex: idx,
+          sourceIndex: idx,
+          imageUrl: finalUrl,
+          originalImageUrl: finalUrl,
+          uncleanedImageUrl: finalUrl,
+          fullStripSourceUrl: original,
+          sourcePageUrl: panel.sourcePageUrl || original,
+          sourcePageUrls: panel.sourcePageUrls || (original ? [original] : undefined),
+          sourcePageOffsets: panel.sourcePageOffsets,
+          sliceTop: panel.sliceTop,
+          sliceBottom: panel.sliceBottom,
+          width: panel.width,
+          height: panel.height,
+          aspectRatio: panel.aspectRatio,
+          isSpeechBubbleCleaned: false,
+          isMarginsTrimmed: true,
+          narration: '', // will be generated in Step 4 matching this specific scene
+          duration: 4.5,
+          cameraMotion: 'zoom-in' as const,
+          transition: (idx % 4 === 0 ? 'whip-zoom' : 'cross-fade') as 'whip-zoom' | 'cross-fade',
+          sfx: 'none' as const,
+          ocrText: summary?.ocrText || '',
+          visualDescription: summary?.visualDescription || '',
+          charactersPresent: summary?.characters || [],
+          inkRatio: panel.inkRatio,
+          isNearBlank: panel.isNearBlank,
+          artDensity: panel.artDensity,
+          blankHoleRatio: panel.blankHoleRatio,
+          colorBins: panel.colorBins,
+          qualityVerdict: panel.qualityVerdict,
+          qualityReason: panel.qualityReason,
+          bubbleOnly: panel.bubbleOnly,
+          aspectWarning: panel.aspectWarning
+        };
+      }));
+
+      initialScenes.push(...chunkResults);
+    }
+
+    const nextSeriesTitle = detectedArc?.seriesTitle || seriesTitle || project.seriesTitle;
+    // Memory is per series, not per project. Importing chapter 2 of the same
+    // manhwa keeps the locked cast; importing a different manhwa starts clean.
+    // The key comes from the source URL slug ("bad-business"), not the page
+    // title: every chapter of a series lives under the same slug, and a new
+    // manhwa always changes it.
+    const normalizeSeries = (value?: string) =>
+      (value || '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const rawSeriesKey = seriesKeyFromUrl(project.sourceUrl) || normalizeSeries(nextSeriesTitle);
+    // A generic title is not an identity. Without a real slug the import starts
+    // fresh rather than inheriting an unrelated series' cast.
+    const nextSeriesKey = isGenericSeriesKey(rawSeriesKey) ? '' : rawSeriesKey;
+    const sameSeries = !!project.characterRegistry && !!nextSeriesKey && (
+      project.seriesKey === nextSeriesKey ||
+      (!project.seriesKey && normalizeSeries(project.seriesTitle) === normalizeSeries(nextSeriesTitle))
+    );
+
+    setProject(prev => ({
+      ...prev,
+      seriesTitle: nextSeriesTitle,
+      chapterTitle: chapterTitle || prev.chapterTitle,
+      chapterStoryArc: detectedArc || prev.chapterStoryArc,
+      scenes: initialScenes,
+      // A new import is a new panel pool. Keeping the previous chapter's trimmed
+      // panels would splice them back into this video on the next script pass.
+      prunedPanels: [],
+      removedPanelIds: [],
+      slicedPanelCount: filteredPanels.length,
+      // Page text is chapter-scoped: a new import must never inherit the last
+      // chapter's page map, even when the series memory is kept.
+      pageTextMaps: [],
+      pageTextGeneratedAt: undefined,
+      seriesKey: sameSeries ? (prev.seriesKey || nextSeriesKey) : nextSeriesKey,
+      characterRegistry: sameSeries ? prev.characterRegistry : undefined,
+      storyMemory: sameSeries ? prev.storyMemory : undefined,
+      characterBible: sameSeries ? prev.characterBible : undefined,
+      characterReferenceReport: sameSeries ? prev.characterReferenceReport : undefined,
+      settings: {
+        ...prev.settings,
+        framingMode: prev.settings?.framingMode || 'fit-blur'
+      },
+      updatedAt: Date.now()
+    }));
+
+    if (autoGenerateScript) {
+      await handleProceedToScripting(initialScenes);
+    } else {
+      const sliceDuration = ((Date.now() - sliceStartTime) / 1000).toFixed(1);
+      triggerCompletionNotification(
+        'Slicing & Import Done',
+        `Successfully sliced ${initialScenes.length} scenes in ${sliceDuration}s.`
+      );
+      // Transition directly to Step 3 (Panel Slicing & Scene Editing)
+      setCurrentStep(3);
+      // Immediately start background vision scan so speech & actions are loaded while user reviews
+      setTimeout(() => {
+        handleExtractScenesVision(initialScenes);
+      }, 100);
+    }
+  };
+
+  /**
+   * Re-analyzes chapter screens on demand
+   */
+  const handleReanalyzeChapterArc = async () => {
+    const rawImages = rawScrapedImages.length > 0
+      ? rawScrapedImages
+      : project.scenes.map(s => s.fullStripSourceUrl || s.imageUrl);
+
+    if (rawImages.length === 0) return;
+
+    setIsProcessing(true);
+    setStatusMessage('Re-analyzing chapter screens & characters with AI Vision...');
+    try {
+      const pagesPayload = rawImages.map((url, idx) => ({ index: idx, imageUrl: url }));
+      const arcRes = await resilientFetch('/api/analyze-chapter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          pages: pagesPayload,
+          seriesTitle: project.seriesTitle,
+          openRouterKey,
+          geminiKey
+        })
+      }, { onStatus: (message) => setStatusMessage(message) });
+      const response = await arcRes.json();
+      if (arcRes.ok) {
+        setProject(prev => ({
+          ...prev,
+          chapterStoryArc: response,
+          seriesTitle: response.seriesTitle || prev.seriesTitle
+        }));
+      } else {
+        let msg = response.error || 'Chapter analysis failed.';
+        if (response.code === 'ANALYSIS_ERROR' && !response.hasProvider) {
+          msg += ' All AI providers may be exhausted. Add Gemini/OpenRouter keys in Settings.';
+        }
+        setErrorMessage(msg);
+      }
+    } catch (e: any) {
+      setErrorMessage(`Chapter analysis error: ${e.message}. Check AI provider settings if all fail.`);
+    } finally {
+      setIsProcessing(false);
+      setStatusMessage('');
+    }
+  };
+
+  /**
+   * Builds the page-level text sidecar after vision/OCR.
+   *
+   * The crop OCR above only sees what survived slicing. This reads each full
+   * page once, assigns printed lines to the crop that contains them, and keeps
+   * lines that fell outside every crop as orphan context. It is intentionally
+   * fire-and-forget: the first cold run reads 19 tall pages and must not block
+   * the rest of the studio.
+   */
+  const refreshPageTextMaps = async (
+    scenes: RecapScene[],
+    force = false,
+    options?: { silent?: boolean }
+  ): Promise<PageTextMap[]> => {
+    // Join the read already in flight rather than returning its half-built
+    // result. The old early return is exactly how the script pass started with
+    // zero page text while the cold read was still running.
+    if (pageTextPromiseRef.current) return pageTextPromiseRef.current;
+    const requests = buildPageTextRequests(scenes);
+    if (!requests.length) return projectRef.current.pageTextMaps || [];
+
+    pageTextRunRef.current = true;
+    const runChapter = projectRef.current.chapterTitle;
+    const runSeries = projectRef.current.seriesKey;
+    const run = (async (): Promise<PageTextMap[]> => {
+      try {
+        if (!options?.silent) {
+          setStatusMessage(
+            `Page text map: reading ${requests.length} full page(s). First run is slow; results are cached per page.`
+          );
+        }
+        const maps = await fetchPageTextMaps(requests, { force });
+        const keepUrls = pageTextRequestUrls(requests);
+        // Prune maps from a previous chapter. The old merge kept every URL it
+        // had ever seen, so a re-imported project sent the script another
+        // chapter's dialogue and never the current chapter's captions.
+        const merged = mergePageTextMaps(projectRef.current.pageTextMaps, maps, { keepUrls });
+        const orphans = maps.reduce((sum, map) => sum + (map.stats?.orphans || 0), 0);
+        setProject(prev => {
+          // A chapter import may finish while the OCR run is in flight. Do not
+          // merge the old chapter's page text into the new chapter.
+          if (prev.chapterTitle !== runChapter || prev.seriesKey !== runSeries) {
+            return prev;
+          }
+          return {
+            ...prev,
+            pageTextMaps: mergePageTextMaps(prev.pageTextMaps, maps, { keepUrls }),
+            pageTextGeneratedAt: Date.now(),
+            updatedAt: Date.now()
+          };
+        });
+        if (!options?.silent) {
+          setStatusMessage(`Page text map ready: ${maps.length} page(s), ${orphans} orphan line(s).`);
+          setTimeout(() => setStatusMessage(''), 6000);
+        }
+        return merged;
+      } catch (e: any) {
+        console.warn('Page text map error:', e);
+        if (!options?.silent) {
+          setStatusMessage(`Page text map warning: ${e.message}`);
+          setTimeout(() => setStatusMessage(''), 6000);
+        }
+        return projectRef.current.pageTextMaps || [];
+      } finally {
+        pageTextRunRef.current = false;
+        pageTextPromiseRef.current = null;
+      }
+    })();
+    pageTextPromiseRef.current = run;
+    return run;
+  };
+
+  /**
+   * Makes page text available for the script pass. It waits for the complete
+   * read (joining an in-flight one) instead of racing a fixed timer: a partial
+   * map silently lost the dialogue on the pages that had not been read yet.
+   * Page results are cached, so this only costs real time on the first chapter.
+   */
+  const ensurePageTextMaps = async (scenes: RecapScene[]): Promise<PageTextMap[]> => {
+    if (pageTextPromiseRef.current) return pageTextPromiseRef.current;
+    const requests = buildPageTextRequests(scenes);
+    const existing = projectRef.current.pageTextMaps || [];
+    // Old code returned any stored maps, even ones read for a different chapter.
+    // Check the URLs (and age) before trusting the cache.
+    if (existing.length && !pageTextMapsNeedRefresh(existing, requests)) return existing;
+    return await refreshPageTextMaps(scenes, false, { silent: true });
+  };
+
+  /**
+   * Runs AI Vision and OCR across active scenes to extract dialogue & actions.
+   * Preserves speech bubbles & dialogue on panels so AI and user can inspect context.
+   */
+  const handleExtractScenesVision = async (scenesInput?: RecapScene[]) => {
+    const targetScenes = scenesInput || project.scenes;
+    if (!targetScenes || targetScenes.length === 0) return;
+    const visionStartTime = Date.now();
+    const totalCount = targetScenes.length;
+    setProcessingTimer({ startTime: visionStartTime, current: 1, total: totalCount, taskName: 'AI Vision OCR Scan' });
+    setIsProcessing(true);
+    setStatusMessage('Stitching numbered contact sheets for fast AI Computer Vision...');
+
+    try {
+      // 1. Rapid Local OCR Extraction via EasyOCR (populates speech bubbles & dialogue in real-time)
+      setStatusMessage('Extracting readable speech bubbles & dialogue via local OCR...');
+      try {
+        const ocrRes = await resilientFetch('/api/ocr-batch', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            panels: targetScenes.map((s, idx) => ({
+              index: idx,
+              imageUrl: s.uncleanedImageUrl || s.imageUrl || s.originalImageUrl
+            }))
+          })
+        }, { onStatus: (message) => setStatusMessage(message) });
+        if (ocrRes.ok) {
+          const ocrData = await ocrRes.json();
+          if (Array.isArray(ocrData.results)) {
+            setProject(prev => ({
+              ...prev,
+              scenes: prev.scenes.map((sc, idx) => {
+                const match = ocrData.results.find((r: any) => r.index === idx);
+                if (match && match.text) {
+                  return { ...sc, ocrText: match.text, ocrScanned: true };
+                }
+                return { ...sc, ocrScanned: true };
+              })
+            }));
+          }
+        }
+      } catch (ocrErr) {
+        console.warn('Fast local OCR error in handleExtractScenesVision:', ocrErr);
+      }
+
+      let storyboardBatches: any[] = [];
+      try {
+        storyboardBatches = await createAllStoryboardComposites(
+          targetScenes.map((s, idx) => ({
+            index: idx,
+            imageUrl: s.imageUrl,
+            uncleanedImageUrl: s.uncleanedImageUrl || s.imageUrl,
+            bubbleOnly: s.bubbleOnly
+          })),
+          4,
+          (cur, tot, msg) => {
+            setProcessingTimer(prev => prev ? { ...prev, current: cur, total: tot } : null);
+            setStatusMessage(msg);
+          }
+        );
+      } catch (sbErr) {
+        console.warn('Storyboard composite warning for vision scan:', sbErr);
+      }
+
+      if (storyboardBatches.length > 0) {
+        setStatusMessage('AI Vision scanning contact sheets (reading dialogue & actions)...');
+        const res = await resilientFetch('/api/extract-storyboard-vision', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            storyboards: storyboardBatches,
+            openRouterKey,
+            geminiKey
+          })
+        }, {
+          onStatus: (message) => setStatusMessage(message)
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          if (data.scenes && Array.isArray(data.scenes)) {
+            setProject(prev => {
+              const baseScenes = scenesInput || prev.scenes;
+              const updated = baseScenes.map((sc, idx) => {
+                const vision = data.scenes.find((v: any) => v.panelIndex === idx || v.sceneNumber === (idx + 1) || v.index === idx);
+                if (vision) {
+                  return {
+                    ...sc,
+                    // Local pixel OCR is literal; the contact-sheet model reads
+                    // a 420px cell and sometimes paraphrases. Prefer the OCR
+                    // text and only fall back to the model's transcription.
+                    ocrText: sc.ocrText || vision.ocrText,
+                    visualDescription: vision.visualDescription || sc.visualDescription,
+                    charactersPresent: vision.characters || vision.charactersPresent || sc.charactersPresent,
+                    isFlaggedForDeletion: vision.keep === false,
+                    flagReason: vision.flagReason || sc.flagReason
+                  };
+                }
+                return sc;
+              });
+              return {
+                ...prev,
+                scenes: updated,
+                updatedAt: Date.now()
+              };
+            });
+          }
+        }
+      }
+
+      const scanDuration = ((Date.now() - visionStartTime) / 1000).toFixed(1);
+      triggerCompletionNotification(
+        'AI Vision Scan Done',
+        `Analyzed dialogue & actions for ${totalCount} scenes in ${scanDuration}s.`
+      );
+
+      // Page text is a sidecar: scan it in the background so the 20-25 minute
+      // cold read never blocks scripting. Cached pages return immediately.
+      void refreshPageTextMaps(scenesInput || project.scenes);
+
+      setStatusMessage('AI Vision extracted! Dialogue, actions & characters accurately detected.');
+      setTimeout(() => setStatusMessage(''), 4000);
+    } catch (e: any) {
+      setErrorMessage(`Vision extraction error: ${e.message}`);
+    } finally {
+      setIsProcessing(false);
+      setStatusMessage('');
+      setProcessingTimer(null);
+    }
+  };
+
+  /**
+   * STEP 3 -> STEP 4: Generate AI Recap Script (Contact-Sheet Vision + Narrative Text Folding)
+   */
+  const handleProceedToScripting = async (scenesOverride?: RecapScene[] | any) => {
+    // On a reload React boots from the stripped localStorage mirror (data URLs
+    // blanked) while the real artwork is still being read from IndexedDB or the
+    // disk snapshot. Pressing the script button in that window sent 127 of 128
+    // panels to the contact-sheet builder with an empty imageUrl, so only the
+    // one http crop survived the vision pass. Wait for the restore to finish and
+    // work from the freshly hydrated project, not the pre-hydration closure.
+    if (scriptStartInFlightRef.current) return;
+    scriptStartInFlightRef.current = true;
+    if (!projectHydrated) {
+      setStatusMessage('Restoring project artwork before scripting...');
+      await hydrationPromiseRef.current;
+    }
+    const project = projectRef.current;
+    // Build the panel pool. A previous script pass moved the beats it trimmed
+    // into `prunedPanels`; without merging them back, every re-run pruned an
+    // already-pruned timeline and the chapter shrank on each press.
+    const sourceIndex = (s: RecapScene) =>
+      typeof s.sourceIndex === 'number' ? s.sourceIndex
+        : typeof s.panelIndex === 'number' ? s.panelIndex : 0;
+    const buildPanelPool = (): RecapScene[] => {
+      const removed = new Set(project.removedPanelIds || []);
+      const byId = new Map<string, RecapScene>();
+      for (const s of [...project.scenes, ...(project.prunedPanels || [])]) {
+        if (!s || !s.id || removed.has(s.id) || byId.has(s.id)) continue;
+        byId.set(s.id, s);
+      }
+      return [...byId.values()]
+        .sort((a, b) => sourceIndex(a) - sourceIndex(b))
+        .map((s, i) => ({ ...s, sourceIndex: typeof s.sourceIndex === 'number' ? s.sourceIndex : i }));
+    };
+    const currentScenes = Array.isArray(scenesOverride) ? scenesOverride : buildPanelPool();
+    if (!currentScenes || !Array.isArray(currentScenes) || currentScenes.length === 0) {
+      scriptStartInFlightRef.current = false;
+      return;
+    }
+
+    const scriptStartTime = Date.now();
+    setProcessingTimer({ startTime: scriptStartTime, current: 1, total: currentScenes.length, taskName: 'AI Script & Narration' });
+    setIsProcessing(true);
+    setErrorMessage(null);
+    setStatusMessage('Reviewing scenes: auto-pruning blanks & preparing contact sheets...');
+
+    try {
+      const isLocalAI = project.settings.aiProvider !== 'cloud';
+      let scriptData: any = null;
+
+      // Sanitize chapter story arc to ensure no legacy Jin-Woo / Solo Leveling template remains
+      let cleanArc = project.chapterStoryArc;
+      if (cleanArc) {
+        const arcStr = JSON.stringify(cleanArc).toLowerCase();
+        if (arcStr.includes('jin-woo') || arcStr.includes('s-rank') || arcStr.includes('shadow monarch') || arcStr.includes('divine monarch')) {
+          cleanArc = undefined;
+        }
+      }
+
+      // 0. OCR FIRST. Character discovery reads dialogue bubbles, so running it
+      //    before OCR meant it only ever saw empty strings. This block used to
+      //    sit after Pass 0, which is why the dossier was full of role labels.
+      const pendingOcr = currentScenes
+        .map((s, idx) => ({ s, idx }))
+        .filter(({ s }) => !s.ocrScanned && !s.ocrText);
+      if (pendingOcr.length > 0) {
+        setStatusMessage(`Pass 1: Extracting readable dialogue from ${pendingOcr.length} panel${pendingOcr.length === 1 ? '' : 's'}...`);
+        try {
+          const ocrRes = await resilientFetch('/api/ocr-batch', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              panels: pendingOcr.map(({ s, idx }) => ({
+                index: idx,
+                imageUrl: s.uncleanedImageUrl || s.imageUrl || s.originalImageUrl
+              }))
+            })
+          }, { onStatus: (message) => setStatusMessage(message) });
+          if (ocrRes.ok) {
+            const ocrData = await ocrRes.json();
+            if (Array.isArray(ocrData.results)) {
+              ocrData.results.forEach((r: any) => {
+                const target = currentScenes[r.index];
+                if (target) {
+                  target.ocrScanned = true;
+                  if (r.text) target.ocrText = r.text;
+                }
+              });
+            }
+          }
+        } catch (ocrErr) {
+          console.warn('OCR batch extraction note in handleProceedToScripting:', ocrErr);
+        }
+      }
+
+      // ─────────────────────────────────────────────────────────────────────
+      // PASS 0: Auto Character Discovery (runs BEFORE scene pruning & scripting)
+      // Purges any stale fantasy legacy dossier, discovers real characters from panels.
+      // ─────────────────────────────────────────────────────────────────────
+      setStatusMessage('Pass 0: Auto-scanning panels for characters — purging stale dossier...');
+      let autoDiscoveredDossier = project.characterDossier || [];
+      // Shared with the script payload below: the same complete page read must
+      // feed both character discovery and the ledger, so no page is half-read.
+      let scriptPageMaps: PageTextMap[] = projectRef.current.pageTextMaps || [];
+      try {
+        // Purge any stale legacy characters (Qin Feng, Jin-Woo, Xiaoyou, etc.) from localStorage
+        const staleKeys = ['recap_character_dossier', 'characterDossier'];
+        for (const key of staleKeys) {
+          try {
+            const raw = localStorage.getItem(key);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              const hasLegacy = Array.isArray(parsed) && parsed.some((c: any) =>
+                /jin.woo|qin.feng|xiaoyou|shadow.monarch|divine.monarch|sung.jin/i.test(
+                  JSON.stringify(c).toLowerCase()
+                )
+              );
+              if (hasLegacy) localStorage.removeItem(key);
+            }
+          } catch { /* ignore */ }
+        }
+
+        // Run discovery from current scenes (uses OCR + visual descriptions already extracted)
+        // Shortcut: run discovery AFTER OCR so dialogue text is populated — and route it
+        // through the server with the user's cloud keys so the LLM synthesis path
+        // (which is what actually finds multiple characters) is used instead of pure regex.
+        //
+        // Full-page text gives discovery names a crop cut off. The read is
+        // awaited in full (joining the background read started after vision), so
+        // discovery and the script ledger see every page, not a partial map.
+        setStatusMessage('Pass 0: Reading every page for printed dialogue (first run is slow; results are cached)...');
+        scriptPageMaps = await ensurePageTextMaps(currentScenes);
+
+        const discoveryPanels = currentScenes.map((s, idx) => ({
+          panelIndex: idx,
+          ocrText: s.ocrText || '',
+          visualDescription: s.visualDescription || '',
+          characters: s.charactersPresent || [],
+          aspectRatio: s.aspectRatio
+        }));
+
+        // Printed names from the uncropped pages. This is what rescues a cast
+        // member whose name bubble a crop cut off ("Violet" in chapter 1).
+        const discoveryPageText = buildPageTextPayload(currentScenes, scriptPageMaps);
+
+        const discoveryRes = await resilientFetch('/api/detect-characters', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            panels: discoveryPanels,
+            seriesTitle: project.seriesTitle || 'Manhwa Series',
+            openRouterKey,
+            geminiKey,
+            printedNames: discoveryPageText.printedNames
+          })
+        }, { onStatus: (message) => setStatusMessage(message) });
+        const discoveryResult = discoveryRes.ok ? await discoveryRes.json() : null;
+
+        if (discoveryResult.characterDossier && discoveryResult.characterDossier.length > 0) {
+          autoDiscoveredDossier = discoveryResult.characterDossier;
+          setStatusMessage(`Pass 0 complete: Discovered ${autoDiscoveredDossier.length} character(s) — ${autoDiscoveredDossier.map(c => c.name).join(', ')}`);
+        }
+      } catch (discoveryErr) {
+        console.warn('[Auto Character Discovery] Notice (non-fatal):', discoveryErr);
+      }
+
+      // 1. Pass 1: Fast auto-prune blank, filler, and scanlation scenes & fold title card text
+      setStatusMessage('Pass 1: Purging scanlation promos, blanks & folding title cards...');
+      const { prunedScenes, prunedCount } = await autoPruneAndFormatScenes(currentScenes);
+      let scenesToScript = prunedScenes.length > 0 ? prunedScenes : currentScenes;
+      // 1a2. Belt-and-braces blank gate. Auto-prune can fall back to the raw
+      // list when every scene looks blank; a slice measured as near-pure paper
+      // without dialogue is never a scene, so it leaves here as well.
+      const beforeBlankGate = scenesToScript.length;
+      scenesToScript = scenesToScript.filter(
+        (s) => !(s.isNearBlank === true && (s.ocrText || '').trim().length < 3)
+      );
+      if (scenesToScript.length < beforeBlankGate) {
+        console.log(`[BlankGate] Dropped ${beforeBlankGate - scenesToScript.length} near-blank slice(s).`);
+      }
+
+      // 1a3. Text-card / white-gutter gate. A slice whose only content is a
+      // bubble outline, a caption box or a blanked balloon is a broken frame,
+      // not a scene. Fresh imports are filtered by the slicing quality gate;
+      // this catches projects built before it (and any panel the gate rescued).
+      // The panel is dropped whole — its OCR is never merged into a neighbour.
+      //
+      // A printed setup card (a legend, a time skip or a world-exposition
+      // caption) is the exception: it has almost no colour and no line detail,
+      // so the pixel signature looks like a text card, but it is the page's own
+      // narrator and the chapter's opening depends on it. Keep it when either
+      // the crop OCR or the page-level read carries such a line.
+      const scriptPageByUrl = new Map<string, PageTextMap>();
+      for (const pageMap of scriptPageMaps) {
+        if (pageMap?.sourcePageUrl) scriptPageByUrl.set(pageMap.sourcePageUrl, pageMap);
+      }
+      const printedPageTextForScene = (scene: RecapScene, allowOrphanSetup = false): string => {
+        const urls =
+          scene.sourcePageUrls && scene.sourcePageUrls.length
+            ? scene.sourcePageUrls
+            : scene.sourcePageUrl
+              ? [scene.sourcePageUrl]
+              : [];
+        for (const url of urls) {
+          const map = scriptPageByUrl.get(url);
+          // New maps key panels by the chapter-wide unique `sourceIndex`;
+          // legacy maps keyed them by the batch `panelIndex`.
+          const key = String(
+            map?.keyScheme === 'sourceIndex' && typeof scene.sourceIndex === 'number'
+              ? scene.sourceIndex
+              : typeof scene.panelIndex === 'number'
+                ? scene.panelIndex
+                : scene.sourceIndex ?? ''
+          );
+          const text = map?.panelText?.[key];
+          if (text) return text;
+          if (allowOrphanSetup) {
+            const stranded = setupTextFromOrphanLines(map);
+            if (stranded) return stranded;
+          }
+        }
+        return '';
+      };
+      const beforeTextGate = scenesToScript.length;
+      let setupKept = 0;
+      scenesToScript = scenesToScript.filter((s) => {
+        const verdict = s.qualityVerdict;
+        if (verdict && verdict !== 'keep' && verdict !== 'duplicate') return false;
+        const printedSetup =
+          isPrintedSetupMarker(s.ocrText) || isPrintedSetupMarker(printedPageTextForScene(s));
+        if (printedSetup) setupKept++;
+        const art = typeof s.artDensity === 'number' ? s.artDensity : undefined;
+        const ink = typeof s.inkRatio === 'number' ? s.inkRatio : undefined;
+        const bins = typeof s.colorBins === 'number' ? s.colorBins : undefined;
+        const hole = typeof s.blankHoleRatio === 'number' ? s.blankHoleRatio : undefined;
+        const ocrLen = (s.ocrText || '').trim().length;
+        // A near-white frame carrying a full caption is a text card even when
+        // its OCR makes it look readable.
+        if (art !== undefined && art < 0.1 && ocrLen >= 20 && !printedSetup) return false;
+        if (art === undefined && ink !== undefined && ink < 0.09 && ocrLen >= 20 && !printedSetup) return false;
+        // Pixel signature of a balloon / caption card: a handful of colours with
+        // almost no line detail. Real art measured 130-330 bins; these cards sit
+        // at 15-74. This is the check that catches a panel whose bubble outline
+        // inflated `artDensity`, which is why the older gate let them through.
+        if (bins !== undefined && bins <= 40 && !printedSetup) return false;
+        // A single balloon owning a fifth of the frame is a text panel even when
+        // it has some colour. Drop the whole slice; never merge its OCR.
+        if (hole !== undefined && hole >= 0.2 && bins !== undefined && bins <= 100 && !printedSetup) return false;
+        return true;
+      });
+      if (scenesToScript.length < beforeTextGate) {
+        console.log(
+          `[TextCardGate] Dropped ${beforeTextGate - scenesToScript.length} text-card / white-gutter slice(s).`
+        );
+      }
+      if (setupKept > 0) {
+        console.log(`[TextCardGate] Kept ${setupKept} printed setup card(s) as story narration.`);
+      }
+
+      if (prunedCount > 0) {
+        setStatusMessage(`Auto-pruned ${prunedCount} unnecessary/blank/promo scenes for cleaner recap flow.`);
+      }
+
+      // 1b. Near-duplicate purge on the real crops. Both the picture and the
+      // text have to match, so two frames of the same punch with different
+      // dialogue both survive. This is selection, never merging.
+      try {
+        setStatusMessage('Checking panels for near-duplicate frames...');
+        const dedupe = await findNearDuplicatePanels(
+          scenesToScript.map((s) => ({
+            imageUrl: s.imageUrl,
+            ocrText: s.ocrText,
+            visualDescription: s.visualDescription
+          }))
+        );
+        if (dedupe.duplicateIndices.length > 0) {
+          const duplicateSet = new Set(dedupe.duplicateIndices);
+          scenesToScript = scenesToScript.filter((_, idx) => !duplicateSet.has(idx));
+          console.log(
+            `[Dedupe] Dropped ${dedupe.duplicateIndices.length} near-duplicate panel(s): ` +
+            dedupe.duplicateIndices.map((i) => `#${i + 1}`).join(', ')
+          );
+        }
+      } catch (dedupeErr) {
+        console.warn('Near-duplicate check skipped:', dedupeErr);
+      }
+
+      // 1c. Dropped scenes. Every panel that was pruned, gated or deduped off
+      // the video timeline is recorded here so its printed dialogue can still
+      // reach the writer as continuity context. Text retention is never tied to
+      // whether the frame survived visually.
+      const keptSceneIds = new Set(scenesToScript.map((s) => s.id));
+      const keptSceneRefs = new Set(scenesToScript);
+      const droppedScenes = currentScenes.filter(
+        (s) => !keptSceneRefs.has(s) && !(s.id && keptSceneIds.has(s.id))
+      );
+      if (droppedScenes.length > 0) {
+        console.log(
+          `[TextLedger] Keeping text from ${droppedScenes.length} dropped frame(s) as continuity context.`
+        );
+      }
+
+
+      // 3. Fast & Context-Aware Vision: Stitch sequential panels into contact sheets
+      setStatusMessage('Pass 3: Preparing visual contact sheets & chapter memory...');
+      let storyboardBatches: any[] = [];
+      try {
+        storyboardBatches = await createAllStoryboardComposites(
+          scenesToScript.map((s, idx) => ({
+            index: idx,
+            imageUrl: s.imageUrl,
+            uncleanedImageUrl: s.uncleanedImageUrl || s.imageUrl,
+            ocrText: s.ocrText,
+            visualDescription: s.visualDescription,
+            charactersPresent: s.charactersPresent,
+            actionRead: s.actionRead,
+            bubbleOnly: s.bubbleOnly
+          })),
+          4,
+          (cur, tot, msg) => {
+            setProcessingTimer(prev => prev ? { ...prev, current: cur, total: tot } : null);
+            setStatusMessage(msg);
+          }
+        );
+      } catch (sbErr) {
+        console.warn('Storyboard composite warning, will fallback to standard generation:', sbErr);
+      }
+
+      // A failed composite means those panels were never shown to the script
+      // engine, so their dialogue cannot become a beat. Keep their text as
+      // continuity context instead of letting the image failure erase it.
+      const storyboardSceneIndices = new Set<number>(
+        storyboardBatches.flatMap((b: any) =>
+          Array.isArray(b?.sceneIndices) ? b.sceneIndices : []
+        )
+      );
+      const missedByStoryboard = scenesToScript.filter(
+        (_scene, idx) => !storyboardSceneIndices.has(idx)
+      );
+      const droppedScenesForPayload = missedByStoryboard.length
+        ? [...droppedScenes, ...missedByStoryboard]
+        : droppedScenes;
+      if (missedByStoryboard.length > 0) {
+        console.warn(
+          `[TextLedger] ${missedByStoryboard.length} panel(s) were not in a storyboard; keeping their text as context.`
+        );
+      }
+
+      // 4. Call Storyboard Recap Script Generator (Local Ollama or Cloud Gemini)
+      const castRoster = (autoDiscoveredDossier || []).map((c: any) => ({
+        name: c.canonicalName || c.name,
+        role: c.role,
+        aliases: c.aliases || [],
+        // Visual identifiers let the scriptwriter recognise the same person
+        // across panels instead of inventing a new role label each batch.
+        visualIdentifiers: [
+          c.baseVisuals?.hair,
+          c.baseVisuals?.clothingDescription,
+          ...(c.baseVisuals?.keyIdentifiers || [])
+        ].filter((v: any): v is string => typeof v === 'string' && v.trim().length > 0)
+      }));
+      // Give the non-storyboard fallback the same cast memory.
+      const arcWithCast = cleanArc
+        ? {
+            ...cleanArc,
+            characters:
+              cleanArc.characters && cleanArc.characters.length > 0
+                ? cleanArc.characters
+                : castRoster.map((c: any) => ({ name: c.name, role: c.role, appearanceOrPower: '' }))
+          }
+        : cleanArc;
+
+      // Pass 2 is part of this same click. There is no second button to press:
+      // the script pass runs here, and if the provider returns nothing usable
+      // (cold start, quota blip, restarted dev server) it is retried once before
+      // the studio is opened.
+      const requestStoryboardScript = async (): Promise<any | null> => {
+        try {
+          const sbRes = await resilientFetch('/api/generate-storyboard-script', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              storyboards: storyboardBatches,
+              seriesTitle: project.seriesTitle,
+              // The autosave chapter title (with any scanlation-site suffix)
+              // lets the opening card guard recognise the cover by its title.
+              chapterTitle: project.chapterTitle,
+              chapterStoryArc: cleanArc,
+              openRouterKey,
+              geminiKey,
+              // The cast discovered in Pass 0 is the only source of real names.
+              // Without it the script invents roles and renames people mid-video.
+              characterRoster: castRoster,
+              // Project-level tone: 'auto' follows the chapter's mood.
+              storyTone: project.tone || 'auto',
+              storyDensity: project.storyDensity ?? 0.86,
+              // Length is driven by the target runtime, not by a panel ratio:
+              // 9 min at ~4.5s per shot is ~120 panels, which is one real chapter.
+              targetMinutes: project.targetMinutes ?? 9,
+              narrationWpm: project.narrationWpm ?? 160,
+              // Series-scoped memory. Chapter 2 reuses chapter 1's locked cast
+              // and unresolved threads; a new manhwa starts from an empty state
+              // because the project was reset before slicing.
+              seriesKey: project.seriesKey || seriesKeyFromUrl(project.sourceUrl),
+              characterRegistry: project.characterRegistry,
+              storyMemory: project.storyMemory,
+              characterBible: project.characterBible,
+              // Printed page text for this exact batch. It is keyed by the
+              // positional index of scenesToScript, which is what the server
+              // numbers its panels by. Dropped frames contribute continuity
+              // context so their dialogue is never lost with the image.
+              pageText: buildPageTextPayload(scenesToScript, scriptPageMaps, { droppedScenes: droppedScenesForPayload })
+            })
+          }, {
+            onStatus: (message) => setStatusMessage(message)
+          });
+          if (!sbRes.ok) {
+            console.warn(`Storyboard script API returned ${sbRes.status}`);
+            return null;
+          }
+          return await sbRes.json();
+        } catch (sbApiErr) {
+          console.warn('Storyboard script API error:', sbApiErr);
+          return null;
+        }
+      };
+
+      const narratedCount = (data: any) =>
+        Array.isArray(data?.scenes)
+          ? data.scenes.filter((s: any) => (s?.narration || '').trim().length > 10).length
+          : 0;
+
+      if (storyboardBatches.length > 0) {
+        setStatusMessage(`Pass 2 (Scriptwriting Engine): Generating high-retention recap storytelling (${isLocalAI ? 'Ollama Qwen 2.5' : 'Gemini 2.5'})...`);
+        scriptData = await requestStoryboardScript();
+        if (narratedCount(scriptData) === 0) {
+          setStatusMessage('Pass 2 returned no narration — retrying the script pass once...');
+          scriptData = await requestStoryboardScript();
+        }
+      }
+
+      // 3. Fallback to /api/generate-script only when contact sheets were
+      // bypassed. With storyboards present, that legacy route is a downgrade:
+      // it writes one caption per panel from the vision notes and produces
+      // "Horizontal glowing streak..." and "Static scene." on the voice track.
+      // If the story pass fails, keep the treatment result (even with silent
+      // beats) and let the user retry instead of silently shipping garbage.
+      if (narratedCount(scriptData) === 0 && storyboardBatches.length === 0) {
+        setStatusMessage(`Pass 2 (Scriptwriting Engine): Generating scene-specific transformative recap narration...`);
+        try {
+          const scriptRes = await resilientFetch('/api/generate-script', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              panels: scenesToScript.map((s, idx) => ({ 
+                index: idx,
+                panelIndex: idx, 
+                id: s.id, 
+                ocrText: s.ocrText,
+                visualDescription: s.visualDescription,
+                aspectRatio: s.aspectRatio
+              })),
+              seriesTitle: project.seriesTitle,
+              chapterStoryArc: arcWithCast,
+              openRouterKey,
+              geminiKey
+            })
+          }, {
+            onStatus: (message) => setStatusMessage(message)
+          });
+
+          if (scriptRes.ok) {
+            scriptData = await scriptRes.json();
+          }
+        } catch (netErr) {
+          console.warn('Script fetch failed after network retries:', netErr);
+        }
+      } else if (narratedCount(scriptData) === 0) {
+        console.warn(
+          'Storyboard script pass returned no narration. Keeping the panels silent instead of falling back to the per-panel caption writer.'
+        );
+        setStatusMessage(
+          'Script pass returned no narration. Retry the script, or check the provider keys before generating video.'
+        );
+      }
+
+      if (!scriptData || narratedCount(scriptData) === 0) {
+        throw new Error(
+          'Script generation did not return usable narration. Your panels and analysis are retained; restore the connection or check OpenRouter free quota, then retry.'
+        );
+      }
+
+      // Persist Pass 1 ground truth onto the panels themselves. Until now the
+      // vision descriptions only existed inside this response, so a retry (or a
+      // later "Re-Analyze") paid for the same artwork twice and, if the provider
+      // hiccuped, fell back to blank narration.
+      try {
+        const grounded = new Map<number, { ocrText?: string; visualDescription?: string; characters?: string[]; actionRead?: any }>();
+        for (const entry of Array.isArray(scriptData?.sceneLedger) ? scriptData.sceneLedger : []) {
+          if (typeof entry?.panelIndex === 'number') {
+            grounded.set(entry.panelIndex, {
+              ocrText: entry.ocrText,
+              visualDescription: entry.visualDescription,
+              characters: entry.characters,
+              actionRead: entry.actionRead
+            });
+          }
+        }
+        (Array.isArray(scriptData?.scenes) ? scriptData.scenes : []).forEach((s: any, i: number) => {
+          const idx = typeof s?.panelIndex === 'number' ? s.panelIndex : i;
+          const prev = grounded.get(idx) || {};
+          grounded.set(idx, {
+            ocrText: prev.ocrText || s?.ocrText,
+            visualDescription: prev.visualDescription || s?.visualDescription,
+            characters: (prev.characters && prev.characters.length > 0) ? prev.characters : s?.characters,
+            actionRead: prev.actionRead || s?.actionRead
+          });
+        });
+        scenesToScript.forEach((s, idx) => {
+          const g = grounded.get(idx);
+          if (!g) return;
+          if (!s.ocrText && typeof g.ocrText === 'string' && g.ocrText.trim()) s.ocrText = g.ocrText;
+          if (!s.visualDescription && typeof g.visualDescription === 'string' && g.visualDescription.trim()) {
+            s.visualDescription = g.visualDescription;
+          }
+          if ((!s.charactersPresent || s.charactersPresent.length === 0) && Array.isArray(g.characters) && g.characters.length > 0) {
+            s.charactersPresent = g.characters;
+          }
+          if (!s.actionRead && g.actionRead) s.actionRead = g.actionRead;
+        });
+      } catch (groundErr) {
+        console.warn('Pass 1 ground-truth backfill skipped:', groundErr);
+      }
+
+      // 4. Narrative Text Folding & Scene Purging:
+      // Drop panels the script engine marked as purged, never analysed, filler,
+      // promo or duplicate. The video timeline only shows panels that have a
+      // grounded narration line, so a dropped panel cannot become a scene.
+      const purgedSet = new Set<number>(Array.isArray(scriptData?.purgedSceneIndices) ? scriptData.purgedSceneIndices : []);
+      const scriptPanels = new Set<number>();
+      (Array.isArray(scriptData?.scenes) ? scriptData.scenes : []).forEach((s: any, i: number) => {
+        scriptPanels.add(typeof s?.panelIndex === 'number' ? s.panelIndex : i);
+      });
+      const hasScript = scriptPanels.size > 0;
+
+      const remainingStoryScenes = scenesToScript.filter((_scene, idx) => {
+        // The script engine numbers panels by their position in the batch we
+        // sent, so only positional indices are meaningful here. Comparing against
+        // scene.panelIndex dropped the wrong beats as soon as panels had been
+        // sliced or reordered.
+        if (purgedSet.has(idx)) return false;
+        // No analysed line for this panel -> it is not part of the video.
+        if (hasScript && !scriptPanels.has(idx)) return false;
+        return true;
+      });
+      const scenesToProcess = remainingStoryScenes.length > 0 ? remainingStoryScenes : scenesToScript;
+      const droppedCount = scenesToScript.length - remainingStoryScenes.length;
+
+      if (droppedCount > 0) {
+        const coverage = scriptData?.coverage;
+        const droppedDetail = coverage?.dropped?.length
+          ? coverage.dropped.slice(0, 4).map((d: any) => `#${d.panelIndex + 1} ${d.reason}`).join(', ')
+          : 'promo cards, credits and identical repeats';
+        setStatusMessage(
+          `${scenesToProcess.length} of ${scenesToScript.length} panels became scenes — skipped ${droppedCount} (${droppedDetail}).`
+        );
+      }
+
+      let lastMotion: CameraMotion | undefined = undefined;
+      const serverSceneList: any[] = Array.isArray(scriptData?.scenes) ? scriptData.scenes : [];
+      const usedServerScenes = new Set<any>();
+      const sceneSlotById = new Map<string, number>();
+      scenesToScript.forEach((s, i) => {
+        if (s?.id && !sceneSlotById.has(s.id)) sceneSlotById.set(s.id, i);
+      });
+      let mappingMisses = 0;
+      let mappingFallbacks = 0;
+      let updatedScenes: RecapScene[] = scenesToProcess.map((scene, idx) => {
+        const originalIdx = scenesToScript.findIndex(s => s.id === scene.id);
+        const scriptIdx = originalIdx !== -1 ? originalIdx : (sceneSlotById.get(scene.id) ?? idx);
+        // Match by the position this panel had in the batch we sent. Matching on
+        // scene.panelIndex attached one line to several scenes whenever sliced
+        // panels shared an index (every slice of a strip got the same sentence).
+        // A server entry is consumed once; positional fallback only ever uses an
+        // unused entry so one line can never be reused on two scenes.
+        let sc = serverSceneList.find((s: any) =>
+          !usedServerScenes.has(s) &&
+          (s.panelIndex === scriptIdx || s.sceneIndex === scriptIdx)
+        );
+        if (!sc && serverSceneList.length === scenesToScript.length) {
+          const positional = serverSceneList[scriptIdx];
+          if (positional && !usedServerScenes.has(positional)) {
+            sc = positional;
+            mappingFallbacks += 1;
+          }
+        }
+        if (!sc && serverSceneList.length === scenesToProcess.length) {
+          const positional = serverSceneList[idx];
+          if (positional && !usedServerScenes.has(positional)) {
+            sc = positional;
+            mappingFallbacks += 1;
+          }
+        }
+        if (sc) usedServerScenes.add(sc);
+        else {
+          mappingMisses += 1;
+          console.warn(`[Script] No server scene matched panel slot ${scriptIdx} (scene ${scene.id}).`);
+        }
+        
+        let dynamicNarration = sc?.narration;
+        // Only fall back to printed text when the server returned no scene entry
+        // for this panel at all. When an entry exists, its narration (including
+        // an explicit empty string) is authoritative: an empty line is a
+        // deliberate visual hold from the beat writer, and voicing the panel's
+        // OCR here is exactly how "Energy erupting." came back.
+        if (!dynamicNarration && !(sc && typeof sc.narration === 'string')) {
+          // GROUNDED-ONLY FALLBACK.
+          //
+          // This used to be a template engine: it picked "our protagonist" and
+          // "our operative" from keyword matches and emitted stock sentences
+          // ("lethal precision", "decisive counter-strike", "kinetic energy
+          // shatters the air"). On a school-hallway chapter that narrated a
+          // beating as a fantasy duel, and it is what put the banned sentence
+          // back on scenes #18/#19 after the sanitizer was fixed. The fallback
+          // now restates what the panel actually shows. If the panel carries
+          // neither a description nor dialogue, the line stays empty and the
+          // beat stays silent instead of inventing one.
+          const rawOcr = (scene.ocrText || '').trim();
+          const ocr = sanitizeOcrText(rawOcr);
+          // A vision description is a caption of the screenshot, not a beat.
+          // Voicing it is what put "Horizontal glowing streak..." and "Static
+          // scene." on the Sword Saint voice track. The server now writes a
+          // grounded line for real page text and real actions; if it left this
+          // panel silent, it stays silent and is parked below.
+
+          const asSentence = (raw: string): string => {
+            let text = raw
+              .replace(/\s+/g, ' ')
+              .replace(/^(?:the\s+)?panel\s+(?:shows|depicts|displays)\s+/i, '')
+              .replace(/^(?:this|the)\s+scene\s+(?:shows|depicts|displays)\s+/i, '')
+              .replace(/^(?:a|an|the)\s+(?:close-?up|wide\s+shot|medium\s+shot|shot)\s+(?:of|showing)\s+/i, '')
+              .replace(/^(?:a|an|the)\s+/, '')
+              .replace(/\b(close-?up|wide\s+shot|medium\s+shot|full\s+shot|low-?angle|high-?angle|pan|zoom|cut|fade|transition|establishing|stark|blank|obscured|partially\s+visible|maintaining\s+scene)\b[\s\w]*?(?:of|shows|depicts|displays|obscures|maintains)?\s*/gi, '')
+              .replace(/[\s,;:]+$/, '')
+              .trim();
+            if (!text) return '';
+            // A leftover "of a Man" fragment means the cleanup over-trimmed.
+            const trimmed = text.replace(/^of\s+/i, '').trim();
+            if (trimmed && trimmed.length >= 4) text = trimmed;
+            text = text.charAt(0).toUpperCase() + text.slice(1);
+            if (!/[.!?]$/.test(text)) text += '.';
+            const words = text.split(/\s+/).filter(Boolean);
+            if (words.length > 30) text = words.slice(0, 30).join(' ').replace(/[,;:]$/, '') + '.';
+            return text;
+          };
+
+          // Printed text is the only client-side evidence that may speak here.
+          // An all-caps line is a lettered bubble; without its speaker it is a
+          // transcript, not narration, so the frame is parked instead of read.
+          const ocrLetters = ocr.replace(/[^A-Za-z]/g, '');
+          const ocrIsShouted = ocrLetters.length >= 10 && ocrLetters === ocrLetters.toUpperCase();
+          if (ocr && ocr.length >= 4 && !ocrIsShouted && !isScanlationOrPromoText(ocr)) {
+            const spoken = asSentence(ocr.replace(/^["'\u201c\u201d]+|["'\u201c\u201d]+$/g, ''));
+            if (spoken) {
+              dynamicNarration = sanitizeRecapNarration(spoken, idx, scenesToProcess.length, {
+                title: project.seriesTitle || 'this story'
+              });
+            }
+          }
+        }
+
+        // The cleaner fills empty input with a stock story line. That would put
+        // a caption back on a panel the writer deliberately held silent, so only
+        // run it on real text and let a truly empty beat stay empty. Mirror the
+        // server's final gate: the sanitizer is a cleanup, not a veto. When it
+        // rejects a line the server already wrote and checked (a short printed
+        // page line like "Awakening successful, class Necromancer."), keep the
+        // server's line instead of silencing the scene in the browser.
+        const narrationInput = typeof dynamicNarration === 'string' ? dynamicNarration.trim() : '';
+        if (narrationInput) {
+          const cleaned = sanitizeRecapNarration(narrationInput, idx, scenesToProcess.length, {
+            title: project.seriesTitle || 'this story',
+            hero: 'our protagonist'
+          });
+          dynamicNarration = cleaned && cleaned.trim().length >= 8 ? cleaned : narrationInput;
+        } else {
+          dynamicNarration = '';
+        }
+
+        // The chapter's opening caption is the page's own narrator. The server
+        // forces it on the first scene, but if a page-map mismatch stopped the
+        // caption reaching the writer, the page text on the first scene is
+        // still the chapter's own opening line. Never open on a derived lead
+        // description when the first frame carries a printed setup.
+        if (idx === 0) {
+          // The page map can be stale (built before promo strips were filtered)
+          // or keyed by a different panel scheme, so the crop's own OCR is the
+          // last source of the chapter's opening caption. `printedSetupText`
+          // strips promo wording from the block and rejects promo-only text.
+          const openingSetup = printedSetupText(
+            printedPageTextForScene(scene, true) || scene.ocrText || ''
+          );
+          if (openingSetup) {
+            dynamicNarration = openingSetup;
+            if (sc && typeof sc === 'object') sc.narration = openingSetup;
+          }
+        }
+
+        const words = dynamicNarration.split(/\s+/).filter(Boolean).length;
+        const dynamicDuration = Math.max(3.5, Math.round((words / 2.3 + 0.6) * 10) / 10);
+
+        const smartDecision = detectSmartCameraMotion({
+          aspectRatio: scene.aspectRatio,
+          visualDescription: sc?.visualDescription || scene.visualDescription,
+          ocrText: sc?.ocrText || scene.ocrText,
+          narration: dynamicNarration,
+          sceneIndex: idx,
+          totalScenes: scenesToProcess.length,
+          previousMotion: lastMotion
+        });
+
+        const assignedMotion: CameraMotion = smartDecision.cameraMotion;
+        lastMotion = assignedMotion;
+
+        return {
+          ...scene,
+          narration: dynamicNarration,
+          // Re-scripting must not stretch a clip that already exists. When the
+          // narration is unchanged, the measured audio duration is the truth;
+          // only a changed line waits for the new TTS duration.
+          duration: scene.audioUrl && (scene.narration || '').trim() === dynamicNarration.trim()
+            ? scene.duration
+            : (sc?.estimatedSeconds && sc.estimatedSeconds > 3.0) ? Math.max(sc.estimatedSeconds, dynamicDuration) : dynamicDuration,
+          cameraMotion: assignedMotion,
+          transition: (sc?.transition && sc.transition !== 'cross-fade') ? (sc.transition as SceneTransition) : smartDecision.transition,
+          sfx: 'none' as SfxType,
+          ocrText: sc?.ocrText || scene.ocrText,
+          visualDescription: sc?.visualDescription || scene.visualDescription,
+          charactersPresent: sc?.characters || scene.charactersPresent,
+          actionRead: sc?.actionRead || scene.actionRead
+        };
+      });
+
+      // A scene with no narration is an intentional visual hold: the story beat
+      // is voiced on an earlier panel and this frame keeps the chapter's
+      // coverage, which is exactly what a beat-level recap needs. Keep these
+      // scenes in the timeline instead of parking them, or the chapter collapses
+      // back to a handful of scenes. Export already tolerates a scene without
+      // audio: the frame plays on the clock.
+      const silentCount = updatedScenes.filter(s => !(s.narration || '').trim()).length;
+      const serverVoicedCount = serverSceneList.filter((s: any) => (s?.narration || '').trim().length > 0).length;
+      const clientVoicedCount = updatedScenes.length - silentCount;
+      console.info(
+        `[Script] Mapping: server ${serverSceneList.length} scene(s) / ${serverVoicedCount} voiced -> ` +
+        `client ${updatedScenes.length} scene(s) / ${clientVoicedCount} voiced ` +
+        `(misses ${mappingMisses}, positional fallbacks ${mappingFallbacks}).`
+      );
+      if (serverVoicedCount > clientVoicedCount) {
+        const silentSlots = updatedScenes
+          .map((s, i) => ((s.narration || '').trim() ? '' : `#${i + 1}`))
+          .filter(Boolean)
+          .slice(0, 12)
+          .join(', ');
+        console.warn(
+          `[Script] Client is missing ${serverVoicedCount - clientVoicedCount} narrated line(s) returned by the server ` +
+          `(first silent slots: ${silentSlots || 'none'}).`
+        );
+      }
+      if (silentCount > 0) {
+        console.warn(`[Script] ${silentCount} scene(s) carry no narration and will hold on screen as visual beats.`);
+      }
+
+      // Construct Pass 1 Scene Ledger (Ground Truth for Pass 2)
+      const generatedLedger: SceneLedgerItem[] = (Array.isArray(scriptData?.sceneLedger) && scriptData.sceneLedger.length > 0)
+        ? scriptData.sceneLedger
+        : currentScenes.map((s, idx) => ({
+            sceneIndex: idx,
+            panelIndex: s.panelIndex ?? idx,
+            label: `[ SCENE #${idx + 1} ]`,
+            visualDescription: s.visualDescription || (s.ocrText ? `Scene focusing on dialogue: "${s.ocrText.slice(0, 60)}"` : `Story action panel ${idx + 1}`),
+            ocrText: s.ocrText || '',
+            characters: s.charactersPresent || ['Protagonist'],
+            keep: !purgedSet.has(idx),
+            flagReason: purgedSet.has(idx) ? 'Pruned (Title Card / Credits)' : '',
+            titleFoldedText: (s as any).titleFoldedText || '',
+            actionRead: s.actionRead
+          }));
+
+      // The punch-up pass (retention rules, ten-word hook, name audit) already ran
+      // inside generateStoryboardRecapScript on the server, where it has direct
+      // access to the provider keys. Re-running it here would rewrite lines twice.
+      // Panels the script pass trimmed stay in the project, images intact, so the
+      // next "Re-Analyze & Prune Script" starts from the full panel pool. They
+      // are not part of the video and carry no narration/audio.
+      const keptIds = new Set(updatedScenes.map(s => s.id));
+      const nextPrunedPanels: RecapScene[] = currentScenes
+        .filter(s => s && s.id && !keptIds.has(s.id))
+        .map(s => ({ ...s, narration: '', audioUrl: undefined, wordTimings: undefined }));
+
+      const scriptCommitted: RecapProject = {
+        ...project,
+        scenes: updatedScenes,
+        prunedPanels: nextPrunedPanels,
+        sceneLedger: generatedLedger,
+        // Commit the page-level read Pass 0 actually used. Spreading the stale
+        // `project` snapshot here dropped the pageTextMaps the script pass was
+        // just handed, so the next step could re-read or apply stale printed
+        // text. Keep the freshest maps and timestamp with the script.
+        pageTextMaps:
+          scriptPageMaps.length > 0
+            ? scriptPageMaps
+            : projectRef.current.pageTextMaps || project.pageTextMaps || [],
+        pageTextGeneratedAt:
+          projectRef.current.pageTextGeneratedAt ??
+          project.pageTextGeneratedAt ??
+          (scriptPageMaps.length > 0 ? Date.now() : undefined),
+        // The clone reads narration verbatim, so every cast name gets a spoken
+        // respelling (Taehyun -> Tay-hyun). Display text is untouched.
+        pronunciations: (() => {
+          const names = new Set<string>();
+          const dossier = autoDiscoveredDossier.length > 0
+            ? autoDiscoveredDossier
+            : scriptData?.characterDossier || scriptData?.chapterMemory?.characterDossier || project.characterDossier || [];
+          for (const c of dossier) if (c?.name) names.add(c.name);
+          for (const scene of updatedScenes) {
+            for (const name of scene.charactersPresent || []) {
+              if (name && name.split(/\s+/).length <= 2) names.add(name);
+            }
+          }
+          return { ...seedPronunciations([...names]), ...(project.pronunciations || {}) };
+        })(),
+        // Coverage report from the script pass (panels in -> scenes out).
+        // The server only knows about the panels it was shown; attach the
+        // slicer's real panel count and the Step-3 prune so the banner can
+        // never claim "100% of 13" while 154 panels were sliced.
+        scriptCoverage: (() => {
+          const base = scriptData?.coverage
+            ? {
+                ...scriptData.coverage,
+                slicedPanels: project.slicedPanelCount || currentScenes.length,
+                prunedBeforeScript: (scriptData.coverage.panels || 0) < currentScenes.length
+                  ? currentScenes.length - (scriptData.coverage.panels || 0)
+                  : 0
+              }
+            : project.scriptCoverage;
+          // B7: printed lines that no crop kept still need to reach the
+          // audience. This reports misses as a non-blocking script warning.
+          const pageWarnings = pageTextCoverageWarnings(
+            updatedScenes,
+            scriptPageMaps.length > 0 ? scriptPageMaps : projectRef.current.pageTextMaps
+          );
+          if (pageWarnings.length === 0) return base;
+          const fallback = {
+            panels: currentScenes.length,
+            scenes: updatedScenes.length,
+            dropped: [],
+            identityWarnings: []
+          };
+          const merged = base || fallback;
+          return {
+            ...merged,
+            scriptWarnings: Array.from(new Set([...(merged.scriptWarnings || []), ...pageWarnings]))
+          };
+        })(),
+        // Use auto-discovered dossier first; fall back to whatever scriptData returned; then prior project dossier
+        characterDossier: (
+          autoDiscoveredDossier.length > 0
+            ? autoDiscoveredDossier
+            : scriptData?.characterDossier || scriptData?.chapterMemory?.characterDossier || project.characterDossier
+        ),
+        // Series-scoped memory written by the script pass. Assigned names are
+        // stand-ins (the art prints none) and survive into the next chapter.
+        characterRegistry: scriptData?.characterRegistry || project.characterRegistry,
+        storyMemory: scriptData?.storyMemory || project.storyMemory,
+        characterBible: scriptData?.characterBible || project.characterBible,
+        characterReferenceReport: scriptData?.characterReferenceReport || project.characterReferenceReport,
+        // The slug is the identity. A generic title fallback or a server key is
+        // used only when it is a real series key, never "manga recap".
+        seriesKey: (() => {
+          const fromUrl = seriesKeyFromUrl(project.sourceUrl);
+          if (fromUrl) return fromUrl;
+          const candidates = [project.seriesKey, scriptData?.seriesKey];
+          return candidates.find((key) => key && !isGenericSeriesKey(key)) || '';
+        })(),
+        settings: {
+          ...project.settings,
+          framingMode: project.settings?.framingMode || 'fit-blur'
+        },
+        updatedAt: Date.now()
+      };
+
+      // COMMIT BEFORE CLEANING. The bubble-clean pass has hung for hours on a
+      // single non-settling promise; the script is the expensive part, so it is
+      // saved and shown to the operator before a single pixel is touched.
+      const scriptDuration = ((Date.now() - scriptStartTime) / 1000).toFixed(1);
+      setProject(scriptCommitted);
+      saveProjectToStorage(scriptCommitted);
+      setCurrentStep(4);
+      setStatusMessage(`Script ready (${updatedScenes.length} scenes). Blanking speech bubbles...`);
+      setProcessingTimer({
+        startTime: Date.now(),
+        current: 0,
+        total: updatedScenes.length,
+        taskName: 'Blanking speech bubbles'
+      });
+      triggerCompletionNotification(
+        'Script Generation Done',
+        `Generated storyline narration for ${updatedScenes.length} scenes in ${scriptDuration}s.`
+      );
+
+      // 5. Blank speech bubbles with a per-image watchdog and visible progress.
+      const storyScenes: RecapScene[] = [];
+      const CLEAN_BATCH = 4;
+      for (let i = 0; i < updatedScenes.length; i += CLEAN_BATCH) {
+        const batch = updatedScenes.slice(i, i + CLEAN_BATCH);
+        const done = Math.min(i + CLEAN_BATCH, updatedScenes.length);
+        setStatusMessage(`Blanking speech bubbles ${done}/${updatedScenes.length}...`);
+        setProcessingTimer((prev) => (prev ? { ...prev, current: done } : prev));
+        const batchResults = await Promise.all(batch.map(async (sc) => {
+          const originalUrl = sc.uncleanedImageUrl || sc.originalImageUrl || sc.imageUrl;
+          try {
+            // Strip a thin scanlation watermark band first; it preserves the
+            // frame size, then the bubble blanker runs on the clean art.
+            // Risky edge bubbles are cropped to their band and the remaining
+            // top/bottom non-artwork bands are trimmed in the same pass.
+            const debanded = await removeWatermarkBand(originalUrl).catch(() => originalUrl);
+            const result = await withTimeout(
+              cleanAndCropScenePanel(debanded || originalUrl, { trim: true, bubbleCropFallback: true }),
+              CLEAN_TIMEOUT_MS,
+              null
+            );
+            if (!result) {
+              console.warn(`Speech bubble blanking timed out for panel ${sc.panelIndex ?? '?'}; keeping the original.`);
+              return {
+                ...sc,
+                imageUrl: originalUrl,
+                uncleanedImageUrl: originalUrl,
+                originalImageUrl: originalUrl,
+                isSpeechBubbleCleaned: false
+              };
+            }
+            return {
+              ...sc,
+              imageUrl: result.imageUrl,
+              uncleanedImageUrl: originalUrl,
+              originalImageUrl: originalUrl,
+              isSpeechBubbleCleaned: result.changed
+            };
+          } catch (err) {
+            console.warn('Speech bubble blanking error for scene:', err);
+            return {
+              ...sc,
+              imageUrl: originalUrl,
+              uncleanedImageUrl: originalUrl,
+              originalImageUrl: originalUrl,
+              isSpeechBubbleCleaned: false
+            };
+          }
+        }));
+        storyScenes.push(...batchResults);
+      }
+
+      const updatedProj: RecapProject = {
+        ...scriptCommitted,
+        scenes: storyScenes,
+        updatedAt: Date.now()
+      };
+      setProject(updatedProj);
+      saveProjectToStorage(updatedProj);
+      setIsProcessing(false);
+      setStatusMessage('');
+      setProcessingTimer(null);
+      scriptStartInFlightRef.current = false;
+
+      // Trigger YouTube packaging in background
+      triggerPackagingGeneration(updatedProj);
+
+      // Start background cloned-voice synthesis for every narrated scene.
+      // Final export stays locked until all of them have audio.
+      (async () => {
+        beginTts();
+        try {
+          const { rendered, failed, blocked } = await synthesizeScenes({
+            label: 'Generating narration audio',
+            scenes: updatedProj.scenes
+          });
+          if (blocked) return;
+          if (failed.length > 0) {
+            setErrorMessage(
+              `Voiceover incomplete: ${failed.length} scene${failed.length === 1 ? '' : 's'} have no audio. ` +
+              `"Proceed to Export" retries synthesis and stays locked until every scene is voiced.`
+            );
+          } else if (rendered.length > 0) {
+            triggerCompletionNotification(
+              'Voiceover Ready',
+              `${rendered.length} scene${rendered.length === 1 ? '' : 's'} voiced with the cloned voice.`
+            );
+          }
+        } finally {
+          endTts();
+        }
+      })();
+    } catch (e: any) {
+      console.error('Script generation exception:', e);
+      setErrorMessage(`Script generation notice: ${e.message}`);
+      setIsProcessing(false);
+      setStatusMessage('');
+      setProcessingTimer(null);
+      scriptStartInFlightRef.current = false;
+    }
+  };
+
+  /**
+   * Voice every narrated panel with the cloned voice. This is an explicit user
+   * action, so already-voiced scenes are re-rendered too.
+   */
+  const handleSynthesizeAllVoices = async () => {
+    if (project.scenes.length === 0) return;
+    beginTts();
+    try {
+      const { rendered, failed, blocked } = await synthesizeScenes({
+        force: true,
+        label: 'Voicing all panels',
+        scenes: project.scenes
+      });
+
+      if (blocked) return;
+      if (failed.length > 0) {
+        setErrorMessage(
+          `Voice synthesis incomplete: ${failed.length} scene${failed.length === 1 ? '' : 's'} failed. ` +
+          `Check the cloned-voice server (port 8880) and retry.`
+        );
+      } else {
+        triggerCompletionNotification(
+          'Voiceover Synthesis Done',
+          `Voiced ${rendered.length} scene${rendered.length === 1 ? '' : 's'} with the cloned voice.`
+        );
+      }
+    } catch (e: any) {
+      setErrorMessage(`Voice synthesis error: ${e.message}`);
+    } finally {
+      endTts();
+    }
+  };
+
+  /**
+   * Regenerate TTS for a single scene in Step 4
+   */
+  const handleRegenerateTTS = async (sceneIndex: number) => {
+    const scene = project.scenes[sceneIndex];
+    if (!scene || !(scene.narration || '').trim()) return;
+
+    beginTts();
+    try {
+      const { rendered, failed, blocked } = await synthesizeScenes({
+        force: true,
+        sceneIds: [scene.id],
+        label: 'Regenerating voice',
+        scenes: project.scenes
+      });
+
+      if (blocked) return;
+      if (failed.length > 0) {
+        setErrorMessage(
+          `TTS error: could not render voice for scene ${sceneIndex + 1}. ` +
+          `Check that the cloned-voice server is running on port 8880.`
+        );
+      } else if (rendered.length > 0) {
+        triggerCompletionNotification(
+          'Voice Regenerated',
+          `Scene ${sceneIndex + 1} re-rendered with the cloned voice.`
+        );
+      }
+    } catch (e: any) {
+      setErrorMessage(`TTS error: ${e.message}`);
+    } finally {
+      endTts();
+    }
+  };
+
+  /**
+   * Blank speech bubble text for all scenes at once.
+   * Uses the art-safe cleaner: fills enclosed bubble lettering with the
+   * bubble's own paper colour, crops the band of any risky edge bubble that
+   * cannot be blanked safely, then trims large non-artwork bands so the
+   * artwork fills the frame.
+   */
+  const handleCleanAllSpeechBubbles = async () => {
+    if (!project.scenes || project.scenes.length === 0) {
+      setErrorMessage('No scenes to process.');
+      return;
+    }
+    setErrorMessage(null);
+    setIsProcessing(true);
+    setStatusMessage('Cleaning speech bubbles in all scenes...');
+    try {
+      const batch = project.scenes.slice(0);
+      const batchResults = await Promise.all(batch.map(async (sc) => {
+        const originalUrl = sc.uncleanedImageUrl || sc.originalImageUrl || sc.imageUrl;
+        try {
+          const debanded = await removeWatermarkBand(originalUrl).catch(() => originalUrl);
+          const result = await withTimeout(
+            cleanAndCropScenePanel(debanded || originalUrl, { trim: true, bubbleCropFallback: true }),
+            CLEAN_TIMEOUT_MS,
+            null
+          );
+          if (!result) {
+            console.warn(`Speech bubble blanking timed out for scene ${sc.panelIndex ?? '? '}; keeping the original.`);
+            return {
+              ...sc,
+              imageUrl: originalUrl,
+              uncleanedImageUrl: originalUrl,
+              originalImageUrl: originalUrl,
+              isSpeechBubbleCleaned: false
+            };
+          }
+          return {
+            ...sc,
+            imageUrl: result.imageUrl,
+            uncleanedImageUrl: originalUrl,
+            originalImageUrl: originalUrl,
+            isSpeechBubbleCleaned: result.changed
+          };
+        } catch (err) {
+          console.warn('Speech bubble blanking error for scene:', err);
+          return {
+            ...sc,
+            imageUrl: originalUrl,
+            uncleanedImageUrl: originalUrl,
+            originalImageUrl: originalUrl,
+            isSpeechBubbleCleaned: false
+          };
+        }
+      }));
+      const updatedProj: RecapProject = {
+        ...project,
+        scenes: batchResults,
+        updatedAt: Date.now()
+      };
+      setProject(updatedProj);
+      saveProjectToStorage(updatedProj);
+      setStatusMessage(`Speech bubbles blanked in ${batchResults.length} scene${batchResults.length !== 1 ? 's' : ''}.`);
+      triggerCompletionNotification(
+        'Speech Bubbles Cleaned',
+        `Bubble text blanked and artwork bands trimmed for ${batchResults.length} scene${batchResults.length !== 1 ? 's' : ''}.`
+      );
+    } catch (e: any) {
+      setErrorMessage(`Speech bubble blanking error: ${e.message}`);
+    } finally {
+      setIsProcessing(false);
+      setStatusMessage('');
+    }
+  };
+
+  /**
+   * Generates grounded viral YouTube packaging (Titles, Description, Tags)
+   * from the chapter's real script + timeline, persists it on the project and
+   * returns it so an upload that is waiting can send it immediately.
+   */
+  const triggerPackagingGeneration = async (currentProj = project): Promise<YouTubePackaging | null> => {
+    setIsGeneratingPackaging(true);
+    try {
+      const scenesSummary = currentProj.scenes
+        .map(s => (s.narration || '').trim())
+        .filter(Boolean)
+        .join(' ');
+      const { timeline, durationSeconds } = buildPackagingTimeline(currentProj.scenes);
+      const sameProject = packagingRef.current && projectRef.current?.id === currentProj.id;
+      const avoidTitles = sameProject
+        ? (packagingRef.current?.titles || []).map(t => t.title)
+        : [];
+      const res = await fetch('/api/generate-packaging', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          seriesTitle: currentProj.seriesTitle,
+          chapterTitle: currentProj.chapterTitle,
+          scenesSummary,
+          timeline,
+          durationSeconds,
+          avoidTitles,
+          openRouterKey
+        })
+      });
+      if (!res.ok) return null;
+      const data = (await res.json()) as YouTubePackaging;
+      if (!data || !Array.isArray(data.titles) || data.titles.length === 0) return null;
+      setPackaging(data);
+      // Persist alongside the project so a reload keeps the same titles and
+      // description (the uploader reads these, never hardcoded defaults).
+      setProject(prev => (prev.id === currentProj.id ? { ...prev, youtubePackaging: data } : prev));
+      return data;
+    } catch (e) {
+      console.warn('Packaging generation error:', e);
+      return null;
+    } finally {
+      setIsGeneratingPackaging(false);
+    }
+  };
+
+  /**
+   * Manual Split: Splits active panel into 2 separate scenes
+   */
+  const handleSplitScene = async (index: number) => {
+    const scene = project.scenes[index];
+    if (!scene) return;
+    try {
+      const [sceneA, sceneB] = await splitSceneAtPoint(scene, 0.5);
+      const newScenes = [...project.scenes];
+      newScenes.splice(index, 1, sceneA, sceneB);
+      setProject({ ...project, scenes: newScenes });
+    } catch (e: any) {
+      setErrorMessage(`Split error: ${e.message}`);
+    }
+  };
+
+  /**
+   * Manual Merge: Stitches two consecutive scenes vertically into one
+   */
+  const handleMergeScene = async (index: number) => {
+    if (index >= project.scenes.length - 1) return;
+    const sceneA = project.scenes[index];
+    const sceneB = project.scenes[index + 1];
+    try {
+      const merged = await mergeConsecutiveScenes(sceneA, sceneB);
+      const newScenes = [...project.scenes];
+      newScenes.splice(index, 2, merged);
+      setProject({ ...project, scenes: newScenes });
+    } catch (e: any) {
+      setErrorMessage(`Merge error: ${e.message}`);
+    }
+  };
+
+  const handleMoveScene = (index: number, direction: 'left' | 'right') => {
+    const newIdx = direction === 'left' ? index - 1 : index + 1;
+    if (newIdx < 0 || newIdx >= project.scenes.length) return;
+    const scenes = [...project.scenes];
+    const temp = scenes[index];
+    scenes[index] = scenes[newIdx];
+    scenes[newIdx] = temp;
+    setProject({ ...project, scenes });
+  };
+
+  /**
+   * Auto-slices any multi-panel vertical strips in project into individual one-by-one scenes
+   */
+  const handleAutoSliceAllStrips = async () => {
+    setIsProcessing(true);
+    setStatusMessage('Scanning and auto-slicing vertical strips into individual scenes...');
+    try {
+      const { updatedScenes, slicedCount } = await autoSliceAllProjectStrips(project.scenes);
+      if (slicedCount > 0) {
+        setProject(prev => ({
+          ...prev,
+          scenes: updatedScenes,
+          updatedAt: Date.now()
+        }));
+      }
+    } catch (e: any) {
+      console.warn('Auto-slice strips error:', e);
+    } finally {
+      setIsProcessing(false);
+      setStatusMessage('');
+    }
+  };
+
+  /**
+   * Fast Auto-Purge: Directly detects & removes anti-scraper cards, content warnings, and blanks
+   */
+  const handlePurgeJunkCards = async () => {
+    setIsProcessing(true);
+    setStatusMessage('Purging scanlation cards, anti-scraper warnings & filler scenes...');
+    try {
+      const { prunedScenes, prunedCount } = await autoPruneAndFormatScenes(project.scenes);
+      if (prunedCount > 0) {
+        setProject(prev => ({
+          ...prev,
+          scenes: prunedScenes,
+          updatedAt: Date.now()
+        }));
+        setStatusMessage(`Successfully purged ${prunedCount} junk / promo / warning card scenes.`);
+        triggerCompletionNotification(
+          'Timeline Cleaned',
+          `Removed ${prunedCount} promo, anti-scraper, and warning cards from the video timeline.`
+        );
+      } else {
+        setStatusMessage('No junk or promo scenes detected in current timeline.');
+      }
+    } catch (err) {
+      console.warn('Purge junk cards error:', err);
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleDeleteScene = (index: number) => {
+    if (project.scenes.length <= 1) {
+      setErrorMessage('A recap project must have at least one scene.');
+      return;
+    }
+    const removedScene = project.scenes[index];
+    const filtered = project.scenes.filter((_, idx) => idx !== index);
+    const reindexed = filtered.map((s, idx) => ({ ...s, panelIndex: idx }));
+    setProject(prev => ({
+      ...prev,
+      scenes: reindexed,
+      // Remember the deletion: without this a script re-run would pull the panel
+      // back out of the pruned pool.
+      removedPanelIds: removedScene?.id
+        ? Array.from(new Set([...(prev.removedPanelIds || []), removedScene.id]))
+        : prev.removedPanelIds,
+      updatedAt: Date.now()
+    }));
+    setStatusMessage(`Scene ${index + 1} deleted. Storyline automatically bridged across remaining ${reindexed.length} scenes.`);
+    setTimeout(() => setStatusMessage(''), 4000);
+  };
+
+  const handleAddScene = () => {
+    const lastScene = project.scenes[project.scenes.length - 1];
+    const newScene: RecapScene = {
+      id: 'scene-' + Date.now(),
+      panelIndex: project.scenes.length,
+      sourceIndex: Math.max(
+        0,
+        ...project.scenes.map(s => (typeof s.sourceIndex === 'number' ? s.sourceIndex : 0)),
+        ...(project.prunedPanels || []).map(s => (typeof s.sourceIndex === 'number' ? s.sourceIndex : 0))
+      ) + 1,
+      imageUrl: lastScene?.imageUrl || '',
+      narration: 'As the battle reaches its boiling point, our hero unlocks an unexpected trump card.',
+      duration: 4.5,
+      cameraMotion: 'zoom-in',
+      transition: 'flash-cut',
+      sfx: 'none'
+    };
+    setProject({ ...project, scenes: [...project.scenes, newScene] });
+  };
+
+  const handleNewProject = () => {
+    // Clearing the store is explicit here; the autosave guard refuses to let an
+    // empty project erase a chapter, so a plain setProject would leave the old
+    // chapter to reappear on the next reload.
+    clearProjectStorage();
+    clearProjectFromIDB().catch(() => {});
+    setProject(createDefaultProject());
+    setPackaging(null);
+    setDetectedChapters([]);
+    setCurrentStep(1);
+    setStatusMessage('Started new recap project.');
+    setTimeout(() => setStatusMessage(''), 3000);
+  };
+
+  const handleImportProject = async (file: File) => {
+    try {
+      const imported = await importProjectFromFile(file);
+      setProject(imported);
+      setPackaging(imported.youtubePackaging ?? null);
+      if (imported.scenes && imported.scenes.length > 0) {
+        setCurrentStep(4);
+      } else {
+        setCurrentStep(1);
+      }
+    } catch (e: any) {
+      setErrorMessage(`Import error: ${e.message}`);
+    }
+  };
+
+  const handleProceedToExport = async () => {
+    setIsProcessing(true);
+    try {
+      // -----------------------------------------------------------------------
+      // Audio gate: the recap is not finished output until every narrated scene
+      // has voice, so render anything missing before the export screen opens.
+      // -----------------------------------------------------------------------
+      setStatusMessage('Checking narration audio before export...');
+      const { failed: voiceFailures } = await synthesizeScenes({ label: 'Generating narration audio' });
+
+      // Graft in audio that finished but has not committed to React state yet
+      // (state updates land after the await resolves).
+      const voicedScenes = projectRef.current.scenes.map((sc) => {
+        if (sc.audioUrl) return sc;
+        const result = renderedVoiceRef.current.get(sc.id);
+        // Only graft a render that still matches the current words.
+        if (!result || result.narrationHash !== narrationHash(sc.narration)) return sc;
+        return { ...sc, audioUrl: result.audioUrl, duration: result.duration, wordTimings: result.wordTimings };
+      });
+
+      const unvoiced = voicedScenes.filter((sc) => (sc.narration || '').trim() && !sc.audioUrl);
+      if (unvoiced.length > 0) {
+        const sceneNumbers = unvoiced
+          .slice(0, 8)
+          .map((sc) => sc.panelIndex + 1)
+          .join(', ');
+        setErrorMessage(
+          `Export blocked: narration audio is missing for ${unvoiced.length} scene${unvoiced.length === 1 ? '' : 's'} ` +
+          `(${sceneNumbers}${unvoiced.length > 8 ? ', …' : ''}). ` +
+          `Make sure the cloned-voice server is running (bun run tts:voice, port 8880), then click "Proceed to Export" again.` +
+          (voiceFailures.length > 0 ? ' The last synthesis attempt failed.' : '')
+        );
+        return;
+      }
+
+      // In accordance with user director directive: Speech bubbles are only covered at the very end when exporting
+      setStatusMessage('Final Pass Complete: Seamlessly covering speech bubbles for 16:9 video export...');
+      const cleanedScenes: RecapScene[] = [];
+      const CLEAN_BATCH = 4;
+      for (let i = 0; i < voicedScenes.length; i += CLEAN_BATCH) {
+        const batch = voicedScenes.slice(i, i + CLEAN_BATCH);
+        const batchResults = await Promise.all(batch.map(async (sc) => {
+          if (sc.isSpeechBubbleCleaned && sc.imageUrl !== sc.uncleanedImageUrl) {
+            // Already blanked in Step 3/4: still trim any large non-artwork
+            // bands so the exported frame is filled by artwork.
+            try {
+              const trimmedUrl = await trimBlankDialogueEdges(sc.imageUrl);
+              return trimmedUrl === sc.imageUrl ? sc : { ...sc, imageUrl: trimmedUrl };
+            } catch {
+              return sc;
+            }
+          }
+          try {
+            const source = sc.uncleanedImageUrl || sc.originalImageUrl || sc.imageUrl;
+            const debanded = await removeWatermarkBand(source).catch(() => source);
+            const result = await cleanAndCropScenePanel(debanded || source, { trim: true, bubbleCropFallback: true });
+            return {
+              ...sc,
+              imageUrl: result.imageUrl,
+              uncleanedImageUrl: source,
+              originalImageUrl: source,
+              isSpeechBubbleCleaned: true
+            };
+          } catch (err) {
+            console.warn('Speech bubble blanking error for scene:', err);
+            return sc;
+          }
+        }));
+        cleanedScenes.push(...batchResults);
+      }
+      const updated = {
+        ...projectRef.current,
+        scenes: cleanedScenes,
+        updatedAt: Date.now()
+      };
+      setProject(updated);
+      if (!packaging) triggerPackagingGeneration(updated);
+      setCurrentStep(5);
+    } finally {
+      setIsProcessing(false);
+      setStatusMessage('');
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#0b0c10] text-gray-100 flex flex-col font-sans selection:bg-amber-500 selection:text-black">
+      
+      {/* 5-Step Workflow Header Navigation */}
+      <NavigationStepper
+        currentStep={currentStep}
+        onSelectStep={setCurrentStep}
+        maxAccessibleStep={getMaxAccessibleStep()}
+        project={project}
+        onOpenSettings={() => setIsSettingsOpen(true)}
+        onNewProject={handleNewProject}
+        onExportProject={() => exportProjectToFile(project)}
+        onImportProject={handleImportProject}
+        aiProviderStatus={aiProviderStatus}
+      />
+
+      {/* Main Multi-Step Workspace */}
+      <main className="flex-1 w-full px-3 sm:px-4 flex flex-col">
+        {/* Global Live Progress & Estimated Time Banner */}
+        {(isProcessing || isGeneratingTTS || isGeneratingPackaging) && (
+          <div className="max-w-7xl mx-auto w-full my-2.5 p-3 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-500/15 to-blue-500/15 border border-amber-500/30 text-amber-200 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-xl backdrop-blur-md">
+            <div className="flex items-center gap-2.5">
+              <div className="w-4 h-4 border-2 border-amber-400 border-t-transparent rounded-full animate-spin shrink-0" />
+              <span className="font-semibold text-white">{statusMessage || 'Processing in background...'}</span>
+            </div>
+            {getFormattedProgressTimer() && (
+              <div className="flex items-center gap-2 text-[11px] font-mono bg-black/60 px-2.5 py-1 rounded-lg border border-amber-500/20 text-amber-300">
+                <Clock className="w-3.5 h-3.5 text-amber-400" />
+                {getFormattedProgressTimer()?.counter && <span>{getFormattedProgressTimer()?.counter}</span>}
+                <span className="text-gray-400">⏱️ {getFormattedProgressTimer()?.elapsed} elapsed</span>
+                <span className="font-bold text-emerald-400">{getFormattedProgressTimer()?.estRemaining}</span>
+              </div>
+            )}
+          </div>
+        )}
+
+        {errorMessage && currentStep >= 4 && (
+          <div className="max-w-7xl mx-auto w-full my-3 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-200 text-xs flex items-center justify-between gap-3 shadow-lg">
+            <div className="flex items-center gap-2.5">
+              <span className="font-bold text-red-400">Notice:</span>
+              <span>{errorMessage}</span>
+            </div>
+            <button
+              onClick={() => setErrorMessage(null)}
+              className="text-gray-400 hover:text-white p-1 rounded hover:bg-gray-800 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        )}
+        
+        <Suspense fallback={<div className="flex items-center justify-center py-24 text-zinc-400 text-sm">Loading studio step...</div>}>
+        {/* Step 1: Upload Manga Link or Raw Comic Files */}
+        {currentStep === 1 && (
+          <Step1Upload
+            onProcessUrl={handleProcessUrl}
+            onBatchUploadFiles={handleBatchUploadFiles}
+            onLoadAgentProject={handleLoadAgentProject}
+            isProcessing={isProcessing}
+            statusMessage={statusMessage}
+            errorMessage={errorMessage}
+            onClearError={() => setErrorMessage(null)}
+          />
+        )}
+
+        {/* Step 2: Select Chapters from Discovered List */}
+        {currentStep === 2 && (
+          <Step2ChapterSelect
+            chapters={detectedChapters}
+            seriesTitle={project.seriesTitle}
+            onUpdateSeriesTitle={(t) => setProject({ ...project, seriesTitle: t })}
+            onConfirmChapters={handleConfirmChapters}
+            onBack={() => setCurrentStep(1)}
+            isProcessing={isProcessing}
+            statusMessage={statusMessage}
+            errorMessage={errorMessage}
+            onClearError={() => setErrorMessage(null)}
+            aiProviderStatus={aiProviderStatus}
+          />
+        )}
+
+        {/* Step 3: Panel Slicing & Scene Editing */}
+        {currentStep === 3 && (
+          <Step3PanelSlicing
+            scenes={project.scenes}
+            chapterStoryArc={project.chapterStoryArc}
+            onReanalyzeChapterArc={handleReanalyzeChapterArc}
+            onExtractScenesVision={handleExtractScenesVision}
+            onUpdateScenes={(sc) => setProject({ ...project, scenes: sc, prunedPanels: [] })}
+            onSplitScene={handleSplitScene}
+            onMergeScene={handleMergeScene}
+            onDeleteScene={handleDeleteScene}
+            onMoveScene={handleMoveScene}
+            onProceedToScripting={handleProceedToScripting}
+            onBack={() => detectedChapters.length > 1 ? setCurrentStep(2) : setCurrentStep(1)}
+            isProcessing={isProcessing}
+            statusMessage={statusMessage}
+            errorMessage={errorMessage}
+            onClearError={() => setErrorMessage(null)}
+            aiProviderStatus={aiProviderStatus}
+          />
+        )}
+
+        {/* Step 4: AI Scripting & Narration Studio */}
+        {currentStep === 4 && (
+          <Step4Scripting
+            project={project}
+            onUpdateProject={setProject}
+            onRegenerateTTS={handleRegenerateTTS}
+  onCleanAllSpeechBubbles={handleCleanAllSpeechBubbles}
+            onSynthesizeAllVoices={handleSynthesizeAllVoices}
+            onRegenerateFullScript={handleProceedToScripting}
+            onAutoSliceStrips={handleAutoSliceAllStrips}
+            onPurgeJunkCards={handlePurgeJunkCards}
+            onSplitScene={handleSplitScene}
+            onMergeScene={handleMergeScene}
+            onDeleteScene={handleDeleteScene}
+            onMoveScene={handleMoveScene}
+            onAddScene={handleAddScene}
+            onProceedToExport={handleProceedToExport}
+            onBack={() => setCurrentStep(3)}
+            isGeneratingTTS={isGeneratingTTS}
+            isGeneratingScript={isProcessing}
+            statusMessage={statusMessage}
+            aiProviderStatus={aiProviderStatus}
+          />
+        )}
+
+        {/* Step 5: Export, Thumbnail Studio & YouTube Direct Upload */}
+        {currentStep === 5 && (
+          <Step5Export
+            project={project}
+            onUpdateProject={setProject}
+            packaging={packaging}
+            onGeneratePackaging={() => triggerPackagingGeneration(project)}
+            onBack={() => setCurrentStep(4)}
+            onNewProject={handleNewProject}
+            isGeneratingPackaging={isGeneratingPackaging}
+            aiProviderStatus={aiProviderStatus}
+            missingVoiceCount={project.scenes.filter(s => (s.narration || '').trim() && !s.audioUrl).length}
+            onEnsureAudio={handleEnsureAudio}
+            isGeneratingVoice={isGeneratingTTS}
+          />
+        )}
+        </Suspense>
+
+      </main>
+
+      {/* Global Studio Settings Drawer (Voice, BGM, AI Failover) */}
+      <GlobalSettingsDrawer
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        settings={project.settings}
+        onUpdateSettings={(s) => setProject({ ...project, settings: s })}
+        openRouterKey={openRouterKey}
+        onUpdateOpenRouterKey={handleUpdateOpenRouterKey}
+        geminiKey={geminiKey}
+        onUpdateGeminiKey={handleUpdateGeminiKey}
+        nvidiaKey={nvidiaKey}
+        onUpdateNvidiaKey={handleUpdateNvidiaKey}
+        aiProviderStatus={aiProviderStatus}
+      />
+
+      {/* Floating Completion Toast Alert */}
+      {toastNotification && (
+        <div className="fixed bottom-5 right-5 z-50 max-w-sm w-full p-4 rounded-xl bg-gray-900/95 border border-emerald-500/50 text-white shadow-2xl shadow-emerald-950/40 backdrop-blur-md flex items-start gap-3">
+          <div className="p-2 rounded-lg bg-emerald-500/20 text-emerald-400 shrink-0 mt-0.5">
+            <CheckCircle2 className="w-5 h-5" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center justify-between gap-1">
+              <h4 className="font-extrabold text-xs text-white">{toastNotification.title}</h4>
+              <button
+                onClick={() => setToastNotification(null)}
+                className="text-gray-400 hover:text-white p-0.5 rounded cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="text-[11px] text-gray-300 mt-1 leading-relaxed">{toastNotification.message}</p>
+          </div>
+        </div>
+      )}
+
+    </div>
+  );
+}

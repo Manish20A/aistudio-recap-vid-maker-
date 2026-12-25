@@ -1,0 +1,229 @@
+{
+  "trios": [
+    {
+      "name": "cocked fist plus a next-panel impact is a punch, not a salute",
+      "prev": { "visual": "the taller boy leans into the smaller one" },
+      "curr": {
+        "actionRead": {
+          "action": "salutes",
+          "pose": "weight shifted onto the back foot",
+          "hands": "right fist clenched, arm drawn back at the shoulder"
+        },
+        "visual": "the boy lifts a hand near his head"
+      },
+      "next": { "visual": "impact burst at the jaw, the other boy knocked back" },
+      "expect": { "action": "throws a punch", "root": "punch", "overridden": true }
+    },
+    {
+      "name": "open palm at the temple with no impact is a salute",
+      "prev": { "visual": "a school gate" },
+      "curr": {
+        "actionRead": { "hands": "open right palm flat at his temple" },
+        "visual": "the boy holds an open hand to his brow"
+      },
+      "next": { "visual": "the officer looks up from the desk" },
+      "expect": { "action": "salutes", "root": "salute", "overridden": false }
+    },
+    {
+      "name": "a cocked fist with no result frame is a wind-up",
+      "prev": { "visual": "two boys face each other" },
+      "curr": {
+        "actionRead": { "hands": "right fist clenched at his hip, drawn back" },
+        "visual": "his arm coils behind him"
+      },
+      "next": { "visual": "the other boy glares" },
+      "expect": { "action": "winds up a punch", "root": "punch", "overridden": false }
+    },
+    {
+      "name": "a released fist with a flying object is a throw",
+      "prev": { "visual": "a hand reaches for a can" },
+      "curr": {
+        "actionRead": { "hands": "fist released forward", "motionCues": ["speed lines off the hand"] },
+        "visual": "his arm snaps out and something leaves his hand"
+      },
+      "next": { "visual": "a can spins through the air toward the desk" },
+      "expect": { "action": "throws something", "root": "throw", "overridden": false }
+    },
+    {
+      "name": "a closed hand on clothing is a grab",
+      "prev": { "visual": "a corridor" },
+      "curr": { "visual": "his hand closes on the other boy's collar" },
+      "next": { "visual": "the smaller boy is pulled forward" },
+      "expect": { "action": "grabs him", "root": "grab", "overridden": false }
+    },
+    {
+      "name": "a raised forearm is a block",
+      "prev": { "visual": "a fist travels toward his face" },
+      "curr": { "visual": "forearm raised across his face, guard up" },
+      "next": { "visual": "the fist glances off his arm" },
+      "expect": { "action": "blocks", "root": "block", "overridden": false }
+    },
+    {
+      "name": "an extended index finger is a point",
+      "prev": { "visual": "a classroom" },
+      "curr": { "visual": "arm extended, index finger aimed at the door" },
+      "next": { "visual": "everyone turns to the door" },
+      "expect": { "action": "points", "root": "point", "overridden": false }
+    },
+    {
+      "name": "an extended leg is a kick",
+      "prev": { "visual": "a wooden door" },
+      "curr": { "visual": "boot extended, leg snaps out" },
+      "next": { "visual": "the door splinters inward" },
+      "expect": { "action": "kicks", "root": "kick", "overridden": false }
+    },
+    {
+      "name": "knees on the ground is a kneel",
+      "prev": { "visual": "he staggers" },
+      "curr": { "visual": "his knees hit the ground" },
+      "next": { "visual": "he stares at the floor" },
+      "expect": { "action": "drops to his knees", "root": "kneel", "overridden": false }
+    },
+    {
+      "name": "a limp body on the floor is a collapse",
+      "prev": { "visual": "he takes the blow" },
+      "curr": { "visual": "he crumples and falls to the ground" },
+      "next": { "visual": "silence in the hallway" },
+      "expect": { "action": "collapses", "root": "collapse", "overridden": false }
+    }
+  ],
+  "evidence": [
+    {
+      "name": "salute narration over a cocked fist is a mismatch",
+      "narration": "He salutes the crowd.",
+      "actionRead": { "hands": "right fist clenched, arm drawn back" },
+      "visual": "his arm is cocked behind him",
+      "expect": false
+    },
+    {
+      "name": "punch narration over an open palm is a mismatch",
+      "narration": "He throws a punch.",
+      "actionRead": { "hands": "open palm at his temple" },
+      "visual": "an open hand at his brow",
+      "expect": false
+    },
+    {
+      "name": "salute narration over an open palm is backed",
+      "narration": "He salutes the officer.",
+      "actionRead": { "hands": "open palm flat at his temple" },
+      "visual": "an open hand at his brow",
+      "expect": true
+    },
+    {
+      "name": "punch narration over a fist and an impact is backed",
+      "narration": "He throws a punch.",
+      "actionRead": { "hands": "right fist clenched, drawn back", "motionCues": ["impact burst"] },
+      "visual": "the fist connects",
+      "expect": true
+    },
+    {
+      "name": "grab narration over a grip is backed",
+      "narration": "He grabs the collar.",
+      "actionRead": { "contact": "grip on the other boy's collar" },
+      "expect": true
+    },
+    {
+      "name": "block narration over a raised guard is backed",
+      "narration": "He blocks the strike.",
+      "actionRead": { "pose": "forearm raised, guard up" },
+      "expect": true
+    },
+    {
+      "name": "point narration over an extended finger is backed",
+      "narration": "He points at the door.",
+      "actionRead": { "hands": "index finger extended" },
+      "expect": true
+    },
+    {
+      "name": "kick narration over an extended leg is backed",
+      "narration": "He kicks the door open.",
+      "actionRead": { "motionCues": ["boot extended"] },
+      "expect": true
+    },
+    {
+      "name": "kneel narration over knees on the ground is backed",
+      "narration": "He drops to his knees.",
+      "actionRead": { "pose": "knees on the ground" },
+      "expect": true
+    },
+    {
+      "name": "collapse narration over a limp body is backed",
+      "narration": "He collapses.",
+      "actionRead": { "pose": "limp body on the floor" },
+      "expect": true
+    },
+    {
+      "name": "no structured read and no visual has no evidence to judge",
+      "narration": "He salutes the crowd.",
+      "expect": true
+    },
+    {
+      "name": "a line with no action verb is never flagged",
+      "narration": "The hallway goes quiet.",
+      "actionRead": { "hands": "right fist clenched, arm drawn back" },
+      "expect": true
+    },
+    {
+      "name": "a metaphorical throw is not a physical action",
+      "narration": "He throws open the door.",
+      "actionRead": { "hands": "right fist clenched, arm drawn back" },
+      "expect": true
+    },
+    {
+      "name": "a metaphorical point is not a physical action",
+      "narration": "He points out the mistake.",
+      "actionRead": { "hands": "right fist clenched, arm drawn back" },
+      "expect": true
+    },
+    {
+      "name": "a matching model label is evidence enough",
+      "narration": "He salutes.",
+      "actionRead": { "action": "salutes", "hands": "open palm at his temple" },
+      "expect": true
+    },
+    {
+      "name": "a conflicting model label cannot rescue a punch over an open palm",
+      "narration": "He punches him.",
+      "actionRead": { "action": "salutes", "hands": "open palm at his temple" },
+      "expect": false
+    }
+  ],
+  "normalize": [
+    {
+      "name": "changedFromPrevious becomes transition and confidence is scaled",
+      "raw": {
+        "action": "  winds up a punch ",
+        "hands": "right fist drawn back",
+        "motionCues": "speed lines",
+        "changedFromPrevious": "the fist has travelled back",
+        "confidence": 85
+      },
+      "expect": {
+        "action": "winds up a punch",
+        "hands": "right fist drawn back",
+        "motionCues": ["speed lines"],
+        "transition": "the fist has travelled back",
+        "confidence": 0.85
+      }
+    },
+    {
+      "name": "an empty object is no read at all",
+      "raw": {},
+      "expect": null
+    }
+  ],
+  "ambiguous": [
+    {
+      "name": "a thin active description is ambiguous",
+      "actionRead": { "action": "reaches for the door" },
+      "visual": "he reaches forward",
+      "expect": true
+    },
+    {
+      "name": "hands plus motion is not ambiguous",
+      "actionRead": { "action": "throws a punch", "hands": "fist extended", "motionCues": ["impact burst"] },
+      "visual": "the fist connects",
+      "expect": false
+    }
+  ]
+}

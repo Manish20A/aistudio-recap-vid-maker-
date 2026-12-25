@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cloned Voice — Preset Chain Audition</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 40px 20px 70px;
+    background: radial-gradient(1200px 600px at 20% -10%, #1e293b 0%, #0b0c10 55%);
+    color: #e5e7eb; font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.02em; }
+  .sub { color: #94a3b8; font-size: 13px; margin-bottom: 26px; line-height: 1.6; }
+  h2.sec {
+    font-size: 13px; text-transform: uppercase; letter-spacing: .1em;
+    color: #64748b; margin: 34px 0 12px; font-weight: 700;
+  }
+  .card {
+    background: linear-gradient(180deg, #111827 0%, #0f1117 100%);
+    border: 1px solid #1f2937; border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 10px;
+  }
+  .card.raw { border-color: #2a2415; background: linear-gradient(180deg, #191510 0%, #12100b 100%); }
+  .card.pick { border-color: #2563eb; box-shadow: 0 0 0 1px #1d4ed855; }
+  .row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  h3 { font-size: 14px; margin: 0 0 3px; font-weight: 700; }
+  .meta { color: #64748b; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .why { color: #8b98ab; font-size: 12px; margin: 5px 0 10px; line-height: 1.5; }
+  .badge {
+    display: inline-block; font-size: 9px; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; padding: 2px 7px; border-radius: 999px;
+    background: #1e3a8a; color: #bfdbfe; margin-left: 6px; vertical-align: middle;
+  }
+  .badge.g { background: #14532d; color: #86efac; }
+  audio { width: 100%; height: 34px; filter: saturate(.9); }
+  .note {
+    margin-top: 32px; padding: 16px 18px; border-radius: 12px;
+    background: #0f172a; border: 1px solid #1e293b; color: #94a3b8;
+    font-size: 12px; line-height: 1.75;
+  }
+  .note b { color: #e2e8f0; }
+  .note ul { margin: 8px 0 0; padding-left: 18px; }
+  .note li { margin-bottom: 4px; }
+  code { background: #1e293b; padding: 1px 5px; border-radius: 4px; color: #93c5fd; font-size: 11px; }
+  .lvl { font-size: 10px; color: #475569; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Preset Chain Audition</h1>
+  <div class="sub">
+    Your cloned voice, run through the three presets from <code>isaacverse voice presets.prfpset</code>.
+    Every clip is loudness-matched to <b>−16 LUFS / −1.5 dBTP</b> so louder does not win by default.
+  </div>
+
+  <h2 class="sec">1 · Long recap paragraph (14.8s)</h2>
+
+  <div class="card raw">
+    <div class="row"><h3>v0 — untouched clone</h3><span class="meta">baseline</span></div>
+    <div class="why">The raw Kokoro output. Level-matched only, no processing.</div>
+    <audio controls preload="metadata" src="outputs/test_recap__v0_raw.mp3?v=4"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><h3>v1 — noise remover + voice enhancer</h3><span class="meta">subtle</span></div>
+    <div class="why">DeNoise 19.9% → compressor + soft leveling + gentle EQ. Low end +1.6 dB, presence +2 to +2.5 dB. Safest option.</div>
+    <audio controls preload="metadata" src="outputs/test_recap__v1_enhanced.mp3?v=4"></audio>
+  </div>
+
+  <div class="card pick">
+    <div class="row"><h3>v2 — all three presets <span class="badge">full chain</span></h3><span class="meta">strongest</span></div>
+    <div class="why">noise remover → voice enhancer → movie trailer voice. Big low-end weight, de-mudded at 260 Hz, +4 dB presence, hard limited.</div>    <audio controls preload="metadata" src="outputs/test_recap__v2_full.mp3?v=4"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><h3>v3 — all three, dialled back ~50%</h3><span class="meta">middle ground</span></div>
+    <div class="why">Same chain, roughly half the gain moves. Cinematic colour without the aggressive limiting.</div>
+    <audio controls preload="metadata" src="outputs/test_recap__v3_full_soft.mp3?v=4"></audio>
+  </div>
+
+  <div class="card">
+    <div class="row"><h3>v4 — movie trailer voice only</h3><span class="meta">reference</span></div>
+    <div class="why">Just to hear what the trailer preset contributes on its own, without the enhancer in front of it.</div>
+    <audio controls preload="metadata" src="outputs/test_recap__v4_trailer_only.mp3?v=4"></audio>
+  </div>
+
+  <h2 class="sec">2 · Action hook (8.3s)</h2>
+
+  <div class="card raw">
+    <div class="row"><h3>v0 — untouched clone</h3><span class="meta">baseline</span></div>
+    <audio controls preload="metadata" src="outputs/test_action__v0_raw.mp3?v=4"></audio>
+  </div>
+  <div class="card">
+    <div class="row"><h3>v1 — noise remover + voice enhancer</h3><span class="meta">subtle</span></div>
+    <audio controls preload="metadata" src="outputs/test_action__v1_enhanced.mp3?v=4"></audio>
+  </div>
+  <div class="card pick">
+    <div class="row"><h3>v2 — all three presets <span class="badge">full chain</span></h3><span class="meta">strongest</span></div>
+    <audio controls preload="metadata" src="outputs/test_action__v2_full.mp3?v=4"></audio>
+  </div>
+  <div class="card">
+    <div class="row"><h3>v3 — all three, dialled back ~50%</h3><span class="meta">middle ground</span></div>
+    <audio controls preload="metadata" src="outputs/test_action__v3_full_soft.mp3?v=4"></audio>
+  </div>
+  <div class="card">
+    <div class="row"><h3>v4 — movie trailer voice only</h3><span class="meta">reference</span></div>
+    <audio controls preload="metadata" src="outputs/test_action__v4_trailer_only.mp3?v=4"></audio>
+  </div>
+
+  <div class="note">
+    <b>Fixed since your first listen:</b> the chain was generating hiss. ffmpeg's spectral denoiser
+    actively <i>adds</i> musical noise to clean TTS (+7.6 dB in the gaps), and the make-up gains then
+    amplified it - the gaps measured −37 dBFS, which is plainly audible as static. The denoise stage is
+    now a low-level expander instead, and make-up gain was trimmed. Gaps now sit at −53 dBFS.
+    <br><br>
+    <b>How faithful is this?</b> The <code>.prfpset</code> stores everything as 0–1 normalised values, so the
+    settings were decoded back to real units (frequency across 20 Hz–20 kHz, gain across ±20 dB). The three
+    presets, as actually stored:
+    <ul>
+      <li><b>noise remover</b> — one DeNoise effect, Amount 19.9%, no make-up gain.</li>
+      <li><b>voice enhancer</b> — compressor (≈ −10 dB threshold, ≈3:1, very fast) → Dynamics Processing (soft leveling)
+          → EQ: high-pass 54 Hz, +1.0 dB @ 95 Hz, −0.9 dB @ 266 Hz, air shelf.</li>
+      <li><b>movie trailer voice</b> — limiter → +0.7 dB → compressor → DeNoise 14.4% → de-esser → EQ
+          (high-pass, +2.6 dB low shelf @ 88 Hz, −1.25 dB @ 260 Hz, +5.3 dB high shelf @ 10.2 kHz).</li>
+    </ul>
+    <b>Three deliberate deviations, all because this is synthetic speech, not a mic recording:</b>
+    <ul>
+      <li>DeNoise's spectral subtraction is replaced by a low-level gate. Kokoro output is already clean,
+          so there is nothing to subtract — only artifacts to add.</li>
+      <li>The trailer's high-pass was relaxed from 63 Hz to 45 Hz — at 63 Hz it cancelled the low-shelf weight,
+          and TTS has no room rumble to remove anyway.</li>
+      <li>The enhancer's +4 dB air shelf was re-seated from 15 kHz to 9 kHz, because the voice is 24 kHz
+          (Nyquist 12 kHz) and the original sat above the audible band.</li>
+    </ul>
+    <b>Files:</b> <code>D:\manga-video-recap-studio\tools\KokoroVoiceCloner\outputs\*__v*.mp3</code> ·
+    re-render with <code>render_presets.py</code>
+  </div>
+</div>
+</body>
+</html>

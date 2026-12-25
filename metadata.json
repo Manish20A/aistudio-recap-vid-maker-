@@ -1,0 +1,6 @@
+{
+  "name": "Manga Video Recap Studio",
+  "description": "Automated Manga, Manhwa, and Comic Video Recap Studio with AI storytelling, neural voiceover, and interactive timeline editor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,3941 @@
+﻿{
+  "movie trailer voice": [
+    {
+      "effect": "Hard Limiter",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Maximum Amplitude",
+          "value": "0.97000002861",
+          "units": "dB"
+        },
+        {
+          "name": "Input Boost",
+          "value": "0.660000026226",
+          "units": "dB"
+        },
+        {
+          "name": "Look-Ahead Time",
+          "value": "0.133332982659",
+          "units": "ms"
+        },
+        {
+          "name": "Release Time",
+          "value": "0.375",
+          "units": "ms"
+        },
+        {
+          "name": "Link Channels",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Decay to Ceiling",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Limit True Peak",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Hard Limiter",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Maximum Amplitude",
+          "value": "0.999000012875",
+          "units": "dB"
+        },
+        {
+          "name": "Input Boost",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "Look-Ahead Time",
+          "value": "0.133332982659",
+          "units": "ms"
+        },
+        {
+          "name": "Release Time",
+          "value": "0.375",
+          "units": "ms"
+        },
+        {
+          "name": "Link Channels",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Decay to Ceiling",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Limit True Peak",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Hard Limiter",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Maximum Amplitude",
+          "value": "0.999000012875",
+          "units": "dB"
+        },
+        {
+          "name": "Input Boost",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "Look-Ahead Time",
+          "value": "0.133332982659",
+          "units": "ms"
+        },
+        {
+          "name": "Release Time",
+          "value": "0.375",
+          "units": "ms"
+        },
+        {
+          "name": "Link Channels",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Decay to Ceiling",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Limit True Peak",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Amplify",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Channel Count",
+          "value": "0.0625",
+          "units": ""
+        },
+        {
+          "name": "Link Sliders",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Left",
+          "value": "0.6875",
+          "units": "dB"
+        },
+        {
+          "name": "Right",
+          "value": "0.6875",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "Link Keyframes",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Amplify",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Channel Count",
+          "value": "0.03125",
+          "units": ""
+        },
+        {
+          "name": "Link Sliders",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "Link Keyframes",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Amplify",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Channel Count",
+          "value": "0.1875",
+          "units": ""
+        },
+        {
+          "name": "Link Sliders",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Left",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "Right",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "Center",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "Low Frequency Effects",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "Left Surround",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "Right Surround",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "?",
+          "value": "0.666666686535",
+          "units": "dB"
+        },
+        {
+          "name": "Link Keyframes",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Single-band Compressor",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Threshold",
+          "value": "0.833333313465",
+          "units": "dB"
+        },
+        {
+          "name": "Ratio",
+          "value": "0.379310339689",
+          "units": ":1"
+        },
+        {
+          "name": "Attack",
+          "value": "0.",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Auto Makeup Gain",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Single-band Compressor",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Threshold",
+          "value": "1.",
+          "units": "dB"
+        },
+        {
+          "name": "Ratio",
+          "value": "0.",
+          "units": ":1"
+        },
+        {
+          "name": "Attack",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Auto Makeup Gain",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Single-band Compressor",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Threshold",
+          "value": "1.",
+          "units": "dB"
+        },
+        {
+          "name": "Ratio",
+          "value": "0.",
+          "units": ":1"
+        },
+        {
+          "name": "Attack",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Auto Makeup Gain",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "DeNoise",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Amount",
+          "value": "0.143743440509",
+          "units": "%"
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        },
+        {
+          "name": "Auto Gain",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Shelve Type",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Output Difference Signal",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "DeNoise",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Amount",
+          "value": "0.40000000596",
+          "units": "%"
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        },
+        {
+          "name": "Auto Gain",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Shelve Type",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Output Difference Signal",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "DeNoise",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Amount",
+          "value": "0.40000000596",
+          "units": "%"
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        },
+        {
+          "name": "Auto Gain",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Shelve Type",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Output Difference Signal",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "DeEsser",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Threshold",
+          "value": "0.558302283287",
+          "units": "dB"
+        },
+        {
+          "name": "Attack",
+          "value": "0.19983997941",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.183673471212",
+          "units": "ms"
+        },
+        {
+          "name": "Center Frequency",
+          "value": "0.391304343939",
+          "units": "Hz"
+        },
+        {
+          "name": "Bandwidth",
+          "value": "0.391891896725",
+          "units": "Hz"
+        },
+        {
+          "name": "Output Sibilance Only",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Mode",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "DeEsser",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Threshold",
+          "value": "0.625",
+          "units": "dB"
+        },
+        {
+          "name": "Attack",
+          "value": "0.19983997941",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.183673471212",
+          "units": "ms"
+        },
+        {
+          "name": "Center Frequency",
+          "value": "0.391304343939",
+          "units": "Hz"
+        },
+        {
+          "name": "Bandwidth",
+          "value": "0.391891896725",
+          "units": "Hz"
+        },
+        {
+          "name": "Output Sibilance Only",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Mode",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "DeEsser",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Threshold",
+          "value": "0.625",
+          "units": "dB"
+        },
+        {
+          "name": "Attack",
+          "value": "0.19983997941",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.183673471212",
+          "units": "ms"
+        },
+        {
+          "name": "Center Frequency",
+          "value": "0.391304343939",
+          "units": "Hz"
+        },
+        {
+          "name": "Bandwidth",
+          "value": "0.391891896725",
+          "units": "Hz"
+        },
+        {
+          "name": "Output Sibilance Only",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Mode",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.003396675689",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.565789461136",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.508899509907",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.631578922272",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.007506260183",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.011993870139",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000149989995",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.46875",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.177171066403",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.495065778494",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.009999996051",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.020507521927",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.213428094983",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.002133901231",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.007506260183",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.032527100295",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.132611006498",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.009999996051",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.039999984205",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.16000059247",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.007506260183",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.032527100295",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.132611006498",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.009999996051",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.039999984205",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.16000059247",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.428550958633",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.463815778494",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.007506260183",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.032307192683",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.40625",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.132611006498",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.009999996051",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.039736315608",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.16000059247",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.007506260183",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.032527100295",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.132611006498",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.009999996051",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.039999984205",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.16000059247",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.007506260183",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.032527100295",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.132611006498",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.009999996051",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.039999984205",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.16000059247",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    }
+  ],
+  "noise remover": [
+    {
+      "effect": "DeNoise",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Amount",
+          "value": "0.199048042297",
+          "units": "%"
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        },
+        {
+          "name": "Auto Gain",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Shelve Type",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Output Difference Signal",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "DeNoise",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Amount",
+          "value": "0.40000000596",
+          "units": "%"
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        },
+        {
+          "name": "Auto Gain",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Shelve Type",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Output Difference Signal",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "DeNoise",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Amount",
+          "value": "0.40000000596",
+          "units": "%"
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        },
+        {
+          "name": "Auto Gain",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Shelve Type",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Output Difference Signal",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    }
+  ],
+  "voice enhancer": [
+    {
+      "effect": "Single-band Compressor",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Threshold",
+          "value": "0.833333313465",
+          "units": "dB"
+        },
+        {
+          "name": "Ratio",
+          "value": "0.379310339689",
+          "units": ":1"
+        },
+        {
+          "name": "Attack",
+          "value": "0.",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Auto Makeup Gain",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Single-band Compressor",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Threshold",
+          "value": "1.",
+          "units": "dB"
+        },
+        {
+          "name": "Ratio",
+          "value": "0.",
+          "units": ":1"
+        },
+        {
+          "name": "Attack",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Auto Makeup Gain",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Single-band Compressor",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Threshold",
+          "value": "1.",
+          "units": "dB"
+        },
+        {
+          "name": "Ratio",
+          "value": "0.",
+          "units": ":1"
+        },
+        {
+          "name": "Attack",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Release",
+          "value": "0.019999999553",
+          "units": "ms"
+        },
+        {
+          "name": "Auto Makeup Gain",
+          "value": "0.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Dynamics Processing",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Level Detector - Attack Time",
+          "value": "0.002000000095",
+          "units": "ms"
+        },
+        {
+          "name": "Level Detector - Release Time",
+          "value": "0.050000000745",
+          "units": "ms"
+        },
+        {
+          "name": "Gain Processor - Attack Time",
+          "value": "0.048000000417",
+          "units": "ms"
+        },
+        {
+          "name": "Gain Processor - Release Time",
+          "value": "0.050000000745",
+          "units": "ms"
+        },
+        {
+          "name": "Lookahead Time",
+          "value": "0.006000000052",
+          "units": "ms"
+        },
+        {
+          "name": "Input Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Output Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Low Cutoff",
+          "value": "0.",
+          "units": "Hz"
+        },
+        {
+          "name": "High Cutoff",
+          "value": "1.",
+          "units": "Hz"
+        },
+        {
+          "name": "Lock Filter",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Number of X/Y Pairs",
+          "value": "0.714285731316",
+          "units": "pairs"
+        },
+        {
+          "name": "Link Channels",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Peak/RMS",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Envelope Only",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Spline Curves",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Noise Gating (if expanding more than 50:1)",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Current Tab",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Location1",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Value1",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Location2",
+          "value": "0.37027028203",
+          "units": ""
+        },
+        {
+          "name": "Value2",
+          "value": "0.13124999404",
+          "units": ""
+        },
+        {
+          "name": "Location3",
+          "value": "0.516216218472",
+          "units": ""
+        },
+        {
+          "name": "Value3",
+          "value": "0.503125011921",
+          "units": ""
+        },
+        {
+          "name": "Location4",
+          "value": "0.716216206551",
+          "units": ""
+        },
+        {
+          "name": "Value4",
+          "value": "0.774999976158",
+          "units": ""
+        },
+        {
+          "name": "Location5",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Value5",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Location6",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value6",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Location7",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value7",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        }
+      ]
+    },
+    {
+      "effect": "Dynamics Processing",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Level Detector - Attack Time",
+          "value": "0.002000000095",
+          "units": "ms"
+        },
+        {
+          "name": "Level Detector - Release Time",
+          "value": "0.050000000745",
+          "units": "ms"
+        },
+        {
+          "name": "Gain Processor - Attack Time",
+          "value": "0.048000000417",
+          "units": "ms"
+        },
+        {
+          "name": "Gain Processor - Release Time",
+          "value": "0.050000000745",
+          "units": "ms"
+        },
+        {
+          "name": "Lookahead Time",
+          "value": "0.006000000052",
+          "units": "ms"
+        },
+        {
+          "name": "Input Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Output Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Low Cutoff",
+          "value": "0.",
+          "units": "Hz"
+        },
+        {
+          "name": "High Cutoff",
+          "value": "1.",
+          "units": "Hz"
+        },
+        {
+          "name": "Lock Filter",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Number of X/Y Pairs",
+          "value": "0.428571432829",
+          "units": "pairs"
+        },
+        {
+          "name": "Link Channels",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Peak/RMS",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Envelope Only",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Spline Curves",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Noise Gating (if expanding more than 50:1)",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Current Tab",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Location1",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Value1",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Location2",
+          "value": "0.800000011921",
+          "units": ""
+        },
+        {
+          "name": "Value2",
+          "value": "0.800000011921",
+          "units": ""
+        },
+        {
+          "name": "Location3",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Value3",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Location4",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value4",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Location5",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value5",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Location6",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value6",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Location7",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value7",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        }
+      ]
+    },
+    {
+      "effect": "Dynamics Processing",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Level Detector - Attack Time",
+          "value": "0.002000000095",
+          "units": "ms"
+        },
+        {
+          "name": "Level Detector - Release Time",
+          "value": "0.050000000745",
+          "units": "ms"
+        },
+        {
+          "name": "Gain Processor - Attack Time",
+          "value": "0.048000000417",
+          "units": "ms"
+        },
+        {
+          "name": "Gain Processor - Release Time",
+          "value": "0.050000000745",
+          "units": "ms"
+        },
+        {
+          "name": "Lookahead Time",
+          "value": "0.006000000052",
+          "units": "ms"
+        },
+        {
+          "name": "Input Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Output Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "Low Cutoff",
+          "value": "0.",
+          "units": "Hz"
+        },
+        {
+          "name": "High Cutoff",
+          "value": "1.",
+          "units": "Hz"
+        },
+        {
+          "name": "Lock Filter",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Number of X/Y Pairs",
+          "value": "0.428571432829",
+          "units": "pairs"
+        },
+        {
+          "name": "Link Channels",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Peak/RMS",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Envelope Only",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Spline Curves",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Noise Gating (if expanding more than 50:1)",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Current Tab",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Location1",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Value1",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Location2",
+          "value": "0.800000011921",
+          "units": ""
+        },
+        {
+          "name": "Value2",
+          "value": "0.800000011921",
+          "units": ""
+        },
+        {
+          "name": "Location3",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Value3",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Location4",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value4",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Location5",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value5",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Location6",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value6",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Location7",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Value7",
+          "value": "0.5",
+          "units": ""
+        },
+        {
+          "name": "Make-Up Gain",
+          "value": "0.",
+          "units": "dB"
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.600000023842",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.003749264637",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.526315808296",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.012290639803",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.476973682642",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.132611006498",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.005495358258",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.015736466274",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.16000059247",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.001694825245",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.007506260183",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.032527100295",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.132611006498",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.009999996051",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.039999984205",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.16000059247",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    },
+    {
+      "effect": "Parametric Equalizer",
+      "bypass": "false",
+      "params": [
+        {
+          "name": "Bypass",
+          "value": "false",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "Low Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "High Shelf Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "High Shelf Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Center Frequency",
+          "value": "0.001251040027",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 1 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 1 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Center Frequency",
+          "value": "0.007506260183",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 2 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 2 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Center Frequency",
+          "value": "0.032527100295",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 3 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 3 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Center Frequency",
+          "value": "0.132611006498",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 4 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 4 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Center Frequency",
+          "value": "0.532944023609",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Q",
+          "value": "0.000199989998",
+          "units": ""
+        },
+        {
+          "name": "EQ Band 5 Gain",
+          "value": "0.5",
+          "units": "dB"
+        },
+        {
+          "name": "EQ Band 5 Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Gain",
+          "value": "0.666666984558",
+          "units": "dB"
+        },
+        {
+          "name": "ConstantQ",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Filter Order",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Ultra-Quiet Mode",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "High Shelf Enable",
+          "value": "1.",
+          "units": ""
+        },
+        {
+          "name": "Original Sample Rate",
+          "value": "0.25",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 1 Bandwidth",
+          "value": "0.002499987138",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 2 Bandwidth",
+          "value": "0.009999996051",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 3 Bandwidth",
+          "value": "0.039999984205",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 4 Bandwidth",
+          "value": "0.16000059247",
+          "units": "Hz"
+        },
+        {
+          "name": "EQ Band 5 Bandwidth",
+          "value": "0.63999992609",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "High-Pass Cutoff Frequency",
+          "value": "0.000834028062",
+          "units": "Hz"
+        },
+        {
+          "name": "High-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Low-Pass Filter Enable",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "Low-Pass Cutoff Frequency",
+          "value": "0.74979197979",
+          "units": "Hz"
+        },
+        {
+          "name": "Low-Pass Slope",
+          "value": "0.40000000596",
+          "units": "dB/Octave"
+        },
+        {
+          "name": "Bypass",
+          "value": "0.",
+          "units": ""
+        },
+        {
+          "name": "LowGraphRange",
+          "value": "1.",
+          "units": ""
+        }
+      ]
+    }
+  ]
+}
