@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "updatedAt": 1798217688973,
+  "storyBible": {
+    "genreTone": "grounded cinematic present-tense third-person recap; witty forge banter, playful drinking warmth, om",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo (Loop 4)",
+        "role": "Buys a cheap unbalanced sword from a shield-smith before reaching Nevis, shares ",
+        "facts": ""
+      },
+      {
+        "name": "Lena (Loop 4)",
+        "role": "Tries beer for the first time, cheerfully recalls Leo saving her at a waterfall ",
+        "facts": ""
+      },
+      {
+        "name": "Shield-Smith",
+        "role": "Muscular weaponsmith with an undercut who first mistakes Leo for a gangster, rec",
+        "facts": ""
+      },
+      {
+        "name": "Nevis Innkeeper",
+        "role": "Smirking friend of the merchant leader who rents Leo and Lena a surprisingly nic",
+        "facts": ""
+      },
+      {
+        "name": "Castle Gate Guard",
+        "role": "Helmeted soldier stationed at Nevis Castle who spots Leo's sword and halts the p",
+        "facts": ""
+      }
+    ],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "text-only caption slice; carried on S02"
+    },
+    {
+      "sceneId": "S04",
+      "reason": "Korean series title logo"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "narrow boot/barrel step sliver before S25"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "close-up smirk sliver repeating S28 beat"
+    },
+    {
+      "sceneId": "S31",
+      "reason": "text-only bubble slice; carried on S30 and S32"
+    },
+    {
+      "sceneId": "S47",
+      "reason": "text-only floral bubble slice; carried on S46 and S48"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "wilting flower vase filler before S66"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "text-only sky bubble; carried on S76 and S78"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "text-only narration caption; carried on S83 and S85"
+    },
+    {
+      "sceneId": "S86",
+      "reason": "narrow clipped text caption; carried on S85 and S87"
+    },
+    {
+      "sceneId": "S90",
+      "reason": "thin cropped blank strip transition"
+    },
+    {
+      "sceneId": "S94",
+      "reason": "boot step slice; carried on S93 and S95"
+    },
+    {
+      "sceneId": "S96",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S06",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S21",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S36",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S48",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S62",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S67",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S83",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S95",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": ""
+}

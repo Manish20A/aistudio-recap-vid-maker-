@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "updatedAt": 1798218010301,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo Dexter",
+        "role": "Loop 5 lead (really Minseo) back in snowy Astin armed with [The Rules of the Bac",
+        "facts": ""
+      },
+      {
+        "name": "Lena Einar",
+        "role": "Leo's engaged partner and hunter training to join the knights",
+        "facts": ""
+      },
+      {
+        "name": "Noel Dexter",
+        "role": "Leo's father who arranged their introduction three years earlier",
+        "facts": ""
+      },
+      {
+        "name": "Dehormann",
+        "role": "Lena's father and veteran hunting leader who slays the shapeshifter fox",
+        "facts": ""
+      },
+      {
+        "name": "Shapeshifter Fox",
+        "role": "Demonic beast (also called mythic fox) that cornered and killed Lena in an earli",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "[The Rules of the Back Alley]",
+      "[Swordsmanship]",
+      "Shapeshifter Fox",
+      "Astin",
+      "Dexter",
+      "Einar"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "bare tree branch transition sliver"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "bubble-only continuation of slave market thought; folded into S09"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "Korean series title logo"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "bubble-only Swordsmanship note; folded into S16"
+    },
+    {
+      "sceneId": "S31",
+      "reason": "bubble-only PROTECT YOU thought; folded into S30"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "slash motion lines only; folded into S35"
+    },
+    {
+      "sceneId": "S48",
+      "reason": "bubble-only greeting; folded into S49"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "bubble-only continuation line; folded into S50"
+    },
+    {
+      "sceneId": "S53",
+      "reason": "shock exclamation close-up sliver; folded into S54"
+    },
+    {
+      "sceneId": "S60",
+      "reason": "SFX motion lines only; folded into S59"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "caption box only; folded into S67"
+    },
+    {
+      "sceneId": "S70",
+      "reason": "snow SFX sliver; folded into S69"
+    },
+    {
+      "sceneId": "S71",
+      "reason": "blank white watermark sliver"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "cropped scream bubble; folded into S75"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "blurred motion sliver; folded into S84"
+    },
+    {
+      "sceneId": "S91",
+      "reason": "waist/coat transition sliver; folded into S90"
+    },
+    {
+      "sceneId": "S98",
+      "reason": "bubble-only GRRRR roar; folded into S97"
+    },
+    {
+      "sceneId": "S101",
+      "reason": "bubble-only WILL LEAP thought; folded into S100"
+    },
+    {
+      "sceneId": "S102",
+      "reason": "blank burst lines sliver; folded into S103"
+    },
+    {
+      "sceneId": "S106",
+      "reason": "blade glint insert; folded into S105"
+    },
+    {
+      "sceneId": "S113",
+      "reason": "cropped question caption; folded into S112"
+    },
+    {
+      "sceneId": "S114",
+      "reason": "scanlator site promo card"
+    },
+    {
+      "sceneId": "S115",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

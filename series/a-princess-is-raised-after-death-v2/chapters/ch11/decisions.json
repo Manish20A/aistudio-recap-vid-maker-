@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "updatedAt": 1798217727109,
+  "storyBible": {
+    "genreTone": "grounded cinematic present-tense third-person recap; brisk comedy at the gate and bakery, ominous ca",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo (Loop 4)",
+        "role": "Passes Nevis castle guards despite his defective sword, arranges jobs for both o",
+        "facts": ""
+      },
+      {
+        "name": "Lena (Loop 4)",
+        "role": "Teases Leo about his unbalanced sword, lands a trial baking job, spots the patch",
+        "facts": ""
+      },
+      {
+        "name": "Nevis Innkeeper",
+        "role": "Revealed to be in league with slavers; lures Leo and Lena into an ambush inside ",
+        "facts": ""
+      },
+      {
+        "name": "Slaver Boss (capped man)",
+        "role": "Hires mercenaries to capture Lena alive for the slave auction; panics when Leo f",
+        "facts": ""
+      },
+      {
+        "name": "Bald Shield-Bearer",
+        "role": "Massive armored slaver thug who blocks the stairs and blindsides wounded Leo fro",
+        "facts": ""
+      },
+      {
+        "name": "Nevis Baker",
+        "role": "Friendly baker who agrees to give Lena a paid trial kneading dough tomorrow.",
+        "facts": ""
+      }
+    ],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "text-only bubble slice repeating ch10 ending"
+    },
+    {
+      "sceneId": "S03",
+      "reason": "cropped speech bubble slice; carried on S02 and S04"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "text-only guard dismissal bubble; carried on S17 and S19"
+    },
+    {
+      "sceneId": "S23",
+      "reason": "floral teaser bubble; carried on S22"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "Korean series title logo"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "partial doorstep sliver; carried on S25 and S27"
+    },
+    {
+      "sceneId": "S37",
+      "reason": "town skyline transition slice"
+    },
+    {
+      "sceneId": "S43",
+      "reason": "text-only thought bubble; carried on S42 and S44"
+    },
+    {
+      "sceneId": "S47",
+      "reason": "creaking inn door transition sliver"
+    },
+    {
+      "sceneId": "S48",
+      "reason": "minor top-down angle sliver entering door"
+    },
+    {
+      "sceneId": "S55",
+      "reason": "brief back-of-head transition before S56"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "stepping boot action sliver"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "narrow cropped cape sliver before S62"
+    },
+    {
+      "sceneId": "S66",
+      "reason": "axe-swing motion sliver before S67"
+    },
+    {
+      "sceneId": "S82",
+      "reason": "cropped narrow speech sliver before S83"
+    },
+    {
+      "sceneId": "S83",
+      "reason": "floor dash motion blur sliver before S84"
+    },
+    {
+      "sceneId": "S87",
+      "reason": "flying dagger blur slice before S88"
+    },
+    {
+      "sceneId": "S91",
+      "reason": "bleeding leg gash close-up duplicate after S90"
+    },
+    {
+      "sceneId": "S95",
+      "reason": "cropped skirt motion blur after S94"
+    },
+    {
+      "sceneId": "S96",
+      "reason": "scanlator promo banner"
+    },
+    {
+      "sceneId": "S97",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S10",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S27",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S41",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S50",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S62",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S74",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S89",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S93",
+      "beat": "",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": ""
+}

@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "updatedAt": 1798217955108,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Loop 4 lead (really Minseo) fighting to protect Lena from Nevis slavers",
+        "facts": ""
+      },
+      {
+        "name": "Lena",
+        "role": "Childhood friend abducted by the slavers and sold to Prince Aeton D' Rognum",
+        "facts": ""
+      },
+      {
+        "name": "Slaver Boss",
+        "role": "Capped gang leader in Nevis running the trap inn and auction pipeline",
+        "facts": ""
+      },
+      {
+        "name": "Giant Shield-Bearer",
+        "role": "Massive bald bruiser holding Lena hostage during the brawl",
+        "facts": ""
+      },
+      {
+        "name": "Nevis Merchant",
+        "role": "Turbaned guide who led Leo and Lena to the rigged inn and betrayed them",
+        "facts": ""
+      },
+      {
+        "name": "Prince Aeton D' Rognum",
+        "role": "Prince of Therognum Royal Family who buys Lena as his concubine in this ending",
+        "facts": ""
+      },
+      {
+        "name": "Chaeha",
+        "role": "The person Minseo desperately misses and wants to return to",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "[First Kill]",
+      "[Childhood Friend Ending: Prince's Plaything]",
+      "[The Rules of the Back Alley]",
+      "Therognum Royal Family",
+      "Deimos",
+      "Nevis",
+      "Raising Lena"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S18",
+      "reason": "scream-and-splash cut; folded into S17"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "blood-drip blade insert; folded into S20"
+    },
+    {
+      "sceneId": "S23",
+      "reason": "bubble-only vow to kill them all; folded into S22"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "bubble-only battle cry; folded into S29"
+    },
+    {
+      "sceneId": "S37",
+      "reason": "bubble-only Swordsmanship thought; folded into S38"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "cropped edge with STOP bubble; folded into S40"
+    },
+    {
+      "sceneId": "S60",
+      "reason": "Korean series title logo"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "bubble-only Lena shout; folded into S63"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "bubble-only Lena scream; folded into S66"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "cropped continuation bubble; folded into S66"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "bubble-only betrayal realization; folded into S69"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "bubble-only muffled gag sound; folded into S76"
+    },
+    {
+      "sceneId": "S78",
+      "reason": "bubble-only panicked thought; folded into S79"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "blank golden transition sliver"
+    },
+    {
+      "sceneId": "S98",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "updatedAt": 1798218064931,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo Dexter",
+        "role": "Loop 5 soldier fighting alongside Lena to survive the Astin-Aster war",
+        "facts": ""
+      },
+      {
+        "name": "Lena Einar",
+        "role": "Leo's fiancée and battle partner deployed to the war with him",
+        "facts": ""
+      },
+      {
+        "name": "Noel Dexter",
+        "role": "Leo's father and veteran of the Nine Day War who warns Leo about warfare",
+        "facts": ""
+      },
+      {
+        "name": "Deros",
+        "role": "Enemy knight ambushed alongside Katrina who struggles against Leo and Lena's squ",
+        "facts": ""
+      },
+      {
+        "name": "Katrina",
+        "role": "Senior red-haired enemy knight whose name shocks Leo at the cliffhanger",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Nine Day War",
+      "Astin-Aster",
+      "[Ten Soldiers]",
+      "Deros",
+      "Katrina"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "cropped doorway with FATHER bubble; folded into S02"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "Korean series title logo"
+    },
+    {
+      "sceneId": "S12",
+      "reason": "caption-only troop unit box; folded into S11"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "blossom branch transition"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "blank sparkle transition sliver"
+    },
+    {
+      "sceneId": "S34",
+      "reason": "bubble-only widow joke; folded into S33"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "bubble-only continuation; folded into S38"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "bubble-only single forever line; folded into S41"
+    },
+    {
+      "sceneId": "S43",
+      "reason": "bubble-only war thought; folded into S44"
+    },
+    {
+      "sceneId": "S49",
+      "reason": "motion blur sliver; folded into S48"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "sky thought bubble; folded into S55"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "blank white flower transition"
+    },
+    {
+      "sceneId": "S60",
+      "reason": "cropped bubble sliver; folded into S59"
+    },
+    {
+      "sceneId": "S71",
+      "reason": "boot step sliver; folded into S70"
+    },
+    {
+      "sceneId": "S74",
+      "reason": "blushing back transition insert; folded into S73"
+    },
+    {
+      "sceneId": "S75",
+      "reason": "night tent roof transition; folded into S77"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "boot entering tent sliver; folded into S77"
+    },
+    {
+      "sceneId": "S82",
+      "reason": "blushing eye close-up sliver; folded into S81"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "hand reaching sliver; folded into S86"
+    },
+    {
+      "sceneId": "S97",
+      "reason": "cropped forest motion sliver; folded into S96"
+    },
+    {
+      "sceneId": "S99",
+      "reason": "cropped leg motion sliver; folded into S98"
+    },
+    {
+      "sceneId": "S103",
+      "reason": "slash trail close-up; folded into S102"
+    },
+    {
+      "sceneId": "S110",
+      "reason": "black-and-white slash SFX sliver; folded into S109"
+    },
+    {
+      "sceneId": "S115",
+      "reason": "vertical sword swing blur; folded into S114"
+    },
+    {
+      "sceneId": "S122",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

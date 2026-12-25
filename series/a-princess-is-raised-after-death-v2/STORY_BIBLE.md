@@ -18,7 +18,11 @@ Running continuity notes stored outside `scratch/` so GitHub sync tracks every c
 - **Dame Katrina** — Velita Kingdom's Second Order commander who kills Lena in Loop 2 battle (chronicle card).
 - **Kassia** — sharp, kind dark-haired woman in Orville (Loop 3) who pays the greedy clinic healer off and shelters Leo and Lena.
 - **Clinic healer & poultry merchant (loop 3)** — greedy Orville townsmen highlighting Velita's harshness.
-- **Turbaned merchant leader (loop 4)** — pipe-smoking trader friendly with **Hans** who halves the caravan fare west to help Leo and Lena.
+- **Turbaned merchant leader (loop 4)** — pipe-smoking trader friendly with **Hans** who halves the caravan fare west to help Leo and Lena — then betrays them directly into a Nevis slave-trafficking inn.
+- **Shield-smith (loop 4)** — muscular blacksmith who recognizes Leo's hunter tattoo and sells him a defective tip-heavy sword.
+- **Nevis Innkeeper & Slaver Boss (loop 4)** — smirking innkeeper and capped gang leader running a rigged lodging disguised with a carved doorframe mark; backed by a **giant bald shield-bearer**.
+- **Prince Aeton D' Rognum** — prince of the **Therognum Royal Family** who buys Lena as his concubine in Loop 4's ending.
+- **Deros & Senior Katrina (loop 5)** — blue-armored enemy knights ambushed in the forest; **Katrina**'s name freezes Leo at the Ch. 14 cliffhanger (previously named **Dame Katrina**, who killed Lena in Loop 2).
 
 ## Terms
 - **Princess Maker** / **Raising Lena** — raising simulation game and primary objective.
@@ -37,11 +41,17 @@ Running continuity notes stored outside `scratch/` so GitHub sync tracks every c
 - **`[Initial Funds]`** — consolation coin pouch inherited after Loop 3 (**`[Beggar Siblings Ending: Beauty's Downfall]`**).
 - **Kokoren** — forest squirrel Lena treats as a good-luck omen.
 - **First Blessing** — secret vow Lena makes after kissing sleeping Leo at the inn (Loop 4).
+- **`[First Kill]`** — achievement earned in Ch. 12 after Leo kills a Nevis slaver; reduces guilt when murdering.
+- **`[Childhood Friend Ending: Prince's Plaything]`** — Loop 4 ending: Lena becomes **Prince Aeton D' Rognum**'s concubine, frees Leo, then takes her own life; Leo escapes, kills the culprits, fails to assassinate the prince, and is executed.
+- **`[The Rules of the Back Alley]`** — consolation reward unlocked after Loop 4 explaining slave-market gestures and carved inn-door marks.
+- **Nine Day War** — three-year civil war after the young king of **Astin-Aster** died heirless; two brothers fought until their own sons assassinated them and split the northern realm.
+- **`[Ten Soldiers]`** — Loop 5 combat achievement boosting Leo's strength when facing soldiers.
 
-## Continuity State (end of Chapter 9)
+## Continuity State (end of Chapter 14)
 - **Loop 2** ended in tragedy: after a sunset spar and kiss, Lena marched off to war and died fighting **Dame Katrina** (`Honorable Death`). Minseo inherited **`[Swordsmanship]`**.
 - **Loop 3** cast them as starving beggar siblings **Lena & Leo De Yeriel** in **Orville** (capital of **Velita**). **Kassia** rescued them from a brutal clinic healer, yet Lena died after drinking dirty puddle water (`Beauty's Downfall`). Minseo inherited **`[Initial Funds]`**.
-- **Loop 4** restarted in **Demos Village** before **Priest Leslie** arrived. Using **`[Initial Funds]`** and his father's silent blessing, Leo convinced Lena to leave early toward **Nevis** with the merchant caravan. At an inn, Lena secretly kissed sleeping Leo and vowed to give him her first blessing. **Hans** confronted Leo bluntly, then arranged half-price passage aboard a westward merchant wagon. Riding at night as Lena sleeps beside him, Leo silently resolves **never to take her to the Holy Kingdom — he will make her a princess instead**.
+- **Loop 4** ended in **Nevis**: after buying a defective blade and trusting the turbaned merchant's inn, Lena spotted a carved doorframe mark just before the slaver boss and giant bald shield-bearer ambushed them. Leo killed his first man (**`[First Kill]`**) until Lena surrendered to spare him; both were sold (**`[Childhood Friend Ending: Prince's Plaything]`**). Minseo unlocked **`[The Rules of the Back Alley]`**.
+- **Loop 5** restarted in snowy **Astin** (**Leo Dexter** & **Lena Einar**). Realizing the carved door mark meant human trafficking, Leo adapted fast via **`[Swordsmanship]`**, reported the **shapeshifter fox** tracks immediately so **Dehormann** killed it with the full hunting team, and marched to war beside Lena. After earning **`[Ten Soldiers]`**, their squad ambushed two enemy knights (**Deros** and red-haired **Senior Katrina**) — cutting to black as Leo recognizes **Katrina**'s name!
 
 ## Chapter Log
 - **Ch. 0 (`ag-my369ok4-84f3`)**: Finalized — 70 kept / 18 dropped / 1,045 words / 393s (~6.6 min) / 0 errors / 11 warnings. Breakup with **Chaeha**, 2,000-won **Princess Maker** purchase, forest arrival, **Raising Lena** begins.
@@ -49,8 +59,13 @@ Running continuity notes stored outside `scratch/` so GitHub sync tracks every c
 - **Ch. 2 (`ag-my36hhuk-40b3`)**: Finalized — 101 kept / 23 dropped / 1,218 words / 457s (~7.6 min) / 0 errors / 11 warnings. **Baptism** lore, wedding glitches into **`[Peace in Demos Village]`**, **Minseo** inherits **`[Hunting]`**, wakes in snowy loop 2.
 - **Ch. 3 (`ag-my36mt95-3956`)**: Finalized — 94 kept / 19 dropped / 1,249 words / 468s (~7.8 min) / 0 errors / 6 warnings. **Astin Kingdom**, **Lena Einar** & **Leo Dexter**, **Demos Village** on the same map, sparring under **Noel**, **Dehorman's** dinner toast, drunken Lena warmth.
 - **Ch. 4 (`ag-my36qh2n-005e`)**: Finalized — 87 kept / 16 dropped / 1,103 words / 414s (~6.9 min) / 0 errors / 8 warnings. Boar hunt, snowball fight, **giant white mythical fox** ambush, **Astin–Velita war**, **Noel** forbids Leo from marching.
-- **Ch. 5 (`ag-my36z83h-8481`)**: Finalized — 106 kept / 22 dropped / 507s (~8.5 min) / 0 errors / 18 warnings. Sunset spar & kiss, Lena dies fighting **Dame Katrina**, inherits **`[Swordsmanship]`**, wakes starving beside blonde Lena in Loop 3.
-- **Ch. 6 (`ag-my36zpri-4fa0`)**: Finalized — 81 kept / 16 dropped / 383s (~6.4 min) / 0 errors / 12 warnings. **Orville** (capital of **Velita**), poultry scrap begging, **Arcaea Empire** lore, Lena collapses in the alley.
-- **Ch. 7 (`ag-my374wi0-f19a`)**: Finalized — 79 kept / 18 dropped / 364s (~6.1 min) / 0 errors / 14 warnings. Greedy clinic healer kicks them out, **Kassia** rescues them, puddle-water sickness discovered, Lena dies in Leo's arms.
-- **Ch. 8 (`ag-my375l7b-bdc5`)**: Finalized — 83 kept / 20 dropped / 357s (~6.0 min) / 0 errors / 19 warnings. **`Beauty's Downfall`** ending card, **`[Initial Funds]`** reward, Loop 4 back in **Demos Village**, caravan departure.
-- **Ch. 9 (`ag-my376gw3-98ae`)**: Finalized — 83 kept / 17 dropped / 369s (~6.2 min) / 0 errors / 25 warnings. Inn midnight kiss, **Hans** confrontation & half-price caravan deal, Leo vows to make Lena a princess.
+- **Ch. 5 (`ag-my36z83h-8481`)**: Finalized — 106 kept / 22 dropped / 1,352 words / 509s (~8.5 min) / 0 errors / 18 warnings. Sunset spar & kiss, Lena dies fighting **Dame Katrina**, inherits **`[Swordsmanship]`**, wakes starving beside blonde Lena in Loop 3.
+- **Ch. 6 (`ag-my36zpri-4fa0`)**: Finalized — 81 kept / 16 dropped / 1,020 words / 383s (~6.4 min) / 0 errors / 12 warnings. **Orville** (capital of **Velita**), poultry scrap begging, **Arcaea Empire** lore, Lena collapses in the alley.
+- **Ch. 7 (`ag-my374wi0-f19a`)**: Finalized — 79 kept / 18 dropped / 970 words / 365s (~6.1 min) / 0 errors / 14 warnings. Greedy clinic healer kicks them out, **Kassia** rescues them, puddle-water sickness discovered, Lena dies in Leo's arms.
+- **Ch. 8 (`ag-my375l7b-bdc5`)**: Finalized — 83 kept / 20 dropped / 952 words / 358s (~6.0 min) / 0 errors / 19 warnings. **`Beauty's Downfall`** ending card, **`[Initial Funds]`** reward, Loop 4 back in **Demos Village**, caravan departure.
+- **Ch. 9 (`ag-my376gw3-98ae`)**: Finalized — 83 kept / 17 dropped / 984 words / 370s (~6.2 min) / 0 errors / 25 warnings. Inn midnight kiss, **Hans** confrontation & half-price caravan deal, Leo vows to make Lena a princess.
+- **Ch. 10 (`ag-my389mww-24d5`)**: Finalized — 83 kept / 13 dropped / 1,104 words / 414s (~6.9 min) / 0 errors / 16 warnings. Defective blade from **shield-smith**, ale night with Lena, rigged **Nevis** inn, public slave auction, halted at castle gate.
+- **Ch. 11 (`ag-my389n61-467e`)**: Finalized — 76 kept / 21 dropped / 1,017 words / 381s (~6.4 min) / 0 errors / 12 warnings. Guards mock crooked sword, bakery/forge jobs found, Lena spots scratched doorframe, innkeeper & slaver ambush; Leo stabbed in thigh and downed.
+- **Ch. 12 (`ag-my389nr0-f0d0`)**: Finalized — 83 kept / 15 dropped / 1,250 words / 469s (~7.8 min) / 0 errors / 14 warnings. **`[First Kill]`**, Lena surrenders to save Leo, **Prince Aeton D' Rognum** & **`[Prince's Plaything]`**, **`[The Rules of the Back Alley]`** unlocked before restart.
+- **Ch. 13 (`ag-my38ardz-3876`)**: Finalized — 92 kept / 23 dropped / 1,284 words / 482s (~8.0 min) / 0 errors / 30 warnings. Loop 5 snowy **Astin**, back-alley revelation, snow tender moment, **Noel Dexter** flashback, full hunting team slays **shapeshifter fox**.
+- **Ch. 14 (`ag-my38are4-516d`)**: Finalized — 97 kept / 25 dropped / 1,274 words / 478s (~8.0 min) / 0 errors / 44 warnings. **Nine Day War** lore, deployment & blister care, tent humor, **`[Ten Soldiers]`**, forest ambush against **Deros** & **Senior Katrina** cliffhanger.
