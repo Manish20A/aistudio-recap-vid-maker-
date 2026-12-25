@@ -1,0 +1,57 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo", "role": "Former Korean graduate named Minseo trapped inside the game. Marries Lena in loop 1 for Peace in Demos Village, fails the princess goal, inherits part of Leo's [Hunting] ability, and wakes as a dark-haired swordsman in a snowy restart." },
+      { "name": "Minseo", "role": "Leo's real name from Korea, revealed as he refuses to return to his harsh old life." },
+      { "name": "Lena", "role": "In loop 1, declines the monastery to marry Leo in Demos Village and raises two children. Still missing when Leo wakes in the snow." },
+      { "name": "Monk Leslie", "role": "Village priest who explains baptism and gifts Lena a theological book on her wedding day." },
+      { "name": "Leo's father", "role": "Silent bearded hunter who slams a pouch of jerky savings onto the table for Leo and Lena's wedding funds." },
+      { "name": "Silver-haired swordswoman", "role": "Sharp-eyed silver-haired fighter holding a wooden sword on a snowy peak who knows this new Leo and threatens to strike him." }
+    ],
+    "terms": [
+      { "name": "Baptism", "meaning": "Church rite consuming over half of one's divine power; separates priests with divine power from monks without it." },
+      { "name": "Demos Village", "meaning": "Village name printed on the first ending profile card (matching Nemo's Heart)." },
+      { "name": "Peace in Demos Village", "meaning": "Childhood Friend Ending triggered when Leo marries Lena as a hunter instead of raising her into a princess." },
+      { "name": "[Hunting] ability", "meaning": "Partial skill Leo inherits permanently from loop 1 when the game restarts." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; heartfelt wedding turned eerie glitch-horror twist into sharp snowy cliffhanger",
+    "premise": "Lena rejects the cathedral to marry Leo, triggering a glitching game-over that reveals Leo's real name Minseo, awards partial [Hunting] skill, and drops him into a snowy second life beside a mysterious silver-haired swordswoman."
+  },
+  "drops": [
+    { "sceneId": "S12", "reason": "text-only inner thought bubble; carried on S11 and S13" },
+    { "sceneId": "S22", "reason": "wide partial text slice continuing S21" },
+    { "sceneId": "S25", "reason": "wide text-only speech bubble; carried on S24" },
+    { "sceneId": "S40", "reason": "Korean series title logo" },
+    { "sceneId": "S54", "reason": "minor wedding footstep sliver" },
+    { "sceneId": "S57", "reason": "tiny hand-gesture sliver between S56 and S58" },
+    { "sceneId": "S59", "reason": "dress-hem flower detail slice" },
+    { "sceneId": "S74", "reason": "glitch static transition slice; carried on S75" },
+    { "sceneId": "S79", "reason": "crumbling void texture slice" },
+    { "sceneId": "S81", "reason": "text-only scream banner; carried on S80 and S82" },
+    { "sceneId": "S88", "reason": "duplicate dark void rear view of S89" },
+    { "sceneId": "S91", "reason": "text-only denial banner; carried on S90" },
+    { "sceneId": "S92", "reason": "text-only question banner; carried on S93" },
+    { "sceneId": "S94", "reason": "duplicate side-profile beat before S95" },
+    { "sceneId": "S97", "reason": "fading silhouette flash carried on S98" },
+    { "sceneId": "S101", "reason": "wide text-only question bubble; carried on S100" },
+    { "sceneId": "S108", "reason": "clipped falling ankle sliver" },
+    { "sceneId": "S109", "reason": "falling hand transition slice; carried on S110" },
+    { "sceneId": "S111", "reason": "text-only scream bubble; carried on S110" },
+    { "sceneId": "S113", "reason": "empty snow blur transition" },
+    { "sceneId": "S117", "reason": "snowy voice-only bubble frame; carried on S118" },
+    { "sceneId": "S123", "reason": "scanlator cover watermark banner" },
+    { "sceneId": "S124", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S02", "weight": "key", "note": "Priest recommends Lena as trainee" },
+    { "sceneId": "S18", "weight": "key", "note": "Lena refuses monastery to stay with Leo" },
+    { "sceneId": "S36", "weight": "key", "note": "Leo vows to make Lena happy" },
+    { "sceneId": "S48", "weight": "key", "note": "Father gives wedding fund pouch" },
+    { "sceneId": "S75", "weight": "key", "note": "System glitches on wedding: Lena got married" },
+    { "sceneId": "S86", "weight": "key", "note": "Childhood Friend Ending: Peace in Demos Village" },
+    { "sceneId": "S102", "weight": "key", "note": "Failed to clear Raising Lena" },
+    { "sceneId": "S104", "weight": "key", "note": "Inherits partial [Hunting] ability" },
+    { "sceneId": "S116", "weight": "key", "note": "Wakes as dark-haired swordsman in snow" },
+    { "sceneId": "S121", "weight": "key", "note": "Silver-haired swordswoman confronts him" }
+  ]
+}

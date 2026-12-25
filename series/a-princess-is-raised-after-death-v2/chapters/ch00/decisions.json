@@ -1,0 +1,63 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Protagonist; unemployed Korean graduate preparing for the civil service exam who gets pulled into a cheap raising sim and wakes inside the body of Lena's companion."
+      },
+      {
+        "name": "Chaeha",
+        "role": "Leo's ex-girlfriend from his original world who breaks up with him at a night bus stop while still believing in him."
+      },
+      {
+        "name": "Lena",
+        "role": "Blonde heroine from the raising game who greets Leo warmly in a sunlit forest and already holds high affinity for him."
+      }
+    ],
+    "terms": [
+      {
+        "name": "Princess Maker",
+        "meaning": "The 2,000-won raising simulation game Leo purchases online before being sucked into the screen."
+      },
+      {
+        "name": "Raising Lena",
+        "meaning": "The core objective displayed by the in-game system once Leo arrives in the forest."
+      },
+      {
+        "name": "First Meeting with Lena",
+        "meaning": "Achievement unlocked immediately after arriving, noting Lena already has high affinity for Leo."
+      }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; sharp pacing, emotional honesty, zero clichés",
+    "premise": "After his girlfriend dumps him and his life stalls under exam pressure, Leo buys a suspiciously cheap raising game only to be pulled into its fantasy world and ordered to raise its smiling blonde heroine."
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "text-only speech bubble; artwork panel S02 carries the breakup line" },
+    { "sceneId": "S15", "reason": "text-only speech bubble; artwork panel S16 carries the farewell line" },
+    { "sceneId": "S18", "reason": "text-only scream bubble; artwork panel S17 carries Leo calling out" },
+    { "sceneId": "S20", "reason": "wide text-only caption card; carried on S19 and S21" },
+    { "sceneId": "S23", "reason": "Korean series title logo" },
+    { "sceneId": "S31", "reason": "empty unmade bed filler transition" },
+    { "sceneId": "S35", "reason": "duplicate scrolling echo of S34" },
+    { "sceneId": "S36", "reason": "text-only memory bubble echoing S16; carried on S37" },
+    { "sceneId": "S45", "reason": "text-only inner monologue starburst; carried on S44" },
+    { "sceneId": "S46", "reason": "text-only inner monologue starburst; carried on S47" },
+    { "sceneId": "S58", "reason": "text-only black caption box; carried on S57" },
+    { "sceneId": "S61", "reason": "repetitive payment click UI bar" },
+    { "sceneId": "S62", "reason": "wide UI button frame; payment beat carried on S63" },
+    { "sceneId": "S70", "reason": "empty sky shard transition" },
+    { "sceneId": "S75", "reason": "wide text-only speech bubble; carried on S74 and S76" },
+    { "sceneId": "S84", "reason": "duplicate reversed system window" },
+    { "sceneId": "S87", "reason": "credits and scanlator supporter banner; punchline carried on S86" },
+    { "sceneId": "S88", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S02", "weight": "key", "note": "Cold-open breakup at night bus stop" },
+    { "sceneId": "S16", "weight": "key", "note": "Chaeha boards the bus promising she believes in him" },
+    { "sceneId": "S42", "weight": "key", "note": "Two years after graduation; civil service stall" },
+    { "sceneId": "S63", "weight": "key", "note": "Leo buys the 2,000-won Princess Maker game" },
+    { "sceneId": "S69", "weight": "key", "note": "Leo falls through glowing shards into the game" },
+    { "sceneId": "S81", "weight": "key", "note": "System declares Raising Lena has started" },
+    { "sceneId": "S86", "weight": "key", "note": "First Meeting achievement and high affinity cliffhanger" }
+  ]
+}

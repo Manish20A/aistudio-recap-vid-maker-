@@ -1,0 +1,48 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo Dexter", "role": "Now of age in Astin Kingdom; uses inherited [Hunting] skill to impress Dehorman and save Lena from a giant white fox, then confronts Noel demanding to join the war against Velita." },
+      { "name": "Lena Einar", "role": "Now of age; fiercely loyal and competitive during a snowball fight, volunteers eagerly for the war as a warlord's daughter despite her mother's tears." },
+      { "name": "Dehorman", "role": "Leader of the Einar hunting party who slashes the giant white mythical fox and receives orders to guard Astin's southwest border in the war on Velita." },
+      { "name": "Noel", "role": "Leo's knight father who furiously forbids Leo from joining the war, calling it suicide with his unstable swordsmanship, yet slumps in quiet worry afterward." },
+      { "name": "Lena's mother", "role": "Weeps in dread when Lena insists on fighting in the war as a warrior." }
+    ],
+    "terms": [
+      { "name": "Kingdom of Velita", "meaning": "Rich, fertile neighboring kingdom that the Kingdom of Astin declares war against." },
+      { "name": "Holy Kingdom of Jerome", "meaning": "Declares neutrality and refuses to participate in Astin's war on Velita." },
+      { "name": "Fort Avril", "meaning": "Fortress whose troops Astin summons for the coming war." },
+      { "name": "[The Mythical Lake Event]", "meaning": "Key event Leo recalls—realizing an injury against the giant white fox would have kept Lena out of the war." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; brisk hunt, warm snowball banter, abrupt escalation into war and fierce father-son clash",
+    "premise": "After coming of age and surviving a giant white mythical fox hunt thanks to Leo's caution, Astin declares war on Velita—and when Lena eagerly volunteers to march, Noel violently forbids Leo from following her."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "walking legs transition slice" },
+    { "sceneId": "S11", "reason": "narrow spear swing sliver" },
+    { "sceneId": "S20", "reason": "Korean series title logo" },
+    { "sceneId": "S22", "reason": "clipped eyebrow sliver repeating S21" },
+    { "sceneId": "S27", "reason": "empty snowy branch transition" },
+    { "sceneId": "S35", "reason": "running boots sliver" },
+    { "sceneId": "S38", "reason": "text-only shout bubble; carried on S37 and S39" },
+    { "sceneId": "S46", "reason": "empty wind/snow tree transition" },
+    { "sceneId": "S47", "reason": "clipped speech bubble; carried on S48" },
+    { "sceneId": "S50", "reason": "text-only caption slice; carried on S49 and S51" },
+    { "sceneId": "S58", "reason": "text-only caption slice; carried on S57 and S59" },
+    { "sceneId": "S66", "reason": "sky/leaf scene-break transition" },
+    { "sceneId": "S80", "reason": "narrow eye sliver before S81" },
+    { "sceneId": "S97", "reason": "minor coat/arm movement sliver" },
+    { "sceneId": "S102", "reason": "scanlator cover watermark banner" },
+    { "sceneId": "S103", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S05", "weight": "key", "note": "Leo leads Dehorman's party using [Hunting]" },
+    { "sceneId": "S21", "weight": "key", "note": "Time skip: both come of age" },
+    { "sceneId": "S55", "weight": "key", "note": "Giant white mythical fox revealed" },
+    { "sceneId": "S70", "weight": "key", "note": "Astin declares war on Velita" },
+    { "sceneId": "S77", "weight": "key", "note": "Lena eagerly volunteers for war" },
+    { "sceneId": "S81", "weight": "key", "note": "[The Mythical Lake Event] realization" },
+    { "sceneId": "S84", "weight": "key", "note": "Leo refuses to send Lena to her death" },
+    { "sceneId": "S95", "weight": "key", "note": "Noel explodes calling Leo's plan suicide" },
+    { "sceneId": "S101", "weight": "key", "note": "Leo shuts the door determined to protect Lena" }
+  ]
+}

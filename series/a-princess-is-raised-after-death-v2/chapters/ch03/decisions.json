@@ -1,0 +1,51 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo Dexter", "role": "Loop 2 identity of Leo (Minseo); eldest son of a renowned knight family in Astin Kingdom, engaged to Lena Einar. Inherits wild hunter instincts that anger his strict father." },
+      { "name": "Lena Einar", "role": "Loop 2 identity of Lena; silver-haired daughter of Dehorman, fierce aspiring knight who teases Leo and calls him her future husband." },
+      { "name": "Dehorman", "role": "Great Warrior of the Einar Tribe and Lena's boisterous blonde father who proudly calls Leo his future son-in-law." },
+      { "name": "Noel", "role": "Leo's strict knight father (whom Lena calls Uncle Noel); punishes Leo's unorthodox footwork with a wooden sword during sparring." }
+    ],
+    "terms": [
+      { "name": "Astin Kingdom", "meaning": "One of the seven kingdoms on the continent, jointly governed by feudal lords and tribal chiefs." },
+      { "name": "Einar Tribe", "meaning": "Proud northern warrior tribe led by Dehorman alongside Astin's castle lord." },
+      { "name": "Jerome Holy Kingdom", "meaning": "Distant kingdom whose capital Leo notes on the continent map." },
+      { "name": "Demos Village", "meaning": "Confirmed on the Astin map far away, proving loop 2 occupies the exact same world and continent." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; brisk action comedy mixed with genuine romantic conflict",
+    "premise": "In loop 2, Leo wakes as Leo Dexter inside the Astin Kingdom—engaged to knight-obsessed Lena Einar—only to discover Demos Village sits on the exact same map and his resolve to break off the engagement falters under her warmth."
+  },
+  "drops": [
+    { "sceneId": "S09", "reason": "empty snowy branch transition" },
+    { "sceneId": "S11", "reason": "empty snow forest sliver" },
+    { "sceneId": "S14", "reason": "Korean series title logo" },
+    { "sceneId": "S21", "reason": "partial text card slice repeating S20" },
+    { "sceneId": "S37", "reason": "wide distant sparring pause before S38" },
+    { "sceneId": "S45", "reason": "impact sound-effect sliver" },
+    { "sceneId": "S54", "reason": "overhead chandelier transition" },
+    { "sceneId": "S61", "reason": "wide text-only speech bubble; carried on S60 and S62" },
+    { "sceneId": "S65", "reason": "text overlay echo carried on S64 and S66" },
+    { "sceneId": "S67", "reason": "text-only vow bubble; carried on S68" },
+    { "sceneId": "S70", "reason": "clipped hallway speech sliver" },
+    { "sceneId": "S77", "reason": "wide text-only disbelief bubble; carried on S76" },
+    { "sceneId": "S84", "reason": "boot-step filler sliver" },
+    { "sceneId": "S89", "reason": "clipped trouser/boot sliver" },
+    { "sceneId": "S94", "reason": "text-only caption card; carried on S95" },
+    { "sceneId": "S98", "reason": "text-only caption card; carried on S97 and S99" },
+    { "sceneId": "S101", "reason": "clipped eye sliver" },
+    { "sceneId": "S112", "reason": "scanlator cover watermark banner" },
+    { "sceneId": "S113", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S07", "weight": "key", "note": "This Lena is not the Lena he knew" },
+    { "sceneId": "S18", "weight": "key", "note": "Astin Kingdom revealed" },
+    { "sceneId": "S20", "weight": "key", "note": "Lena Einar, daughter of Dehorman" },
+    { "sceneId": "S23", "weight": "key", "note": "Leo Dexter, eldest son of renowned knight family" },
+    { "sceneId": "S26", "weight": "key", "note": "Demos Village sits on the same map" },
+    { "sceneId": "S44", "weight": "key", "note": "Father Noel thrashes Leo for weird footwork" },
+    { "sceneId": "S59", "weight": "key", "note": "Dehorman calls Leo his future son-in-law" },
+    { "sceneId": "S74", "weight": "key", "note": "Leo resolves to break the engagement" },
+    { "sceneId": "S104", "weight": "key", "note": "Lena admits she likes the current Leo too" },
+    { "sceneId": "S111", "weight": "key", "note": "Can he really make her marry another man?" }
+  ]
+}

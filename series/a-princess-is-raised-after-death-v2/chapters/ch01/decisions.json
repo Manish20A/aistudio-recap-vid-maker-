@@ -1,0 +1,58 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo", "role": "Protagonist living inside the hunter body of Lena's childhood friend in Nemo's Heart; torn between returning to Korea and raising Lena as a princess." },
+      { "name": "Lena", "role": "Blonde childhood friend of Leo who works at Mrs. Ahn's bakery and dreams of becoming a healing priest." },
+      { "name": "Mrs. Ahn", "role": "Warm village baker who welcomes Lena to work dough at her shop." },
+      { "name": "Freckled youth", "role": "Jealous village boy who waits outside Mrs. Ahn's shop for Lena and scowls when she walks away." },
+      { "name": "Leo's father", "role": "Stern, bearded hunter who offers prey to Lord Barbathos and trains Leo in field dressing." },
+      { "name": "Priest Leslie", "role": "Excited village priest who summons church escorts to take Lena to the cathedral." }
+    ],
+    "terms": [
+      { "name": "Nemo's Heart", "meaning": "Border village in the territory of Gaidan within the Kingdom of Orne." },
+      { "name": "Kingdom of Orne", "meaning": "Realm governing the border territory of Gaidan." },
+      { "name": "Lord Barbathos", "meaning": "Deity honored by Leo's father with hunting offerings for family protection." },
+      { "name": "Shennamer", "meaning": "Wise deity Lena prays to when asking to become a priest (later echoed as the Namer)." },
+      { "name": "Princess Maker", "meaning": "Game objective requiring Leo to turn Lena into a princess." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; warm character chemistry, crisp escalation, strong cliffhanger",
+    "premise": "One month inside the game, Leo adapts to hunter life beside childhood friend Lena until Priest Leslie arrives with cathedral escorts to take her away."
+  },
+  "drops": [
+    { "sceneId": "S10", "reason": "empty foliage transition carrying split caption from S09" },
+    { "sceneId": "S11", "reason": "empty sunlit tree transition" },
+    { "sceneId": "S14", "reason": "text-only sky caption; carried on S15" },
+    { "sceneId": "S25", "reason": "empty sky canopy break" },
+    { "sceneId": "S28", "reason": "Korean series title logo" },
+    { "sceneId": "S47", "reason": "static rear silhouette pause" },
+    { "sceneId": "S55", "reason": "empty bottom robe fade slice of S54" },
+    { "sceneId": "S60", "reason": "extreme mouth close-up filler" },
+    { "sceneId": "S63", "reason": "duplicate book insert carried on S64" },
+    { "sceneId": "S73", "reason": "cropped speech sliver; carried on S74" },
+    { "sceneId": "S75", "reason": "wide text-only speech bubble; carried on S76" },
+    { "sceneId": "S95", "reason": "empty sky strip transition" },
+    { "sceneId": "S99", "reason": "wide text-only speech bubble; carried on S100" },
+    { "sceneId": "S103", "reason": "empty white-background silhouette slice" },
+    { "sceneId": "S105", "reason": "clipped top-of-head sliver" },
+    { "sceneId": "S110", "reason": "text-only caption banner; carried on S109 and S111" },
+    { "sceneId": "S113", "reason": "wide text-only pink bubble; carried on S114" },
+    { "sceneId": "S118", "reason": "duplicate hand-touch fade of S116" },
+    { "sceneId": "S120", "reason": "redundant walking footsteps insert" },
+    { "sceneId": "S125", "reason": "text-only speech bubble; carried on S126" },
+    { "sceneId": "S128", "reason": "text-only shock bubble; carried on S127" },
+    { "sceneId": "S129", "reason": "clipped hair sliver" },
+    { "sceneId": "S131", "reason": "scanlator watermark banner" },
+    { "sceneId": "S132", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S03", "weight": "key", "note": "Leo accepts he inhabits the game body" },
+    { "sceneId": "S15", "weight": "key", "note": "World introduction: Nemo's Heart, Gaidan, Kingdom of Orne" },
+    { "sceneId": "S20", "weight": "key", "note": "Goal clarified: raise Lena as a princess" },
+    { "sceneId": "S61", "weight": "key", "note": "One month inside the game" },
+    { "sceneId": "S72", "weight": "key", "note": "Leo meets his hunter father" },
+    { "sceneId": "S108", "weight": "key", "note": "Lena asks if Leo wants her to become a priest" },
+    { "sceneId": "S123", "weight": "key", "note": "Priest Leslie announces Lena was chosen" },
+    { "sceneId": "S126", "weight": "key", "note": "Cathedral priest and knight arrive to take Lena" },
+    { "sceneId": "S130", "weight": "key", "note": "Leo horrified at losing Lena cliffhanger" }
+  ]
+}
