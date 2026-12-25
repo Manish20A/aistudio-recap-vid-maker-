@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "updatedAt": 1798218502957,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo Dexter",
+        "role": "Loop 5 soldier fighting beside Lena to kill Deros and Dame Katrina",
+        "facts": ""
+      },
+      {
+        "name": "Lena Einar",
+        "role": "Leo's fiancée who finishes both Deros and Katrina with him",
+        "facts": ""
+      },
+      {
+        "name": "Deros",
+        "role": "Enemy knight killed by Leo, Lena, and their squad",
+        "facts": ""
+      },
+      {
+        "name": "Dame Katrina",
+        "role": "Velita senior knight who killed Lena in Loop 2; defeated by Leo and Lena togethe",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "[One Knight]",
+      "Mana",
+      "Deros",
+      "Dame Katrina"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S04",
+      "reason": "jump SFX sliver; folded into S05"
+    },
+    {
+      "sceneId": "S06",
+      "reason": "cropped armor leg sliver; folded into S05"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "hilt grip insert; folded into S18"
+    },
+    {
+      "sceneId": "S23",
+      "reason": "leg/blade blur sliver; folded into S22"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "cropped bloody armor sliver; folded into S32"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "belt/hilt sliver; folded into S38"
+    },
+    {
+      "sceneId": "S40",
+      "reason": "ground dash SFX sliver; folded into S41"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "motion blur dirt sliver; folded into S41"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "bubble-only continuation; folded into S52"
+    },
+    {
+      "sceneId": "S55",
+      "reason": "clash SFX sliver; folded into S54"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "Korean series title logo"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "white slash SFX sliver; folded into S64"
+    },
+    {
+      "sceneId": "S66",
+      "reason": "bubble-only phrase; folded into S65"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "bubble-only phrase; folded into S65"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "boots/dirt sliver; folded into S68"
+    },
+    {
+      "sceneId": "S82",
+      "reason": "hair/slash blur sliver; folded into S83"
+    },
+    {
+      "sceneId": "S86",
+      "reason": "forearm sword grip insert; folded into S85"
+    },
+    {
+      "sceneId": "S88",
+      "reason": "boots/sparks sliver; folded into S89"
+    },
+    {
+      "sceneId": "S92",
+      "reason": "slash blur sliver; folded into S93"
+    },
+    {
+      "sceneId": "S96",
+      "reason": "nearly blank horizontal sliver"
+    },
+    {
+      "sceneId": "S99",
+      "reason": "thigh/blade blur sliver; folded into S98"
+    },
+    {
+      "sceneId": "S104",
+      "reason": "bubble-only LEO shout; folded into S105"
+    },
+    {
+      "sceneId": "S109",
+      "reason": "blood splash SFX sliver; folded into S108"
+    },
+    {
+      "sceneId": "S116",
+      "reason": "scanlator site promo card"
+    },
+    {
+      "sceneId": "S117",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

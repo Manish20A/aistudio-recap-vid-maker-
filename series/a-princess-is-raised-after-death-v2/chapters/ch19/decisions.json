@@ -1,0 +1,53 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo De Yeriel", "role": "Loop 6 brother wiping out street thugs and applying to join the Famiglia via a carriage rental shop" },
+      { "name": "Lena De Yeriel", "role": "Leo's younger sister who begins etiquette lessons with an older woman tutor" },
+      { "name": "Kassia", "role": "Observant landlady who teases Leo for being a good older brother" },
+      { "name": "Eyepatch Clerk", "role": "Famiglia member working inside the carriage rental shop who brings Leo to the boss" },
+      { "name": "Famiglia Boss", "role": "Bald muscular gang boss intrigued by Leo's petite frame after his initiation feat" },
+      { "name": "Lena's Tutor", "role": "Older principled woman hired by Leo through a street broker for weekly lessons" }
+    ],
+    "terms": [
+      "[Alley Cleaner]",
+      "Famiglia",
+      "Carriage Rental Front",
+      "Orville"
+    ]
+  },
+  "drops": [
+    { "sceneId": "S04", "reason": "dark punch SFX sliver; folded into S05" },
+    { "sceneId": "S08", "reason": "red impact SFX sliver; folded into S09" },
+    { "sceneId": "S17", "reason": "dagger pickup insert; folded into S18" },
+    { "sceneId": "S20", "reason": "cropped smirk mouth sliver; folded into S21" },
+    { "sceneId": "S23", "reason": "scream SFX splash sliver; folded into S22" },
+    { "sceneId": "S25", "reason": "Korean series title logo" },
+    { "sceneId": "S26", "reason": "bubble-only loot tally; folded into S27" },
+    { "sceneId": "S30", "reason": "boots stopping sliver; folded into S31" },
+    { "sceneId": "S35", "reason": "bubble-only shock marks; folded into S36" },
+    { "sceneId": "S39", "reason": "eye glint sliver; folded into S40" },
+    { "sceneId": "S45", "reason": "door slam SFX sliver; folded into S46" },
+    { "sceneId": "S47", "reason": "shirt chest cropped sliver; folded into S48" },
+    { "sceneId": "S52", "reason": "shock eye close-up sliver; folded into S51" },
+    { "sceneId": "S56", "reason": "walking boots doorway sliver; folded into S55" },
+    { "sceneId": "S63", "reason": "walking boots floor sliver; folded into S62" },
+    { "sceneId": "S65", "reason": "sky rooftop transition panels" },
+    { "sceneId": "S75", "reason": "bubble-only older person preference; folded into S74" },
+    { "sceneId": "S80", "reason": "cropped bubble sliver; folded into S79" },
+    { "sceneId": "S83", "reason": "shoulder turn transition sliver; folded into S84" },
+    { "sceneId": "S86", "reason": "bubble-only heading out line; folded into S85" },
+    { "sceneId": "S95", "reason": "scanlator site promo card" },
+    { "sceneId": "S96", "reason": "Manga Galaxy Supporters watermark card" },
+    { "sceneId": "S97", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S13", "note": "Leo defeats the armed thug easily without even using Swordsmanship" },
+    { "sceneId": "S24", "note": "Achievement Alley Cleaner makes Leo stronger in dark alleys" },
+    { "sceneId": "S31", "note": "Leo decides to join the Famiglia to earn real money" },
+    { "sceneId": "S42", "note": "Loop 4 memory reveals the Famiglia runs most carriage rental shops to smuggle goods" },
+    { "sceneId": "S51", "note": "Leo drops a bloody dagger and pouch as proof he killed three thugs for initiation" },
+    { "sceneId": "S78", "note": "Leo hires an older principled female tutor to teach Lena" },
+    { "sceneId": "S92", "note": "Leo meets the bald Famiglia boss" },
+    { "sceneId": "S94", "note": "Cliffhanger as the boss remarks Leo looks surprisingly petite" }
+  ]
+}

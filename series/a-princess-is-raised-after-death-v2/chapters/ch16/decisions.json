@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "updatedAt": 1798218667420,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo Dexter",
+        "role": "Loop 5 soldier awarded Honorary Knighthood who proposes to Lena",
+        "facts": ""
+      },
+      {
+        "name": "Lena Einar",
+        "role": "War hero who lost her right arm killing Katrina; struggles to wield a sword one-",
+        "facts": ""
+      },
+      {
+        "name": "Prince Arnold De Claus",
+        "role": "Royal prince presiding over the awards parade who knights Leo",
+        "facts": ""
+      },
+      {
+        "name": "Administrative Officer",
+        "role": "Nervous official who bars injured Lena from taking the stage",
+        "facts": ""
+      },
+      {
+        "name": "Dehormann & Lena's Mother",
+        "role": "Lena's weeping parents welcoming her home safely",
+        "facts": ""
+      },
+      {
+        "name": "Noel Dexter",
+        "role": "Leo's father embracing his son upon returning from war",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Cross Church",
+      "Prince Arnold De Claus",
+      "Claus Royal Family",
+      "Honorary Knighthood"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S03",
+      "reason": "legs/bandaged hand transition sliver; folded into S02"
+    },
+    {
+      "sceneId": "S08",
+      "reason": "boot/hand tap insert; folded into S09"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "waist/flower glow transition; folded into S12"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "distant boots sliver; folded into S14"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "bubble-only parade awards line; folded into S20"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "bubble-only credit to Lena; folded into S23"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "bubble-only apology line; folded into S30"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "English title logo card"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "trumpet fanfare transition; folded into S34"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "boots climbing stairs sliver; folded into S40"
+    },
+    {
+      "sceneId": "S41",
+      "reason": "cropped speech sliver; folded into S42"
+    },
+    {
+      "sceneId": "S44",
+      "reason": "sword blade glint insert; folded into S45"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "running boots sliver; folded into S60"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "hugging hands/flower insert; folded into S62"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "walking boots sliver; folded into S65"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "caption-only mood card; folded into S68"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "sky slash SFX sliver; folded into S78"
+    },
+    {
+      "sceneId": "S79",
+      "reason": "distant leap sliver; folded into S80"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "hand/sword glint sliver; folded into S85"
+    },
+    {
+      "sceneId": "S94",
+      "reason": "cropped smile/sword sliver; folded into S93"
+    },
+    {
+      "sceneId": "S97",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

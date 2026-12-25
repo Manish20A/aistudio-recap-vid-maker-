@@ -22,7 +22,12 @@ Running continuity notes stored outside `scratch/` so GitHub sync tracks every c
 - **Shield-smith (loop 4)** — muscular blacksmith who recognizes Leo's hunter tattoo and sells him a defective tip-heavy sword.
 - **Nevis Innkeeper & Slaver Boss (loop 4)** — smirking innkeeper and capped gang leader running a rigged lodging disguised with a carved doorframe mark; backed by a **giant bald shield-bearer**.
 - **Prince Aeton D' Rognum** — prince of the **Therognum Royal Family** who buys Lena as his concubine in Loop 4's ending.
-- **Deros & Senior Katrina (loop 5)** — blue-armored enemy knights ambushed in the forest; **Katrina**'s name freezes Leo at the Ch. 14 cliffhanger (previously named **Dame Katrina**, who killed Lena in Loop 2).
+- **Deros & Dame Katrina (loop 5)** — Velita blue-armored knight and senior commander ambushed in the forest; **Leo** and **Lena** kill **Deros** and then **Dame Katrina** together (costing Lena her right arm).
+- **Prince Arnold De Claus** — prince of the **Claus Royal Family** who presides over the war awards parade and grants **Leo Dexter** Honorary Knighthood (`[Met Arnold De Claus]`).
+- **Administrative Officer (loop 5)** — nervous official who bars injured Lena from taking the award stage over morale concerns.
+- **Hooded Beggar Leader (loop 6)** — calm Orville beggar leader who breaks up a street clash and gives Leo directions toward **Leather Street** / **Uncle Ober**.
+- **Eyepatch Clerk & Famiglia Boss (loop 6)** — Orville carriage-rental-shop contact and scarred bald gang leader overseeing Leo's back-alley initiation test.
+- **Lena's Tutor (loop 6)** — older principled female tutor hired through a street broker for twice-weekly lessons at **Kassia's** shoe shop.
 
 ## Terms
 - **Princess Maker** / **Raising Lena** — raising simulation game and primary objective.
@@ -46,12 +51,21 @@ Running continuity notes stored outside `scratch/` so GitHub sync tracks every c
 - **`[The Rules of the Back Alley]`** — consolation reward unlocked after Loop 4 explaining slave-market gestures and carved inn-door marks.
 - **Nine Day War** — three-year civil war after the young king of **Astin-Aster** died heirless; two brothers fought until their own sons assassinated them and split the northern realm.
 - **`[Ten Soldiers]`** — Loop 5 combat achievement boosting Leo's strength when facing soldiers.
+- **`[One Knight]`** — Loop 5 combat achievement earned by defeating enemy knight **Deros**.
+- **Cross Church** — church that opposed the Astin–Velita war, refusing priests to heal Lena's severed right arm or Leo's injured thumb.
+- **Claus Royal Family** — royal family represented by **Prince Arnold De Claus** (`[Met Arnold De Claus]`).
+- **`[ENGAGEMENT ENDING: PEACE WITHIN AVRIL CASTLE]`** — Loop 5 ending: **Leo Dexter** (Honorary Knight) marries **Lena Ainar** (Chef), raising **3 children** together.
+- **`[Passing Technique]`** — reward unlocked after Loop 5.
+- **Uncle Ober & Leather Street** — Orville street contacts mentioned by the hooded beggar leader in Loop 6.
+- **`[Alley Cleaner]`** — Loop 6 achievement boosting Leo's combat strength inside dark alleys.
+- **Famiglia** — Orville crime syndicate that secretly owns carriage rental shops across the city.
 
-## Continuity State (end of Chapter 14)
+## Continuity State (end of Chapter 19)
 - **Loop 2** ended in tragedy: after a sunset spar and kiss, Lena marched off to war and died fighting **Dame Katrina** (`Honorable Death`). Minseo inherited **`[Swordsmanship]`**.
 - **Loop 3** cast them as starving beggar siblings **Lena & Leo De Yeriel** in **Orville** (capital of **Velita**). **Kassia** rescued them from a brutal clinic healer, yet Lena died after drinking dirty puddle water (`Beauty's Downfall`). Minseo inherited **`[Initial Funds]`**.
 - **Loop 4** ended in **Nevis**: after buying a defective blade and trusting the turbaned merchant's inn, Lena spotted a carved doorframe mark just before the slaver boss and giant bald shield-bearer ambushed them. Leo killed his first man (**`[First Kill]`**) until Lena surrendered to spare him; both were sold (**`[Childhood Friend Ending: Prince's Plaything]`**). Minseo unlocked **`[The Rules of the Back Alley]`**.
-- **Loop 5** restarted in snowy **Astin** (**Leo Dexter** & **Lena Einar**). Realizing the carved door mark meant human trafficking, Leo adapted fast via **`[Swordsmanship]`**, reported the **shapeshifter fox** tracks immediately so **Dehormann** killed it with the full hunting team, and marched to war beside Lena. After earning **`[Ten Soldiers]`**, their squad ambushed two enemy knights (**Deros** and red-haired **Senior Katrina**) — cutting to black as Leo recognizes **Katrina**'s name!
+- **Loop 5** completed happily: **Leo Dexter** and **Lena Einar** killed **Deros** (**`[One Knight]`**) and **Dame Katrina** together, though Lena lost her right arm and no **Cross Church** priest would heal it. **Prince Arnold De Claus** granted Leo Honorary Knighthood. After returning home to **Dehormann**, Lena's mother, and **Noel**, Leo proposed to a weeping Lena and they kissed — triggering **`[ENGAGEMENT ENDING: PEACE WITHIN AVRIL CASTLE]`** (3 children) and unlocking **`[Passing Technique]`**.
+- **Loop 6** restarted back in **Orville's beggar alley** as **Leo & Lena De Yeriel** with **`[Initial Funds]`**. Leo buys roast chicken, pays **Kassia** for lodging at her customerless shoe shop, teaches naïve Lena basic modesty, and decides to hire a tutor while infiltrating Orville's underworld. After baiting and wiping out three alley thugs (**`[Alley Cleaner]`**), Leo confronts an **eyepatch clerk** at a **Famiglia**-owned carriage rental shop, tosses proof of the alley beatdown as initiation, hires an older principled female tutor for Lena twice weekly, and is led inside at night to face the scarred bald **Famiglia Boss**!
 
 ## Chapter Log
 - **Ch. 0 (`ag-my369ok4-84f3`)**: Finalized — 70 kept / 18 dropped / 1,045 words / 393s (~6.6 min) / 0 errors / 11 warnings. Breakup with **Chaeha**, 2,000-won **Princess Maker** purchase, forest arrival, **Raising Lena** begins.
@@ -69,3 +83,8 @@ Running continuity notes stored outside `scratch/` so GitHub sync tracks every c
 - **Ch. 12 (`ag-my389nr0-f0d0`)**: Finalized — 83 kept / 15 dropped / 1,250 words / 469s (~7.8 min) / 0 errors / 14 warnings. **`[First Kill]`**, Lena surrenders to save Leo, **Prince Aeton D' Rognum** & **`[Prince's Plaything]`**, **`[The Rules of the Back Alley]`** unlocked before restart.
 - **Ch. 13 (`ag-my38ardz-3876`)**: Finalized — 92 kept / 23 dropped / 1,284 words / 482s (~8.0 min) / 0 errors / 30 warnings. Loop 5 snowy **Astin**, back-alley revelation, snow tender moment, **Noel Dexter** flashback, full hunting team slays **shapeshifter fox**.
 - **Ch. 14 (`ag-my38are4-516d`)**: Finalized — 97 kept / 25 dropped / 1,274 words / 478s (~8.0 min) / 0 errors / 44 warnings. **Nine Day War** lore, deployment & blister care, tent humor, **`[Ten Soldiers]`**, forest ambush against **Deros** & **Senior Katrina** cliffhanger.
+- **Ch. 15 (`ag-my38rcgi-2c9e`)**: Finalized — 92 kept / 25 dropped / 1,131 words / 424s (~7.1 min) / 0 errors / 41 warnings. **Deros** killed (**`[One Knight]`**), mana lore, **Leo** grabs **Dame Katrina's** blade so **Lena** finishes her; Lena collapses missing her right arm.
+- **Ch. 16 (`ag-my38rcuo-ea94`)**: Finalized — 76 kept / 21 dropped / 1,006 words / 377s (~6.3 min) / 0 errors / 27 warnings. **Cross Church** refuses healing, officer bars Lena from stage, **Prince Arnold De Claus** grants Leo Honorary Knighthood, emotional homecoming to **Dehormann** & **Noel**, Leo proposes after Lena breaks down.
+- **Ch. 17 (`ag-my38rdh1-1db6`)**: Finalized — 87 kept / 19 dropped / 1,132 words / 425s (~7.1 min) / 0 errors / 18 warnings. **`[Peace Within Avril Castle]`** (3 children), unlocks **`[Passing Technique]`**, **Loop 6** restarts in **Orville**, roast chicken, **Uncle Ober** / **Leather Street**, **Kassia** invites them inside her shoe shop.
+- **Ch. 18 (`ag-my38rds8-8ac9`)**: Finalized — 79 kept / 20 dropped / 1,001 words / 375s (~6.3 min) / 0 errors / 16 warnings. **Kassia** shelters them for pay, Lena learns modesty, Orville shops reject Leo's frail frame, coin-flip bait ambush against three alley thugs.
+- **Ch. 19 (`ag-my38re5s-14e5`)**: Finalized — 74 kept / 23 dropped / 976 words / 366s (~6.1 min) / 0 errors / 12 warnings. **`[Alley Cleaner]`**, **Famiglia** carriage rental deduction, initiation proof tossed to **eyepatch clerk**, hires female tutor for Lena, night meeting with scarred bald **Famiglia Boss**.

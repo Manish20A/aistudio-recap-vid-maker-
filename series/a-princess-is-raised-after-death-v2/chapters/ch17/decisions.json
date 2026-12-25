@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "updatedAt": 1798218798255,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo Dexter / Leo De Yeriel",
+        "role": "Completes Loop 5 engagement ending, unlocks [Passing Technique], then restarts L",
+        "facts": ""
+      },
+      {
+        "name": "Lena Ainar / Lena De Yeriel",
+        "role": "Loop 5 bride and chef with 3 children; Loop 6 starving little sister in Orville",
+        "facts": ""
+      },
+      {
+        "name": "Kassia",
+        "role": "Mysterious dark-haired woman running a strange customerless shoe shop in Orville",
+        "facts": ""
+      },
+      {
+        "name": "Hooded Beggar Leader",
+        "role": "Calm beggar leader in Orville who stops a fight and gives Leo directions toward ",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "[Engagement Ending: Peace Within Avril Castle]",
+      "[Passing Technique]",
+      "[Initial Funds]",
+      "Leather Street",
+      "Uncle Ober",
+      "Orville"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S07",
+      "reason": "bubble-only LOOK AT ME shout; folded into S08"
+    },
+    {
+      "sceneId": "S09",
+      "reason": "sky bubble sliver; folded into S10"
+    },
+    {
+      "sceneId": "S14",
+      "reason": "bubble-only love confession continuation; folded into S13"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "eye close-up transition sliver; folded into S16"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "flower bubble I love you; folded into S18"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "blank flower transition sliver"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "bubble-only revenge recap; folded into S31"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "Korean series title logo"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "nearly blank cropped strip"
+    },
+    {
+      "sceneId": "S48",
+      "reason": "cup thought bubble continuation; folded into S47"
+    },
+    {
+      "sceneId": "S55",
+      "reason": "shuttered window sliver; folded into S54"
+    },
+    {
+      "sceneId": "S57",
+      "reason": "chest/bubble cropped sliver; folded into S56"
+    },
+    {
+      "sceneId": "S62",
+      "reason": "doorbell sound insert; folded into S63"
+    },
+    {
+      "sceneId": "S74",
+      "reason": "bubble-only happy ending thought; folded into S73"
+    },
+    {
+      "sceneId": "S81",
+      "reason": "bubble-only Kassia memory thought; folded into S80"
+    },
+    {
+      "sceneId": "S96",
+      "reason": "overhead walking repeat sliver; folded into S95"
+    },
+    {
+      "sceneId": "S99",
+      "reason": "bubble-only question; folded into S100"
+    },
+    {
+      "sceneId": "S105",
+      "reason": "scanlator site promo card"
+    },
+    {
+      "sceneId": "S106",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

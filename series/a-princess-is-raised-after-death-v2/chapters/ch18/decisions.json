@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "updatedAt": 1798218893835,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Leo De Yeriel",
+        "role": "Loop 6 older brother negotiating shelter with Kassia and hunting alley thugs for",
+        "facts": ""
+      },
+      {
+        "name": "Lena De Yeriel",
+        "role": "Leo's naïve younger sister learning basic modesty and living inside Kassia's sho",
+        "facts": ""
+      },
+      {
+        "name": "Kassia",
+        "role": "Blunt, eccentric shoe-shop owner who agrees to house Leo and Lena in exchange fo",
+        "facts": ""
+      },
+      {
+        "name": "Orville Alley Thugs",
+        "role": "Three street thugs Leo intentionally baits into an ambush with a flipped coin",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Kassia",
+      "Orville",
+      "[Hunting]",
+      "[Swordsmanship]"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S04",
+      "reason": "bubble-only money question; folded into S03"
+    },
+    {
+      "sceneId": "S08",
+      "reason": "skirt fabric transition sliver; folded into S07"
+    },
+    {
+      "sceneId": "S14",
+      "reason": "bubble-only last-time thought; folded into S15"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "eye close-up transition sliver; folded into S16"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "bubble-only sister intro; folded into S19"
+    },
+    {
+      "sceneId": "S23",
+      "reason": "bubble-only question; folded into S22"
+    },
+    {
+      "sceneId": "S25",
+      "reason": "bubble-only danger explanation; folded into S26"
+    },
+    {
+      "sceneId": "S27",
+      "reason": "bubble-only plea; folded into S26"
+    },
+    {
+      "sceneId": "S30",
+      "reason": "blank flower transition sliver"
+    },
+    {
+      "sceneId": "S35",
+      "reason": "bubble-only food note; folded into S34"
+    },
+    {
+      "sceneId": "S41",
+      "reason": "bubble-only thank you; folded into S40"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "Korean series title logo"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "black/white thought spike sliver"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "bubble-only done washing; folded into S59"
+    },
+    {
+      "sceneId": "S71",
+      "reason": "pendant chest cropped sliver; folded into S70"
+    },
+    {
+      "sceneId": "S80",
+      "reason": "cropped kneeling fantasy legs; folded into S79"
+    },
+    {
+      "sceneId": "S87",
+      "reason": "bubble-only avoid thought; folded into S86"
+    },
+    {
+      "sceneId": "S90",
+      "reason": "dark rooftop sky transition; folded into S91"
+    },
+    {
+      "sceneId": "S98",
+      "reason": "Manga Galaxy Supporters watermark card"
+    },
+    {
+      "sceneId": "S99",
+      "reason": "scanlator Discord recruitment banner"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}
