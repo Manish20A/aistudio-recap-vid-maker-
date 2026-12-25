@@ -1,0 +1,51 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo (Loop 4)", "role": "After failing Loop 3 as a beggar, inherits [Initial Funds] and restarts in Demos Village before Priest Leslie arrives. Convinces Lena to travel with him to Nevis and onward to Lutetia, joining the village merchant caravan." },
+      { "name": "Lena (Loop 4)", "role": "Cheerful village girl in Demos Village who spots a Kokoren squirrel for luck and eagerly agrees to leave for Nevis with Leo." },
+      { "name": "Leo's Father", "role": "Stern hunter who quietly tests Leo's trap claim before silently approving his son's journey to the capital with Lena." },
+      { "name": "Freckled Youth", "role": "Jealous village boy from Loop 1 working on the merchant caravan. Hands Lena water, glares at Leo, and spies on Leo's coin pouch at dusk." }
+    ],
+    "terms": [
+      { "name": "Lena & Leo De Yeriel", "meaning": "Loop 3's true identities revealed on the ending card; born in the Royal City of Lutetia before being kidnapped and left in corpse-filled plains." },
+      { "name": "[Beggar Siblings Ending: Beauty's Downfall]", "meaning": "Loop 3 ending where Lena died young of illness and Leo opened a shoe store and married Senia." },
+      { "name": "[Initial Funds]", "meaning": "Consolation coin pouch Minseo inherits from failing Loop 3 due to poverty." },
+      { "name": "Kokoren", "meaning": "Forest squirrel Lena calls a good-luck omen." },
+      { "name": "Nevis & Lutetia", "meaning": "Nevis is capital of Orun Kingdom (Orne); Lutetia is capital of Conrad Kingdom where the great church event and Lena's birthplace lie." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; bitter post-mortem reflection, strategic reset with new funds, warm father-son moment, and tense caravan cliffhanger",
+    "premise": "Devastated by Loop 3's Beggar Siblings ending, Leo inherits [Initial Funds] and wakes back in Demos Village—determined to escort Lena to Nevis and Lutetia before Priest Leslie arrives, unaware a jealous caravan boy has spotted his money."
+  },
+  "drops": [
+    { "sceneId": "S03", "reason": "empty golden light sliver transition" },
+    { "sceneId": "S12", "reason": "text-only thought bubble; carried on S11 and S13" },
+    { "sceneId": "S13", "reason": "Korean ding SFX transition" },
+    { "sceneId": "S19", "reason": "English series title logo" },
+    { "sceneId": "S20", "reason": "forest canopy scene-break transition" },
+    { "sceneId": "S26", "reason": "minor waist/sleeve sliver before S27" },
+    { "sceneId": "S27", "reason": "stepping boot sliver transition" },
+    { "sceneId": "S29", "reason": "halting boots sliver transition" },
+    { "sceneId": "S31", "reason": "clipped text bubble; carried on S30 and S32" },
+    { "sceneId": "S35", "reason": "text-only thought bubble; carried on S34 and S36" },
+    { "sceneId": "S46", "reason": "text-only thought bubble; carried on S45 and S47" },
+    { "sceneId": "S49", "reason": "text-only caption slice; carried on S48 and S50" },
+    { "sceneId": "S51", "reason": "narrow swallowing jaw sliver" },
+    { "sceneId": "S55", "reason": "text-only dialogue bubble; carried on S54 and S56" },
+    { "sceneId": "S67", "reason": "campfire smoke SFX transition" },
+    { "sceneId": "S68", "reason": "mushroom sack teaser before S69" },
+    { "sceneId": "S70", "reason": "text-only thought bubble; carried on S69 and S71" },
+    { "sceneId": "S93", "reason": "text-only narration caption; carried on S92 and S94" },
+    { "sceneId": "S101", "reason": "text-only dark cliffhanger bubble; carried on S100 and S102" },
+    { "sceneId": "S103", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S05", "weight": "key", "note": "Loop 3 result card reveals Beggar Siblings ending" },
+    { "sceneId": "S15", "weight": "key", "note": "System grants consolation [Initial Funds]" },
+    { "sceneId": "S23", "weight": "key", "note": "Loop 4 wakes back in Demos Village with Lena" },
+    { "sceneId": "S42", "weight": "key", "note": "Leo finds the coin pouch from [Initial Funds]" },
+    { "sceneId": "S65", "weight": "key", "note": "Leo silently thanks his father for approving the trip" },
+    { "sceneId": "S74", "weight": "key", "note": "Leo invites Lena to travel to Nevis" },
+    { "sceneId": "S84", "weight": "key", "note": "Lena agrees to leave the village with Leo" },
+    { "sceneId": "S102", "weight": "key", "note": "Jealous freckled youth eyes Leo's coins at sunset" }
+  ]
+}

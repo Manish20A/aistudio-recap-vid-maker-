@@ -1,0 +1,46 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo (Loop 3)", "role": "Carries feverish Lena across Orville to a clinic, begs to pay later and even offers his pendant, gets kicked down the steps by the healer, and breaks down when Lena dies in his arms at Kassia's place." },
+      { "name": "Lena (Loop 3)", "role": "Develops a raging fever and red spots after drinking dirty puddle water while Leo went begging. Dreams of Leo laughing happily, then dies peacefully leaning against him." },
+      { "name": "Old Woman", "role": "Cloaked elderly passerby who stops when the crowd ignores Leo and points him toward the hospital." },
+      { "name": "Clinic Healer", "role": "Greedy brown-aproned man who demands money upfront, kicks Leo down the clinic steps, rejects his pendant, and only lets them in once Kassia offers to pay." },
+      { "name": "Kassia", "role": "Sharp, dark-haired woman who steps forward from the crowd to pay for Leo and Lena, brings them into her quiet home, reveals doctors cannot affordably cure Lena, and lets them stay." }
+    ],
+    "terms": [
+      { "name": "Dirty Puddle Illness", "meaning": "Fatal fever and red-spot sickness Leo deduces Lena caught from drinking muddy alley water while waiting alone for him." },
+      { "name": "Hospital / Clinic", "meaning": "Orville medical house marked by a green cross sign where the healer turns away penniless patients." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; desperate race through crowded streets, cruel rejection, brief kindness from Kassia, and devastating tragic ending",
+    "premise": "When Lena collapses with a fever and red spots, Leo carries her to an Orville clinic only to be brutally kicked away until a stranger named Kassia pays their way in—where Leo uncovers the heartbreaking cause of her sickness right before she dies."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "fallen hand/skirt slice; carried on S01 and S03" },
+    { "sceneId": "S06", "reason": "bakery sign transition slice" },
+    { "sceneId": "S07", "reason": "tavern sign transition slice" },
+    { "sceneId": "S09", "reason": "running shoe ground sliver" },
+    { "sceneId": "S12", "reason": "brief crowd arm slice; carried on S11 and S13" },
+    { "sceneId": "S18", "reason": "English series title logo" },
+    { "sceneId": "S28", "reason": "sleeve-grab action sliver before S29" },
+    { "sceneId": "S37", "reason": "text-only bubble slice; carried on S36 and S38" },
+    { "sceneId": "S50", "reason": "eye blink sliver transition before S51" },
+    { "sceneId": "S60", "reason": "text-only dialogue bubble; carried on S59 and S61" },
+    { "sceneId": "S65", "reason": "text-only bubble slice; carried on S64 and S66" },
+    { "sceneId": "S69", "reason": "forehead check close-up duplicate before S70" },
+    { "sceneId": "S72", "reason": "text-only thought bubble; carried on S71 and S73" },
+    { "sceneId": "S78", "reason": "text-only thought bubble; carried on S77 and S79" },
+    { "sceneId": "S80", "reason": "text-only thought bubble; carried on S79 and S81" },
+    { "sceneId": "S88", "reason": "text-only shout bubble; carried on S87 and S89" },
+    { "sceneId": "S96", "reason": "scanlator promo banner" },
+    { "sceneId": "S97", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S04", "weight": "key", "note": "Leo discovers Lena's fever and red spots" },
+    { "sceneId": "S16", "weight": "key", "note": "Old woman directs Leo to the hospital" },
+    { "sceneId": "S29", "weight": "key", "note": "Clinic healer throws Leo and Lena down the stairs" },
+    { "sceneId": "S44", "weight": "key", "note": "Kassia steps in to pay the clinic fee" },
+    { "sceneId": "S68", "weight": "key", "note": "Woman introduces herself as Kassia" },
+    { "sceneId": "S82", "weight": "key", "note": "Leo realizes Lena drank dirty puddle water" },
+    { "sceneId": "S94", "weight": "key", "note": "System declares Lena has died" }
+  ]
+}

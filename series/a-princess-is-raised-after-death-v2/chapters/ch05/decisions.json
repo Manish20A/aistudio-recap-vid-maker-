@@ -1,0 +1,56 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo Dexter", "role": "Cast as Noel's eldest son in Castle Avril. Secretly files a war application, spars with Lena and shares a sunset kiss, trains through rain to follow her, then hears Lena died in battle and inherits [Swordsmanship] before waking in Loop 3." },
+      { "name": "Lena Ainar", "role": "Warrior daughter of Dehorman (also spelled Einar earlier). Beats Leo in a sunset wooden-sword spar, kisses him goodbye, marches off promising to return as a knight, and falls fighting Dame Katrina of Velita's Second Order. Reappears starving beside Leo in Loop 3." },
+      { "name": "Noel", "role": "Knight of Castle Avril and Leo's father. Beats Leo down inside the library after uncovering Leo's secret war application." },
+      { "name": "Dehorman", "role": "Warrior leader who teases Leo and Lena after catching them the morning before departure, then leads his troops out beside Noel." },
+      { "name": "Dame Katrina", "role": "Commander of Velita Kingdom's Second Order who kills Lena in battle, mentioned in the Loop 2 chronicle." }
+    ],
+    "terms": [
+      { "name": "Castle of Avril", "meaning": "Fortress where Noel and Leo serve as knights; earlier called Fort Avril." },
+      { "name": "Capital of Barnoul", "meaning": "Leo Dexter's birthplace recorded on the Loop 2 chronicle." },
+      { "name": "Ainar Tribe", "meaning": "Lena's warrior tribe spelled Ainar on the Loop 2 result cards (Einar in earlier chapters)." },
+      { "name": "[Swordsmanship]", "meaning": "Partial combat skill Minseo inherits from Leo Dexter after failing Loop 2, adding to [Hunting] from Loop 1." },
+      { "name": "Blue Teardrop Pendant", "meaning": "Matching pendant worn by both Leo and starving blonde Lena in the Loop 3 alley restart." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; intense sparring chemistry, tender farewell, devastating mid-chapter loss, and bleak alley restart cliffhanger",
+    "premise": "After Noel stops Leo from marching to war, Leo shares a final spar and sunset kiss with Lena before watching her march away—only to receive notice of her death in battle, inherit [Swordsmanship], and wake up starving beside a blonde Lena in a new alley."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "text-only bubble slice; carried on S01 and S03" },
+    { "sceneId": "S09", "reason": "Korean series title logo" },
+    { "sceneId": "S15", "reason": "text-only bubble slice; carried on S14 and S16" },
+    { "sceneId": "S20", "reason": "narrow leg sliver transition" },
+    { "sceneId": "S22", "reason": "stepping boot sliver transition" },
+    { "sceneId": "S32", "reason": "narrow blade slash sliver" },
+    { "sceneId": "S41", "reason": "narrow footwork dust sliver" },
+    { "sceneId": "S50", "reason": "motion SFX streak slice" },
+    { "sceneId": "S57", "reason": "text-only bubble slice; carried on S56 and S58" },
+    { "sceneId": "S61", "reason": "repeated close-up blink slice" },
+    { "sceneId": "S63", "reason": "sunlit window transition" },
+    { "sceneId": "S64", "reason": "scattered boots floor transition" },
+    { "sceneId": "S74", "reason": "sky transition slice" },
+    { "sceneId": "S91", "reason": "pouring rain SFX transition" },
+    { "sceneId": "S94", "reason": "rain-to-sky leaf transition slice" },
+    { "sceneId": "S95", "reason": "narrow yellow flower strip before S96" },
+    { "sceneId": "S108", "reason": "thin golden light sliver" },
+    { "sceneId": "S117", "reason": "text-only bubble slice; carried on S116 and S118" },
+    { "sceneId": "S120", "reason": "bright white transition wash" },
+    { "sceneId": "S122", "reason": "empty alley puddle transition" },
+    { "sceneId": "S127", "reason": "scanlator promo cover banner" },
+    { "sceneId": "S128", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S03", "weight": "key", "note": "Noel exposes Leo's secret war application" },
+    { "sceneId": "S37", "weight": "key", "note": "Leo's improved swordplay surprises Lena mid-spar" },
+    { "sceneId": "S47", "weight": "key", "note": "Lena wins the spar at sunset" },
+    { "sceneId": "S59", "weight": "key", "note": "Leo and Lena share a sunset kiss" },
+    { "sceneId": "S70", "weight": "key", "note": "Dehorman laughs catching them the next morning" },
+    { "sceneId": "S85", "weight": "key", "note": "Lena vows to return as a knight" },
+    { "sceneId": "S100", "weight": "key", "note": "System reports Lena has died in battle" },
+    { "sceneId": "S109", "weight": "key", "note": "Chronicle reveals Dame Katrina killed Lena" },
+    { "sceneId": "S115", "weight": "key", "note": "Minseo inherits [Swordsmanship]" },
+    { "sceneId": "S126", "weight": "key", "note": "Loop 3 wakes starving beside blonde Lena" }
+  ]
+}

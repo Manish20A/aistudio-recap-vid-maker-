@@ -1,0 +1,43 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo (Loop 4)", "role": "Shares an inn room with Lena, secretly resolves not to let her become a priestess in Lutetia but to make her a princess instead, and secures cheap passage west on a caravan through Hans." },
+      { "name": "Lena (Loop 4)", "role": "Excited to sleep in an inn bed for the first time, steals a quiet kiss while Leo sleeps thinking he had a nightmare, vows to give him the first blessing, and trusts him on the caravan west." },
+      { "name": "Hans", "role": "Revealed name of the freckled Demos Village caravan youth. Followed Leo suspiciously to ask if he slept with Lena, then kindly helps them negotiate half-price caravan passage with a merchant leader." },
+      { "name": "Turbaned Merchant Leader", "role": "Pipe-smoking caravan trader familiar with Hans who initially quotes five silvers for the ride west before halving the fare as a favor." }
+    ],
+    "terms": [
+      { "name": "First Blessing", "meaning": "Promise Lena makes silently after kissing sleeping Leo—that she will grant him her first blessing once she becomes a priest." },
+      { "name": "Westward Caravan Route", "meaning": "Cheaper ride Hans arranges through his merchant contact to avoid detouring around the Lord's Castle toward Nevis." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; sweet inn humor, tender midnight confession, comedic Hans confrontation, and resolute royal-route ending",
+    "premise": "At a roadside inn, Lena quietly kisses sleeping Leo before Hans confronts Leo with a hilarious question and helps them haggle cheap caravan passage—while Leo silently resolves to skip the Holy Kingdom and make Lena a princess."
+  },
+  "drops": [
+    { "sceneId": "S08", "reason": "English series title logo" },
+    { "sceneId": "S09", "reason": "wide dark bedroom ceiling transition before S10" },
+    { "sceneId": "S18", "reason": "bare feet floor sliver; carried on S17 and S19" },
+    { "sceneId": "S26", "reason": "repeated close-up kiss eye slice after S25" },
+    { "sceneId": "S32", "reason": "morning bedroom bird-chirp SFX transition" },
+    { "sceneId": "S34", "reason": "clipped waking yawn sliver before S35" },
+    { "sceneId": "S35", "reason": "clipped shoulder slice; carried on S33 and S36" },
+    { "sceneId": "S38", "reason": "bright morning sky transition slice" },
+    { "sceneId": "S46", "reason": "blue sky transition slice before tavern walk" },
+    { "sceneId": "S53", "reason": "walking boots sliver; carried on S52 and S54" },
+    { "sceneId": "S75", "reason": "text-only haggling bubble; carried on S74 and S76" },
+    { "sceneId": "S81", "reason": "full moon transition slice before wagon" },
+    { "sceneId": "S93", "reason": "text-only bakery bubble; carried on S92 and S94" },
+    { "sceneId": "S96", "reason": "text-only priest caption; carried on S95 and S97" },
+    { "sceneId": "S98", "reason": "text-only final vow caption; carried on S97" },
+    { "sceneId": "S99", "reason": "scanlator supporter footer banner" },
+    { "sceneId": "S100", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S06", "weight": "key", "note": "Lena warns Leo against trying anything in the shared room" },
+    { "sceneId": "S25", "weight": "key", "note": "Lena kisses sleeping Leo at night" },
+    { "sceneId": "S52", "weight": "key", "note": "Hans bluntly asks if Leo slept with Lena" },
+    { "sceneId": "S76", "weight": "key", "note": "Merchant agrees to halve the fare thanks to Hans" },
+    { "sceneId": "S90", "weight": "key", "note": "Leo decides Lena is meant to be a princess, not a priestess" },
+    { "sceneId": "S97", "weight": "key", "note": "Leo silently vows to make Lena a princess as she sleeps" }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo (Loop 3)", "role": "Wakes as a frail blond beggar brother to Lena in Orville, capital of Velita. Begs a poultry merchant for scraps, wipes grime off Lena's face, realizes their pendants hint at noble lineage, and frantically calls out when she collapses." },
+      { "name": "Lena (Loop 3)", "role": "Starving golden-haired younger sister wearing a matching blue teardrop pendant. Hidden under dirt to avoid slave traders; shares her water cup gently before collapsing on the street at chapter's end." },
+      { "name": "Poultry Merchant", "role": "Velita market butcher who threatens Leo with a wooden club before reluctantly handing over discarded scraps after Leo begs for his sister." },
+      { "name": "Royal Guard / Palace Boy", "role": "Seen briefly in a bright flashback lifting young princess Lena inside a sunlit hall." }
+    ],
+    "terms": [
+      { "name": "Orville", "meaning": "Capital city of the Kingdom of Velita where Loop 3 opens." },
+      { "name": "Arcaea Empire", "meaning": "Ancient empire that drove out other races to declare the Age of Humans before splitting into seven kingdoms." },
+      { "name": "Kingdom of Velita", "meaning": "Wealthiest heir to Arcaea's legacy among the seven kingdoms; sanctions slavery and breeds fierce greed." },
+      { "name": "Teardrop Pendant & Emblem Ring", "meaning": "Magical heirloom items linked to Lena and Leo's hidden noble lineage and a future throne-reclamation route." }
+    ],
+    "tone": "grounded cinematic present-tense third-person recap; desperate street survival, tender sibling devotion, sharp worldbuilding, and sudden collapse cliffhanger",
+    "premise": "Reborn as starving beggar siblings in Orville, capital of the greedy Velita Kingdom, Leo swallows his pride for scraps to keep Lena alive, uncovers hints of royal blood in their pendants, and watches her collapse on the pavement."
+  },
+  "drops": [
+    { "sceneId": "S07", "reason": "Korean series title logo" },
+    { "sceneId": "S09", "reason": "narrow cobblestone ground sliver" },
+    { "sceneId": "S20", "reason": "text-only shout slice; carried on S19 and S21" },
+    { "sceneId": "S24", "reason": "text-only thought bubble; carried on S23 and S25" },
+    { "sceneId": "S28", "reason": "text-only apology bubble; carried on S27 and S29" },
+    { "sceneId": "S30", "reason": "text-only merchant reply bubble; carried on S29 and S31" },
+    { "sceneId": "S45", "reason": "stepping worn shoes transition sliver" },
+    { "sceneId": "S62", "reason": "text-only thought bubble; carried on S61 and S63" },
+    { "sceneId": "S63", "reason": "text-only thought bubble over mug; carried on S61 and S64" },
+    { "sceneId": "S68", "reason": "brief sighing jaw sliver transition" },
+    { "sceneId": "S70", "reason": "text-only dark thought bubble; carried on S69 and S71" },
+    { "sceneId": "S72", "reason": "clipped orange curtain dialogue slice; carried on S71 and S73" },
+    { "sceneId": "S76", "reason": "narrow close-up shadowed forehead slice before S77" },
+    { "sceneId": "S85", "reason": "kneeling legs transition slice" },
+    { "sceneId": "S96", "reason": "scanlator promo banner" },
+    { "sceneId": "S97", "reason": "scanlator Discord recruitment banner" }
+  ],
+  "beats": [
+    { "sceneId": "S04", "weight": "key", "note": "Loop 3 casts Leo and Lena as siblings" },
+    { "sceneId": "S29", "weight": "key", "note": "Leo bows desperately begging for scraps to feed Lena" },
+    { "sceneId": "S53", "weight": "key", "note": "Washing grime off reveals Lena's startling beauty" },
+    { "sceneId": "S61", "weight": "key", "note": "Slavery makes beautiful beggars prime targets" },
+    { "sceneId": "S66", "weight": "key", "note": "Future throne-reclamation route hinted" },
+    { "sceneId": "S86", "weight": "key", "note": "City identified as Orville, capital of Velita" },
+    { "sceneId": "S90", "weight": "key", "note": "Arcaea Empire split into seven kingdoms" },
+    { "sceneId": "S95", "weight": "key", "note": "Lena collapses beside Leo in the street" }
+  ]
+}
