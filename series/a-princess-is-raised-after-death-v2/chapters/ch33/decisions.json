@@ -1,0 +1,117 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Minseo possessed as Lena's betrothed childhood friend; blacksmith apprentice in Loop 7, trainee warrior in Loop 8"
+      },
+      {
+        "name": "Lena",
+        "role": "Heroine; bakery worker in Loop 7 ending, fiercely loyal childhood friend back in Demos Village for Loop 8"
+      },
+      {
+        "name": "Minseo",
+        "role": "Player trapped inside Raising Lena; reflects in the golden between-loop space on his regret involving Cheha"
+      },
+      {
+        "name": "Cheha",
+        "role": "Person from Minseo's past life whose mistakes he swears to amend after escaping"
+      },
+      {
+        "name": "Hodsun",
+        "role": "Friend of Leo's blacksmith coworker who allegedly spotted the prince in the forest"
+      },
+      {
+        "name": "Katrina",
+        "role": "Knight of Velita's Second Knight Order who killed Lena in an earlier war ending"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S06",
+      "reason": "bubble-only line carried onto S05 and S07"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "thin feet walking sliver between shots"
+    },
+    {
+      "sceneId": "S12",
+      "reason": "Korean series logo graphic"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "forge sparks sliver with no action"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "bubble-only proposal line carried onto S28 and S30"
+    },
+    {
+      "sceneId": "S40",
+      "reason": "cropped watermark sliver"
+    },
+    {
+      "sceneId": "S43",
+      "reason": "duplicate lower half of wedding frame carried onto S42"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "bubble-only reflection carried onto S53"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "bubble-only resolve line carried onto S55 and S57"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "Korean SFX sliver before system reward"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "bubble-only thought carried onto S64 and S66"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "plain text transition card carried onto S68"
+    },
+    {
+      "sceneId": "S71",
+      "reason": "text-only banner carried onto S72"
+    },
+    {
+      "sceneId": "S73",
+      "reason": "decorative rose transition sliver"
+    },
+    {
+      "sceneId": "S79",
+      "reason": "bubble-only question carried onto S78"
+    },
+    {
+      "sceneId": "S81",
+      "reason": "bubble-only warning carried onto S80"
+    },
+    {
+      "sceneId": "S83",
+      "reason": "bubble-only confession carried onto S82"
+    },
+    {
+      "sceneId": "S90",
+      "reason": "bubble-only shout carried onto S89 and S91"
+    },
+    {
+      "sceneId": "S97",
+      "reason": "MangaGalaxy promotional banner"
+    },
+    {
+      "sceneId": "S98",
+      "reason": "MangaGalaxy supporters banner"
+    },
+    {
+      "sceneId": "S99",
+      "reason": "MangaGalaxy recruitment banner"
+    }
+  ],
+  "beats": []
+}

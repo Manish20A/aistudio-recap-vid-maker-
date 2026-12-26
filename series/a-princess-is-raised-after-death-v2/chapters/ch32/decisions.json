@@ -1,0 +1,34 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo (Loop 7)", "role": "Arrives in Lutetia with his cross mark gone, hears rumors Astin lost the war, learns Lena was expelled, reunites with her at a bakery, raids a small back-alley gang for quick cash, buys Lena a dress, and is stunned when she spots something on his chest", "facts": ""},
+      {"name": "Lena (Loop 7)", "role": "Expelled from the academy, works at a Lutetia bakery while living in a cramped moldy room; reunites emotionally with Leo, quietly eyes the lost cathedral, and freezes in shock discovering a clue on Leo's chest", "facts": ""},
+      {"name": "Priest Ophelia", "role": "Confirms Lena was expelled for improper conduct and apologizes privately to Lena the morning after", "facts": ""},
+      {"name": "Red-Haired Lutetia Gang Boss", "role": "Runs a scattered street gang kept small by annual crusader purges; defeated effortlessly by Leo and forced to cough up his meager coins", "facts": ""},
+      {"name": "Dason & Back-Alley Thugs", "role": "Local gang underlings quickly beaten down by Leo during his raid for money and war rumors", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S12", "reason": "Bubble-only thought comparing Astin's defeat; carried onto S11 and S13"},
+    {"sceneId": "S14", "reason": "Dark bubble-only tactical note; carried onto S15"},
+    {"sceneId": "S20", "reason": "English series title logo card"},
+    {"sceneId": "S21", "reason": "Sky bubble-only shout about Lena's expulsion; carried onto S22 and S23"},
+    {"sceneId": "S26", "reason": "Bubble-only confirmation; carried onto S25"},
+    {"sceneId": "S30", "reason": "Bubble-only guess about Lena leaving gates; carried onto S29 and S32"},
+    {"sceneId":"S35", "reason": "Blurred running boots SFX sliver"},
+    {"sceneId": "S40", "reason": "Tiny clipped cloak shoulder sliver"},
+    {"sceneId": "S43", "reason": "Bubble-only line about returning to Demos; carried onto S42 and S44"},
+    {"sceneId": "S44", "reason": "Bubble-only line about finding a job; carried onto S45"},
+    {"sceneId": "S46", "reason": "Bubble-only worry about villagers; carried onto S47"},
+    {"sceneId": "S48", "reason": "Bubble-only comfort line; carried onto S47 and S49"},
+    {"sceneId": "S55", "reason": "Caption-only bakery departure box; carried onto S54 and S56"},
+    {"sceneId": "S69", "reason": "Blurred motion shout sliver"},
+    {"sceneId": "S79", "reason": "Bubble-only note on crusader patrols; carried onto S78 and S81"},
+    {"sceneId": "S86", "reason": "Bubble-only desperate plea; carried onto S85 and S87"},
+    {"sceneId": "S89", "reason": "Bubble-only boss excuse; carried onto S88 and S90"},
+    {"sceneId": "S103", "reason": "Tiny clipped collar sliver with scanlator watermark"},
+    {"sceneId": "S105", "reason": "Scanlator promo card (MANGAGALAXY.ME)"},
+    {"sceneId": "S106", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

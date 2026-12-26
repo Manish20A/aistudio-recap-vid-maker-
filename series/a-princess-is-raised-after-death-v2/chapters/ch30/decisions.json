@@ -1,0 +1,30 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Gilbert Foret", "role": "Playboy noble from Velita banished to the academy; flatters Lena, charms her with Velita palace gossip, and tricks her into wearing a silver bracelet under the excuse of testing a gift for his sister", "facts": ""},
+      {"name": "Lena (Loop 7)", "role": "Politely accepts Gilbert's dinner invite and bracelet loan out of innocence, then unintentionally alarms Daniel by mentioning Gilbert Foret's name", "facts": ""},
+      {"name": "Leo (Loop 7)", "role": "Hides among the mushroom-cultivating Uena Tribe bearing the crimson cross mark, fashions hunting snares, refuses to take Euta hunting, remembers Loop 3 and Lena Ainar, and agrees to teach Euta after choking on Euta's meal", "facts": ""},
+      {"name": "Euta", "role": "Energetic boy from the Uena Tribe who calls Leo hyung, brings him food, complains mushroom farming is boring, and begs to learn proper hunting", "facts": ""},
+      {"name": "Euta's Sister", "role": "Protective girl who calls Euta away from Leo's hunting trip; their bond briefly reminds Leo of Loop 3 beggar siblings", "facts": ""},
+      {"name": "Daniel", "role": "Friendly academy novice who turns pale with dread upon learning Gilbert Foret lent Lena a bracelet", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S03", "reason": "Bubble-only thought mocking outdated etiquette; carried onto S02 and S04"},
+    {"sceneId": "S11", "reason": "Bubble-only dinner invitation; carried onto S10 and S12"},
+    {"sceneId": "S13", "reason": "Bubble-only thought about holding hands; carried onto S12 and S14"},
+    {"sceneId": "S23", "reason": "Korean title logo card"},
+    {"sceneId": "S31", "reason": "Bubble-only rope question; carried onto S32 and S33"},
+    {"sceneId": "S46", "reason": "Bubble-only trap-hunting rule; carried onto S45 and S47"},
+    {"sceneId": "S50", "reason": "Tiny clipped walking-away waist sliver"},
+    {"sceneId": "S63", "reason": "COUGH SFX-only sliver"},
+    {"sceneId": "S73", "reason": "Bubble-only farewell line; carried onto S74"},
+    {"sceneId": "S80", "reason": "Bubble-only sister-gift excuse; carried onto S78 and S81"},
+    {"sceneId": "S86", "reason": "Bubble-only greeting; carried onto S87"},
+    {"sceneId": "S89", "reason": "Bubble-only bracelet question; carried onto S90"},
+    {"sceneId": "S91", "reason": "Dark tension SFX-only transition sliver"},
+    {"sceneId": "S93", "reason": "Scanlator promo card (MANGAGALAXY.ME)"},
+    {"sceneId": "S94", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

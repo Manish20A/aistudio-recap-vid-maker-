@@ -1,0 +1,37 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo (Loop 7)", "role": "Trains Euta in hunting, hides from visiting mushroom merchants, confides almost everything except Hans's murder to Euta's Grandma, and receives a token to seek shelter at Mount Bomere", "facts": ""},
+      {"name": "Euta & Euta's Sister", "role": "Orphaned Uena Tribe siblings; Leo watches over them fondly before leaving quietly without saying goodbye", "facts": ""},
+      {"name": "Euta's Grandma", "role": "Wise Uena elder who knows Leo's background, urges him to leave before merchants report his red cross mark, and entrusts him with a teal ribbon for her daughter-in-law's tribe at Mount Bomere", "facts": ""},
+      {"name": "Lena (Loop 7)", "role": "Pressured into champagne by Gilbert, trips drunk outside the carriage, fights off Gilbert's advances, gets framed by Daniel's testimony, and is shattered when Gilbert admits to an affair", "facts": ""},
+      {"name": "Gilbert Foret", "role": "Gets Lena tipsy on champagne, tries to take her somewhere private, then falsely admits to an inappropriate relationship to ruin her at the church hearing", "facts": ""},
+      {"name": "Daniel", "role": "Quietly watches Lena fight off Gilbert in the courtyard and reports her misconduct, leading to the hearing that expels her", "facts": ""},
+      {"name": "Elderly Cathedral Priest", "role": "Presides over Lena's misconduct hearing and reveals the crushing blow that Gilbert confessed", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S06", "reason": "Tiny sky transition rectangle sliver"},
+    {"sceneId": "S13", "reason": "Clipped chin transition sliver"},
+    {"sceneId": "S17", "reason": "Bubble-only sound question; carried onto S16 and S18"},
+    {"sceneId": "S24", "reason": "Korean title logo card"},
+    {"sceneId": "S25", "reason": "Door-knock SFX only; carried onto S26"},
+    {"sceneId": "S29", "reason": "Empty timber ceiling rafters sliver"},
+    {"sceneId": "S30", "reason": "Bubble-only realization; carried onto S31"},
+    {"sceneId": "S32", "reason": "Bare hand transition sliver"},
+    {"sceneId": "S38", "reason": "Dark ink splatter transition sliver"},
+    {"sceneId": "S42", "reason": "Bubble-only warning to leave now; carried onto S41 and S43"},
+    {"sceneId": "S49", "reason": "Bubble-only farewell thanks; carried onto S48 and S50"},
+    {"sceneId": "S52", "reason": "Tiny clipped walking-away legs sliver"},
+    {"sceneId": "S54", "reason": "Vertical cloak speed-line sliver"},
+    {"sceneId": "S56", "reason": "Bubble-only apology scream; carried onto S57"},
+    {"sceneId": "S59", "reason": "Door-slam SFX only"},
+    {"sceneId": "S63", "reason": "Bubble-only champagne offer; carried onto S62 and S64"},
+    {"sceneId": "S77", "reason": "Tiny clipped hair-top sliver"},
+    {"sceneId": "S93", "reason": "Bubble-only shock shout; carried onto S92 and S94"},
+    {"sceneId": "S95", "reason": "Scanlator promo card (MANGAGALAXY.ME)"},
+    {"sceneId": "S96", "reason": "Scanlator supporters banner"},
+    {"sceneId": "S97", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

@@ -1,0 +1,117 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Minseo in Loop 8; using [Technique Transfer] to match his father's sparring and protect Lena in war"
+      },
+      {
+        "name": "Lena",
+        "role": "Heroine; fierce young warrior promoted to squad leader on the Astin front"
+      },
+      {
+        "name": "Leo's Father",
+        "role": "Demos Village veteran instructor who notices Leo's sudden defensive growth and trains him to face knights"
+      },
+      {
+        "name": "Katrina",
+        "role": "Red-haired Velita knight spotted on the battlefield; killed Lena in an earlier timeline"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "thin snow and boots sliver between shots"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "dark torso sliver with no clear action"
+    },
+    {
+      "sceneId": "S20",
+      "reason": "thin cropped watermark sliver"
+    },
+    {
+      "sceneId": "S31",
+      "reason": "bubble-only question carried onto S30 and S32"
+    },
+    {
+      "sceneId": "S41",
+      "reason": "boots and knees sliver with watermark"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "shoulder sliver with single connector word"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "bubble-only ambush shout carried onto S59"
+    },
+    {
+      "sceneId": "S62",
+      "reason": "cropped caption box carried onto S61 and S63"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "bubble-only farewell carried onto S66"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "caption-only sliver carried onto S68"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "duplicate cropped hand-on-shoulder shot of S68"
+    },
+    {
+      "sceneId": "S73",
+      "reason": "caption-only line carried onto S72"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "caption-only exposition bar carried onto S75"
+    },
+    {
+      "sceneId": "S78",
+      "reason": "caption-only exposition bar carried onto S77"
+    },
+    {
+      "sceneId": "S79",
+      "reason": "caption-only war rule bar carried onto S82"
+    },
+    {
+      "sceneId": "S80",
+      "reason": "flagged bubble-only exposition bar carried onto S82"
+    },
+    {
+      "sceneId": "S81",
+      "reason": "caption-only exposition bar carried onto S82"
+    },
+    {
+      "sceneId": "S83",
+      "reason": "bubble-only transition carried onto S84"
+    },
+    {
+      "sceneId": "S92",
+      "reason": "Korean SFX sliver before knight reveal"
+    },
+    {
+      "sceneId": "S96",
+      "reason": "MangaGalaxy promotional banner"
+    },
+    {
+      "sceneId": "S97",
+      "reason": "MangaGalaxy supporters banner"
+    },
+    {
+      "sceneId": "S98",
+      "reason": "MangaGalaxy credits card"
+    },
+    {
+      "sceneId": "S99",
+      "reason": "MangaGalaxy recruitment banner"
+    }
+  ],
+  "beats": []
+}
