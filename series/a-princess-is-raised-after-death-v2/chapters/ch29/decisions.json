@@ -1,0 +1,33 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Blond Noble (Gilbert Forte)", "role": "Banished to the Holy Cross Church academy to avoid fallout from Princess Chloe's scandal involving Totten Tatian and Swordmaster Herman Forte's sons; spots Lena and targets her", "facts": ""},
+      {"name": "Academy Priest", "role": "Welcomes the blond noble, explains curfew rules, and apologizes for his humble sunlit quarters", "facts": ""},
+      {"name": "Princess Chloe", "role": "Appears in flashback sparking political chaos through scandals with the blond noble, Totten Tatian (son of Marquis Benard Tatian), and both sons of Swordmaster Herman Forte", "facts": ""},
+      {"name": "Leo (Loop 7)", "role": "Charges Woody straight through the border gate under arrow fire, releases his wounded horse, hikes north for a week bearing the fading crimson cross mark, and finds a barbarian village", "facts": ""},
+      {"name": "Woody", "role": "Takes an arrow while carrying Leo safely past the fortress gate, then trots away free once Leo dismounts", "facts": ""},
+      {"name": "Lena (Loop 7)", "role": "Studies ancient theology covering the sixth saint Udean, discusses a Saint Azura mural with Daniel, and unknowingly draws the blond noble's predatory attention", "facts": ""},
+      {"name": "Daniel", "role": "Friendly fellow novice impressed by Lena's knowledge of Saint Azura's twelve labors and new cathedral mural", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S05", "reason": "Bubble-only excuse about exhaustion; carried onto S04 and S06"},
+    {"sceneId": "S19", "reason": "Tiny bright floral transition sliver"},
+    {"sceneId": "S20", "reason": "Caption-only box defending the kiss; carried onto S18 and S21"},
+    {"sceneId": "S26", "reason": "Dark glitter transition sliver"},
+    {"sceneId": "S27", "reason": "Dark glitter transition sliver"},
+    {"sceneId": "S28", "reason": "Caption-only box about political chaos; carried onto S25 and S29"},
+    {"sceneId": "S31", "reason": "Empty jagged bubble border sliver"},
+    {"sceneId": "S35", "reason": "Korean title logo card"},
+    {"sceneId": "S40", "reason": "Tiny clipped edge sliver"},
+    {"sceneId": "S59", "reason": "Caption-only box on Holy Kingdom anti-slavery policy; carried onto S58"},
+    {"sceneId": "S62", "reason": "Giant HUFF SFX-only panel"},
+    {"sceneId": "S63", "reason": "Repeated giant HUFF SFX-only panel"},
+    {"sceneId": "S71", "reason": "Bubble-only study vow referencing Monk Leslie; carried onto S70"},
+    {"sceneId": "S74", "reason": "Feet-only crop introducing mural chat; carried onto S73 and S75"},
+    {"sceneId": "S76", "reason": "Floor shadow exclamation sliver"},
+    {"sceneId": "S83", "reason": "Tiny clipped legs doorway sliver"},
+    {"sceneId": "S86", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

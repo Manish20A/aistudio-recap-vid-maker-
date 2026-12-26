@@ -1,0 +1,26 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo (Loop 7)", "role": "Hires border smugglers from Orne into the Holy Kingdom after four rejections, bribes past the gate to earn First Trip Abroad, flees a paladin's ambush on Woody, and gets marked by a crimson cross sigil", "facts": ""},
+      {"name": "Smuggler Boss", "role": "Scar-faced Orne weapons smuggler who demands Woody and Leo's sword as payment, bribes the border guard, then orders his gang to kill the Holy Kingdom inspectors", "facts": ""},
+      {"name": "Woody", "role": "Leo's loyal white horse who carries him across the border and into a desperate dash for the gate", "facts": ""},
+      {"name": "Holy Kingdom Paladin", "role": "White-cloaked holy knight who invokes divine judgment, brands the smugglers with red cross sigils, cuts them down effortlessly, and targets Leo as he flees", "facts": ""},
+      {"name": "Lena (Loop 7)", "role": "Appears in Leo's daydream as he anticipates reuniting with her inside the Holy Kingdom in just a few days", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S05", "reason": "Blank sunlit stone wall transition sliver"},
+    {"sceneId": "S07", "reason": "Korean title logo card"},
+    {"sceneId": "S13", "reason": "Mostly empty bubble panel; illegal crossing offer carried onto S14"},
+    {"sceneId": "S32", "reason": "Tiny clipped silence bubble sliver"},
+    {"sceneId": "S41", "reason": "Bubble-only thought about seeing Lena soon; carried onto S42"},
+    {"sceneId": "S50", "reason": "Bubble-only order; attack carried onto S51 and S52"},
+    {"sceneId": "S54", "reason": "Bubble-only guard warning; carried onto S53"},
+    {"sceneId": "S56", "reason": "Battle-cry SFX sky only"},
+    {"sceneId": "S62", "reason": "Blank billowing cloak sliver"},
+    {"sceneId": "S70", "reason": "Clipped legs-only stride crop"},
+    {"sceneId": "S77", "reason": "Tiny clipped arm sliver"},
+    {"sceneId": "S84", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

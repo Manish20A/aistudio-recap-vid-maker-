@@ -1,0 +1,36 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Lena (Loop 7)", "role": "Arrives in Lutetia at the Holy Cross Church headquarters, earns a rare single dorm room, and prays gratefully while missing Leo", "facts": ""},
+      {"name": "Priest Ophelia", "role": "Red-haired priest who escorts Lena to Lutetia and praises her sincere theology foundation", "facts": ""},
+      {"name": "Leo (Loop 7)", "role": "Sells bandit gear without a permit, trades for a limping white horse named Woody, earns First Horseback, travels for months, and faces a border-crossing hurdle as a wanted man", "facts": ""},
+      {"name": "Undercut Blacksmith", "role": "Shady smith who buys unlicensed weapons low and brokers the sale of Woody to Leo", "facts": ""},
+      {"name": "Woody", "role": "White horse born with one shorter leg; limps slightly yet carries Leo across months of travel", "facts": ""},
+      {"name": "Saint Meriel", "role": "Saint of the Holy Cross Church who declares strict neutrality between Astin and Bellita under divine guidance, despite vague warnings from the five gods including Vinar", "facts": ""},
+      {"name": "Bellita Envoy", "role": "Pressures Saint Meriel to mobilize priests against Astin and asks to block Astin's military supplies", "facts": ""},
+      {"name": "Chaeha", "role": "Modern-era acquaintance Leo briefly recalls while thinking about Lena by the campfire", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S07", "reason": "Caption-only headquarters intro box; carried onto S06"},
+    {"sceneId": "S09", "reason": "Tiny clipped speech-bubble crop; carried onto S10"},
+    {"sceneId": "S13", "reason": "Bubble-only compliment; carried onto S11"},
+    {"sceneId": "S18", "reason": "Bubble-only prayer line; carried onto S19"},
+    {"sceneId": "S22", "reason": "Korean title logo card"},
+    {"sceneId": "S28", "reason": "Bubble-only line; no-permit trade carried onto S27"},
+    {"sceneId": "S34", "reason": "Clipped feet transition sliver"},
+    {"sceneId": "S36", "reason": "Tiny clipped bubble peek; horse request carried onto S35 and S37"},
+    {"sceneId": "S45", "reason": "Bubble-only explanation of horse's shorter leg; carried onto S46"},
+    {"sceneId": "S53", "reason": "Hoofbeat SFX-only barn ceiling crop"},
+    {"sceneId": "S67", "reason": "Bubble-only line; God's will carried onto S68"},
+    {"sceneId": "S69", "reason": "Bubble-only continuation; neutrality decree carried onto S68"},
+    {"sceneId": "S71", "reason": "Bubble-only strip; carried onto S72"},
+    {"sceneId": "S77", "reason": "Bubble-only priest ban; carried onto S76"},
+    {"sceneId": "S80", "reason": "Blank light-shaft transition sliver"},
+    {"sceneId": "S82", "reason": "Empty jagged thought-bubble border"},
+    {"sceneId": "S86", "reason": "Caption-only months-later box; carried onto S87"},
+    {"sceneId": "S91", "reason": "Dark sky transition bubble; carried onto S93"},
+    {"sceneId": "S96", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

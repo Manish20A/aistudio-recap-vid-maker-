@@ -1,0 +1,36 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo (Loop 7)", "role": "Barred from joining the church over his Lord Barbathos tattoo; spends a tender night with Lena before parting, gains his father's quiet nod, and vows to kill Hans", "facts": ""},
+      {"name": "Lena (Loop 7)", "role": "Vows to marry Leo and have kids, spends the night with him, accepts the villagers' pooled coins, and leaves for 3 years of cathedral training", "facts": ""},
+      {"name": "Sir Corin", "role": "Veteran white-cloaked paladin who served 30 years in the south and bars Leo for bearing a heretic Lord Barbathos tattoo", "facts": ""},
+      {"name": "Red-Haired Cathedral Priest", "role": "Understanding priest who gives Lena and Leo until morning to decide and departs with Lena by carriage", "facts": ""},
+      {"name": "Monk Leslie", "role": "Village priest who delivers pooled travel money and estimates Lena's ordination will take three years", "facts": ""},
+      {"name": "Leo's Father", "role": "Stern hunter honoring Lord Barbathos who silently approves Leo's plan to sell jerky and visit Lena", "facts": ""},
+      {"name": "Hans", "role": "Loop 4 traitor spotted casually greeting Leo at sunset; Leo swears to kill him", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S06", "reason": "Wide speech-bubble crop; doctrine complaint carried onto S05 and S07"},
+    {"sceneId": "S08", "reason": "Wide speech-bubble crop; crusader rule carried onto S07"},
+    {"sceneId": "S11", "reason": "Wide caption crop; carried onto S10 and S12"},
+    {"sceneId": "S15", "reason": "Wide speech-bubble crop; refusal carried onto S13 and S14"},
+    {"sceneId": "S28", "reason": "Tiny clipped hair-top sliver"},
+    {"sceneId": "S33", "reason": "Lower-skirt bokeh transition sliver"},
+    {"sceneId": "S34", "reason": "Bubble-only proposal line; carried onto S35"},
+    {"sceneId": "S38", "reason": "Korean title logo card"},
+    {"sceneId": "S54", "reason": "Blurred boot-step SFX insert"},
+    {"sceneId": "S56", "reason": "Wide bubble crop; villager reaction carried onto S55"},
+    {"sceneId": "S63", "reason": "Caption-only box; travel-money plan carried onto S62"},
+    {"sceneId": "S74", "reason": "Wide speech-bubble crop; plan carried onto S73 and S75"},
+    {"sceneId": "S76", "reason": "Empty table-edge sliver with scanlator watermark"},
+    {"sceneId": "S81", "reason": "Door-click SFX only"},
+    {"sceneId": "S91", "reason": "Wide dark caption strip; betrayal carried onto S92"},
+    {"sceneId": "S94", "reason": "Wide dark caption strip; motive question carried onto S95"},
+    {"sceneId": "S96", "reason": "Wide dark caption strip; jealousy guess carried onto S95"},
+    {"sceneId": "S98", "reason": "Text-only death vow; carried onto S99"},
+    {"sceneId": "S100", "reason": "Scanlator promo card (MANGAGALAXY.ME)"},
+    {"sceneId": "S101", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

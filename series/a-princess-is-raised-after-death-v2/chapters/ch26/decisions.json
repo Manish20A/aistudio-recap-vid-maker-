@@ -1,0 +1,27 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo (Loop 7)", "role": "Sells his father's jerky at a fair price, snaps and kills Hans after he insults Lena, escapes the locked town gates, wipes out a bandit hideout, and unlocks a combat achievement", "facts": ""},
+      {"name": "Hans", "role": "Loop 4 traitor who lures Leo to a brothel and mocks Lena, provoking Leo into beating him to death", "facts": ""},
+      {"name": "Brothel Attendant", "role": "Ponytail worker who discovers Hans's body outside the door and alerts the town to the murder", "facts": ""},
+      {"name": "Two Bandit Scouts", "role": "Brag about ambushing a lone herb-gathering girl; Leo kills both after one tries a sneak attack with an axe", "facts": ""},
+      {"name": "Bandit Hideout Gang", "role": "Confront Leo inside their lodge over their slain comrades; Leo slaughters ten bandits to unlock a stat-boost achievement", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S07", "reason": "Empty sunlit transition sliver"},
+    {"sceneId": "S15", "reason": "Bubble-only line; Hans's invitation carried onto S14 and S16"},
+    {"sceneId": "S30", "reason": "Impact SFX-only sliver"},
+    {"sceneId": "S33", "reason": "Giant SFX-only crop"},
+    {"sceneId": "S38", "reason": "Tiny clipped floor sliver"},
+    {"sceneId": "S42", "reason": "Bubble-only scream; murder alarm carried onto S41"},
+    {"sceneId": "S48", "reason": "Korean title logo card"},
+    {"sceneId": "S59", "reason": "Bubble-only line; bandit ambush story carried onto S60 and S61"},
+    {"sceneId": "S83", "reason": "Blood-splatter SFX-only panel"},
+    {"sceneId": "S91", "reason": "Blood-splatter SFX-only panel"},
+    {"sceneId": "S92", "reason": "Blood-splatter SFX-only panel"},
+    {"sceneId": "S96", "reason": "Scanlator promo card (MANGAGALAXY.ME)"},
+    {"sceneId": "S97", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}
