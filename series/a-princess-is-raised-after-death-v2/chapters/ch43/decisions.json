@@ -1,0 +1,57 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Loop 9 Yeriel sibling; ambushes Torton's locked carriage, realizes Marquis Tatian used him as a warning, and brings Lena in noble attire to the estate."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Leo's reincarnated sister; trains secretly with Santian and dazzles Marquis Tatian's butler in a crimson noble gown."
+      },
+      {
+        "name": "Torton Tatian",
+        "role": "supporting",
+        "notes": "Marquis Tatian's son traveling in a locked carriage guarded by a devoted female knight; survives the ambush unscathed."
+      },
+      {
+        "name": "Marquis Tatian",
+        "role": "supporting",
+        "notes": "Royalist Faction leader who orchestrates the failed hit as a political warning message; keeps Leo on a tight leash for the next move."
+      },
+      {
+        "name": "Eric de Yeriel",
+        "role": "antagonist",
+        "notes": "Royal bastard in the Conrad Kingdom who pushed out Leo and Lena and cemented himself as sole heir."
+      },
+      {
+        "name": "Duke Lapart Tertan",
+        "role": "antagonist",
+        "notes": "Eric de Yeriel's maternal grandfather who holds the real power in the Conrad Kingdom while the king remains bedridden."
+      },
+      {
+        "name": "Chaeha",
+        "role": "remembered",
+        "notes": "Leo's old friend from his real world (rendered as Ayaka in this Japanese scan), recalled during his lonely moment."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S14", "reason": "Shock radial burst sliver with no character art." },
+    { "sceneId": "S22", "reason": "Radial burst bubble sliver; line carried onto S21." },
+    { "sceneId": "S23", "reason": "Japanese series title logo divider." },
+    { "sceneId": "S61", "reason": "Narrow eye-sliver breath transition before carriage arrival." },
+    { "sceneId": "S66", "reason": "Bubble-only panel; thought carried onto S65." },
+    { "sceneId": "S69", "reason": "Hand sliver containing translator note; carried onto S68 and S70." },
+    { "sceneId": "S74", "reason": "Lower-half flashback crop redundant to S73." },
+    { "sceneId": "S75", "reason": "Bubble-only door callout; carried onto S76." },
+    { "sceneId": "S80", "reason": "Slamming doorknob transition panel." },
+    { "sceneId": "S82", "reason": "Text-only caption divider; carried onto S83." },
+    { "sceneId": "S89", "reason": "Decorative dress hem and flowers sliver." },
+    { "sceneId": "S91", "reason": "Scanlator promotional end card." }
+  ],
+  "beats": []
+}

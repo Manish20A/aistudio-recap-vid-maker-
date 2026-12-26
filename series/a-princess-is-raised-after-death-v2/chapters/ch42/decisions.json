@@ -1,0 +1,67 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Loop 9 Yeriel sibling operating inside the Launo Famiglia; accepts Marquis Tatian's order to ambush Torton outside the mansion as war breaks out."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Leo's reincarnated sister; befriends Santian Launo and suggests visiting Soirin's flower shop together."
+      },
+      {
+        "name": "Obert",
+        "role": "supporting",
+        "notes": "Launo Famiglia senior enforcer who slips Leo late-night snacks for Lena as family."
+      },
+      {
+        "name": "Kassia",
+        "role": "ally",
+        "notes": "Shoe shop owner captivated by Leo's growth; follows him into the snow and breaks down when he slaps her hand away."
+      },
+      {
+        "name": "Joseph Launo",
+        "role": "supporting",
+        "notes": "Named leader of the Launo Famiglia and grandfather of Santian Launo."
+      },
+      {
+        "name": "Santian Launo",
+        "role": "supporting",
+        "notes": "Grandson of Joseph Launo who spends time with Lena; called Tian by her."
+      },
+      {
+        "name": "Soirin",
+        "role": "minor",
+        "notes": "Flower shop worker Leo barely speaks to, whom Lena wants to visit together."
+      },
+      {
+        "name": "Marquis Tatian",
+        "role": "supporting",
+        "notes": "Royalist Faction leader impressed by Leo's noble etiquette; orders Torton assassinated outside the mansion on the day troops depart."
+      },
+      {
+        "name": "Torton Tatian",
+        "role": "target",
+        "notes": "Marquis Tatian's son riding through Orville by carriage right into Leo's ambush."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S09", "reason": "Thin storefront sign sliver transition." },
+    { "sceneId": "S10", "reason": "Duplicate storefront sign sliver transition." },
+    { "sceneId": "S12", "reason": "Japanese series title logo divider." },
+    { "sceneId": "S37", "reason": "Decorative floral hands close-up redundant to S36." },
+    { "sceneId": "S40", "reason": "Decorative dress and flowers sliver." },
+    { "sceneId": "S41", "reason": "Bubble-only panel; candy dialogue carried onto S42." },
+    { "sceneId": "S57", "reason": "Bubble-only panel; Soirin question carried onto S58." },
+    { "sceneId": "S60", "reason": "Bubble-only panel; flower comment carried onto S59 and S61." },
+    { "sceneId": "S67", "reason": "Caption-only panel; Bellita Kingdom troop departure folded into S66 and S68." },
+    { "sceneId": "S77", "reason": "Bubble-only panel; marquis's thought carried onto S76." },
+    { "sceneId": "S83", "reason": "Decorative floral bottom half of Torton's reveal." },
+    { "sceneId": "S84", "reason": "Scanlator promotional end card." }
+  ],
+  "beats": []
+}

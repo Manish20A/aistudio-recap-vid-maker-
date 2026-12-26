@@ -1,0 +1,60 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Loop 9 Yeriel sibling living in Orville; uses Kassia's introduction to join the Launo Famiglia and protect Lena."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Leo's reincarnated sister, living under cover with him inside the Launo Famiglia mansion."
+      },
+      {
+        "name": "Kassia",
+        "role": "ally",
+        "notes": "Shoe shop owner in Orville who introduces Leo to Obert and vouches for the siblings' cover story."
+      },
+      {
+        "name": "Obert",
+        "role": "supporting",
+        "notes": "Former beggar turned senior enforcer in the Launo Famiglia who tests Leo's blade skills and recruits him."
+      },
+      {
+        "name": "Launo Famiglia Boss",
+        "role": "supporting",
+        "notes": "Silver-haired leader of the Launo Famiglia who welcomes Leo and Lena personally and vows to shelter them."
+      },
+      {
+        "name": "Mr. Darun",
+        "role": "mentioned",
+        "notes": "Contact Obert suggests Leo approach if he merely wants ordinary work."
+      },
+      {
+        "name": "Mina",
+        "role": "supporting",
+        "notes": "Young woman in the Launo Famiglia who welcomes Lena warmly at the banquet."
+      },
+      {
+        "name": "Prince of the Astin Kingdom",
+        "role": "minor",
+        "notes": "Royal visitor riding into Orville on horseback as autumn arrives."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S11", "reason": "Japanese series title logo divider." },
+    { "sceneId": "S20", "reason": "Speech-bubble panel; dialogue carried onto adjacent artwork panels." },
+    { "sceneId": "S24", "reason": "Impact sound-effect burst sliver with no distinct story beat." },
+    { "sceneId": "S30", "reason": "Thin red aura sliver transition before the clash." },
+    { "sceneId": "S40", "reason": "Thin leg sliver transition panel." },
+    { "sceneId": "S44", "reason": "Black sparkle transition panel." },
+    { "sceneId": "S60", "reason": "Bubble-only panel; promise dialogue carried onto adjacent handshake panels." },
+    { "sceneId": "S65", "reason": "Bubble-only panel; Lena's wish carried onto adjacent bedroom artwork." },
+    { "sceneId": "S78", "reason": "Bubble-only panel; welcome banquet callout carried onto adjacent hall artwork." },
+    { "sceneId": "S86", "reason": "Scanlator promotional end card." }
+  ],
+  "beats": []
+}

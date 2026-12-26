@@ -1,0 +1,52 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Promoted to senior member of the Launo Famiglia; unlocks KILLED A NOBLE and LONG LIVE THE LAUNO FAMILIA after Torton's death and negotiates a secret alliance with Marquis Benard Tatian."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Leo's sister whose golden eyes (symbol of the Archaea Empire's royal family) convince Marquis Benard Tatian to plan her adoption and royal marriage."
+      },
+      {
+        "name": "Marquis Benard Tatian",
+        "role": "supporting",
+        "notes": "Full name revealed; Royalist Faction head who sacrifices his defiant son Torton, suspects Count Herman Forte sparked the war, and seals a toast with Leo to adopt Lena."
+      },
+      {
+        "name": "Torton Tatian",
+        "role": "deceased",
+        "notes": "Dies from the ambush after refusing his father's ultimatum over Princess Chloe de Tatalia."
+      },
+      {
+        "name": "Count Herman Forte",
+        "role": "antagonist",
+        "notes": "Leader of the Swordmaster Faction who already sent his son to the capital's church and holds back the 1st and 2nd Orders of Knights during the war."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S08", "reason": "Bubble-only panel; politeness dialogue carried onto S07 and S09." },
+    { "sceneId": "S12", "reason": "Bubble-only panel; thought carried onto S11." },
+    { "sceneId": "S18", "reason": "Series title splash page; Torton's death announcement folded into S19." },
+    { "sceneId": "S31", "reason": "Caption continuation panel folded into S30." },
+    { "sceneId": "S33", "reason": "Single sound-effect impact flash with no artwork." },
+    { "sceneId": "S35", "reason": "Red shout bubble-only panel carried onto S34." },
+    { "sceneId": "S39", "reason": "Speech-bubble panel over textured background carried onto S40 and S41." },
+    { "sceneId": "S55", "reason": "Bubble-only panel; etiquette question carried onto S54." },
+    { "sceneId": "S60", "reason": "Bubble-only sliver; swordsmanship question carried onto S61." },
+    { "sceneId": "S62", "reason": "Bubble-only sliver; weather metaphor carried onto S63 and S64." },
+    { "sceneId": "S69", "reason": "Bubble-only panel; talent remark carried onto S68." },
+    { "sceneId": "S72", "reason": "Text-only conclusion banner folded into S71 and S73." },
+    { "sceneId": "S79", "reason": "Banner continuation folded into S78 and S80." },
+    { "sceneId": "S81", "reason": "Bubble-only sliver; sister remark carried onto S80." },
+    { "sceneId": "S84", "reason": "Brief ring-hand cut-in redundant to surrounding negotiation." },
+    { "sceneId": "S89", "reason": "Decorative close-up on Leo's brooch after the triumph toast." },
+    { "sceneId": "S90", "reason": "Scanlator promotional end card." }
+  ],
+  "beats": []
+}

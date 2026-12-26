@@ -1,0 +1,69 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Loop 9 Yeriel sibling working for the Launo Famiglia; entrusted with meeting Marquis Tatian thanks to the boss's trust."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Leo's reincarnated sister; flustered when Leo asks what kind of person she would want to marry."
+      },
+      {
+        "name": "Arnold de Klaus",
+        "role": "minor",
+        "notes": "Prince of the Astin Kingdom; humiliated again by Princess Chloe de Tatalia and retreats within a week."
+      },
+      {
+        "name": "Princess Chloe de Tatalia",
+        "role": "supporting",
+        "notes": "Once rumored graceful and restrained, she disappears overnight with Torton Tatian after a royal party."
+      },
+      {
+        "name": "Launo Famiglia Boss",
+        "role": "supporting",
+        "notes": "Leader of the Launo Famiglia who trusts Leo with the high-stakes noble contract from Marquis Tatian."
+      },
+      {
+        "name": "Marquis Tatian",
+        "role": "supporting",
+        "notes": "De facto leader of the Royalist Faction who secretly hires the Launo Famiglia to eliminate his own son, Torton."
+      },
+      {
+        "name": "Torton Tatian",
+        "role": "mentioned",
+        "notes": "Marquis Tatian's rebellious son caught disappearing with Princess Chloe de Tatalia."
+      },
+      {
+        "name": "Corolla Famiglia",
+        "role": "faction",
+        "notes": "Rival syndicate fighting the Berzia Famiglia again over illegal weapons trading."
+      },
+      {
+        "name": "Berzia Famiglia",
+        "role": "faction",
+        "notes": "Rival syndicate clashing with the Corolla Famiglia while Launo stays neutral."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S10", "reason": "Bubble-only panel; question carried onto adjacent artwork panels." },
+    { "sceneId": "S15", "reason": "Japanese series title logo divider." },
+    { "sceneId": "S37", "reason": "Bubble-only sliver; rumor dialogue carried onto adjacent party artwork." },
+    { "sceneId": "S39", "reason": "Bubble-only sliver; king's tacit acceptance carried onto S38." },
+    { "sceneId": "S41", "reason": "Bubble-only panel; faction summary carried onto adjacent dialogue panels." },
+    { "sceneId": "S46", "reason": "Caption-only panel; Leo's shock carried onto S45 and S47." },
+    { "sceneId": "S60", "reason": "Black transition caption sliver." },
+    { "sceneId": "S61", "reason": "Speed-line blackout transition panel." },
+    { "sceneId": "S62", "reason": "Thin winter branch transition sliver." },
+    { "sceneId": "S66", "reason": "Decorative floral footsteps transition panel." },
+    { "sceneId": "S71", "reason": "Decorative rose overlay transition sliver." },
+    { "sceneId": "S80", "reason": "Brief ring-fidgeting hand cut-in redundant to surrounding tension." },
+    { "sceneId": "S91", "reason": "Decorative close-up on Leo's cravat brooch after the cliffhanger." },
+    { "sceneId": "S92", "reason": "Scanlator promotional end card." }
+  ],
+  "beats": []
+}
