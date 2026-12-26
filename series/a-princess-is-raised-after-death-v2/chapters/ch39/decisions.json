@@ -1,0 +1,145 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Minseo; suffers First Death (1/3) slowing assimilation with Leo, restarts Loop 9 as beggar sibling in Orville, targets Eric de Yeriel via Kassia"
+      },
+      {
+        "name": "Lena",
+        "role": "Heroine; killed by Count Herman Forte in Loop 8, restarts fragile and starving beside Leo in Loop 9 Orville"
+      },
+      {
+        "name": "Count Herman Forte",
+        "role": "Velita swordmaster wielding Aura Blade; kills Leo and Lena in Loop 8, father of Gilbert Foret who framed Lena in Loop 7"
+      },
+      {
+        "name": "Alfen Albacete",
+        "role": "Astin Baron and swordmaster who refused to leave the rear during the war"
+      },
+      {
+        "name": "Kassia",
+        "role": "Orville shoe-shop owner connected to Obert of the Launo Famiglia; instantly feels strange attraction to Leo in Loop 9"
+      },
+      {
+        "name": "Obert",
+        "role": "Operative of the Launo Famiglia (assassins and information brokers) acquainted with Kassia"
+      },
+      {
+        "name": "Eric de Yeriel",
+        "role": "Conrad prince who expelled the beggar siblings; eliminating him would make Lena a princess immediately"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "AsuraScans chapter title and credits card"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "text-only question carried onto S03"
+    },
+    {
+      "sceneId": "S08",
+      "reason": "bubble-only setup carried onto S09"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "bubble-only summary carried onto S09"
+    },
+    {
+      "sceneId": "S12",
+      "reason": "bubble-only realization carried onto S11"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "bubble-only explanation carried onto S17"
+    },
+    {
+      "sceneId": "S20",
+      "reason": "blue slash SFX burst sliver"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "dark motion slash blur sliver"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "duplicate lower frame edge of S25"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "gold sparkle transition sliver"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "bubble-only transition carried onto S34"
+    },
+    {
+      "sceneId": "S35",
+      "reason": "bubble-only note carried onto S36"
+    },
+    {
+      "sceneId": "S37",
+      "reason": "bubble-only text carried onto S36 and S38"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "bubble-only deduction carried onto S38 and S40"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "bubble-only summary carried onto S41"
+    },
+    {
+      "sceneId": "S44",
+      "reason": "text-only climax banner carried onto S43 and S45"
+    },
+    {
+      "sceneId": "S48",
+      "reason": "Japanese series logo graphic"
+    },
+    {
+      "sceneId": "S52",
+      "reason": "bubble-only question carried onto S51"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "bubble-only cheer carried onto S55 and S57"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "bubble-only vow carried onto S60 and S62"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "text-only header carried onto S64"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "cropped book panel carried onto S64"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "text-only exclamation carried onto S66"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "bubble-only deduction carried onto S68 and S70"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "bubble-only lore carried onto S84"
+    },
+    {
+      "sceneId": "S87",
+      "reason": "bubble-only lore carried onto S86"
+    },
+    {
+      "sceneId": "S88",
+      "reason": "bubble-only lore carried onto S89"
+    }
+  ],
+  "beats": []
+}

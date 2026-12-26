@@ -1,0 +1,69 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Minseo in Loop 8; reads Noble Society to deduce why Astin loses, uses dirt sacks to douse village traps, panicked by Lena's marriage dream"
+      },
+      {
+        "name": "Lena",
+        "role": "Junior Knight and platoon leader; works with a green-haired mage, then confesses her dream of becoming knights and marrying Leo"
+      },
+      {
+        "name": "Alfen Albacete",
+        "role": "Astin's tribal-background Swordmaster (a Baron) who refuses to attack the Velitan camp and insists on guarding Prince Arnold"
+      },
+      {
+        "name": "Green-Haired Mage",
+        "role": "Army mage assigned to disarm physical fire traps inside an evacuated village"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "AsuraScans chapter title and credits card"
+    },
+    {
+      "sceneId": "S09",
+      "reason": "bubble-only reply carried onto S08 and S10"
+    },
+    {
+      "sceneId": "S12",
+      "reason": "tiny red SFX stroke sliver"
+    },
+    {
+      "sceneId": "S14",
+      "reason": "text-only shout carried onto S13"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "small glowing book corner sliver before S23 reveal"
+    },
+    {
+      "sceneId": "S31",
+      "reason": "Japanese series logo graphic"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "green sparkle SFX sliver before mage reveal"
+    },
+    {
+      "sceneId": "S45",
+      "reason": "empty sunset tree silhouette sliver"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "empty ember sky sliver before mage ready"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "text-only punchline carried onto S66 and S68"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "AsuraScans promotional end card"
+    }
+  ],
+  "beats": []
+}

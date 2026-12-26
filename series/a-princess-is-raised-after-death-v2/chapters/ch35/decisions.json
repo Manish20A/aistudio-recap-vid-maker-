@@ -1,0 +1,93 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Minseo in Loop 8; unlocks Combined Attack and One Knight skills while fighting Katrina beside Lena"
+      },
+      {
+        "name": "Lena",
+        "role": "Squad leader directing reinforcements while teaming with Leo against Deros and Katrina"
+      },
+      {
+        "name": "Deros",
+        "role": "Male Velita knight (spelled Delos in this scan) killed quickly by Leo and Lena's Combined Attack"
+      },
+      {
+        "name": "Katrina",
+        "role": "Red-haired Velita knight who remembers Eren and unleashes a desperate suicidal slash at the cliffhanger"
+      },
+      {
+        "name": "Eren",
+        "role": "Person Katrina apologizes to in her final memories before launching her last-ditch attack"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "AsuraScans chapter title and credits card"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "bubble-only question carried onto S03"
+    },
+    {
+      "sceneId": "S07",
+      "reason": "bubble-only flashback warning carried onto S06 and S08"
+    },
+    {
+      "sceneId": "S12",
+      "reason": "Japanese series logo graphic"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "sword SFX sliver before ambush"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "sky SFX sliver before decisive strike"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "boot and blood sliver before Katrina reaction"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "bubble-only question carried onto S34"
+    },
+    {
+      "sceneId": "S45",
+      "reason": "bubble-only shout carried onto S46"
+    },
+    {
+      "sceneId": "S50",
+      "reason": "footstep dash sliver before standoff"
+    },
+    {
+      "sceneId": "S53",
+      "reason": "bubble-only callout carried onto S54"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "generic crossed-blades SFX sliver"
+    },
+    {
+      "sceneId": "S62",
+      "reason": "cropped sword tip sliver before achievement"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "boot step sliver before Katrina dash"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "blurred motion sliver before Katrina scream"
+    },
+    {
+      "sceneId": "S80",
+      "reason": "AsuraScans promotional end card"
+    }
+  ],
+  "beats": []
+}

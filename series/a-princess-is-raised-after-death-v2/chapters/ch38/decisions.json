@@ -1,0 +1,85 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Minseo in Loop 8; accepts Lena's kiss despite worrying about the doomed loop, explains Mana Road interference, confronts Count Herman Forte"
+      },
+      {
+        "name": "Lena",
+        "role": "Junior Knight and platoon leader; proposes marriage after the war, fiercely proud of Leo, backs him up against Count Herman Forte"
+      },
+      {
+        "name": "Count Herman Forte",
+        "role": "Velita's swordmaster (spelled Foret earlier); sneaks into Astin camp, breaks Leo's comms ball, recognizes Leo blocked a surprise strike"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "AsuraScans chapter title and credits card"
+    },
+    {
+      "sceneId": "S07",
+      "reason": "duplicate floral torso framing between S06 and S08"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "bubble-only reply carried onto S09 and S11"
+    },
+    {
+      "sceneId": "S20",
+      "reason": "floral transition card before logo"
+    },
+    {
+      "sceneId": "S21",
+      "reason": "Japanese series logo graphic"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "bubble-only thought carried onto S25 and S27"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "caption-only bridge carried onto S32 and S34"
+    },
+    {
+      "sceneId": "S53",
+      "reason": "thin cropped spell sliver carried onto S52 and S54"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "bubble-only explanation carried onto S55 and S57"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "bubble-only shout carried onto S62 and S64"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "generic crossed-blades spark sliver"
+    },
+    {
+      "sceneId": "S70",
+      "reason": "blank blue SFX stroke sliver"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "broken crystal ball burst sliver carried onto S76"
+    },
+    {
+      "sceneId": "S80",
+      "reason": "cape/boots dust sliver before Count reveal"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "text-only title drop carried onto S85"
+    },
+    {
+      "sceneId": "S86",
+      "reason": "AsuraScans promotional end card"
+    }
+  ],
+  "beats": []
+}

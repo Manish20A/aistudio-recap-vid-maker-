@@ -1,0 +1,97 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Minseo in Loop 8; spares Katrina, promoted to Junior Knight by Arnold De Klaus, meets Alfen Albacete"
+      },
+      {
+        "name": "Lena",
+        "role": "Heroine; promoted to Junior Knight alongside Leo, copies Katrina's strike, surpasses Leo in spars"
+      },
+      {
+        "name": "Katrina",
+        "role": "Velita knight spared by Leo; leaves with Deros's sword remembering her promise to Eren"
+      },
+      {
+        "name": "Eren",
+        "role": "Warm baker-like loved one Katrina promised to return home to safely"
+      },
+      {
+        "name": "Arnold De Klaus",
+        "role": "Astin prince who names Leo and Lena Junior Knights while showing keen interest in Leo"
+      },
+      {
+        "name": "Alfen Albacete",
+        "role": "Pride of Astin and leader of the First Order of Knights; swordmaster arriving at the command meeting"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "AsuraScans chapter title and credits card"
+    },
+    {
+      "sceneId": "S03",
+      "reason": "blurred motion sliver with watermark"
+    },
+    {
+      "sceneId": "S04",
+      "reason": "boot running sliver before collision"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "bubble-only exclamation carried onto S17 and S19"
+    },
+    {
+      "sceneId": "S21",
+      "reason": "bubble-only intro line carried onto S22"
+    },
+    {
+      "sceneId": "S38",
+      "reason": "Japanese series logo graphic"
+    },
+    {
+      "sceneId": "S50",
+      "reason": "blank burst bubble edge sliver"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "dash speedlines sliver before clash"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "generic crossed-blades spark sliver"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "cropped mouth/hilt sliver before surprise attack"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "blank burst bubble edge sliver"
+    },
+    {
+      "sceneId": "S87",
+      "reason": "empty tent doorway establishing sliver"
+    },
+    {
+      "sceneId": "S90",
+      "reason": "bubble-only chatter carried onto S89 and S91"
+    },
+    {
+      "sceneId": "S91",
+      "reason": "empty corner of meeting table before Alfen reveal"
+    },
+    {
+      "sceneId": "S96",
+      "reason": "bubble-only thought carried onto S95 and S97"
+    },
+    {
+      "sceneId": "S98",
+      "reason": "AsuraScans promotional end card"
+    }
+  ],
+  "beats": []
+}
