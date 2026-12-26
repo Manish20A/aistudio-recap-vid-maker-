@@ -1,0 +1,30 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo De Yeriel", "role": "Explodes in rage at Kassia, loses a street brawl chasing Lena, and watches Loop 6 end as Lena signs her contract", "facts": ""},
+      {"name": "Lena De Yeriel", "role": "Devastated sister who misreads Leo's tears as disgust, runs back to the venue, and signs an exclusive multi-year contract", "facts": ""},
+      {"name": "Kassia", "role": "Reveals her father died by suicide despite her sacrifices for his medicine; choked by Leo as Loop 6 dissolves", "facts": ""},
+      {"name": "Obert", "role": "Neighborhood boss who threatens to wipe out Corolla Famiglia if Leo causes trouble again", "facts": ""},
+      {"name": "District Enforcer", "role": "Veteran street fighter who stops Leo from chasing Lena and subdues him with his crew", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S01", "reason": "Bubble-only shout continuing Ch. 22 cliffhanger; carried onto S02"},
+    {"sceneId": "S10", "reason": "Blank black starburst transition divider"},
+    {"sceneId": "S13", "reason": "Tiny clipped collar-grab insert; action shown clearly on S14"},
+    {"sceneId": "S17", "reason": "Wide speech-bubble crop; dialogue carried onto S16 and S18"},
+    {"sceneId": "S28", "reason": "Wide speech-bubble crop; dialogue carried onto S27 and S29"},
+    {"sceneId": "S33", "reason": "Thought-only dark strip; emotional break carried onto S32 and S34"},
+    {"sceneId": "S40", "reason": "Clipped speech bubble (MOVE ASIDE); carried onto S41"},
+    {"sceneId": "S42", "reason": "Blank white motion-line sliver"},
+    {"sceneId": "S48", "reason": "Bubble-only punchline (TO BACK OFF); carried onto S47"},
+    {"sceneId": "S49", "reason": "Korean title logo card"},
+    {"sceneId": "S65", "reason": "Wide speech-bubble crop; threat carried onto S64"},
+    {"sceneId": "S74", "reason": "Bubble-only dark circle; dialogue carried onto S73"},
+    {"sceneId": "S78", "reason": "Bubble-only dark circle; reveal carried onto S79"},
+    {"sceneId": "S86", "reason": "Empty glitter transition strip"},
+    {"sceneId": "S89", "reason": "Scanlator promo card (MANGAGALAXY.ME)"},
+    {"sceneId": "S90", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

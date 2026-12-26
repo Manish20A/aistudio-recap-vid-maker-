@@ -1,0 +1,30 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo De Yeriel", "role": "Loop 6 brother who saves the Corolla Famiglia boss, wins Kassia's slight favor, and works dangerous gang raids", "facts": ""},
+      {"name": "Lena De Yeriel", "role": "Younger sister who notices Leo's cheek scar, begs him to quit, and declares she wants to buy a house", "facts": ""},
+      {"name": "Kassia", "role": "Shoe-shop owner who teases Leo with 'I kind of like you' (unlocking slight favor) and challenges Lena's resolve", "facts": ""},
+      {"name": "Corolla Famiglia Boss", "role": "Scarred bald leader whom Leo saves from a Berza ambush axe swing", "facts": ""},
+      {"name": "Obert", "role": "Local street tough watching Kassia's district who warns Leo about rival thugs", "facts": ""},
+      {"name": "Count Herman Foret & Gilbert Foret", "role": "Velita swordmaster politician and his infamous rogue son caught kissing Princess Chloe", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S02", "reason": "Redundant pendant-chest shock crop continuing Ch. 20 cliffhanger"},
+    {"sceneId": "S06", "reason": "Wide speech-bubble crop; dialogue carried onto S05 and S07"},
+    {"sceneId": "S08", "reason": "Bubble-only thought panel; dialogue carried onto S07 and S09"},
+    {"sceneId": "S17", "reason": "Korean title logo card"},
+    {"sceneId": "S27", "reason": "Blurred speed-line bubble fragment"},
+    {"sceneId": "S31", "reason": "Small cut-in hand crop; axe attack carried onto S30 and S32"},
+    {"sceneId": "S36", "reason": "Abstract blue-white slash smear transition"},
+    {"sceneId": "S37", "reason": "SFX-only scream text (AGHHH)"},
+    {"sceneId": "S46", "reason": "Clipped speech bubble (COME HERE); carried onto S47"},
+    {"sceneId": "S53", "reason": "Wide speech-bubble crop; warning carried onto S51 and S54"},
+    {"sceneId": "S58", "reason": "Blank white vertical transition bars"},
+    {"sceneId": "S66", "reason": "Clipped speech bubble against blank background; carried onto S67"},
+    {"sceneId": "S76", "reason": "Empty horizontal sliver strip"},
+    {"sceneId": "S98", "reason": "Scanlator promo card (MANGAGALAXY.ME)"},
+    {"sceneId": "S99", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

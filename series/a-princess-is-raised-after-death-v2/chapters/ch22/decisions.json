@@ -1,0 +1,34 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo De Yeriel", "role": "Promoted to Corolla Famiglia Assault Captain; horrified when Lena hands him a chest of gold triggering the [Manager] achievement", "facts": ""},
+      {"name": "Lena De Yeriel", "role": "Eager younger sister who accepts a job through Kassia to buy a house and proudly presents a chest of gold", "facts": ""},
+      {"name": "Kassia", "role": "Former high-earner tied by a long contract who introduces Lena to Bretin Zauer without letting her sign a contract", "facts": ""},
+      {"name": "Bretin Zauer", "role": "Silver-haired manager of the upscale red-lantern venue who offers ten years' salary upfront for Lena without a contract", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S04", "reason": "Wide speech-bubble crop; dialogue carried onto S05"},
+    {"sceneId": "S15", "reason": "Korean title logo card"},
+    {"sceneId": "S27", "reason": "Bubble-only command (GO INSIDE); carried onto S26 and S28"},
+    {"sceneId": "S32", "reason": "Narrow upper-room transition strip"},
+    {"sceneId": "S33", "reason": "Narrow door-latching filler crop"},
+    {"sceneId": "S36", "reason": "Bubble-only greeting crop; carried onto S35"},
+    {"sceneId": "S43", "reason": "Tiny desk-edge hand crop"},
+    {"sceneId": "S46", "reason": "Wide speech-bubble crop; dialogue carried onto S45 and S47"},
+    {"sceneId": "S51", "reason": "Wide speech-bubble crop; carried onto S50 and S52"},
+    {"sceneId": "S53", "reason": "Wide speech-bubble crop; carried onto S52 and S54"},
+    {"sceneId": "S56", "reason": "Wide speech-bubble crop; carried onto S55 and S58"},
+    {"sceneId": "S57", "reason": "Wide thought-bubble crop; carried onto S58"},
+    {"sceneId": "S59", "reason": "Bubble-only caption crop; carried onto S58 and S60"},
+    {"sceneId": "S70", "reason": "Tiny clipped speech strip (...ALRIGHT)"},
+    {"sceneId": "S74", "reason": "Door-closing SFX sliver"},
+    {"sceneId": "S77", "reason": "Blank starburst transition divider"},
+    {"sceneId": "S80", "reason": "Caption-only wide strip; truce carried onto S81"},
+    {"sceneId": "S82", "reason": "Caption-only wide strip; Berza clause carried onto S81"},
+    {"sceneId": "S83", "reason": "Caption-only wide strip; Corolla clause carried onto S84"},
+    {"sceneId": "S97", "reason": "Half-faded duplicate of the [Manager] achievement popup shown cleanly on S98"},
+    {"sceneId": "S102", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

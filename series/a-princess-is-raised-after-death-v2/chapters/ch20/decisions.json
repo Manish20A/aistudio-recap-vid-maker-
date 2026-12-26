@@ -1,0 +1,32 @@
+{
+  "characters": [
+    {"name": "Leo De Yeriel", "role": "Loop 6 brother who wins a wooden-sword duel to join the Corolla Famiglia and slaughters hooded smugglers", "facts": ""},
+    {"name": "Lena De Yeriel", "role": "Worried younger sister who learns what thugs are and resolves to help her brother", "facts": ""},
+    {"name": "Kassia", "role": "Blunt shoe-shop owner who guesses Leo is working as a thug", "facts": ""},
+    {"name": "Corolla Famiglia Boss", "role": "Scarred bald gang leader who tests Leo and inducts him into the Corolla Famiglia", "facts": ""},
+    {"name": "Bearded Sparring Fighter", "role": "Cocky gang veteran whom Leo beats in seconds with a wooden two-handed sword", "facts": ""},
+    {"name": "Lena's Tutor", "role": "Older female teacher who warns Lena that thugs are bad people who steal and hurt others", "facts": ""},
+    {"name": "Prince Adolph D' Clause", "role": "Visiting Astin prince who locks eyes briefly with Leo during the Orville parade (called Arnold De Claus in Ch. 16)", "facts": ""}
+  ],
+  "drops": [
+    {"sceneId": "S15", "reason": "Title logo card (The Raising Princess to Overcome Death)"},
+    {"sceneId": "S17", "reason": "Bubble-only internal thought; stakes carried onto S16 and S18"},
+    {"sceneId": "S23", "reason": "Text-only shout card (I'LL ATTACK FIRST); action carried onto S22 and S24"},
+    {"sceneId": "S26", "reason": "Narrow motion-blur sliver with scanlator watermark"},
+    {"sceneId": "S30", "reason": "Fragment of wooden blade against white background"},
+    {"sceneId": "S31", "reason": "Redundant blurry leg-stomp crop"},
+    {"sceneId": "S37", "reason": "Wide empty sky transition strip"},
+    {"sceneId": "S45", "reason": "Wide speech-bubble crop; dialogue carried onto S44"},
+    {"sceneId": "S49", "reason": "Tiny chibi pop-in speech fragment; greeting carried onto S50"},
+    {"sceneId": "S54", "reason": "Extreme narrow eye-strip question bubble; dialogue carried onto S55"},
+    {"sceneId": "S60", "reason": "Redundant decorative lower-torso crop"},
+    {"sceneId": "S74", "reason": "Small hand-on-table filler crop; line carried onto S73 and S75"},
+    {"sceneId": "S80", "reason": "Caption-only box; premise carried onto S79 and S82"},
+    {"sceneId": "S81", "reason": "Wide decorative flower divider strip"},
+    {"sceneId": "S89", "reason": "Wide blank clipped banner transition"},
+    {"sceneId": "S93", "reason": "Wide crowd shout bubble; excitement carried onto S92 and S94"},
+    {"sceneId": "S101", "reason": "Corrupted half-white transition slice"},
+    {"sceneId": "S114", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}

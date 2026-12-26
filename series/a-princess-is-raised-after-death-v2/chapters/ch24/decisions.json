@@ -1,0 +1,45 @@
+{
+  "storyBible": {
+    "characters": [
+      {"name": "Leo (Minseo)", "role": "Reads the Loop 6 [Tavern] ending revelations, vows revenge on Kassia, inherits [Lovemaking], and begs to join the cathedral beside Lena in Loop 7", "facts": ""},
+      {"name": "Lena (Loop 6 & Loop 7)", "role": "Loop 6 mastermind tavern madam killed by Count Foret's knights; Loop 7 perceptive Demos Village childhood friend torn between priesthood and Leo", "facts": ""},
+      {"name": "Count Herman Foret", "role": "Velita swordmaster who stops Astin's invasion and sends knights who kill Lena and Leo in Loop 6's epilogue", "facts": ""},
+      {"name": "Monk Leslie", "role": "Village priest who announces the cathedral escort has arrived for Lena", "facts": ""},
+      {"name": "Red-Haired Cathedral Priest", "role": "Kind cathedral representative inviting Lena to the capital who nearly agrees to let Leo tag along", "facts": ""},
+      {"name": "Armored Cathedral Guard", "role": "Stern white-cloaked bearded guard/paladin accompanying the priest who flatly refuses Leo's request", "facts": ""}
+    ]
+  },
+  "drops": [
+    {"sceneId": "S02", "reason": "Decorative floral border transition crop"},
+    {"sceneId": "S03", "reason": "Empty red-sparkle transition strip"},
+    {"sceneId": "S07", "reason": "Mostly empty upper half of Leo card; full text shown cleanly on S08"},
+    {"sceneId": "S10", "reason": "Bubble-only thought; carried onto S09 and S11"},
+    {"sceneId": "S14", "reason": "Narrow clipped thought strip; Yeriel throne claim carried onto S13"},
+    {"sceneId": "S16", "reason": "Wide caption strip; carried onto S15"},
+    {"sceneId": "S19", "reason": "Wide caption strip (ASTIN IS DEFEATED); carried onto S18 and S20"},
+    {"sceneId": "S22", "reason": "Bubble-only rage line; carried onto S23"},
+    {"sceneId": "S24", "reason": "Text-only vow banner; carried onto S23"},
+    {"sceneId": "S28", "reason": "Title logo card (The Raising Princess to Overcome Death)"},
+    {"sceneId": "S30", "reason": "Empty leaf transition strip"},
+    {"sceneId": "S36", "reason": "Text-only scenario announcement; carried onto S35"},
+    {"sceneId": "S37", "reason": "Wide caption strip; carried onto S38"},
+    {"sceneId": "S41", "reason": "Blank black starburst divider"},
+    {"sceneId": "S44", "reason": "Empty space-hexagon transition"},
+    {"sceneId": "S46", "reason": "Empty space-hexagon transition"},
+    {"sceneId": "S48", "reason": "Tiny clipped hair-top sliver"},
+    {"sceneId": "S49", "reason": "Narrow eye-closing sigh insert"},
+    {"sceneId": "S51", "reason": "Neck-only shout insert (LEO!); carried onto S52"},
+    {"sceneId": "S54", "reason": "Empty sky transition strip"},
+    {"sceneId": "S66", "reason": "Thought-only dark circle; celibacy rule carried onto S65"},
+    {"sceneId": "S70", "reason": "Tiny sleeve-and-grass sliver"},
+    {"sceneId": "S85", "reason": "Blank torso pause crop"},
+    {"sceneId": "S86", "reason": "Wide bubble crop; hesitation carried onto S87"},
+    {"sceneId": "S89", "reason": "Blank black starburst divider"},
+    {"sceneId": "S99", "reason": "Empty leaf transition corner"},
+    {"sceneId": "S104", "reason": "Narrow eye-blink insert"},
+    {"sceneId": "S108", "reason": "Tiny cropped arm-tattoo insert"},
+    {"sceneId": "S117", "reason": "Scanlator credits banner"},
+    {"sceneId": "S118", "reason": "Scanlator Discord recruitment ad"}
+  ],
+  "beats": []
+}
