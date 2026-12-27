@@ -1,0 +1,53 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Protagonist / Exiled Conrad prince",
+        "traits": "Escapes Irene after Kassia and Katrina both die protecting him; flees north into snowy woods searching for Lena"
+      },
+      {
+        "name": "Kassia",
+        "role": "Launo boss / Leo's mentor",
+        "traits": "Killed by Irene while buying Leo time; triggers [THE MAN WHO KASSIA PROTECTED WITH HER LIFE] and quest [KASSIA'S LIFE]"
+      },
+      {
+        "name": "Katrina",
+        "role": "Velita knight living near West Gate",
+        "traits": "Calls Leo 'Noel' and dies holding off Irene with her wounded shoulder; deletes [SPARED KATRINA] and triggers [THE MAN WHO KATRINA PROTECTED WITH HER LIFE]"
+      },
+      {
+        "name": "Irene",
+        "role": "Torton's female knight",
+        "traits": "Relentlessly kills both Kassia and Katrina while hunting Leo through Orville"
+      },
+      {
+        "name": "Marquis Benard Tatian",
+        "role": "Mastermind nobleman",
+        "traits": "Torches the Launo lodging and sends pursuit squads across Orville"
+      },
+      {
+        "name": "Lena",
+        "role": "Exiled Conrad princess",
+        "traits": "Alive somewhere outside Orville, escaping hidden in a cloaked supply wagon"
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "scanlator title/credits card" },
+    { "sceneId": "S07", "reason": "thin blood SFX sliver during Kassia fight" },
+    { "sceneId": "S11", "reason": "hair blur motion sliver" },
+    { "sceneId": "S19", "reason": "tiny boot halt sliver" },
+    { "sceneId": "S24", "reason": "rustle hiding SFX sliver" },
+    { "sceneId": "S38", "reason": "dark motion sliver after bread spill" },
+    { "sceneId": "S46", "reason": "bubble-only continuation folded into S45" },
+    { "sceneId": "S49", "reason": "narrow chin/neck sliver" },
+    { "sceneId": "S57", "reason": "thin sword clash motion sliver" },
+    { "sceneId": "S69", "reason": "tiny cropped dialogue sliver folded into S68" },
+    { "sceneId": "S70", "reason": "text-only caption card folded into S72" },
+    { "sceneId": "S71", "reason": "text-only caption card folded into S72" },
+    { "sceneId": "S75", "reason": "text-only tree branch card folded into S76" },
+    { "sceneId": "S77", "reason": "scanlator promotional end card" }
+  ],
+  "beats": []
+}

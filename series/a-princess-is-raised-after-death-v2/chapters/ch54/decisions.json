@@ -1,0 +1,48 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Pallas Tertan",
+        "role": "Duke Lapart Tertan's grandson",
+        "traits": "Sent merely with a ruby necklace to politely refuse Harie's foreign marriage proposal, yet falls deeply for her charm and manners"
+      },
+      {
+        "name": "Duke Lapart Tertan",
+        "role": "Conrad Kingdom duke",
+        "traits": "Instructs grandson Pallas to hand over jewels and politely decline Marquis Gaidan's marriage proposal"
+      },
+      {
+        "name": "Harie Gaidan",
+        "role": "Marquis Gaidan's daughter",
+        "traits": "Pours rare Punita tea from Jerome, genuinely falls for Pallas's sincerity, and gently invites worried Lena to confide in her"
+      },
+      {
+        "name": "Village Lena",
+        "role": "Personal attendant to Harie",
+        "traits": "Realizes bold new Leo contrasts completely with her shy childhood friend and prepares to confide in Harie"
+      },
+      {
+        "name": "Leo",
+        "role": "Protagonist / Castle servant",
+        "traits": "Buys Lena boots, towel, and higher-quality underwear during castle errands, inadvertently deepening Lena's suspicion"
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "scanlator title/credits card" },
+    { "sceneId": "S12", "reason": "bubble-only explanation folded into S11" },
+    { "sceneId": "S15", "reason": "series logo title card" },
+    { "sceneId": "S28", "reason": "empty night sky transition sliver" },
+    { "sceneId": "S29", "reason": "bubble-only thought folded into S30" },
+    { "sceneId": "S49", "reason": "bubble-only exchange folded into S50" },
+    { "sceneId": "S52", "reason": "narrow boot trial sliver" },
+    { "sceneId": "S57", "reason": "bubble-only pause folded into S56" },
+    { "sceneId": "S60", "reason": "tiny hand brush sliver folded into S59" },
+    { "sceneId": "S63", "reason": "bubble-only summary folded into S62" },
+    { "sceneId": "S68", "reason": "bubble-only praise folded into S67" },
+    { "sceneId": "S70", "reason": "decorative dress torso framing sliver" },
+    { "sceneId": "S71", "reason": "decorative flower hem sliver" },
+    { "sceneId": "S76", "reason": "bubble-only offer folded into S75" }
+  ],
+  "beats": []
+}

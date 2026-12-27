@@ -1,0 +1,53 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Protagonist / Loop 10 village youth",
+        "traits": "Uses [TRACKING] plan to head straight to Lutetia; asks his father about the shapeshifter fox; beats Hans flat outside the inn as a warning"
+      },
+      {
+        "name": "Village Lena",
+        "role": "Heroine / Childhood friend",
+        "traits": "Notices Leo lost his ear-twitch habit; accompanies Leo toward Lutetia using Priest Leslie's letter before hitting a mobilization order"
+      },
+      {
+        "name": "Leo's Father",
+        "role": "Demos Village hunter",
+        "traits": "Eerily guesses how the giant shapeshifter fox hunts without claiming to fight magical beasts; wipes his dagger quietly afterward"
+      },
+      {
+        "name": "Hans",
+        "role": "Jealous village boy",
+        "traits": "Stalks Leo and Lena's lodging and gets floored by Leo's punch and boot warning"
+      },
+      {
+        "name": "Territory Clerk",
+        "role": "Administrative official",
+        "traits": "Reads Priest Leslie's seal and breaks news of a mobilization order requiring young women to work at the lord's castle"
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "scanlator title/credits card" },
+    { "sceneId": "S14", "reason": "empty treetop transition sliver" },
+    { "sceneId": "S17", "reason": "empty stream water sliver" },
+    { "sceneId": "S18", "reason": "series logo title card" },
+    { "sceneId": "S23", "reason": "tiny bread plate sliver" },
+    { "sceneId": "S24", "reason": "tiny soup pot sliver" },
+    { "sceneId": "S29", "reason": "text-only caption card folded into S30" },
+    { "sceneId": "S35", "reason": "cropped dialogue sliver folded into S34" },
+    { "sceneId": "S37", "reason": "bubble-only continuation folded into S38" },
+    { "sceneId": "S45", "reason": "text-only caption card folded into S44" },
+    { "sceneId": "S48", "reason": "bubble-only card folded into S47" },
+    { "sceneId": "S49", "reason": "text-only caption card folded into S50" },
+    { "sceneId": "S51", "reason": "text-only caption card folded into S50" },
+    { "sceneId": "S53", "reason": "text-only caption card folded into S52" },
+    { "sceneId": "S60", "reason": "bubble-only continuation folded into S61" },
+    { "sceneId": "S64", "reason": "bubble-only excuse folded into S65" },
+    { "sceneId": "S80", "reason": "tiny garden transition sliver" },
+    { "sceneId": "S89", "reason": "hair top suspense sliver before S90" },
+    { "sceneId": "S91", "reason": "scanlator promotional end card" }
+  ],
+  "beats": []
+}

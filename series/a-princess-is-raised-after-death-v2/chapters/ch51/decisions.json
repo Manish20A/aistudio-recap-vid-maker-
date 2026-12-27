@@ -1,0 +1,36 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo / Minseo",
+        "role": "Protagonist",
+        "traits": "Uses Depare extract in Loop 9 to disguise golden eyes; hits [TENTH LEO 10/20] realizing only 11 tries remain; tests [TRACKING] on Cleo de Frederick in Loop 10"
+      },
+      {
+        "name": "Lena de Yeriel / Village Lena",
+        "role": "Heroine",
+        "traits": "In Loop 9 marries Santian Launo in Aiselle Kingdom (two sons) with damaged vision; in Loop 10 asks Leo point-blank if he is really Leo"
+      },
+      {
+        "name": "Santian Launo",
+        "role": "Launo grandson",
+        "traits": "Marries Lena de Yeriel in Loop 9 ending [HOMELESS SIBLINGS ENDING: ETERNAL FAREWELL]"
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "scanlator title/credits card" },
+    { "sceneId": "S15", "reason": "bubble-only warning folded into S14" },
+    { "sceneId": "S22", "reason": "text-only caption card folded into S21" },
+    { "sceneId": "S31", "reason": "narrow feet silhouette sliver" },
+    { "sceneId": "S48", "reason": "cropped feet caption folded into S49" },
+    { "sceneId": "S53", "reason": "bare foot void transition sliver" },
+    { "sceneId": "S59", "reason": "cropped dark bubble sliver folded into S60" },
+    { "sceneId": "S63", "reason": "trembling boot sliver folded into S64" },
+    { "sceneId": "S68", "reason": "text-only bubble card folded into S69" },
+    { "sceneId": "S75", "reason": "water basket splash SFX sliver" },
+    { "sceneId": "S80", "reason": "tiny boot step sliver" },
+    { "sceneId": "S84", "reason": "scanlator promotional end card" }
+  ],
+  "beats": []
+}

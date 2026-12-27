@@ -1,0 +1,46 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Harie Gaidan",
+        "role": "Daughter of Marquis Harvey Gaidan",
+        "traits": "Desperate to form an alliance with the Conrad guest so her father will not force her to marry either of Orun's depraved princes; playfully teases innocent Lena"
+      },
+      {
+        "name": "Marquis Harvey Gaidan",
+        "role": "Protector of Orun's Eastern Region",
+        "traits": "Pressures daughter Harie toward a political marriage with the royal family before reluctantly agreeing to reconsider"
+      },
+      {
+        "name": "Village Lena",
+        "role": "Handmaiden at Gaidan Castle",
+        "traits": "Volunteers for 15 bronze coins a day to send earnings home to her parents; flustered attending Harie's bath"
+      },
+      {
+        "name": "Pallas Tertan",
+        "role": "Conrad Kingdom noble guest",
+        "traits": "Arrives by ornate carriage carrying a sinister crimson jeweled box dripping dark aura"
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "scanlator title/credits card" },
+    { "sceneId": "S15", "reason": "bubble-only remark folded into S14" },
+    { "sceneId": "S16", "reason": "series logo title card" },
+    { "sceneId": "S18", "reason": "bubble-only continuation folded into S17" },
+    { "sceneId": "S23", "reason": "narrow shoe step sliver" },
+    { "sceneId": "S31", "reason": "cropped hair top sliver" },
+    { "sceneId": "S35", "reason": "empty ceiling bubble sliver folded into S36" },
+    { "sceneId": "S40", "reason": "bubble-only shout folded into S41" },
+    { "sceneId": "S42", "reason": "bubble-only continuation folded into S43" },
+    { "sceneId": "S48", "reason": "bubble-only shout folded into S47" },
+    { "sceneId": "S53", "reason": "bubble-only continuation folded into S52" },
+    { "sceneId": "S60", "reason": "door step sliver before bath scene" },
+    { "sceneId": "S64", "reason": "bare foot sitting sliver" },
+    { "sceneId": "S70", "reason": "carriage wheel framing sliver" },
+    { "sceneId": "S74", "reason": "bubble-only name banner folded into S73" },
+    { "sceneId": "S78", "reason": "bubble-only cliffhanger folded into S77" },
+    { "sceneId": "S79", "reason": "scanlator promotional end card" }
+  ],
+  "beats": []
+}
