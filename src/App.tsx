@@ -605,7 +605,7 @@ export default function App() {
         .catch(() => null);
       if (!voiceStatus?.online) {
         const reason =
-          'The cloned-voice server is offline on port 8880. Run "npm run tts:voice" (or restart "npm run dev"), then generate again.';
+          'The cloned-voice server is offline on port 8880. Start it in a second terminal with "npm run tts:voice" (or run "npm run dev:local", which starts the studio and the voice server together), then generate again.';
         setErrorMessage(reason);
         return { rendered, failed: targets.map((t) => t.id), fallback, blocked: true, reason };
       }
@@ -3002,7 +3002,7 @@ export default function App() {
         setErrorMessage(
           `Export blocked: narration audio is missing for ${unvoiced.length} scene${unvoiced.length === 1 ? '' : 's'} ` +
           `(${sceneNumbers}${unvoiced.length > 8 ? ', …' : ''}). ` +
-          `Make sure the cloned-voice server is running (bun run tts:voice, port 8880), then click "Proceed to Export" again.` +
+          `Make sure the cloned-voice server is running (npm run tts:voice, port 8880), then click "Proceed to Export" again.` +
           (voiceFailures.length > 0 ? ' The last synthesis attempt failed.' : '')
         );
         return;
