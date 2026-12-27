@@ -1,0 +1,70 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo (Minseo)",
+        "role": "Protagonist / Groundskeeper",
+        "traits": "Loop 10 regressor rattled when Harie invites Lena to Conrad with waived church tuition"
+      },
+      {
+        "name": "Lena",
+        "role": "Childhood friend / Castle maid",
+        "traits": "Confides her suspicion about Leo to Harie and eagerly accepts six months in Conrad"
+      },
+      {
+        "name": "Harie Gaidan",
+        "role": "Marquis Gaidan's daughter",
+        "traits": "Falls openly for Pallas Tertan's honesty and offers Lena double pay plus a church recommendation"
+      },
+      {
+        "name": "Pallas Tertan",
+        "role": "Duke Lapart Tertan's grandson",
+        "traits": "Gifts Harie a mage-verified ruby pendant and confesses his love despite his grandfather's opposition"
+      },
+      {
+        "name": "Count Peter",
+        "role": "Orville noble (referenced)",
+        "traits": "Knows the exiled royal siblings' lineage, complicating Bellita plans"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Scanlator banner and credits card"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "Bubble-only floor sliver; dialogue carried into scene 3"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "Thought-border graphic sliver with no artwork"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "Sound-effect sliver of footsteps on the terrace"
+    },
+    {
+      "sceneId": "S34",
+      "reason": "Billowing bedsheet transition frame with no character action"
+    },
+    {
+      "sceneId": "S48",
+      "reason": "Blank sky panel divider between courtyard and dorm"
+    },
+    {
+      "sceneId": "S59",
+      "reason": "Floating caption box alone; message carried into scene 58 and 60"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "Bubble-only thought fragment; carried into scene 67"
+    },
+    {
+      "sceneId": "S70",
+      "reason": "Bubble-only cliffhanger fragment; carried into scene 69"
+    }
+  ],
+  "beats": []
+}

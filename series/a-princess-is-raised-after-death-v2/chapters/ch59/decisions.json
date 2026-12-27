@@ -1,0 +1,69 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo Dexter (Minseo)",
+        "role": "Protagonist / Loop 11",
+        "traits": "Baits the shapeshifter fox using forged iron skewers and his Loop 10 father's beast advice"
+      },
+      {
+        "name": "Lena Einar",
+        "role": "Fiancée / Einar warrior",
+        "traits": "Proposes marriage after the hunt and lets Leo goad her into serving as live campfire bait"
+      },
+      {
+        "name": "Grandpa Boris",
+        "role": "Veteran elder",
+        "traits": "Referenced for canyon monster rumors and bragging rights"
+      },
+      {
+        "name": "Shapeshifter Fox",
+        "role": "Giant white beast",
+        "traits": "Fourth encounter across loops; leaps overhead at Lena's campfire"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Chapter cover poster"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "Scanlator team banner"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "Bubble-only snow sliver; question carried into scene 14"
+    },
+    {
+      "sceneId": "S40",
+      "reason": "Korean title logo divider"
+    },
+    {
+      "sceneId": "S53",
+      "reason": "Bubble-only shout fragment; carried into scene 52 and 54"
+    },
+    {
+      "sceneId": "S57",
+      "reason": "Bubble-only text sliver; carried into scene 58"
+    },
+    {
+      "sceneId": "S60",
+      "reason": "Blank white panel transition divider"
+    },
+    {
+      "sceneId": "S72",
+      "reason": "Thought-border graphic sliver with no artwork"
+    },
+    {
+      "sceneId": "S75",
+      "reason": "Red slash SFX only; carried into scene 76"
+    },
+    {
+      "sceneId": "S79",
+      "reason": "Scanlator promo card"
+    }
+  ],
+  "beats": []
+}

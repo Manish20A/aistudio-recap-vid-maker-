@@ -1,0 +1,94 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo Dexter (Minseo)",
+        "role": "Protagonist / Loop 11",
+        "traits": "Tests Swordsmanship Lv. 3: Bart Style against Noel and joins the tribal hunt to avoid the war route"
+      },
+      {
+        "name": "Lena Einar",
+        "role": "Fiancée / Einar warrior",
+        "traits": "Cheers Leo's sudden leap in sparring skill and tracks giant fox prints beside him"
+      },
+      {
+        "name": "Noel Dexter",
+        "role": "Leo's knight father",
+        "traits": "Marveled by Leo's instant posture fix yet punishes his weak left-hand switch in round two"
+      },
+      {
+        "name": "Grandpa Boris",
+        "role": "Veteran smith",
+        "traits": "Visited by Leo for a special iron-forging favor"
+      },
+      {
+        "name": "Bart",
+        "role": "Ambidextrous swordmaster (lore)",
+        "traits": "Left-handed killer who perfected zero-bias swordsmanship after mastering both hands"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Chapter cover poster"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "Scanlator team banner"
+    },
+    {
+      "sceneId": "S03",
+      "reason": "Geometric loading grid transition with ellipsis only"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "Bubble-only thought fragment; carried into scene 9 and 11"
+    },
+    {
+      "sceneId": "S14",
+      "reason": "Standalone floating question text card; carried into scene 13 and 15"
+    },
+    {
+      "sceneId": "S23",
+      "reason": "Korean title logo divider"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "Tiny cropped smile sliver; carried into scene 31 and 33"
+    },
+    {
+      "sceneId": "S34",
+      "reason": "Tiny spark burst sliver; carried into scene 33"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "Partial eyebrow sliver; laughter carried into scene 41 and 43"
+    },
+    {
+      "sceneId": "S47",
+      "reason": "White impact slash transition sliver; carried into scene 48"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "Floating caption box alone; carried into scene 53 and 55"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "Narrow boot step SFX sliver; carried into scene 62"
+    },
+    {
+      "sceneId": "S79",
+      "reason": "Bubble-only thought fragment; carried into scene 78"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "Bubble-only shout fragment; carried into scene 83"
+    },
+    {
+      "sceneId": "S86",
+      "reason": "Scanlator promo card"
+    }
+  ],
+  "beats": []
+}

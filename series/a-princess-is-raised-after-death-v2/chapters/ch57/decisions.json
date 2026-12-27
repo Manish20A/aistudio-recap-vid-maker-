@@ -1,0 +1,86 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo (Minseo)",
+        "role": "Protagonist / Servant",
+        "traits": "Saves drowning Lena, parries Bart, spots the royal emblem on Bart's hilt, and suffers his Second Death [2/3]"
+      },
+      {
+        "name": "Lena",
+        "role": "Childhood friend / Maid",
+        "traits": "Shoved off the bridge into the river, shields Leo from Bart's blade, and dies beside him"
+      },
+      {
+        "name": "Bart",
+        "role": "Renegade knight",
+        "traits": "Seizes the ominous ruby pendant and wields a sword bearing the exiled royal crest"
+      },
+      {
+        "name": "Harie Gaidan",
+        "role": "Marquis Gaidan's daughter",
+        "traits": "Screams in grief upon discovering Pallas dead inside the ruined carriage"
+      },
+      {
+        "name": "Pallas Tertan",
+        "role": "Duke Lapart Tertan's grandson",
+        "traits": "Found lifeless inside the ambushed carriage"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Chapter cover poster"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "Scanlator team banner"
+    },
+    {
+      "sceneId": "S03",
+      "reason": "Bubble-only thought fragment; carried into scene 4 and 5"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "Bubble-only thought fragment; carried into scene 9"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "Tiny eye sliver SFX frame with no narrative content"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "Korean title logo divider"
+    },
+    {
+      "sceneId": "S44",
+      "reason": "Bubble-only shout sliver; carried into scene 43 and 46"
+    },
+    {
+      "sceneId": "S52",
+      "reason": "Bubble-only scream fragment; carried into scene 51"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "Empty golden sparkle transition sliver"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "Empty black and gold dust band"
+    },
+    {
+      "sceneId": "S75",
+      "reason": "Empty golden arc transition sliver"
+    },
+    {
+      "sceneId": "S83",
+      "reason": "Publisher reminder and credits banner"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "Scanlator promo card"
+    }
+  ],
+  "beats": []
+}

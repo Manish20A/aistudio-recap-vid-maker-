@@ -1,0 +1,86 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Bart",
+        "role": "Renegade veteran knight",
+        "traits": "Leads six white-cloaked killers, slays his former equal and Pallas Tertan, and spots dark aura on Harie's ruby pendant"
+      },
+      {
+        "name": "Pallas Tertan",
+        "role": "Duke Lapart Tertan's grandson",
+        "traits": "Travels west beside Harie and is assassinated inside his carriage by Bart"
+      },
+      {
+        "name": "Harie Gaidan",
+        "role": "Marquis Gaidan's daughter",
+        "traits": "Wears the ruby pendant glowing with ominous dark energy"
+      },
+      {
+        "name": "Leo (Minseo)",
+        "role": "Protagonist / Servant",
+        "traits": "Accompanies Lena west while keeping his ten loops secret"
+      },
+      {
+        "name": "Lena",
+        "role": "Childhood friend / Maid",
+        "traits": "Teases Leo along the road toward Conrad"
+      }
+    ]
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Chapter cover poster"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "Scanlator team banner"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "Bubble-only sky transition sliver; dialogue carried into scene 12"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "Korean title logo with time-skip text; carried into scene 16"
+    },
+    {
+      "sceneId": "S34",
+      "reason": "Boot sliver with trailing thought fragment; carried into scene 33"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "White impact slash SFX only; carried into scene 47"
+    },
+    {
+      "sceneId": "S49",
+      "reason": "Blood-splatter SFX only; carried into scene 48 and 50"
+    },
+    {
+      "sceneId": "S52",
+      "reason": "Bubble-only thought fragment; carried into scene 51"
+    },
+    {
+      "sceneId": "S53",
+      "reason": "Ink-smear transition frame with no artwork"
+    },
+    {
+      "sceneId": "S62",
+      "reason": "Bubble-only shout fragment; carried into scene 61"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "White burst speedlines only; carried into scene 68"
+    },
+    {
+      "sceneId": "S78",
+      "reason": "Publisher reminder and credits banner"
+    },
+    {
+      "sceneId": "S79",
+      "reason": "Scanlator promo card"
+    }
+  ],
+  "beats": []
+}
