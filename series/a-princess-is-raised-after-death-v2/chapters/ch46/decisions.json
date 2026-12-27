@@ -1,0 +1,48 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Hits a swordsmanship plateau, senses Marquis Benard Tatian's chilling gaze, visits Soylin's flower shop for Lena's bouquet, and runs straight into Katrina on the street."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Catches a seasonal cold; agreed to Benard's adoption on one condition—delaying the move to say goodbye to her Launo family."
+      },
+      {
+        "name": "Marquis Benard Tatian",
+        "role": "supporting",
+        "notes": "Revealed to have been born third son who murdered both older brothers to seize the Marquis title."
+      },
+      {
+        "name": "Soylin",
+        "role": "supporting",
+        "notes": "Cheerful flower shop owner (earlier spelled Soirin) who hosts Leo for tea and cookies, invites him to Irilay Theater, and gifts pink flowers for Lena."
+      },
+      {
+        "name": "Katrina",
+        "role": "supporting",
+        "notes": "Red-haired knight from Loop 8 who suddenly appears on the Orville street and reacts with stunned recognition upon seeing Leo."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S04", "reason": "Pure sword-slash swoosh effect frame." },
+    { "sceneId": "S16", "reason": "Narrow dark sleeve sliver redundant to S15." },
+    { "sceneId": "S22", "reason": "Left half of split series title logo." },
+    { "sceneId": "S23", "reason": "Right half of split series title logo." },
+    { "sceneId": "S30", "reason": "Black-and-white vertical speed-line transition panel." },
+    { "sceneId": "S35", "reason": "Carriage wheel detail transition sliver." },
+    { "sceneId": "S38", "reason": "Clipped welcome doorway sliver merged into S39." },
+    { "sceneId": "S45", "reason": "Bubble-only thought continuation carried onto S44." },
+    { "sceneId": "S53", "reason": "Empty cropped caption border sliver." },
+    { "sceneId": "S58", "reason": "Empty sparkle background transition panel." },
+    { "sceneId": "S66", "reason": "Bubble-only theater remark carried onto S65 and S67." },
+    { "sceneId": "S75", "reason": "Bubble-only flower description sliver carried onto S74." },
+    { "sceneId": "S82", "reason": "Scanlator promotional end card." }
+  ],
+  "beats": []
+}

@@ -1,0 +1,42 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Spars with Lena, convinces her to accept Marquis Benard Tatian's adoption, and attends the pre-adoption tea party."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Rapidly masters Hiveluna martial arts; accepts Benard's adoption after remembering how Leo always shielded her from danger."
+      },
+      {
+        "name": "Marquis Benard Tatian",
+        "role": "supporting",
+        "notes": "Prepares groundwork before officially adopting Leo and Lena by introducing them to close noble acquaintances."
+      },
+      {
+        "name": "Viscount Brian Zauer",
+        "role": "antagonist",
+        "notes": "Oily noble who owns every brothel in Orville and is half-brother to Bretin Zauer, the red-lantern manager from Loop 6."
+      },
+      {
+        "name": "Bretin Zauer",
+        "role": "mentioned",
+        "notes": "Brothel manager from Loop 6 revealed to be Viscount Brian Zauer's half-brother."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S05", "reason": "Brief footstep sliver transition during sparring." },
+    { "sceneId": "S10", "reason": "Shock radial burst sliver with no artwork." },
+    { "sceneId": "S32", "reason": "Series title logo splash divider; Lena's angry line folded into S31 and S33." },
+    { "sceneId": "S35", "reason": "Thin fingertip transition sliver." },
+    { "sceneId": "S60", "reason": "Bubble-only sliver; stepfather line carried onto S59 and S61." },
+    { "sceneId": "S62", "reason": "Blank doorway opening transition panel." },
+    { "sceneId": "S70", "reason": "Caption-only divider folded into S71." }
+  ],
+  "beats": []
+}

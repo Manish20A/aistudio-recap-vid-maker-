@@ -1,0 +1,61 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "Protagonist / Exiled Conrad prince posing as commoner gangster",
+        "traits": "Uses Alley Cleaner and One Knight boosts to evade Irene while searching for a sword; races toward Katrina's West Gate house"
+      },
+      {
+        "name": "Marquis Benard Tatian",
+        "role": "Mastermind nobleman",
+        "traits": "Secretly conspired with the Conrad royal family via the Church to kill the prince and keep Lena alive"
+      },
+      {
+        "name": "Irene",
+        "role": "Torton's female knight",
+        "traits": "Hunts Leo relentlessly with deadly red-aura sword slashes; rivaling Katrina in combat strength"
+      },
+      {
+        "name": "Obert",
+        "role": "Launo Famiglia veteran",
+        "traits": "Leads Lena and surviving family members out through an ancestral secret tunnel beneath a safehouse rug"
+      },
+      {
+        "name": "Lena",
+        "role": "Exiled Conrad princess / Leo's sister",
+        "traits": "Evacuates with Obert while worrying over Leo and blaming herself for involving the gang with nobles"
+      },
+      {
+        "name": "Soylin",
+        "role": "Florist friend",
+        "traits": "Startled when Leo hides inside her flower shop and Irene kicks down the door"
+      },
+      {
+        "name": "Kassia",
+        "role": "Launo boss / Leo's mentor",
+        "traits": "Unexpectedly ambushes Irene from behind with a rear chokehold to save cornered Leo"
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "scanlator title/credits card" },
+    { "sceneId": "S08", "reason": "bubble-only command panel folded into S09" },
+    { "sceneId": "S16", "reason": "text-only caption banner folded into S17" },
+    { "sceneId": "S21", "reason": "small caption sliver folded into S20/S22" },
+    { "sceneId": "S23", "reason": "text-only continuation folded into S22" },
+    { "sceneId": "S24", "reason": "text-only explanation folded into S25" },
+    { "sceneId": "S27", "reason": "text-only continuation folded into S26" },
+    { "sceneId": "S30", "reason": "tiny footsteps transition sliver" },
+    { "sceneId": "S35", "reason": "brief eye sliver between dialogue shots" },
+    { "sceneId": "S42", "reason": "rug SFX bump sliver" },
+    { "sceneId": "S49", "reason": "boot motion sliver during chase" },
+    { "sceneId": "S53", "reason": "bubble-only shout panel folded into S52/S54" },
+    { "sceneId": "S62", "reason": "dark leg motion sliver" },
+    { "sceneId": "S74", "reason": "empty rooftop transition sliver" },
+    { "sceneId": "S77", "reason": "thin motion slash sliver" },
+    { "sceneId": "S79", "reason": "hair-whip swoosh sliver before ambush" },
+    { "sceneId": "S83", "reason": "scanlator promotional end card" }
+  ],
+  "beats": []
+}

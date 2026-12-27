@@ -1,0 +1,52 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Attends the theater with Soylin (rejecting romance kindly), then walks into a deadly trap at Marquis Tatian's mansion set by a silver-haired Conrad noble and Torton's vengeful female knight."
+      },
+      {
+        "name": "Soylin",
+        "role": "supporting",
+        "notes": "Florist who dreamed of acting in plays; enjoys the Irilay Theater outing and warmly congratulates Leo on his adoption despite knowing he does not return her feelings."
+      },
+      {
+        "name": "Chaeha",
+        "role": "remembered",
+        "notes": "Leo's ex-girlfriend from Korea who also performed in stage plays, briefly recalled during Soylin's story."
+      },
+      {
+        "name": "Silver-Haired Conrad Noble",
+        "role": "antagonist",
+        "notes": "Benard Tatian's noble acquaintance revealed to be from the Conrad Kingdom; recognizes Leo as the exiled prince and springs a trap to eliminate him and capture Lena."
+      },
+      {
+        "name": "Torton's Female Knight",
+        "role": "antagonist",
+        "notes": "Marquis Tatian's guard knight who draws her blade inside the courtyard swearing to avenge Torton Tatian."
+      },
+      {
+        "name": "Santian Launo",
+        "role": "supporting",
+        "notes": "Joseph Launo's grandson who rushes to rescue Lena as armed soldiers raid the Launo Famiglia estate."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Targeted by invading raiders ordered to capture the golden-eyed girl and kill everyone else at the Launo estate."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S13", "reason": "Series title logo splash divider." },
+    { "sceneId": "S18", "reason": "Footstep pause close-up redundant to S17 and S19." },
+    { "sceneId": "S29", "reason": "Caption-only continuation folded into S28 and S30." },
+    { "sceneId": "S32", "reason": "Bubble-only sliver carried onto S31 and S33." },
+    { "sceneId": "S45", "reason": "Horse hooves gallop transition frame." },
+    { "sceneId": "S48", "reason": "Bubble-only sliver carried onto S47 and S49." },
+    { "sceneId": "S53", "reason": "Motion impact slash SFX sliver." }
+  ],
+  "beats": []
+}

@@ -1,0 +1,41 @@
+{
+  "storyBible": {
+    "characters": [
+      {
+        "name": "Leo",
+        "role": "protagonist",
+        "notes": "Fools Katrina into thinking he is Leo Dexter's older brother; realizes all three scenarios unfold simultaneously across the continent; heads to his weekend theater date with Soylin."
+      },
+      {
+        "name": "Katrina",
+        "role": "supporting",
+        "notes": "Red-haired knight who survived her clash with Leo Dexter; buys Leo's cover story and shares her West Gate hideout (blue rooftop, second alleyway on Roselin Main Street)."
+      },
+      {
+        "name": "Obert",
+        "role": "supporting",
+        "notes": "Launo senior enforcer thrilled by Leo's adoption; shares that Kassia is recovering and making shoes again."
+      },
+      {
+        "name": "Lena",
+        "role": "protagonist",
+        "notes": "Recovers from her cold, bids farewell to the Launo crew (Tian cried), loves the Swerveria bouquet, and teases Leo about his weekend outing."
+      },
+      {
+        "name": "Soylin",
+        "role": "supporting",
+        "notes": "Florist arriving dressed up for her weekend theater outing with Leo."
+      }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Scanlator title and credits card." },
+    { "sceneId": "S11", "reason": "Black-and-white vertical speed-line transition panel." },
+    { "sceneId": "S19", "reason": "Series title logo splash divider." },
+    { "sceneId": "S30", "reason": "Brief finger-tap cut-in redundant to surrounding dialogue." },
+    { "sceneId": "S44", "reason": "Bubble-only meat remark carried onto S45." },
+    { "sceneId": "S59", "reason": "Bubble-only Lena health question carried onto S58 and S60." },
+    { "sceneId": "S69", "reason": "Decorative flower-wreath door transition panel." }
+  ],
+  "beats": []
+}
