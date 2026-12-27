@@ -66,7 +66,10 @@ export const SceneInspector: React.FC<SceneInspectorProps> = ({
       onUpdateScene({
         ...scene,
         imageUrl: scene.uncleanedImageUrl || scene.originalImageUrl!,
-        isSpeechBubbleCleaned: false
+        isSpeechBubbleCleaned: false,
+        // Restoring the dialogue makes this panel pending again, so the next
+        // "Blank All / Continue Blanking" run picks it up.
+        bubbleBatchVersion: undefined
       });
     } else {
       setIsCleaningBubble(true);

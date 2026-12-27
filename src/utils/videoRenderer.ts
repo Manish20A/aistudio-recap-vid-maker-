@@ -700,7 +700,9 @@ export async function export1080pVideo(
 
     for (let i = 0; i < exportScenes.length; i++) {
       const scene = exportScenes[i];
-      if (scene.audioUrl && (scene.audioUrl.startsWith('data:audio') || scene.audioUrl.startsWith('http'))) {
+      // Accept inline data URIs, absolute http(s) URLs and same-origin server
+      // asset URLs (/api/batch-assets/... from the resumable Voice All pass).
+      if (scene.audioUrl) {
         try {
           const res = await fetch(scene.audioUrl);
           const arrayBuffer = await res.arrayBuffer();

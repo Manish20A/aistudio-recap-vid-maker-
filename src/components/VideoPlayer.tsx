@@ -200,8 +200,9 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     // Stop any existing playback
     try { audio.pause(); } catch {}
 
-    // Always set src before load - this is critical for data URIs
-    if (scene.audioUrl && scene.audioUrl.startsWith('data:audio')) {
+    // Always set src before load - works for inline data URIs and for the
+    // persisted /api/batch-assets/... URLs written by the resumable Voice All pass.
+    if (scene.audioUrl) {
       // CRITICAL FIX: Reset src first, then load, then set new src
       audio.src = '';  // Clear first
       audio.load();    // Initialize empty audio element

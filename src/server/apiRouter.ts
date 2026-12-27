@@ -90,9 +90,16 @@ apiRouter.post('/project-autosave', (req, res) => {
       return res.status(400).json({ error: 'project.scenes is required' });
     }
     fs.mkdirSync(AUTOSAVE_DIR, { recursive: true });
+    // Only inline base64 audio is dropped (it is huge and regenerable). Audio
+    // clips persisted as server URLs under /api/batch-assets are kept so a
+    // refresh / restore never forgets which panels were already voiced.
     const slim = {
       ...project,
-      scenes: project.scenes.map((s: any) => ({ ...s, audioUrl: '' })),
+      scenes: project.scenes.map((s: any) => ({
+        ...s,
+        audioUrl:
+          typeof s.audioUrl === 'string' && s.audioUrl.startsWith('data:') ? '' : s.audioUrl || ''
+      })),
       savedAt: Date.now()
     };
     const json = JSON.stringify(slim);
@@ -119,6 +126,136 @@ apiRouter.get('/project-autosave', (_req, res) => {
   } catch (error: any) {
     return res.json({ project: null, error: String(error?.message || error) });
   }
+});
+
+// 1d. Resumable batch assets: cleaned speech-bubble panels and narration clips.
+//
+// "Blank All Speech Bubbles" and "Voice All Panels" run over thousands of
+// panels, so each finished panel/clip is uploaded here as a file and the scene
+// only stores the returned URL. The bytes survive a refresh (or a wiped origin)
+// and the project stays small enough for IndexedDB / localStorage / snapshots.
+const BATCH_ASSETS_DIR = path.resolve(process.cwd(), 'scratch', 'batch_assets');
+const BATCH_ASSET_MAX_BYTES = 64 * 1024 * 1024;
+
+const BATCH_ASSET_MIME_TO_EXT: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+  'audio/mpeg': 'mp3',
+  'audio/mp3': 'mp3',
+  'audio/wav': 'wav',
+  'audio/x-wav': 'wav',
+  'audio/wave': 'wav',
+  'audio/ogg': 'ogg',
+  'audio/mp4': 'm4a',
+  'audio/m4a': 'm4a',
+  'audio/aac': 'aac',
+  'audio/webm': 'webm'
+};
+
+const BATCH_ASSET_EXT_TO_MIME: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  webp: 'image/webp',
+  mp3: 'audio/mpeg',
+  wav: 'audio/wav',
+  ogg: 'audio/ogg',
+  m4a: 'audio/mp4',
+  aac: 'audio/aac',
+  webm: 'audio/webm'
+};
+
+function batchAssetSegment(raw: unknown, fallback: string, maxLength = 96): string {
+  const cleaned = String(raw ?? '')
+    .trim()
+    .replace(/[^A-Za-z0-9._-]+/g, '_')
+    .replace(/^[._-]+/, '')
+    .slice(0, maxLength);
+  return cleaned || fallback;
+}
+
+function batchProjectKey(raw: unknown): string {
+  return batchAssetSegment(raw, 'project', 80);
+}
+
+function batchAssetFileStem(raw: unknown, fallback: string): string {
+  // Deterministic and collision-resistant: readable sanitized id plus a short
+  // hash of the exact scene id, so two ids that sanitize alike never collide.
+  const safe = batchAssetSegment(raw, fallback, 64);
+  const hash = crypto.createHash('sha1').update(String(raw ?? '')).digest('hex').slice(0, 10);
+  return `${safe}-${hash}`;
+}
+
+apiRouter.post('/batch-assets', (req, res) => {
+  try {
+    const { projectId, kind, sceneId, dataUri } = req.body || {};
+    if (kind !== 'panel' && kind !== 'audio') {
+      return res.status(400).json({ error: 'kind must be "panel" or "audio"' });
+    }
+    if (typeof sceneId !== 'string' || !sceneId.trim()) {
+      return res.status(400).json({ error: 'sceneId is required' });
+    }
+    const match = /^data:([a-z0-9.+-]+\/[a-z0-9.+-]+);base64,([\s\S]+)$/i.exec(String(dataUri || ''));
+    if (!match) {
+      return res.status(400).json({ error: 'dataUri must be a base64 data URI' });
+    }
+    const mime = match[1].toLowerCase();
+    const ext = BATCH_ASSET_MIME_TO_EXT[mime];
+    if (!ext || (kind === 'panel' ? !mime.startsWith('image/') : !mime.startsWith('audio/'))) {
+      return res.status(400).json({ error: `Unsupported ${kind} mime type: ${mime}` });
+    }
+    const buffer = Buffer.from(match[2], 'base64');
+    if (!buffer.length) {
+      return res.status(400).json({ error: 'Empty asset payload' });
+    }
+    if (buffer.length > BATCH_ASSET_MAX_BYTES) {
+      return res.status(413).json({ error: 'Asset is too large' });
+    }
+
+    const projectKey = batchProjectKey(projectId);
+    const dir = path.join(BATCH_ASSETS_DIR, projectKey, kind);
+    fs.mkdirSync(dir, { recursive: true });
+    const fileName = `${batchAssetFileStem(sceneId, 'scene')}.${ext}`;
+    const abs = path.join(dir, fileName);
+    const tmp = `${abs}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmp, buffer);
+    fs.renameSync(tmp, abs);
+
+    const version = crypto.createHash('sha1').update(buffer).digest('hex').slice(0, 12);
+    const url =
+      `/api/batch-assets/${encodeURIComponent(projectKey)}/${kind}/` +
+      `${encodeURIComponent(fileName)}?v=${version}`;
+    return res.json({ ok: true, url, bytes: buffer.length, mime });
+  } catch (error: any) {
+    console.warn('[BatchAssets] save failed:', error?.message || error);
+    return res.status(500).json({ error: String(error?.message || error) });
+  }
+});
+
+apiRouter.get('/batch-assets/:projectId/:kind/:file', (req, res) => {
+  const kind = String(req.params.kind || '');
+  const file = String(req.params.file || '');
+  const projectKey = batchProjectKey(req.params.projectId);
+  if (kind !== 'panel' && kind !== 'audio') {
+    return res.status(404).json({ error: 'asset_not_found' });
+  }
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(file) || file.includes('..')) {
+    return res.status(404).json({ error: 'asset_not_found' });
+  }
+  const ext = file.split('.').pop()?.toLowerCase() || '';
+  const mime = BATCH_ASSET_EXT_TO_MIME[ext];
+  if (!mime) return res.status(404).json({ error: 'asset_not_found' });
+
+  const dir = path.join(BATCH_ASSETS_DIR, projectKey, kind);
+  const abs = path.join(dir, file);
+  if (!abs.startsWith(dir + path.sep) || !fs.existsSync(abs)) {
+    return res.status(404).json({ error: 'asset_not_found' });
+  }
+  res.setHeader('Content-Type', mime);
+  res.setHeader('Cache-Control', req.query.v ? 'private, max-age=31536000, immutable' : 'no-cache');
+  return res.sendFile(abs);
 });
 
 // 2. Comic / Manga Scraper endpoint

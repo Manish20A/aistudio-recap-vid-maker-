@@ -26,6 +26,7 @@ import {
   autoSliceAllProjectStrips
 } from './utils/panelSlicer';
 import { cleanAndCropScenePanel, trimPanelMargins, trimBlankDialogueEdges } from './utils/speechBubbleCleaner';
+import { persistBatchAsset, BUBBLE_BATCH_VERSION, isBubbleBatchDone } from './utils/batchAssets';
 import { clearProjectFromIDB } from './utils/indexedDbStorage';
 import { findNearDuplicatePanels } from './utils/panelDedupe';
 import { 
@@ -293,6 +294,8 @@ export default function App() {
   const hydrationPromiseRef = useRef<Promise<void>>(Promise.resolve());
   /** Guards the hydration wait so a double click cannot start two script runs. */
   const scriptStartInFlightRef = useRef(false);
+  /** Guards the resumable bubble-clean batch against a double click. */
+  const bubbleBatchRunningRef = useRef(false);
 
   // If a full saved project with high-resolution artwork exists in IndexedDB, restore it
   const [projectHydrated, setProjectHydrated] = useState(false);
@@ -398,6 +401,8 @@ export default function App() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isGeneratingTTS, setIsGeneratingTTS] = useState(false);
   const [isGeneratingPackaging, setIsGeneratingPackaging] = useState(false);
+  /** True only while the resumable "Blank All Speech Bubbles" batch is running. */
+  const [isCleaningBubbles, setIsCleaningBubbles] = useState(false);
 
   // Dynamic Progress Timer & Estimated Time Remaining
   const [processingTimer, setProcessingTimer] = useState<{
@@ -506,6 +511,22 @@ export default function App() {
       setStatusMessage('');
       setProcessingTimer(null);
     }
+  };
+
+  /**
+   * Apply a mutation against the freshest project (projectRef) and publish it
+   * to the ref synchronously before scheduled state. Long batch loops call
+   * this after every panel so a voice render and a bubble-clean pass can never
+   * overwrite each other's progress, and so the autosave effect that follows
+   * each state change persists the finished panel immediately.
+   */
+  const commitProject = (mutator: (prev: RecapProject) => RecapProject): RecapProject => {
+    const prev = projectRef.current;
+    const next = mutator(prev);
+    if (!next || next === prev) return prev;
+    projectRef.current = next;
+    setProject(next);
+    return next;
   };
 
   // Helper to format progress counter and ETA text
@@ -645,9 +666,19 @@ export default function App() {
               const data = await res.json();
               if (!data?.audioDataUri) throw new Error('No audio returned');
 
+              // Persist the clip as a server file before committing anything:
+              // the scene stores a durable URL (not a huge inline data URI) so
+              // the finished voice survives a refresh and is skipped on resume.
+              const persistedAudioUrl = await persistBatchAsset(
+                projectRef.current.id || 'project',
+                'audio',
+                scene.id,
+                data.audioDataUri
+              );
+
               result = {
                 sceneId: scene.id,
-                audioUrl: data.audioDataUri,
+                audioUrl: persistedAudioUrl,
                 // The clip already ends with ~0.3s of silence from the voice
                 // chain, so the extra gap is kept small: one breath between
                 // shots. 0.2s on top keeps a 160 wpm read from dragging.
@@ -676,7 +707,9 @@ export default function App() {
           rendered.push(result);
           renderedVoiceRef.current.set(scene.id, result);
 
-          setProject((prev) => {
+          // Commit per scene (through the synchronous ref) so every finished
+          // clip is autosaved right away and a refresh resumes at the next one.
+          commitProject((prev) => {
             const scs = [...prev.scenes];
             const idx = scs.findIndex((s) => s.id === scene.id);
             if (idx >= 0) {
@@ -687,7 +720,7 @@ export default function App() {
                 wordTimings: result!.wordTimings
               };
             }
-            return { ...prev, scenes: scs };
+            return { ...prev, scenes: scs, updatedAt: Date.now() };
           });
         }
 
@@ -2485,29 +2518,50 @@ export default function App() {
   };
 
   /**
-   * Voice every narrated panel with the cloned voice. This is an explicit user
-   * action, so already-voiced scenes are re-rendered too.
+   * Voice every narrated panel that does not have audio yet (resumable).
+   * Scenes that already carry an audioUrl are skipped, so after a refresh or
+   * an interrupted run this same button continues with the remaining panels.
+   * To deliberately re-render one take, use "Regenerate" on that scene.
    */
   const handleSynthesizeAllVoices = async () => {
-    if (project.scenes.length === 0) return;
+    await hydrationPromiseRef.current;
+    const start = projectRef.current;
+    if (start.scenes.length === 0) return;
+    const narrated = start.scenes.filter((s) => (s.narration || '').trim());
+    const pending = narrated.filter((s) => !s.audioUrl);
+    if (pending.length === 0) {
+      setErrorMessage(null);
+      triggerCompletionNotification(
+        'Voiceover Already Complete',
+        `All ${narrated.length} narrated scene${narrated.length === 1 ? '' : 's'} already have cloned-voice audio.`
+      );
+      return;
+    }
+
+    setErrorMessage(null);
     beginTts();
     try {
       const { rendered, failed, blocked } = await synthesizeScenes({
-        force: true,
-        label: 'Voicing all panels',
-        scenes: project.scenes
+        label: 'Voicing panels',
+        // Non-forced: synthesizeScenes skips scenes that already have audioUrl,
+        // so this run resumes at the first still-missing panel.
+        scenes: projectRef.current.scenes
       });
 
       if (blocked) return;
-      if (failed.length > 0) {
+
+      const after = projectRef.current.scenes.filter((s) => (s.narration || '').trim());
+      const remaining = after.filter((s) => !s.audioUrl).length;
+      if (failed.length > 0 || remaining > 0) {
         setErrorMessage(
-          `Voice synthesis incomplete: ${failed.length} scene${failed.length === 1 ? '' : 's'} failed. ` +
-          `Check the cloned-voice server (port 8880) and retry.`
+          `Voice synthesis paused with ${remaining} scene${remaining === 1 ? '' : 's'} still needing audio. ` +
+          `Finished panels are saved — click "Continue Voicing" to pick up at the next one. ` +
+          `Check the cloned-voice server (port 8880) if this keeps happening.`
         );
       } else {
         triggerCompletionNotification(
-          'Voiceover Synthesis Done',
-          `Voiced ${rendered.length} scene${rendered.length === 1 ? '' : 's'} with the cloned voice.`
+          'Voiceover Complete',
+          `Voiced ${rendered.length} panel${rendered.length === 1 ? '' : 's'} this run — all ${after.length} narrated scene${after.length === 1 ? '' : 's'} now have cloned-voice audio.`
         );
       }
     } catch (e: any) {
@@ -2553,75 +2607,156 @@ export default function App() {
   };
 
   /**
-   * Blank speech bubble text for all scenes at once.
-   * Uses the art-safe cleaner: fills enclosed bubble lettering with the
-   * bubble's own paper colour, crops the band of any risky edge bubble that
-   * cannot be blanked safely, then trims large non-artwork bands so the
-   * artwork fills the frame.
+   * Clean one scene panel with the art-safe cleaner and host the resulting
+   * image on the server when it actually changed. Returns the scene patch.
+   * Throws on timeout/error so the caller can leave the scene pending.
+   */
+  const cleanScenePanelToAsset = async (projectId: string, sc: RecapScene): Promise<Partial<RecapScene>> => {
+    const originalUrl = sc.uncleanedImageUrl || sc.originalImageUrl || sc.imageUrl;
+    // Strip a thin scanlation watermark band first (preserves frame size),
+    // then blank enclosed bubbles, crop risky edge-bubble bands and trim
+    // non-artwork bands so the artwork fills the frame.
+    const debanded = await removeWatermarkBand(originalUrl).catch(() => originalUrl);
+    const result = await withTimeout(
+      cleanAndCropScenePanel(debanded || originalUrl, { trim: true, bubbleCropFallback: true }),
+      CLEAN_TIMEOUT_MS,
+      null
+    );
+    if (!result) throw new Error(`Speech bubble blanking timed out for scene ${sc.id}`);
+
+    // Upload whenever the cleaner produced inline image data — even when
+    // `changed` is false. A panel that only had a scanlation watermark band
+    // removed (before bubble detection) comes back as a re-encoded data URI
+    // with changed=false; left inline it would bloat the project and be
+    // stripped from the localStorage mirror, blanking the panel on reload.
+    let imageUrl = result.imageUrl;
+    if (imageUrl.startsWith('data:')) {
+      imageUrl = await persistBatchAsset(projectId || 'project', 'panel', sc.id, imageUrl);
+    }
+    return {
+      imageUrl,
+      uncleanedImageUrl: originalUrl,
+      originalImageUrl: originalUrl,
+      isSpeechBubbleCleaned: result.changed,
+      bubbleBatchVersion: BUBBLE_BATCH_VERSION
+    };
+  };
+
+  /**
+   * Blank speech bubble text for every panel not yet processed by this batch
+   * version. Each finished panel is uploaded to the server and committed to the
+   * project immediately, so:
+   *   - refreshing keeps everything finished so far;
+   *   - clicking again skips finished panels and continues with the rest;
+   *   - panels with no visible bubbles are still marked done (no rework).
    */
   const handleCleanAllSpeechBubbles = async () => {
-    if (!project.scenes || project.scenes.length === 0) {
+    await hydrationPromiseRef.current;
+    if (bubbleBatchRunningRef.current) return;
+    const start = projectRef.current;
+    if (!start.scenes || start.scenes.length === 0) {
       setErrorMessage('No scenes to process.');
       return;
     }
-    setErrorMessage(null);
-    setIsProcessing(true);
-    setStatusMessage('Cleaning speech bubbles in all scenes...');
-    try {
-      const batch = project.scenes.slice(0);
-      const batchResults = await Promise.all(batch.map(async (sc) => {
-        const originalUrl = sc.uncleanedImageUrl || sc.originalImageUrl || sc.imageUrl;
-        try {
-          const debanded = await removeWatermarkBand(originalUrl).catch(() => originalUrl);
-          const result = await withTimeout(
-            cleanAndCropScenePanel(debanded || originalUrl, { trim: true, bubbleCropFallback: true }),
-            CLEAN_TIMEOUT_MS,
-            null
-          );
-          if (!result) {
-            console.warn(`Speech bubble blanking timed out for scene ${sc.panelIndex ?? '? '}; keeping the original.`);
-            return {
-              ...sc,
-              imageUrl: originalUrl,
-              uncleanedImageUrl: originalUrl,
-              originalImageUrl: originalUrl,
-              isSpeechBubbleCleaned: false
-            };
-          }
-          return {
-            ...sc,
-            imageUrl: result.imageUrl,
-            uncleanedImageUrl: originalUrl,
-            originalImageUrl: originalUrl,
-            isSpeechBubbleCleaned: result.changed
-          };
-        } catch (err) {
-          console.warn('Speech bubble blanking error for scene:', err);
-          return {
-            ...sc,
-            imageUrl: originalUrl,
-            uncleanedImageUrl: originalUrl,
-            originalImageUrl: originalUrl,
-            isSpeechBubbleCleaned: false
-          };
-        }
-      }));
-      const updatedProj: RecapProject = {
-        ...project,
-        scenes: batchResults,
-        updatedAt: Date.now()
-      };
-      setProject(updatedProj);
-      saveProjectToStorage(updatedProj);
-      setStatusMessage(`Speech bubbles blanked in ${batchResults.length} scene${batchResults.length !== 1 ? 's' : ''}.`);
+    const pending = start.scenes.filter((sc) => !isBubbleBatchDone(sc));
+    if (pending.length === 0) {
+      setErrorMessage(null);
       triggerCompletionNotification(
-        'Speech Bubbles Cleaned',
-        `Bubble text blanked and artwork bands trimmed for ${batchResults.length} scene${batchResults.length !== 1 ? 's' : ''}.`
+        'Speech Bubbles Already Cleaned',
+        `All ${start.scenes.length} panels have already been blanked and saved.`
       );
+      return;
+    }
+
+    bubbleBatchRunningRef.current = true;
+    setIsCleaningBubbles(true);
+    setIsProcessing(true);
+    setErrorMessage(null);
+    const total = start.scenes.length;
+    const alreadyDone = total - pending.length;
+    let finishedThisRun = 0;
+    let failedThisRun = 0;
+    setProcessingTimer({
+      startTime: Date.now(),
+      current: alreadyDone,
+      total,
+      taskName: 'Blanking speech bubbles'
+    });
+    setStatusMessage(
+      `Blanking speech bubbles: resuming at panel ${alreadyDone + 1}/${total} (${pending.length} remaining)...`
+    );
+
+    try {
+      // Small fixed concurrency: canvas cleaning is CPU/memory heavy compared
+      // with the old unbounded Promise.all over thousands of panels.
+      const CONCURRENCY = Math.min(2, pending.length);
+      let nextIndex = 0;
+
+      const worker = async () => {
+        while (true) {
+          const index = nextIndex++;
+          if (index >= pending.length) return;
+          const queued = pending[index];
+          // Re-read the live scene: it may have been removed or already
+          // finished by the other worker while this one was busy.
+          const live = projectRef.current.scenes.find((s) => s.id === queued.id);
+          if (!live || isBubbleBatchDone(live)) continue;
+
+          try {
+            const patch = await cleanScenePanelToAsset(projectRef.current.id, live);
+            let applied = false;
+            commitProject((prev) => {
+              const idx = prev.scenes.findIndex((s) => s.id === live.id);
+              if (idx < 0) return prev;
+              applied = true;
+              const scenes = prev.scenes.slice();
+              scenes[idx] = { ...scenes[idx], ...patch };
+              return { ...prev, scenes, updatedAt: Date.now() };
+            });
+            if (!applied) continue;
+            finishedThisRun++;
+          } catch (err) {
+            failedThisRun++;
+            console.warn(
+              `Speech bubble blanking failed for scene ${live.id}; leaving it pending for retry:`,
+              err
+            );
+            continue;
+          }
+
+          const currentDone = alreadyDone + finishedThisRun;
+          setProcessingTimer((prev) => (prev ? { ...prev, current: currentDone } : prev));
+          const left = pending.length - finishedThisRun;
+          setStatusMessage(
+            `Blanking speech bubbles: ${currentDone}/${total} done` +
+            (left > 0 ? ` (${left} remaining)...` : '...')
+          );
+        }
+      };
+
+      await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+
+      const finalScenes = projectRef.current.scenes;
+      const doneTotal = finalScenes.filter((sc) => isBubbleBatchDone(sc)).length;
+      const remaining = finalScenes.length - doneTotal;
+      if (remaining > 0 || failedThisRun > 0) {
+        setErrorMessage(
+          `Speech bubble blanking paused: ${finishedThisRun} panel${finishedThisRun === 1 ? '' : 's'} finished this run, ` +
+          `${remaining} still pending. Finished panels are saved — click "Continue Blanking Bubbles" to retry the rest.`
+        );
+      } else {
+        triggerCompletionNotification(
+          'Speech Bubbles Cleaned',
+          `All ${doneTotal} panel${doneTotal === 1 ? '' : 's'} are blanked and saved (${finishedThisRun} finished this run).`
+        );
+      }
     } catch (e: any) {
       setErrorMessage(`Speech bubble blanking error: ${e.message}`);
     } finally {
+      bubbleBatchRunningRef.current = false;
+      setIsCleaningBubbles(false);
       setIsProcessing(false);
+      setProcessingTimer(null);
       setStatusMessage('');
     }
   };
@@ -2880,6 +3015,11 @@ export default function App() {
       for (let i = 0; i < voicedScenes.length; i += CLEAN_BATCH) {
         const batch = voicedScenes.slice(i, i + CLEAN_BATCH);
         const batchResults = await Promise.all(batch.map(async (sc) => {
+          if (isBubbleBatchDone(sc)) {
+            // Already blanked, trimmed and hosted by the resumable batch pass:
+            // never redo finished panels at export time.
+            return sc;
+          }
           if (sc.isSpeechBubbleCleaned && sc.imageUrl !== sc.uncleanedImageUrl) {
             // Already blanked in Step 3/4: still trim any large non-artwork
             // bands so the exported frame is filled by artwork.
@@ -3045,6 +3185,7 @@ export default function App() {
             onBack={() => setCurrentStep(3)}
             isGeneratingTTS={isGeneratingTTS}
             isGeneratingScript={isProcessing}
+            isCleaningBubbles={isCleaningBubbles}
             statusMessage={statusMessage}
             aiProviderStatus={aiProviderStatus}
           />

@@ -226,6 +226,13 @@ export interface RecapScene {
   visualDescription?: string; // computer vision description of scene action
   charactersPresent?: string[]; // characters visible in this scene
   isSpeechBubbleCleaned?: boolean; // whether speech bubble text has been whited out/cleaned
+  /**
+   * Version of the resumable "Blank All Speech Bubbles" batch pass that has
+   * completed this scene. Persisted with the scene so a refresh or a second
+   * click skips finished panels and continues from the remaining ones, even
+   * when no visible change was needed.
+   */
+  bubbleBatchVersion?: string;
   isMarginsTrimmed?: boolean; // whether blank gutter borders were trimmed
   isFlaggedForDeletion?: boolean; // whether AI flagged this scene as duplicate/filler
   flagReason?: string; // reason for flagging (e.g. "Duplicate reaction of previous scene", "Empty filler")

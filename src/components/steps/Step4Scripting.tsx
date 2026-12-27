@@ -17,6 +17,7 @@ import {
   Crop
 } from 'lucide-react';
 import { RecapProject, RecapScene } from '../../types/recap';
+import { isBubbleBatchDone } from '../../utils/batchAssets';
 import { VideoPlayer } from '../VideoPlayer';
 import { SceneInspector } from '../SceneInspector';
 import { Timeline } from '../Timeline';
@@ -41,6 +42,8 @@ interface Step4ScriptingProps {
   onBack: () => void;
   isGeneratingTTS: boolean;
   isGeneratingScript: boolean;
+  /** True while the resumable "Blank All Speech Bubbles" batch is running. */
+  isCleaningBubbles?: boolean;
   statusMessage: string;
   aiProviderStatus?: {
     gemini: boolean;
@@ -68,6 +71,7 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
   onBack,
   isGeneratingTTS,
   isGeneratingScript,
+  isCleaningBubbles = false,
   statusMessage,
   aiProviderStatus = { gemini: false, nvidia: false, openrouter: false, checking: true }
 }) => {
@@ -81,6 +85,11 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
   const narratedScenes = project.scenes.filter(s => (s.narration || '').trim());
   const voicedCount = narratedScenes.filter(s => !!s.audioUrl).length;
   const missingVoices = narratedScenes.length - voicedCount;
+
+  // Batch progress is derived from the saved scenes on every render, so after a
+  // refresh the buttons still show exactly how many panels are done/remaining.
+  const bubbleDoneCount = project.scenes.filter(s => isBubbleBatchDone(s)).length;
+  const bubbleRemaining = project.scenes.length - bubbleDoneCount;
 
   return (
     <div className="max-w-7xl mx-auto py-5 flex flex-col gap-5">
@@ -257,12 +266,26 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
 
             <button
               onClick={onCleanAllSpeechBubbles}
-              disabled={isGeneratingScript}
-              title="Blank speech bubble text (white box) in all scenes at once"
+              disabled={isGeneratingScript || isGeneratingTTS || bubbleRemaining === 0}
+              title={
+                bubbleRemaining === 0
+                  ? `All ${project.scenes.length} panels are already blanked and saved`
+                  : bubbleDoneCount > 0
+                    ? `Resume — ${bubbleDoneCount}/${project.scenes.length} panels done. Continues with the remaining ${bubbleRemaining}; finished panels are never redone.`
+                    : 'Blank speech bubble text (white box) in all scenes. Progress is saved per panel, so a refresh or second click continues where it left off.'
+              }
               className="px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-violet-950/40 border border-violet-500/40 text-gray-300 hover:text-violet-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
             >
-              <Crop className="w-3.5 h-3.5 text-violet-400" />
-              <span>Blank All Speech Bubbles</span>
+              <Crop className={`w-3.5 h-3.5 text-violet-400 ${isCleaningBubbles ? 'animate-pulse' : ''}`} />
+              <span>
+                {isCleaningBubbles
+                  ? `Blanking Bubbles... (${bubbleDoneCount}/${project.scenes.length})`
+                  : bubbleRemaining === 0
+                    ? `All Bubbles Blanked (${project.scenes.length}/${project.scenes.length})`
+                    : bubbleDoneCount > 0
+                      ? `Continue Blanking Bubbles (${bubbleRemaining} left)`
+                      : 'Blank All Speech Bubbles'}
+              </span>
             </button>
 
             <button
@@ -278,11 +301,26 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
             {onSynthesizeAllVoices && (
               <button
                 onClick={onSynthesizeAllVoices}
-                disabled={isGeneratingTTS}
+                disabled={isGeneratingTTS || isGeneratingScript || missingVoices === 0}
+                title={
+                  missingVoices === 0
+                    ? `All ${narratedScenes.length} narrated panels already have cloned-voice audio`
+                    : voicedCount > 0
+                      ? `Resume — ${voicedCount}/${narratedScenes.length} narrated panels voiced. Continues with the remaining ${missingVoices}; finished panels are never redone.`
+                      : 'Voice every narrated panel. Each finished clip is saved, so a refresh or second click continues where it left off.'
+                }
                 className="px-3 py-1.5 rounded-lg bg-purple-900/40 hover:bg-purple-800/60 border border-purple-600/50 text-purple-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
               >
                 <Volume2 className={`w-3.5 h-3.5 ${isGeneratingTTS ? 'animate-pulse text-purple-400' : ''}`} />
-                Voice All Panels
+                <span>
+                  {isGeneratingTTS
+                    ? `Voicing Panels... (${voicedCount}/${narratedScenes.length})`
+                    : missingVoices === 0
+                      ? `All Panels Voiced (${narratedScenes.length}/${narratedScenes.length})`
+                      : voicedCount > 0
+                        ? `Continue Voicing (${missingVoices} left)`
+                        : 'Voice All Panels'}
+                </span>
               </button>
             )}
 
@@ -412,7 +450,6 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
                 onMergeScene={onMergeScene}
                 onDeleteScene={onDeleteScene}
                 onRegenerateTTS={onRegenerateTTS}
-                onCleanAllSpeechBubbles={onCleanAllSpeechBubbles}
                 isGeneratingTTS={isGeneratingTTS}
               />
             </div>

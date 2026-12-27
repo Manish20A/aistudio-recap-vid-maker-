@@ -44,3 +44,13 @@ python scripts/crop-v2-panels.py
 
 - Combined project passes the project integrity gate: 4,881 scenes, 4,880 narrated, 1 silent (the intro).
 - Per-scene narration audio (`audioUrl`) is empty in the source chapter projects, so voice generation (Step 4) and video export (Step 5) are done in Studio.
+
+## Blanking bubbles & voicing all panels (resumable)
+
+Both Step 4 batch buttons are persistent and resumable. Run them left to right (`Blank All Speech Bubbles`, then `Voice All Panels`); each finished panel is saved immediately, so a refresh or an interrupted run never loses progress.
+
+- **Blank All Speech Bubbles** — processes every panel and marks it with `bubbleBatchVersion = "bubble-batch-v1"` (even when no bubble needed a change). Cleaned panels are uploaded to `scratch/batch_assets/<projectId>/panel/` and referenced as `/api/batch-assets/...` URLs. The button reads `Continue Blanking Bubbles (N left)` while work remains and `All Bubbles Blanked` when done. Restoring a panel's dialogue in the Scene Inspector clears its marker so the next run reprocesses that panel.
+- **Voice All Panels** — renders every narrated panel that has no `audioUrl` yet through the local cloned-voice server (port 8880). Each clip is saved to `scratch/batch_assets/<projectId>/audio/` and stored as an `/api/batch-assets/...` URL. The button reads `Continue Voicing (N left)` while work remains and `All Panels Voiced` when done. To deliberately re-record one scene, use **Regenerate Voice** in the Scene Inspector; the batch itself never redoes a finished panel.
+- The intro scene needs neither action: it is included and marked done (no bubbles, silent), and keeps its original `intro.png` image.
+- `scratch/batch_assets/` is local and git-ignored (it can grow to hundreds of MB). The project file/autosave stores only the URLs, so keep the folder when moving a project between machines, or re-run the batch to regenerate it.
+- After adding new chapters and rebuilding `combined-project.json`, re-running the two buttons skips every panel already completed by the batch version and only processes the newly added/changed scenes.
