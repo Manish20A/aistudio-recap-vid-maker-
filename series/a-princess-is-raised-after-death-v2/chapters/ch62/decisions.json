@@ -1,0 +1,29 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo Dexter (Minseo)", "role": "Protagonist / Loop 11", "traits": "Endures Noel's punishment and makes the agonizing choice to break off his engagement and push Lena away to keep her safe from the war route" },
+      { "name": "Lena Einar", "role": "Einar warrior / Fiancée", "traits": "Recovers on crutches proud of slaying the fox, then knocks and kicks desperately at Leo's door unable to understand why he shut her out" },
+      { "name": "Noel Dexter", "role": "Leo's knight father", "traits": "Scolds Leo fiercely for risking his life on reckless honor instead of knightly duty" },
+      { "name": "Dehorman", "role": "Ainar Tribe Chief Warrior", "traits": "Defends the hunt as matching the deadly Chief Warrior's Trial while angrily ordering both reckless youths treated first" }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Chapter cover poster" },
+    { "sceneId": "S03", "reason": "Cropped torso sliver with no action; carried into scene 2 and 4" },
+    { "sceneId": "S05", "reason": "Blurred cloak sliver; carried into scene 4 and 6" },
+    { "sceneId": "S13", "reason": "Snow impact flash SFX only; carried into scene 12" },
+    { "sceneId": "S19", "reason": "Floating title card alone; carried into scene 20 and 21" },
+    { "sceneId": "S29", "reason": "Korean title logo divider" },
+    { "sceneId": "S43", "reason": "Tiny stair shadow sliver; carried into scene 42" },
+    { "sceneId": "S47", "reason": "Bubble-only spiky statement; carried into scene 46" },
+    { "sceneId": "S54", "reason": "Bubble-only sleep talk sliver; carried into scene 55" },
+    { "sceneId": "S60", "reason": "Crutch foot sliver with pain line; carried into scene 59" },
+    { "sceneId": "S67", "reason": "Blurred slash SFX only; carried into scene 69" },
+    { "sceneId": "S68", "reason": "White blade arc SFX only; carried into scene 69" },
+    { "sceneId": "S79", "reason": "Blank roof strip divider between courtyard and door" },
+    { "sceneId": "S81", "reason": "Door slam SFX only; carried into scene 80 and 82" },
+    { "sceneId": "S85", "reason": "Bubble-only text sliver; carried into scene 84" },
+    { "sceneId": "S91", "reason": "Scanlator promo card" }
+  ],
+  "beats": []
+}

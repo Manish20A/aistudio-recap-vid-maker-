@@ -1,0 +1,27 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo Dexter (Minseo)", "role": "Protagonist / Loop 11", "traits": "Cracks the fox's rhythmic attack pattern and finishes the beast solo after Lena gets blinded by blood, unlocking faint mana" },
+      { "name": "Lena Einar", "role": "Fiancée / Einar warrior", "traits": "Cuts the fox with axe and sword until dark blood blinds her eyes and knocks her down" },
+      { "name": "Shapeshifter Fox", "role": "Giant white beast", "traits": "Finally slain by Leo after an all-out counterattack" }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Chapter cover poster" },
+    { "sceneId": "S02", "reason": "Scanlator team banner" },
+    { "sceneId": "S07", "reason": "Blurred cloth slash transition sliver; carried into scene 6 and 9" },
+    { "sceneId": "S08", "reason": "Korean title logo divider" },
+    { "sceneId": "S12", "reason": "Footstep SFX snow sliver; carried into scene 13" },
+    { "sceneId": "S22", "reason": "Standalone text card; carried into scene 20 and 23" },
+    { "sceneId": "S36", "reason": "Blood splatter and roar SFX card; carried into scene 35 and 37" },
+    { "sceneId": "S39", "reason": "Tiny cropped eye sliver; carried into scene 38" },
+    { "sceneId": "S40", "reason": "Standalone roar SFX card; carried into scene 41" },
+    { "sceneId": "S52", "reason": "Leather scabbard sliver with no action; carried into scene 51 and 53" },
+    { "sceneId": "S66", "reason": "White impact burst SFX only; carried into scene 67" },
+    { "sceneId": "S79", "reason": "White pillar blast SFX only; carried into scene 80" },
+    { "sceneId": "S88", "reason": "Roar SFX ear sliver; carried into scene 87 and 89" },
+    { "sceneId": "S92", "reason": "Edge of notification frame; carried fully in scene 93" },
+    { "sceneId": "S94", "reason": "Scanlator promo card" }
+  ],
+  "beats": []
+}

@@ -1,0 +1,31 @@
+{
+  "storyBible": {
+    "characters": [
+      { "name": "Leo Dexter (Minseo)", "role": "Protagonist / Loop 11", "traits": "Springs his three-day pit trap against the shapeshifter fox, then gets cornered against a rock wall by its unseen second phase" },
+      { "name": "Lena Einar", "role": "Fiancée / Einar warrior", "traits": "Fights beside Leo as bait and blocks the monster's fatal counter-strikes" },
+      { "name": "Shapeshifter Fox", "role": "Giant white beast", "traits": "Heals lethal wounds and unleashes a glowing blue afterimage speed mode Dehorman never faced" }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Chapter cover poster" },
+    { "sceneId": "S04", "reason": "Red impact SFX flash only; carried into scene 5" },
+    { "sceneId": "S09", "reason": "Bubble-only thought box with blank half; carried into scene 8" },
+    { "sceneId": "S16", "reason": "Bloody sword blade SFX sliver; carried into scene 17" },
+    { "sceneId": "S20", "reason": "Dust puff SFX transition only; carried into scene 19" },
+    { "sceneId": "S21", "reason": "Roar SFX sliver only; carried into scene 22" },
+    { "sceneId": "S23", "reason": "Standalone scream SFX text card; carried into scene 22" },
+    { "sceneId": "S24", "reason": "Empty cliff sky sliver" },
+    { "sceneId": "S37", "reason": "Speedline streak SFX only; carried into scene 38" },
+    { "sceneId": "S40", "reason": "Standalone KAAACK SFX card; carried into scene 41" },
+    { "sceneId": "S50", "reason": "Narrow blurred snow sliver; carried into scene 49 and 51" },
+    { "sceneId": "S53", "reason": "Narrow dash SFX sliver; carried into scene 52 and 54" },
+    { "sceneId": "S56", "reason": "Standalone scream SFX card; carried into scene 55" },
+    { "sceneId": "S68", "reason": "Bloodied snow sliver with ellipsis only; carried into scene 67" },
+    { "sceneId": "S72", "reason": "Slash speedline SFX only; carried into scene 73" },
+    { "sceneId": "S79", "reason": "White impact flash SFX only; carried into scene 80" },
+    { "sceneId": "S85", "reason": "Red slash SFX end sliver with credits mark" },
+    { "sceneId": "S86", "reason": "Publisher reminder and credits banner" },
+    { "sceneId": "S87", "reason": "Scanlator promo card" }
+  ],
+  "beats": []
+}
