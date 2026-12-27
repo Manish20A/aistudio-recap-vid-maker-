@@ -54,3 +54,25 @@ Both Step 4 batch buttons are persistent and resumable. Run them left to right (
 - The intro scene needs neither action: it is included and marked done (no bubbles, silent), and keeps its original `intro.png` image.
 - `scratch/batch_assets/` is local and git-ignored (it can grow to hundreds of MB). The project file/autosave stores only the URLs, so keep the folder when moving a project between machines, or re-run the batch to regenerate it.
 - After adding new chapters and rebuilding `combined-project.json`, re-running the two buttons skips every panel already completed by the batch version and only processes the newly added/changed scenes.
+
+## Run Everything (one click: blank + voice in parallel, render, Unlisted upload)
+
+Step 4 has a prominent **Run Everything** button that chains the whole pipeline from one click and can be resumed at any point.
+
+What it does:
+
+1. **Preflight** – checks the cloned-voice server (`/api/local-tts/status`, port 8880) and YouTube (`/api/youtube/status`). Both must be ready (server running, YouTube configured + connected); otherwise the run stops immediately with a clear message and no work is wasted.
+2. **Prep (parallel)** – blanks speech bubbles and voices panels **at the same time**. Both passes are the same resumable per-panel batches as above (same `bubbleBatchVersion` marker, same `scratch/batch_assets/<projectId>/{panel,audio}/` files), so every finished panel is saved the moment it completes. The banner shows combined progress (`Running Everything — blanking a/b · voicing c/d`).
+3. **Render** – when every panel is blanked and voiced, the studio jumps to Step 5 and automatically renders the 1080p video.
+4. **Upload** – the rendered MP4 is uploaded directly to YouTube as **Unlisted** (title/description/tags from the generated packaging, thumbnail when available).
+
+Resume / refresh behaviour:
+
+- The pipeline stage is stored on the project as `autoPipeline` (`prep`, `render`, `uploading`, `done`, `paused`, `error`) and autosaved, so it survives a refresh.
+- If either prep pass cannot finish (for example a panel fails or the voice server drops), the stage becomes `paused`, the button turns into **`Continue Everything (N blank · M voice left)`** and only the still-missing panels are processed on the next click. Finished panels are never redone.
+- If the render/upload has not finished (failed, or the tab was refreshed mid-render), clicking **`Continue Everything (Render + Upload)`** — in Step 4, or in the Run Everything strip on Step 5 — resumes at the render/upload stage.
+- After a refresh during `render`/`uploading`, Step 5 resumes rendering and uploading automatically on its own (the rendered MP4 lives only in the tab's memory, so it is rendered again).
+- On success the stage becomes `done` and the project keeps `uploadedUrl`; Step 4 then shows **`Everything Done — Uploaded to YouTube (Unlisted)`** with an **Open on YouTube (Unlisted)** link.
+- Prep is never auto-resumed on page load; the user clicks Continue Everything. Only the render/upload stage auto-resumes.
+
+Long-video caveat: the 1080p render runs in the browser tab with WebCodecs and builds the entire MP4 plus its offline audio track in memory. For the full 4,881-scene combined timeline (about 7 hours) the render is expected to fail / run out of memory, so Run Everything asks for confirmation when the estimated duration exceeds 90 minutes. For such a project, use Run Everything for the parallel blank + voice prep (fully resumable) and render shorter chapters/parts separately. Chapter-length projects (up to roughly an hour) can go through the whole chain in one click.

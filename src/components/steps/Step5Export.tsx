@@ -13,13 +13,15 @@ import {
   Tag, 
   Clock, 
   AlertCircle,
+  AlertTriangle,
+  ExternalLink,
   RefreshCw,
   Share2,
   Zap,
   CheckCircle2,
   Sliders
 } from 'lucide-react';
-import { RecapProject, YouTubePackaging } from '../../types/recap';
+import { AutoPipelineState, RecapProject, YouTubePackaging } from '../../types/recap';
 import { ThumbnailStudio } from '../ThumbnailStudio';
 import { export1080pVideo, ExportProgress } from '../../utils/videoRenderer';
 import { pickBestTitle, prepareYouTubeThumbnail } from '../../utils/packaging';
@@ -38,6 +40,12 @@ type UploadPrivacy = 'unlisted' | 'public' | 'private';
 interface Step5ExportProps {
   project: RecapProject;
   onUpdateProject: (p: RecapProject) => void;
+  /**
+   * Patch the persisted Run Everything pipeline state (stage render/uploading/
+   * done/error/paused). Passed by App so the pipeline can auto-render and
+   * auto-upload, and so a refresh resumes at the render/upload stage.
+   */
+  onPipelineChange?: (patch: Partial<AutoPipelineState> | null) => void;
   packaging: YouTubePackaging | null;
   /** Generates grounded titles/description/tags from the script and returns them. */
   onGeneratePackaging: () => Promise<YouTubePackaging | null>;
@@ -60,6 +68,7 @@ interface Step5ExportProps {
 export const Step5Export: React.FC<Step5ExportProps> = ({
   project,
   onUpdateProject,
+  onPipelineChange,
   packaging,
   onGeneratePackaging,
   onBack,
@@ -104,6 +113,13 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
   const [ytStatus, setYtStatus] = useState<YouTubeStatusInfo | null>(null);
   const [ytStatusLoading, setYtStatusLoading] = useState(true);
   const oauthPollRef = useRef<number | null>(null);
+
+  // Run Everything pipeline: read the freshest persisted stage inside async
+  // handlers (the prop closure can lag behind a stage patch), and make sure
+  // the automatic render+upload starts only once per mount.
+  const pipelineRef = useRef<AutoPipelineState | undefined>(project.autoPipeline);
+  pipelineRef.current = project.autoPipeline;
+  const pipelineAutoStartedRef = useRef(false);
 
   const stopOAuthPolling = useCallback(() => {
     if (oauthPollRef.current !== null) {
@@ -279,14 +295,25 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
     setTimeout(() => setCopiedDesc(false), 2000);
   };
 
-  const handleStartExport = async () => {
+  /**
+   * Render the 1080p video. Options are used by the Run Everything pipeline:
+   *   autoUpload   - upload to YouTube right after the render, regardless of
+   *                  the manual auto-upload setting
+   *   privacy      - privacy for that automatic upload (pipeline uses unlisted)
+   *   fromPipeline - report progress/failures to the persisted pipeline stage
+   */
+  const handleStartExport = async (
+    opts: { autoUpload?: boolean; privacy?: UploadPrivacy; fromPipeline?: boolean } = {}
+  ) => {
+    const { fromPipeline = false } = opts;
     if (project.scenes.length === 0) return;
     // Belt-and-braces: never render a video with silent scenes.
     if (missingVoiceCount > 0) {
-      setUploadError(
+      const msg =
         `${missingVoiceCount} scene${missingVoiceCount === 1 ? ' has' : 's have'} no narration audio. ` +
-        `Generate the missing voiceover before rendering.`
-      );
+        `Generate the missing voiceover before rendering.`;
+      setUploadError(msg);
+      if (fromPipeline) onPipelineChange?.({ stage: 'paused', message: msg, error: msg });
       return;
     }
     setIsExporting(true);
@@ -294,6 +321,13 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
     setUploadedVideoUrl(null);
     setUploadedPrivacy(null);
     setUploadPercent(null);
+    if (fromPipeline) {
+      onPipelineChange?.({
+        stage: 'render',
+        error: undefined,
+        message: 'Rendering the 1080p video in this browser tab, then uploading to YouTube as Unlisted...'
+      });
+    }
 
     try {
       const blob = await export1080pVideo(project, 30, (prog) => {
@@ -304,15 +338,37 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       setExportedVideoBlob(blob);
       setExportedVideoUrl(url);
 
-      if (project.settings.automation?.autoUploadEnabled) {
+      const shouldAutoUpload =
+        opts.autoUpload ?? !!project.settings.automation?.autoUploadEnabled;
+      if (shouldAutoUpload) {
+        const privacy: UploadPrivacy =
+          opts.privacy || project.settings.automation?.autoPublishPrivacy || 'unlisted';
         setUploadError(null);
-        setUploadSuccessMessage('Auto-Upload active: Uploading the rendered recap to YouTube...');
+        setUploadSuccessMessage(
+          fromPipeline
+            ? 'Video rendered. Uploading to YouTube as Unlisted...'
+            : 'Auto-Upload active: Uploading the rendered recap to YouTube...'
+        );
+        if (fromPipeline) {
+          onPipelineChange?.({
+            stage: 'uploading',
+            error: undefined,
+            message: 'Video rendered. Uploading it to YouTube as Unlisted...'
+          });
+        }
         setTimeout(() => {
-          void handleDirectYouTubeUpload(blob, project.settings.automation?.autoPublishPrivacy || 'unlisted');
+          void handleDirectYouTubeUpload(blob, privacy, { fromPipeline });
         }, 800);
       }
     } catch (e: any) {
-      setUploadError(`Export failed: ${e.message}`);
+      const msg = `Export failed: ${e.message}`;
+      setUploadError(msg);
+      if (fromPipeline) {
+        onPipelineChange?.({
+          stage: 'error',
+          error: `${msg} The 1080p render runs inside this browser tab and holds the whole video in memory; very long projects can run out of memory.`
+        });
+      }
     } finally {
       setIsExporting(false);
     }
@@ -335,8 +391,10 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
    */
   const handleDirectYouTubeUpload = async (
     blobOverride?: Blob,
-    privacyOverride?: UploadPrivacy
+    privacyOverride?: UploadPrivacy,
+    opts?: { fromPipeline?: boolean }
   ) => {
+    const fromPipeline = !!opts?.fromPipeline;
     const blob = blobOverride ?? exportedVideoBlob;
     const privacy: UploadPrivacy = privacyOverride || privacyStatus || 'unlisted';
     setUploadError(null);
@@ -345,20 +403,28 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
     setUploadedPrivacy(null);
     setUploadPercent(null);
 
+    // Every early return / failure goes through this so the pipeline stage is
+    // never left stuck at "uploading" when the upload cannot proceed.
+    const failUpload = (message: string) => {
+      setUploadSuccessMessage(null);
+      setUploadError(message);
+      if (fromPipeline) onPipelineChange?.({ stage: 'error', error: message });
+    };
+
     if (!blob) {
-      setUploadError('Render the 1080p video first, then upload it directly to YouTube.');
+      failUpload('Render the 1080p video first, then upload it directly to YouTube.');
       return;
     }
 
     const status = ytStatus ?? (await refreshYouTubeStatus());
     if (!status?.configured) {
-      setUploadError(
+      failUpload(
         'YouTube is not configured. Add YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET to .env, then restart the Studio server.'
       );
       return;
     }
     if (!status.connected) {
-      setUploadError(
+      failUpload(
         status.reauthRequired
           ? 'YouTube authorization expired or was revoked. Click "Connect YouTube" to sign in again.'
           : 'Connect your YouTube channel first with the "Connect YouTube" button, then upload.'
@@ -369,6 +435,13 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
     setIsUploading(true);
     setUploadPercent(0);
     setUploadSuccessMessage(`Uploading to YouTube as ${privacyLabel(privacy)}...`);
+    if (fromPipeline) {
+      onPipelineChange?.({
+        stage: 'uploading',
+        error: undefined,
+        message: `Uploading the rendered video to YouTube as ${privacyLabel(privacy)}...`
+      });
+    }
 
     try {
       // Title + description + tags travel with the video, and the generated
@@ -439,15 +512,83 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       setUploadSuccessMessage(
         `Uploaded to YouTube as ${privacyLabel(result.privacyStatus || privacy)} with title "${meta.title}": ${result.url}.${thumbNote}`
       );
+
+      // The upload is the last step of Run Everything: mark the pipeline done
+      // and keep the link on the project so the "Open on YouTube (Unlisted)"
+      // button survives a refresh. Only flip a pipeline that is in its upload/
+      // render stage (or an explicit pipeline upload) — never one still prepping.
+      const livePipeline = pipelineRef.current;
+      if (fromPipeline || (livePipeline && livePipeline.stage !== 'prep')) {
+        const uploadedPrivacyLabel = privacyLabel(result.privacyStatus || privacy);
+        onPipelineChange?.({
+          stage: 'done',
+          error: undefined,
+          uploadedUrl: result.url,
+          uploadedAt: Date.now(),
+          message: `Uploaded to YouTube as ${uploadedPrivacyLabel}: ${result.url}`
+        });
+      }
     } catch (err: any) {
+      const message = err?.message || 'YouTube upload failed.';
       setUploadSuccessMessage(null);
-      setUploadError(err?.message || 'YouTube upload failed.');
+      setUploadError(message);
+      if (fromPipeline) onPipelineChange?.({ stage: 'error', error: message });
       void refreshYouTubeStatus();
     } finally {
       setIsUploading(false);
       setUploadPercent(null);
     }
   };
+
+  // ---------------------------------------------------------------------------
+  // Run Everything auto-resume: when the persisted pipeline reaches the render
+  // stage (Step 4 finished blank+voice and moved here, or the tab was refreshed
+  // mid-render/mid-upload), render the 1080p video and upload it to YouTube as
+  // Unlisted exactly once. A stage of "prep"/"paused"/"error"/"done" never
+  // auto-starts; those need an explicit click.
+  // ---------------------------------------------------------------------------
+  useEffect(() => {
+    const pipeline = project.autoPipeline;
+    if (!pipeline) return;
+    if (pipeline.stage !== 'render' && pipeline.stage !== 'uploading') return;
+    if (pipelineAutoStartedRef.current) return;
+    if (isExporting || isUploading) return;
+    if (!ytStatus) return; // wait until we know whether YouTube is connected
+    if (project.scenes.length === 0) return;
+
+    if (missingVoiceCount > 0) {
+      pipelineAutoStartedRef.current = true;
+      const msg =
+        `Narration audio is still missing for ${missingVoiceCount} scene${missingVoiceCount === 1 ? '' : 's'}. ` +
+        `Go back to Step 4 and click "Continue Everything" to voice the rest — the render and upload then resume automatically.`;
+      onPipelineChange?.({ stage: 'paused', message: msg, error: msg });
+      return;
+    }
+    if (!ytStatus.configured) {
+      pipelineAutoStartedRef.current = true;
+      onPipelineChange?.({
+        stage: 'error',
+        error:
+          'YouTube is not configured. Add YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET to .env, restart the Studio server, then retry the render & upload.'
+      });
+      return;
+    }
+    if (!ytStatus.connected) {
+      pipelineAutoStartedRef.current = true;
+      onPipelineChange?.({
+        stage: 'error',
+        error: ytStatus.reauthRequired
+          ? 'YouTube authorization expired or was revoked. Click "Connect YouTube" to sign in again, then retry the render & upload.'
+          : 'Connect your YouTube channel with the "Connect YouTube" button, then retry the render & upload.'
+      });
+      return;
+    }
+
+    pipelineAutoStartedRef.current = true;
+    setPrivacyStatus('unlisted');
+    void handleStartExport({ autoUpload: true, privacy: 'unlisted', fromPipeline: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project.autoPipeline, project.scenes.length, missingVoiceCount, ytStatus, isExporting, isUploading]);
 
   return (
     <div className="max-w-7xl mx-auto py-5 flex flex-col gap-5">
@@ -562,6 +703,112 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Run Everything pipeline status (persisted stage from Step 4 -> render -> upload) */}
+      {project.autoPipeline && (() => {
+        const pipeline = project.autoPipeline!;
+        const stageLabel: Record<string, string> = {
+          prep: 'Preparing',
+          render: 'Rendering',
+          uploading: 'Uploading',
+          done: 'Uploaded',
+          paused: 'Paused',
+          error: 'Stopped'
+        };
+        const pipelineActive = pipeline.stage === 'prep' || pipeline.stage === 'render' || pipeline.stage === 'uploading';
+        const pipelineNote = pipeline.error || pipeline.message || '';
+        const canRetryPipeline =
+          (pipeline.stage === 'error' || pipeline.stage === 'paused') &&
+          missingVoiceCount === 0 &&
+          project.scenes.length > 0 &&
+          !!ytStatus?.configured &&
+          !!ytStatus?.connected &&
+          !isExporting &&
+          !isUploading;
+        return (
+          <div
+            className={`p-3.5 rounded-xl border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs ${
+              pipeline.stage === 'done'
+                ? 'bg-emerald-500/10 border-emerald-500/40'
+                : pipeline.stage === 'error' || pipeline.stage === 'paused'
+                  ? 'bg-amber-500/10 border-amber-500/40'
+                  : 'bg-sky-500/10 border-sky-500/40'
+            }`}
+          >
+            <div className="flex items-start gap-2.5">
+              <div
+                className={`p-1.5 rounded-lg shrink-0 ${
+                  pipeline.stage === 'done'
+                    ? 'bg-emerald-500/20 text-emerald-400'
+                    : pipeline.stage === 'error' || pipeline.stage === 'paused'
+                      ? 'bg-amber-500/20 text-amber-400'
+                      : 'bg-sky-500/20 text-sky-300'
+                }`}
+              >
+                {pipeline.stage === 'done' ? (
+                  <CheckCircle2 className="w-4 h-4" />
+                ) : pipeline.stage === 'error' || pipeline.stage === 'paused' ? (
+                  <AlertTriangle className="w-4 h-4" />
+                ) : (
+                  <Zap className={`w-4 h-4 ${pipelineActive ? 'animate-pulse' : ''}`} />
+                )}
+              </div>
+              <div className="flex flex-col gap-0.5 min-w-0">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <span className="font-extrabold text-white text-xs">Run Everything</span>
+                  <span
+                    className={`font-bold px-2 py-0.5 rounded text-[10px] uppercase tracking-wide ${
+                      pipeline.stage === 'done'
+                        ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        : pipeline.stage === 'error' || pipeline.stage === 'paused'
+                          ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                          : 'bg-sky-500/20 text-sky-200 border border-sky-500/40'
+                    }`}
+                  >
+                    {stageLabel[pipeline.stage] || pipeline.stage}
+                    {pipeline.stage === 'render' && exportProgress ? ` ${exportProgress.percent}%` : ''}
+                    {pipeline.stage === 'uploading' && uploadPercent !== null ? ` ${uploadPercent}%` : ''}
+                  </span>
+                </div>
+                <span className="text-[11px] text-gray-300 break-words">
+                  {pipelineNote ||
+                    (pipeline.stage === 'done'
+                      ? 'Blanked, voiced, rendered and uploaded to YouTube as Unlisted.'
+                      : '')}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              {pipeline.uploadedUrl && (
+                <a
+                  href={pipeline.uploadedUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  Open on YouTube (Unlisted)
+                </a>
+              )}
+              {canRetryPipeline && (
+                <button
+                  onClick={() => {
+                    pipelineAutoStartedRef.current = true;
+                    setPrivacyStatus('unlisted');
+                    void handleStartExport({ autoUpload: true, privacy: 'unlisted', fromPipeline: true });
+                  }}
+                  title="Resumes from the last finished step: renders the 1080p video and uploads it to YouTube as Unlisted."
+                  className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black text-xs font-extrabold flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Zap className="w-3.5 h-3.5" />
+                  Continue Everything (Render + Upload)
+                </button>
+              )}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* Toggle between YouTube Metadata & Thumbnail Studio */}
       <div className="flex items-center gap-2 border-b border-gray-800 pb-2">
@@ -790,7 +1037,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
 
               {!exportedVideoUrl ? (
                 <button
-                  onClick={handleStartExport}
+                  onClick={() => void handleStartExport()}
                   disabled={isExporting || project.scenes.length === 0 || missingVoiceCount > 0}
                   title={missingVoiceCount > 0 ? 'Generate narration audio for every scene first' : undefined}
                   className="w-full py-3 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer disabled:opacity-50"

@@ -6,7 +6,7 @@ const Step3PanelSlicing = lazy(() => import('./components/steps/Step3PanelSlicin
 const Step4Scripting = lazy(() => import('./components/steps/Step4Scripting').then(m => ({ default: m.Step4Scripting })));
 const Step5Export = lazy(() => import('./components/steps/Step5Export').then(m => ({ default: m.Step5Export })));
 import { GlobalSettingsDrawer } from './components/GlobalSettingsDrawer';
-import { RecapProject, RecapScene, YouTubePackaging, CameraMotion, SceneTransition, SfxType, SceneLedgerItem } from './types/recap';
+import { RecapProject, RecapScene, YouTubePackaging, CameraMotion, SceneTransition, SfxType, SceneLedgerItem, AutoPipelineState } from './types/recap';
 import type { PageTextMap } from './types/recap';
 import { 
   createDefaultProject, 
@@ -296,6 +296,8 @@ export default function App() {
   const scriptStartInFlightRef = useRef(false);
   /** Guards the resumable bubble-clean batch against a double click. */
   const bubbleBatchRunningRef = useRef(false);
+  /** Guards the one-click "Run Everything" pipeline against a double click. */
+  const autoPipelineRunningRef = useRef(false);
 
   // If a full saved project with high-resolution artwork exists in IndexedDB, restore it
   const [projectHydrated, setProjectHydrated] = useState(false);
@@ -403,6 +405,8 @@ export default function App() {
   const [isGeneratingPackaging, setIsGeneratingPackaging] = useState(false);
   /** True only while the resumable "Blank All Speech Bubbles" batch is running. */
   const [isCleaningBubbles, setIsCleaningBubbles] = useState(false);
+  /** True while the one-click "Run Everything" prep (blank + voice in parallel) is running. */
+  const [isAutoPipelineRunning, setIsAutoPipelineRunning] = useState(false);
 
   // Dynamic Progress Timer & Estimated Time Remaining
   const [processingTimer, setProcessingTimer] = useState<{
@@ -504,12 +508,16 @@ export default function App() {
     setIsGeneratingTTS(true);
   };
 
-  const endTts = () => {
+  const endTts = (quiet = false) => {
     ttsRunRef.current = Math.max(0, ttsRunRef.current - 1);
     if (ttsRunRef.current === 0) {
       setIsGeneratingTTS(false);
-      setStatusMessage('');
-      setProcessingTimer(null);
+      // A quiet run (Run Everything pipeline) lets the orchestrator own the
+      // banner: the bubble pass may still be using it.
+      if (!quiet) {
+        setStatusMessage('');
+        setProcessingTimer(null);
+      }
     }
   };
 
@@ -570,10 +578,14 @@ export default function App() {
       label?: string;
       /** Explicit scene snapshot. Required when state has not committed yet. */
       scenes?: RecapScene[];
+      /** Skip the global status/timer/error writes (Run Everything owns them). */
+      quiet?: boolean;
+      /** Called after each scene that finished rendering this run. */
+      onSceneDone?: (sceneId: string, doneInRun: number, totalInRun: number) => void;
     } = {}
   ): Promise<SynthOutcome> => {
     const execute = async (): Promise<SynthOutcome> => {
-      const { force = false, sceneIds, label = 'Voice synthesis' } = options;
+      const { force = false, sceneIds, label = 'Voice synthesis', quiet = false, onSceneDone } = options;
       const scenes = options.scenes ?? projectRef.current.scenes;
       const settings = projectRef.current.settings;
       const pronunciations = projectRef.current.pronunciations;
@@ -606,16 +618,18 @@ export default function App() {
       if (!voiceStatus?.online) {
         const reason =
           'The cloned-voice server is offline on port 8880. Start it in a second terminal with "npm run tts:voice" (or run "npm run dev:local", which starts the studio and the voice server together), then generate again.';
-        setErrorMessage(reason);
+        if (!quiet) setErrorMessage(reason);
         return { rendered, failed: targets.map((t) => t.id), fallback, blocked: true, reason };
       }
 
-      setProcessingTimer({
-        startTime: Date.now(),
-        current: 0,
-        total: targets.length,
-        taskName: label
-      });
+      if (!quiet) {
+        setProcessingTimer({
+          startTime: Date.now(),
+          current: 0,
+          total: targets.length,
+          taskName: label
+        });
+      }
 
       // Three failures in a row means the server died mid-run. Stop immediately
       // instead of burning 100s per remaining scene (that is how a 2 minute job
@@ -627,9 +641,11 @@ export default function App() {
         const sceneText = (scene.narration || '').trim();
         const words = sceneText.split(/\s+/).filter(Boolean);
         const preview = words.slice(0, 7).join(' ');
-        setStatusMessage(
-          `${label}: scene ${n + 1} of ${targets.length} — “${preview}${words.length > 7 ? '…' : ''}”`
-        );
+        if (!quiet) {
+          setStatusMessage(
+            `${label}: scene ${n + 1} of ${targets.length} — “${preview}${words.length > 7 ? '…' : ''}”`
+          );
+        }
 
         let result: SynthResult | null = null;
 
@@ -724,13 +740,14 @@ export default function App() {
           });
         }
 
-        setProcessingTimer((prev) => (prev ? { ...prev, current: n + 1 } : null));
+        if (result) onSceneDone?.(scene.id, rendered.length, targets.length);
+        if (!quiet) setProcessingTimer((prev) => (prev ? { ...prev, current: n + 1 } : null));
 
         if (consecutiveFailures >= 3) {
           const reason =
             'Voice synthesis stopped: three scenes in a row failed. The cloned-voice server on port 8880 is not responding.';
           targets.slice(n + 1).forEach((t) => failed.push(t.id));
-          setErrorMessage(reason);
+          if (!quiet) setErrorMessage(reason);
           return { rendered, failed, fallback, blocked: true, reason };
         }
       }
@@ -2518,57 +2535,88 @@ export default function App() {
   };
 
   /**
-   * Voice every narrated panel that does not have audio yet (resumable).
-   * Scenes that already carry an audioUrl are skipped, so after a refresh or
-   * an interrupted run this same button continues with the remaining panels.
-   * To deliberately re-render one take, use "Regenerate" on that scene.
+   * Quiet core behind "Voice All Panels" and the Run Everything pipeline.
+   * Renders every narrated panel that does not have audio yet (resumable):
+   * scenes that already carry an audioUrl are skipped, so after a refresh or
+   * an interrupted run this continues with the remaining panels.
+   * `quiet` skips the status/timer/error writes so the orchestrator can show
+   * combined progress alongside the bubble pass.
    */
-  const handleSynthesizeAllVoices = async () => {
+  const runVoiceBatchCore = async (
+    options: {
+      quiet?: boolean;
+      onSceneDone?: (sceneId: string, doneInRun: number, totalInRun: number) => void;
+    } = {}
+  ): Promise<{ rendered: number; failed: number; remaining: number; blocked: boolean }> => {
+    const { quiet = false, onSceneDone } = options;
     await hydrationPromiseRef.current;
     const start = projectRef.current;
-    if (start.scenes.length === 0) return;
+    if (start.scenes.length === 0) return { rendered: 0, failed: 0, remaining: 0, blocked: false };
     const narrated = start.scenes.filter((s) => (s.narration || '').trim());
     const pending = narrated.filter((s) => !s.audioUrl);
     if (pending.length === 0) {
-      setErrorMessage(null);
-      triggerCompletionNotification(
-        'Voiceover Already Complete',
-        `All ${narrated.length} narrated scene${narrated.length === 1 ? '' : 's'} already have cloned-voice audio.`
-      );
-      return;
+      if (!quiet) {
+        setErrorMessage(null);
+        triggerCompletionNotification(
+          'Voiceover Already Complete',
+          `All ${narrated.length} narrated scene${narrated.length === 1 ? '' : 's'} already have cloned-voice audio.`
+        );
+      }
+      return { rendered: 0, failed: 0, remaining: 0, blocked: false };
     }
 
-    setErrorMessage(null);
+    if (!quiet) setErrorMessage(null);
     beginTts();
     try {
       const { rendered, failed, blocked } = await synthesizeScenes({
         label: 'Voicing panels',
         // Non-forced: synthesizeScenes skips scenes that already have audioUrl,
         // so this run resumes at the first still-missing panel.
-        scenes: projectRef.current.scenes
+        scenes: projectRef.current.scenes,
+        quiet,
+        onSceneDone
       });
-
-      if (blocked) return;
 
       const after = projectRef.current.scenes.filter((s) => (s.narration || '').trim());
       const remaining = after.filter((s) => !s.audioUrl).length;
-      if (failed.length > 0 || remaining > 0) {
-        setErrorMessage(
-          `Voice synthesis paused with ${remaining} scene${remaining === 1 ? '' : 's'} still needing audio. ` +
-          `Finished panels are saved — click "Continue Voicing" to pick up at the next one. ` +
-          `Check the cloned-voice server (port 8880) if this keeps happening.`
-        );
-      } else {
-        triggerCompletionNotification(
-          'Voiceover Complete',
-          `Voiced ${rendered.length} panel${rendered.length === 1 ? '' : 's'} this run — all ${after.length} narrated scene${after.length === 1 ? '' : 's'} now have cloned-voice audio.`
-        );
+
+      if (blocked) {
+        return { rendered: rendered.length, failed: failed.length, remaining, blocked: true };
       }
+
+      if (!quiet) {
+        if (failed.length > 0 || remaining > 0) {
+          setErrorMessage(
+            `Voice synthesis paused with ${remaining} scene${remaining === 1 ? '' : 's'} still needing audio. ` +
+            `Finished panels are saved — click "Continue Voicing" to pick up at the next one. ` +
+            `Check the cloned-voice server (port 8880) if this keeps happening.`
+          );
+        } else {
+          triggerCompletionNotification(
+            'Voiceover Complete',
+            `Voiced ${rendered.length} panel${rendered.length === 1 ? '' : 's'} this run — all ${after.length} narrated scene${after.length === 1 ? '' : 's'} now have cloned-voice audio.`
+          );
+        }
+      }
+      return { rendered: rendered.length, failed: failed.length, remaining, blocked: false };
     } catch (e: any) {
-      setErrorMessage(`Voice synthesis error: ${e.message}`);
+      if (!quiet) setErrorMessage(`Voice synthesis error: ${e.message}`);
+      const after = projectRef.current.scenes.filter((s) => (s.narration || '').trim());
+      const remaining = after.filter((s) => !s.audioUrl).length;
+      return { rendered: 0, failed: remaining, remaining, blocked: true };
     } finally {
-      endTts();
+      endTts(quiet);
     }
+  };
+
+  /**
+   * Voice every narrated panel that does not have audio yet (resumable).
+   * Scenes that already carry an audioUrl are skipped, so after a refresh or
+   * an interrupted run this same button continues with the remaining panels.
+   * To deliberately re-render one take, use "Regenerate" on that scene.
+   */
+  const handleSynthesizeAllVoices = async () => {
+    await runVoiceBatchCore({});
   };
 
   /**
@@ -2643,48 +2691,70 @@ export default function App() {
   };
 
   /**
-   * Blank speech bubble text for every panel not yet processed by this batch
-   * version. Each finished panel is uploaded to the server and committed to the
-   * project immediately, so:
+   * Quiet core behind "Blank All Speech Bubbles" and the Run Everything
+   * pipeline. Blanks speech bubble text for every panel not yet processed by
+   * this batch version. Each finished panel is uploaded to the server and
+   * committed to the project immediately, so:
    *   - refreshing keeps everything finished so far;
    *   - clicking again skips finished panels and continues with the rest;
    *   - panels with no visible bubbles are still marked done (no rework).
+   * `quiet` skips the global status/timer/error writes; `onProgress` still
+   * reports live counts so the orchestrator can show combined progress.
    */
-  const handleCleanAllSpeechBubbles = async () => {
+  const runBubbleCleanBatch = async (
+    options: {
+      quiet?: boolean;
+      onProgress?: (done: number, total: number, remaining: number) => void;
+    } = {}
+  ): Promise<{ ran: boolean; finished: number; failed: number; remaining: number; total: number }> => {
+    const { quiet = false, onProgress } = options;
     await hydrationPromiseRef.current;
-    if (bubbleBatchRunningRef.current) return;
+    if (bubbleBatchRunningRef.current) {
+      const scenes = projectRef.current.scenes;
+      return {
+        ran: false,
+        finished: 0,
+        failed: 0,
+        remaining: scenes.filter((sc) => !isBubbleBatchDone(sc)).length,
+        total: scenes.length
+      };
+    }
     const start = projectRef.current;
     if (!start.scenes || start.scenes.length === 0) {
-      setErrorMessage('No scenes to process.');
-      return;
+      if (!quiet) setErrorMessage('No scenes to process.');
+      return { ran: false, finished: 0, failed: 0, remaining: 0, total: 0 };
     }
     const pending = start.scenes.filter((sc) => !isBubbleBatchDone(sc));
     if (pending.length === 0) {
-      setErrorMessage(null);
-      triggerCompletionNotification(
-        'Speech Bubbles Already Cleaned',
-        `All ${start.scenes.length} panels have already been blanked and saved.`
-      );
-      return;
+      if (!quiet) {
+        setErrorMessage(null);
+        triggerCompletionNotification(
+          'Speech Bubbles Already Cleaned',
+          `All ${start.scenes.length} panels have already been blanked and saved.`
+        );
+      }
+      return { ran: false, finished: 0, failed: 0, remaining: 0, total: start.scenes.length };
     }
 
     bubbleBatchRunningRef.current = true;
     setIsCleaningBubbles(true);
-    setIsProcessing(true);
-    setErrorMessage(null);
+    if (!quiet) {
+      setIsProcessing(true);
+      setErrorMessage(null);
+      setProcessingTimer({
+        startTime: Date.now(),
+        current: start.scenes.length - pending.length,
+        total: start.scenes.length,
+        taskName: 'Blanking speech bubbles'
+      });
+      setStatusMessage(
+        `Blanking speech bubbles: resuming at panel ${start.scenes.length - pending.length + 1}/${start.scenes.length} (${pending.length} remaining)...`
+      );
+    }
     const total = start.scenes.length;
     const alreadyDone = total - pending.length;
     let finishedThisRun = 0;
     let failedThisRun = 0;
-    setProcessingTimer({
-      startTime: Date.now(),
-      current: alreadyDone,
-      total,
-      taskName: 'Blanking speech bubbles'
-    });
-    setStatusMessage(
-      `Blanking speech bubbles: resuming at panel ${alreadyDone + 1}/${total} (${pending.length} remaining)...`
-    );
 
     try {
       // Small fixed concurrency: canvas cleaning is CPU/memory heavy compared
@@ -2725,12 +2795,15 @@ export default function App() {
           }
 
           const currentDone = alreadyDone + finishedThisRun;
-          setProcessingTimer((prev) => (prev ? { ...prev, current: currentDone } : prev));
           const left = pending.length - finishedThisRun;
-          setStatusMessage(
-            `Blanking speech bubbles: ${currentDone}/${total} done` +
-            (left > 0 ? ` (${left} remaining)...` : '...')
-          );
+          onProgress?.(currentDone, total, Math.max(0, left));
+          if (!quiet) {
+            setProcessingTimer((prev) => (prev ? { ...prev, current: currentDone } : prev));
+            setStatusMessage(
+              `Blanking speech bubbles: ${currentDone}/${total} done` +
+              (left > 0 ? ` (${left} remaining)...` : '...')
+            );
+          }
         }
       };
 
@@ -2739,25 +2812,273 @@ export default function App() {
       const finalScenes = projectRef.current.scenes;
       const doneTotal = finalScenes.filter((sc) => isBubbleBatchDone(sc)).length;
       const remaining = finalScenes.length - doneTotal;
-      if (remaining > 0 || failedThisRun > 0) {
-        setErrorMessage(
-          `Speech bubble blanking paused: ${finishedThisRun} panel${finishedThisRun === 1 ? '' : 's'} finished this run, ` +
-          `${remaining} still pending. Finished panels are saved — click "Continue Blanking Bubbles" to retry the rest.`
-        );
-      } else {
-        triggerCompletionNotification(
-          'Speech Bubbles Cleaned',
-          `All ${doneTotal} panel${doneTotal === 1 ? '' : 's'} are blanked and saved (${finishedThisRun} finished this run).`
-        );
+      if (!quiet) {
+        if (remaining > 0 || failedThisRun > 0) {
+          setErrorMessage(
+            `Speech bubble blanking paused: ${finishedThisRun} panel${finishedThisRun === 1 ? '' : 's'} finished this run, ` +
+            `${remaining} still pending. Finished panels are saved — click "Continue Blanking Bubbles" to retry the rest.`
+          );
+        } else {
+          triggerCompletionNotification(
+            'Speech Bubbles Cleaned',
+            `All ${doneTotal} panel${doneTotal === 1 ? '' : 's'} are blanked and saved (${finishedThisRun} finished this run).`
+          );
+        }
       }
+      return { ran: true, finished: finishedThisRun, failed: failedThisRun, remaining, total: finalScenes.length };
     } catch (e: any) {
-      setErrorMessage(`Speech bubble blanking error: ${e.message}`);
+      if (!quiet) setErrorMessage(`Speech bubble blanking error: ${e.message}`);
+      const scenesNow = projectRef.current.scenes;
+      return {
+        ran: true,
+        finished: finishedThisRun,
+        failed: failedThisRun,
+        remaining: scenesNow.filter((sc) => !isBubbleBatchDone(sc)).length,
+        total: scenesNow.length
+      };
     } finally {
       bubbleBatchRunningRef.current = false;
       setIsCleaningBubbles(false);
+      if (!quiet) {
+        setIsProcessing(false);
+        setProcessingTimer(null);
+        setStatusMessage('');
+      }
+    }
+  };
+
+  /**
+   * Blank speech bubble text for every panel that still needs it (resumable).
+   */
+  const handleCleanAllSpeechBubbles = async () => {
+    await runBubbleCleanBatch({});
+  };
+
+  /**
+   * Patch the persisted Run Everything pipeline state (or clear it with null).
+   * Goes through commitProject so it is applied against the freshest project
+   * and autosaved immediately — a refresh keeps the pipeline stage.
+   */
+  const patchAutoPipeline = (patch: Partial<AutoPipelineState> | null): RecapProject => {
+    return commitProject((prev) => {
+      const now = Date.now();
+      if (patch === null) {
+        if (!prev.autoPipeline) return prev;
+        const { autoPipeline: _dropped, ...rest } = prev;
+        return { ...rest, updatedAt: now };
+      }
+      const base: AutoPipelineState = prev.autoPipeline ?? {
+        startedAt: now,
+        privacy: 'unlisted',
+        stage: 'prep',
+        updatedAt: now
+      };
+      return {
+        ...prev,
+        autoPipeline: { ...base, ...patch, updatedAt: now },
+        updatedAt: now
+      };
+    });
+  };
+
+  /**
+   * One-click "Run Everything": blank speech bubbles AND voice all panels in
+   * parallel (each panel is committed and autosaved as it finishes), then jump
+   * to Step 5 where the pipeline renders the 1080p video and uploads it to
+   * YouTube as Unlisted.
+   *
+   * Resumable by design: nothing that is already done is redone. If either
+   * prep pass cannot finish, the stage becomes "paused" and the button turns
+   * into "Continue Everything" — clicking it continues with the remaining
+   * panels only. If prep is fully done and the render/upload stage has not
+   * finished (failed, or the tab was refreshed), clicking continues at render.
+   */
+  const handleRunEverything = async () => {
+    if (autoPipelineRunningRef.current) return;
+    await hydrationPromiseRef.current;
+    const start = projectRef.current;
+    if (!start.scenes || start.scenes.length === 0) {
+      setErrorMessage('No scenes to process — import or build a project first.');
+      return;
+    }
+
+    const narrated = start.scenes.filter((s) => (s.narration || '').trim());
+    const pendingBlank = start.scenes.filter((sc) => !isBubbleBatchDone(sc)).length;
+    const pendingVoice = narrated.filter((s) => !s.audioUrl).length;
+    const prevStage = start.autoPipeline?.stage;
+    const prevStageIsRenderSide = prevStage === 'render' || prevStage === 'uploading' || prevStage === 'paused' || prevStage === 'error';
+
+    // Prep is already complete: nothing to blank or voice. Continue at the
+    // render/upload stage (if the last pipeline had not finished) or say so.
+    if (pendingBlank === 0 && pendingVoice === 0) {
+      setErrorMessage(null);
+      if (prevStageIsRenderSide || prevStage === 'prep') {
+        patchAutoPipeline({
+          stage: 'render',
+          error: undefined,
+          message: 'All panels blanked & voiced. Rendering 1080p video and uploading to YouTube (Unlisted)...'
+        });
+        setCurrentStep(5);
+        return;
+      }
+      patchAutoPipeline({
+        stage: 'done',
+        error: undefined,
+        message: `All ${start.scenes.length} panels are blanked and all ${narrated.length} narrated panels are voiced.`
+      });
+      triggerCompletionNotification(
+        'Everything Already Prepared',
+        `All ${start.scenes.length} panels are blanked and ${narrated.length} narrated panels are voiced. Nothing left to run.`
+      );
+      return;
+    }
+
+    setErrorMessage(null);
+
+    // Preflight before a long unattended run: the cloned-voice server and the
+    // YouTube connection must both be ready, otherwise stop before wasting work.
+    const [voiceStatus, ytStatus] = await Promise.all([
+      fetch('/api/local-tts/status')
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch('/api/youtube/status')
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+    ]);
+
+    if (!voiceStatus?.online) {
+      const reason =
+        'Run Everything needs the cloned-voice server on port 8880. Start it with "npm run tts:voice" in a second terminal (or run "npm run dev:local"), then click Run Everything again.';
+      patchAutoPipeline({ stage: 'error', error: reason });
+      setErrorMessage(reason);
+      return;
+    }
+    if (!ytStatus?.configured) {
+      const reason =
+        'Run Everything uploads to YouTube, but YouTube is not configured. Add YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET to .env, restart the Studio server, then try again.';
+      patchAutoPipeline({ stage: 'error', error: reason });
+      setErrorMessage(reason);
+      return;
+    }
+    if (!ytStatus?.connected) {
+      const reason = ytStatus?.reauthRequired
+        ? 'Run Everything uploads to YouTube, but the YouTube authorization expired or was revoked. Open Step 5 and click "Connect YouTube" to sign in again, then click Continue Everything.'
+        : 'Run Everything uploads to YouTube, but no YouTube channel is connected yet. Open Step 5 and click "Connect YouTube" first, then click Continue Everything.';
+      patchAutoPipeline({ stage: 'error', error: reason });
+      setErrorMessage(reason);
+      return;
+    }
+
+    // Be honest about very long timelines: the 1080p render builds the whole
+    // MP4 plus an offline audio buffer in this browser tab's memory.
+    const estMinutes = start.scenes.reduce(
+      (acc, s) => acc + Math.max(0.5, Number(s.duration) || 0),
+      0
+    ) / 60;
+    if (estMinutes > 90) {
+      const hours = estMinutes / 60;
+      const ok = window.confirm(
+        `This project is about ${hours >= 2 ? `${hours.toFixed(1)} hours` : `${Math.round(estMinutes)} minutes`} long (${start.scenes.length} scenes).\n\n` +
+        `Blanking bubbles + voicing panels run in parallel and are saved panel by panel, so they can stop and resume safely.\n\n` +
+        `The 1080p render is different: it builds the entire MP4 and its audio track inside this browser tab's memory. A video this long will very likely fail during render (out of memory).\n\n` +
+        `Continue anyway? For a multi-hour combined video it is safer to let Run Everything do blank + voice only, then render shorter chapters/parts separately.`
+      );
+      if (!ok) return;
+    }
+
+    autoPipelineRunningRef.current = true;
+    setIsAutoPipelineRunning(true);
+    setIsProcessing(true);
+
+    const startedAt = Date.now();
+    patchAutoPipeline({
+      startedAt: start.autoPipeline?.startedAt ?? startedAt,
+      privacy: 'unlisted',
+      stage: 'prep',
+      error: undefined,
+      message: 'Blanking bubbles and voicing panels in parallel...',
+      uploadedUrl: undefined,
+      uploadedAt: undefined
+    });
+
+    const blankTotal = start.scenes.length;
+    const voiceTotal = narrated.length;
+    let blankDone = blankTotal - pendingBlank;
+    let voiceDoneBase = voiceTotal - pendingVoice;
+    let voiceDone = voiceDoneBase;
+
+    const updateBanner = () => {
+      setStatusMessage(
+        `Running Everything — blanking ${blankDone}/${blankTotal} · voicing ${voiceDone}/${voiceTotal} (in parallel)`
+      );
+      setProcessingTimer((prev) =>
+        prev ? { ...prev, current: Math.min(prev.total, blankDone + voiceDone) } : prev
+      );
+    };
+
+    setProcessingTimer({
+      startTime: startedAt,
+      current: blankDone + voiceDone,
+      total: blankTotal + voiceTotal,
+      taskName: 'Run Everything'
+    });
+    updateBanner();
+
+    try {
+      await Promise.all([
+        runBubbleCleanBatch({
+          quiet: true,
+          onProgress: (done) => {
+            blankDone = done;
+            updateBanner();
+          }
+        }),
+        runVoiceBatchCore({
+          quiet: true,
+          onSceneDone: (_sceneId, doneInRun) => {
+            voiceDone = Math.min(voiceTotal, voiceDoneBase + doneInRun);
+            updateBanner();
+          }
+        })
+      ]);
+
+      const after = projectRef.current.scenes;
+      const remainingBlank = after.filter((sc) => !isBubbleBatchDone(sc)).length;
+      const remainingVoice = after.filter((s) => (s.narration || '').trim() && !s.audioUrl).length;
+      blankDone = blankTotal - remainingBlank;
+      voiceDone = voiceTotal - remainingVoice;
+
+      if (remainingBlank > 0 || remainingVoice > 0) {
+        const msg =
+          `Prep paused — ${remainingBlank} panel${remainingBlank === 1 ? '' : 's'} still to blank and ` +
+          `${remainingVoice} still to voice. Finished panels are saved. ` +
+          `Click "Continue Everything" to pick up where it left off.`;
+        patchAutoPipeline({ stage: 'paused', message: msg, error: msg });
+        setErrorMessage(msg);
+        return;
+      }
+
+      patchAutoPipeline({
+        stage: 'render',
+        error: undefined,
+        message:
+          'All panels blanked & voiced. Rendering the 1080p video and uploading it to YouTube as Unlisted...'
+      });
+      triggerCompletionNotification(
+        'Blank + Voice Complete',
+        `All ${after.length} panels blanked and ${voiceTotal} voiced. Opening Export to render and upload as Unlisted.`
+      );
+      setCurrentStep(5);
+    } catch (e: any) {
+      const msg = `Run Everything error: ${e?.message || e}`;
+      patchAutoPipeline({ stage: 'error', error: msg });
+      setErrorMessage(msg);
+    } finally {
+      autoPipelineRunningRef.current = false;
+      setIsAutoPipelineRunning(false);
       setIsProcessing(false);
-      setProcessingTimer(null);
       setStatusMessage('');
+      setProcessingTimer(null);
     }
   };
 
@@ -3186,6 +3507,8 @@ export default function App() {
             isGeneratingTTS={isGeneratingTTS}
             isGeneratingScript={isProcessing}
             isCleaningBubbles={isCleaningBubbles}
+            onRunEverything={handleRunEverything}
+            isAutoPipelineRunning={isAutoPipelineRunning}
             statusMessage={statusMessage}
             aiProviderStatus={aiProviderStatus}
           />
@@ -3195,7 +3518,17 @@ export default function App() {
         {currentStep === 5 && (
           <Step5Export
             project={project}
-            onUpdateProject={setProject}
+            onUpdateProject={(p) => {
+              // Step 5 only edits settings + thumbnail. Merge just those fields
+              // against the freshest project so a render/upload progress commit
+              // can never be overwritten by a stale snapshot.
+              commitProject((prev) => ({
+                ...prev,
+                settings: p.settings,
+                thumbnailUrl: p.thumbnailUrl,
+                updatedAt: Date.now()
+              }));
+            }}
             packaging={packaging}
             onGeneratePackaging={() => triggerPackagingGeneration(project)}
             onBack={() => setCurrentStep(4)}
@@ -3205,6 +3538,7 @@ export default function App() {
             missingVoiceCount={project.scenes.filter(s => (s.narration || '').trim() && !s.audioUrl).length}
             onEnsureAudio={handleEnsureAudio}
             isGeneratingVoice={isGeneratingTTS}
+            onPipelineChange={patchAutoPipeline}
           />
         )}
         </Suspense>

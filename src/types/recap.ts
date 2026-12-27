@@ -597,6 +597,28 @@ export interface CharacterReferenceReport {
   generatedAt: number;
 }
 
+export type AutoPipelineStage = 'prep' | 'render' | 'uploading' | 'done' | 'paused' | 'error';
+
+/**
+ * One-click "Run Everything" pipeline state, persisted with the project so a
+ * refresh can continue where it stopped:
+ *   prep      -> blank bubbles + voice panels in parallel (per-panel persisted)
+ *   render    -> Step5Export renders the 1080p video and uploads it as Unlisted
+ *   uploading -> the rendered file is being sent to YouTube
+ *   done      -> uploaded; uploadedUrl keeps the link
+ *   paused/error -> stopped; the Run Everything button reads "Continue Everything"
+ */
+export interface AutoPipelineState {
+  startedAt: number;
+  privacy: 'unlisted' | 'private' | 'public';
+  stage: AutoPipelineStage;
+  message?: string;
+  error?: string;
+  uploadedUrl?: string;
+  uploadedAt?: number;
+  updatedAt: number;
+}
+
 export interface RecapProject {
   id: string;
   seriesTitle: string;
@@ -608,6 +630,8 @@ export interface RecapProject {
    * Persisted with the project so the upload can send it after a reload.
    */
   youtubePackaging?: YouTubePackaging;
+  /** One-click Run Everything pipeline state (persisted so it can resume). */
+  autoPipeline?: AutoPipelineState;
   scenes: RecapScene[];
   sceneLedger?: SceneLedgerItem[];
   /** Panels produced by the slicer for this chapter, before any pruning. */

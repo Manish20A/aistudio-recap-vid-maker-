@@ -14,7 +14,10 @@ import {
   Scissors,
   Users,
   Trash2,
-  Crop
+  Crop,
+  Zap,
+  AlertTriangle,
+  ExternalLink
 } from 'lucide-react';
 import { RecapProject, RecapScene } from '../../types/recap';
 import { isBubbleBatchDone } from '../../utils/batchAssets';
@@ -30,6 +33,13 @@ interface Step4ScriptingProps {
   onRegenerateTTS: (sceneIndex: number) => Promise<void>;
   onCleanAllSpeechBubbles: () => void;
   onSynthesizeAllVoices?: () => Promise<void>;
+  /**
+   * One-click pipeline: blank bubbles + voice panels in parallel, then render
+   * the 1080p video and upload it to YouTube as Unlisted. Resumable.
+   */
+  onRunEverything?: () => Promise<void> | void;
+  /** True while the Run Everything prep pass is running in this tab. */
+  isAutoPipelineRunning?: boolean;
   onRegenerateFullScript: () => Promise<void>;
   onAutoSliceStrips?: () => Promise<void>;
   onPurgeJunkCards?: () => Promise<void>;
@@ -62,6 +72,8 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
   onAutoSliceStrips,
   onPurgeJunkCards,
   onCleanAllSpeechBubbles,
+  onRunEverything,
+  isAutoPipelineRunning = false,
   onSplitScene,
   onMergeScene,
   onDeleteScene,
@@ -90,6 +102,65 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
   // refresh the buttons still show exactly how many panels are done/remaining.
   const bubbleDoneCount = project.scenes.filter(s => isBubbleBatchDone(s)).length;
   const bubbleRemaining = project.scenes.length - bubbleDoneCount;
+
+  // Run Everything pipeline state (persisted on the project).
+  const autoPipeline = project.autoPipeline;
+  const pipelineStage = autoPipeline?.stage;
+  const prepRemaining = bubbleRemaining + missingVoices;
+  const everythingDone = pipelineStage === 'done' && prepRemaining === 0;
+  const autoPipelineInProgress = isAutoPipelineRunning;
+  // Stage values that mean the last pipeline stopped before finishing its work:
+  // blocked prep, a failed render/upload, or a refresh in the middle of a run.
+  const autoPipelineResumable =
+    !everythingDone &&
+    !autoPipelineInProgress &&
+    (pipelineStage === 'paused' ||
+      pipelineStage === 'error' ||
+      pipelineStage === 'render' ||
+      pipelineStage === 'uploading' ||
+      (pipelineStage === 'prep' && prepRemaining > 0));
+
+  const runEverythingLabel = (() => {
+    if (autoPipelineInProgress) {
+      return `Running Everything… (blank ${bubbleDoneCount}/${project.scenes.length} · voice ${voicedCount}/${narratedScenes.length})`;
+    }
+    if (everythingDone) {
+      return 'Everything Done — Uploaded to YouTube (Unlisted)';
+    }
+    if (autoPipelineResumable) {
+      if (prepRemaining === 0) {
+        return pipelineStage === 'uploading'
+          ? 'Continue Everything (Resume Upload)'
+          : 'Continue Everything (Render + Upload)';
+      }
+      return `Continue Everything (${bubbleRemaining} blank · ${missingVoices} voice left)`;
+    }
+    return 'Run Everything: Blank + Voice + Render + Upload (Unlisted)';
+  })();
+
+  const runEverythingDisabled =
+    !onRunEverything ||
+    autoPipelineInProgress ||
+    everythingDone ||
+    isGeneratingScript ||
+    isGeneratingTTS ||
+    isCleaningBubbles ||
+    project.scenes.length === 0;
+
+  const runEverythingTitle = (() => {
+    if (everythingDone) {
+      return 'All panels are blanked and voiced, and the video is uploaded to YouTube as Unlisted.';
+    }
+    if (autoPipelineInProgress) {
+      return 'Blanking speech bubbles and voicing panels in parallel. Every finished panel is saved, so a refresh continues from where it stopped.';
+    }
+    if (autoPipelineResumable) {
+      return 'Resumes from the last finished step: only panels still missing blanking or voice are processed, then the 1080p video renders and uploads to YouTube as Unlisted. Finished panels are never redone.';
+    }
+    return 'One click: blank all speech bubbles AND voice all panels in parallel, then render the 1080p video and upload it to YouTube as Unlisted. Progress is saved per panel, so you can refresh or stop and continue later.';
+  })();
+
+  const pipelineNote = autoPipeline?.error || autoPipeline?.message || '';
 
   return (
     <div className="max-w-7xl mx-auto py-5 flex flex-col gap-5">
@@ -264,6 +335,42 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
               </button>
             )}
 
+            {onRunEverything && (
+              <>
+                <button
+                  id="run-everything-btn"
+                  onClick={() => void onRunEverything()}
+                  disabled={runEverythingDisabled}
+                  title={runEverythingTitle}
+                  className={`px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-lg transition-all cursor-pointer disabled:cursor-not-allowed disabled:shadow-none ${
+                    everythingDone
+                      ? 'bg-emerald-500/15 border border-emerald-500/50 text-emerald-300'
+                      : autoPipelineResumable
+                        ? 'bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black shadow-amber-500/20 disabled:opacity-80'
+                        : 'bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-black shadow-amber-500/20 disabled:opacity-50'
+                  }`}
+                >
+                  {everythingDone ? (
+                    <Check className="w-3.5 h-3.5" />
+                  ) : (
+                    <Zap className={`w-3.5 h-3.5 ${autoPipelineInProgress ? 'animate-pulse' : ''}`} />
+                  )}
+                  <span>{runEverythingLabel}</span>
+                </button>
+                {everythingDone && autoPipeline?.uploadedUrl && (
+                  <a
+                    href={autoPipeline.uploadedUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    Open on YouTube (Unlisted)
+                  </a>
+                )}
+              </>
+            )}
+
             <button
               onClick={onCleanAllSpeechBubbles}
               disabled={isGeneratingScript || isGeneratingTTS || bubbleRemaining === 0}
@@ -349,6 +456,41 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Run Everything pipeline status: last message / error from the persisted stage */}
+        {autoPipeline && !autoPipelineInProgress && pipelineNote && (
+          <div
+            className={`p-3 rounded-xl border text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 ${
+              pipelineStage === 'done'
+                ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200'
+                : pipelineStage === 'paused' || pipelineStage === 'error'
+                  ? 'bg-amber-500/10 border-amber-500/40 text-amber-200'
+                  : 'bg-sky-500/10 border-sky-500/40 text-sky-100'
+            }`}
+          >
+            <div className="flex items-start gap-2">
+              {pipelineStage === 'done' ? (
+                <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              ) : (
+                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              )}
+              <span>
+                <span className="font-bold">Run Everything:</span> {pipelineNote}
+              </span>
+            </div>
+            {autoPipeline.uploadedUrl && (
+              <a
+                href={autoPipeline.uploadedUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 shrink-0"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Open on YouTube (Unlisted)
+              </a>
+            )}
+          </div>
+        )}
 
         {/* Two-Pass Workspace Mode Switcher Tabs */}
         <div className="flex items-center gap-2 border-b border-gray-800 pb-2">
