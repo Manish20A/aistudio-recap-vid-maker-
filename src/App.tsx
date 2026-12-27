@@ -564,9 +564,12 @@ export default function App() {
   /**
    * Synthesize narration audio for scenes using the cloned voice.
    *
-   * Runs sequentially behind a promise queue so that concurrent callers (the
-   * background pass after scripting, "Voice All Panels", and the export gate)
-   * never double-render the same line or fight over progress state.
+   * Runs behind a promise queue so that concurrent callers (the background
+   * pass after scripting, "Voice All Panels", and the export gate) never
+   * double-render the same line or fight over progress state. Inside one run a
+   * small worker pool overlaps the voice server's ffmpeg / upload / save tail
+   * of one line with the next line's inference (inference itself is still
+   * serialised in the voice server, so RAM use does not grow).
    *
    * Returns the scenes rendered in this run, plus the ids that failed and any
    * that came back from the Edge fallback because the clone server was down.
@@ -631,125 +634,155 @@ export default function App() {
         });
       }
 
+      // Lines in flight at once. The voice server holds a lock only around
+      // model inference; the ffmpeg chain, HTTP and save tail run outside it.
+      // 2–3 workers keep inference fed back-to-back without piling up work:
+      // peak memory is unchanged (still one inference at a time) and a 4th+
+      // worker adds queue wait, not throughput. Lower it to 1 to go back to
+      // strict one-line-at-a-time.
+      const concurrency = Math.max(1, Math.min(6, 3));
+
       // Three failures in a row means the server died mid-run. Stop immediately
       // instead of burning 100s per remaining scene (that is how a 2 minute job
       // turned into 45 minutes).
       let consecutiveFailures = 0;
+      let nextIndex = 0;
+      let completed = 0;
+      let blockedReason = '';
 
-      for (let n = 0; n < targets.length; n++) {
-        const scene = targets[n];
-        const sceneText = (scene.narration || '').trim();
-        const words = sceneText.split(/\s+/).filter(Boolean);
-        const preview = words.slice(0, 7).join(' ');
-        if (!quiet) {
-          setStatusMessage(
-            `${label}: scene ${n + 1} of ${targets.length} — “${preview}${words.length > 7 ? '…' : ''}”`
-          );
-        }
+      const worker = async () => {
+        while (!blockedReason) {
+          const n = nextIndex++;
+          if (n >= targets.length) return;
+          const scene = targets[n];
+          const sceneText = (scene.narration || '').trim();
+          const words = sceneText.split(/\s+/).filter(Boolean);
+          const preview = words.slice(0, 7).join(' ');
+          if (!quiet) {
+            setStatusMessage(
+              `${label}: scene ${n + 1} of ${targets.length} — “${preview}${words.length > 7 ? '…' : ''}”`
+            );
+          }
 
-        let result: SynthResult | null = null;
+          let result: SynthResult | null = null;
 
-        // One retry: a cold model or a transient timeout must not leave a scene
-        // silently mute in the final render.
-        for (let attempt = 0; attempt < 2 && !result; attempt++) {
-          try {
-            const controller = new AbortController();
-            // Kokoro on CPU runs near realtime and the server adds the preset
-            // chain + loudness pass on top, so a long line needs a real budget.
-            const timeoutId = setTimeout(() => controller.abort(), 100000);
+          // One retry: a cold model or a transient timeout must not leave a scene
+          // silently mute in the final render.
+          for (let attempt = 0; attempt < 2 && !result; attempt++) {
             try {
-              const sceneType = detectSceneTypeFromNarration(sceneText);
-              const res = await fetch('/api/generate-tts', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                signal: controller.signal,
-                body: JSON.stringify({
-                  text: sceneText,
-                  voice: settings.voice,
-                  speed: settings.voiceSpeed,
-                  pitch: settings.voicePitch,
-                  sceneType,
-                  pronunciations,
-                  emphasis: sceneType === 'suspense' || sceneType === 'intense' ? 'strong' : 'moderate'
-                })
-              });
+              const controller = new AbortController();
+              // Kokoro on CPU runs near realtime and the server adds the preset
+              // chain + loudness pass on top, so a long line needs a real budget.
+              // With a few lines queued behind the inference lock this still
+              // leaves plenty of headroom (queue wait is at most a line or two).
+              const timeoutId = setTimeout(() => controller.abort(), 100000);
+              try {
+                const sceneType = detectSceneTypeFromNarration(sceneText);
+                const res = await fetch('/api/generate-tts', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  signal: controller.signal,
+                  body: JSON.stringify({
+                    text: sceneText,
+                    voice: settings.voice,
+                    speed: settings.voiceSpeed,
+                    pitch: settings.voicePitch,
+                    sceneType,
+                    pronunciations,
+                    emphasis: sceneType === 'suspense' || sceneType === 'intense' ? 'strong' : 'moderate'
+                  })
+                });
 
-              if (!res.ok) {
-                const detail = await res.json().catch(() => ({} as any));
-                throw new Error(detail?.error || `HTTP ${res.status}`);
+                if (!res.ok) {
+                  const detail = await res.json().catch(() => ({} as any));
+                  throw new Error(detail?.error || `HTTP ${res.status}`);
+                }
+
+                const data = await res.json();
+                if (!data?.audioDataUri) throw new Error('No audio returned');
+
+                // Persist the clip as a server file before committing anything:
+                // the scene stores a durable URL (not a huge inline data URI) so
+                // the finished voice survives a refresh and is skipped on resume.
+                const persistedAudioUrl = await persistBatchAsset(
+                  projectRef.current.id || 'project',
+                  'audio',
+                  scene.id,
+                  data.audioDataUri
+                );
+
+                result = {
+                  sceneId: scene.id,
+                  audioUrl: persistedAudioUrl,
+                  // The clip already ends with ~0.3s of silence from the voice
+                  // chain, so the extra gap is kept small: one breath between
+                  // shots. 0.2s on top keeps a 160 wpm read from dragging.
+                  duration: Math.max(2.5, (Number(data.duration) || 4.5) + 0.2),
+                  wordTimings: data.wordTimings,
+                  voiceUsed: data.voiceUsed,
+                  narrationHash: narrationHash(sceneText)
+                };
+              } finally {
+                clearTimeout(timeoutId);
               }
-
-              const data = await res.json();
-              if (!data?.audioDataUri) throw new Error('No audio returned');
-
-              // Persist the clip as a server file before committing anything:
-              // the scene stores a durable URL (not a huge inline data URI) so
-              // the finished voice survives a refresh and is skipped on resume.
-              const persistedAudioUrl = await persistBatchAsset(
-                projectRef.current.id || 'project',
-                'audio',
-                scene.id,
-                data.audioDataUri
-              );
-
-              result = {
-                sceneId: scene.id,
-                audioUrl: persistedAudioUrl,
-                // The clip already ends with ~0.3s of silence from the voice
-                // chain, so the extra gap is kept small: one breath between
-                // shots. 0.2s on top keeps a 160 wpm read from dragging.
-                duration: Math.max(2.5, (Number(data.duration) || 4.5) + 0.2),
-                wordTimings: data.wordTimings,
-                voiceUsed: data.voiceUsed,
-                narrationHash: narrationHash(sceneText)
-              };
-            } finally {
-              clearTimeout(timeoutId);
-            }
-          } catch (err: any) {
-            if (attempt === 0) {
-              await new Promise((resolve) => setTimeout(resolve, 1500));
-            } else {
-              console.warn(`[TTS] Scene ${n + 1} failed:`, err?.message || err);
+            } catch (err: any) {
+              if (attempt === 0) {
+                await new Promise((resolve) => setTimeout(resolve, 1500));
+              } else {
+                console.warn(`[TTS] Scene ${n + 1} failed:`, err?.message || err);
+              }
             }
           }
-        }
 
-        if (!result) {
-          failed.push(scene.id);
-          consecutiveFailures += 1;
-        } else {
-          consecutiveFailures = 0;
-          rendered.push(result);
-          renderedVoiceRef.current.set(scene.id, result);
-
-          // Commit per scene (through the synchronous ref) so every finished
-          // clip is autosaved right away and a refresh resumes at the next one.
-          commitProject((prev) => {
-            const scs = [...prev.scenes];
-            const idx = scs.findIndex((s) => s.id === scene.id);
-            if (idx >= 0) {
-              scs[idx] = {
-                ...scs[idx],
-                audioUrl: result!.audioUrl,
-                duration: result!.duration,
-                wordTimings: result!.wordTimings
-              };
+          if (!result) {
+            failed.push(scene.id);
+            consecutiveFailures += 1;
+            if (consecutiveFailures >= 3 && !blockedReason) {
+              blockedReason =
+                'Voice synthesis stopped: three scenes in a row failed. The cloned-voice server on port 8880 is not responding.';
             }
-            return { ...prev, scenes: scs, updatedAt: Date.now() };
-          });
-        }
+          } else {
+            consecutiveFailures = 0;
+            rendered.push(result);
+            renderedVoiceRef.current.set(scene.id, result);
 
-        if (result) onSceneDone?.(scene.id, rendered.length, targets.length);
-        if (!quiet) setProcessingTimer((prev) => (prev ? { ...prev, current: n + 1 } : null));
+            // Commit per scene (through the synchronous ref) so every finished
+            // clip is autosaved right away and a refresh resumes at the next one.
+            commitProject((prev) => {
+              const scs = [...prev.scenes];
+              const idx = scs.findIndex((s) => s.id === scene.id);
+              if (idx >= 0) {
+                scs[idx] = {
+                  ...scs[idx],
+                  audioUrl: result!.audioUrl,
+                  duration: result!.duration,
+                  wordTimings: result!.wordTimings
+                };
+              }
+              return { ...prev, scenes: scs, updatedAt: Date.now() };
+            });
 
-        if (consecutiveFailures >= 3) {
-          const reason =
-            'Voice synthesis stopped: three scenes in a row failed. The cloned-voice server on port 8880 is not responding.';
-          targets.slice(n + 1).forEach((t) => failed.push(t.id));
-          if (!quiet) setErrorMessage(reason);
-          return { rendered, failed, fallback, blocked: true, reason };
+            onSceneDone?.(scene.id, rendered.length, targets.length);
+          }
+
+          completed += 1;
+          if (!quiet) setProcessingTimer((prev) => (prev ? { ...prev, current: completed } : null));
         }
+      };
+
+      await Promise.all(
+        Array.from({ length: Math.min(concurrency, targets.length) }, () => worker())
+      );
+
+      if (blockedReason) {
+        // Anything that never finished (not rendered, not already marked failed)
+        // is reported as failed so callers keep the resume banner accurate.
+        const accounted = new Set<string>([...rendered.map((r) => r.sceneId), ...failed]);
+        targets.forEach((t) => {
+          if (!accounted.has(t.id)) failed.push(t.id);
+        });
+        if (!quiet) setErrorMessage(blockedReason);
+        return { rendered, failed, fallback, blocked: true, reason: blockedReason };
       }
 
       return { rendered, failed, fallback, blocked: false, reason: '' };
