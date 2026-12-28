@@ -612,13 +612,24 @@ export default function App() {
         return { rendered, failed, fallback, blocked: false, reason: '' };
       }
 
+      const isVoiceServerOnline = async (): Promise<boolean> => {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        try {
+          const res = await fetch('/api/local-tts/status', { signal: controller.signal });
+          const status = res.ok ? await res.json() : null;
+          return !!status?.online;
+        } catch {
+          return false;
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      };
+
       // Hard gate: never start against a dead voice server. The old path silently
       // substituted Edge TTS and then the browser's own voice, so a broken server
       // looked like a working render until you heard it.
-      const voiceStatus = await fetch('/api/local-tts/status')
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null);
-      if (!voiceStatus?.online) {
+      if (!(await isVoiceServerOnline())) {
         const reason =
           'The cloned-voice server is offline on port 8880. Start it in a second terminal with "npm run tts:voice" (or run "npm run dev:local", which starts the studio and the voice server together), then generate again.';
         if (!quiet) setErrorMessage(reason);
@@ -642,107 +653,133 @@ export default function App() {
       // strict one-line-at-a-time.
       const concurrency = Math.max(1, Math.min(6, 3));
 
-      // Three failures in a row means the server died mid-run. Stop immediately
-      // instead of burning 100s per remaining scene (that is how a 2 minute job
-      // turned into 45 minutes).
+      // A single line can flake (transient 500, reset connection, a lost upload
+      // response) while the server is healthy. Each scene therefore gets 3
+      // attempts, and whatever still failed gets one more sweep after the queue
+      // has drained, before the run reports itself paused with missing audio.
+      const MAX_ATTEMPTS = 3;
+      const MAX_SOFT_BLOCKS = 2;
+
+      // Three failures in a row *usually* means the server died mid-run, but with
+      // three workers it can also be three lines hitting the same hiccup at once.
+      // Stop immediately only when the voice server is really unreachable (so a
+      // dead server never burns 100s per remaining scene); a healthy server gets
+      // a couple of soft resets first.
       let consecutiveFailures = 0;
-      let nextIndex = 0;
+      let softBlocks = 0;
       let completed = 0;
       let blockedReason = '';
+      const failedTargets = new Map<string, RecapScene>();
 
-      const worker = async () => {
-        while (!blockedReason) {
-          const n = nextIndex++;
-          if (n >= targets.length) return;
-          const scene = targets[n];
-          const sceneText = (scene.narration || '').trim();
-          const words = sceneText.split(/\s+/).filter(Boolean);
-          const preview = words.slice(0, 7).join(' ');
-          if (!quiet) {
-            setStatusMessage(
-              `${label}: scene ${n + 1} of ${targets.length} — “${preview}${words.length > 7 ? '…' : ''}”`
-            );
-          }
+      const synthesizeOne = async (scene: RecapScene): Promise<SynthResult | null> => {
+        const sceneText = (scene.narration || '').trim();
+        const words = sceneText.split(/\s+/).filter(Boolean);
+        const preview = words.slice(0, 7).join(' ');
+        const n = targets.indexOf(scene);
+        if (!quiet) {
+          setStatusMessage(
+            `${label}: scene ${n + 1} of ${targets.length} — “${preview}${words.length > 7 ? '…' : ''}”`
+          );
+        }
 
-          let result: SynthResult | null = null;
-
-          // One retry: a cold model or a transient timeout must not leave a scene
-          // silently mute in the final render.
-          for (let attempt = 0; attempt < 2 && !result; attempt++) {
+        for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+          try {
+            const controller = new AbortController();
+            // Kokoro on CPU runs near realtime and the server adds the preset
+            // chain + loudness pass on top, so a long line needs a real budget.
+            // With a few lines queued behind the inference lock this still
+            // leaves plenty of headroom (queue wait is at most a line or two).
+            const timeoutId = setTimeout(() => controller.abort(), 100000);
             try {
-              const controller = new AbortController();
-              // Kokoro on CPU runs near realtime and the server adds the preset
-              // chain + loudness pass on top, so a long line needs a real budget.
-              // With a few lines queued behind the inference lock this still
-              // leaves plenty of headroom (queue wait is at most a line or two).
-              const timeoutId = setTimeout(() => controller.abort(), 100000);
-              try {
-                const sceneType = detectSceneTypeFromNarration(sceneText);
-                const res = await fetch('/api/generate-tts', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  signal: controller.signal,
-                  body: JSON.stringify({
-                    text: sceneText,
-                    voice: settings.voice,
-                    speed: settings.voiceSpeed,
-                    pitch: settings.voicePitch,
-                    sceneType,
-                    pronunciations,
-                    emphasis: sceneType === 'suspense' || sceneType === 'intense' ? 'strong' : 'moderate'
-                  })
-                });
+              const sceneType = detectSceneTypeFromNarration(sceneText);
+              const res = await fetch('/api/generate-tts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: controller.signal,
+                body: JSON.stringify({
+                  text: sceneText,
+                  voice: settings.voice,
+                  speed: settings.voiceSpeed,
+                  pitch: settings.voicePitch,
+                  sceneType,
+                  pronunciations,
+                  emphasis: sceneType === 'suspense' || sceneType === 'intense' ? 'strong' : 'moderate'
+                })
+              });
 
-                if (!res.ok) {
-                  const detail = await res.json().catch(() => ({} as any));
-                  throw new Error(detail?.error || `HTTP ${res.status}`);
-                }
-
-                const data = await res.json();
-                if (!data?.audioDataUri) throw new Error('No audio returned');
-
-                // Persist the clip as a server file before committing anything:
-                // the scene stores a durable URL (not a huge inline data URI) so
-                // the finished voice survives a refresh and is skipped on resume.
-                const persistedAudioUrl = await persistBatchAsset(
-                  projectRef.current.id || 'project',
-                  'audio',
-                  scene.id,
-                  data.audioDataUri
-                );
-
-                result = {
-                  sceneId: scene.id,
-                  audioUrl: persistedAudioUrl,
-                  // The clip already ends with ~0.3s of silence from the voice
-                  // chain, so the extra gap is kept small: one breath between
-                  // shots. 0.2s on top keeps a 160 wpm read from dragging.
-                  duration: Math.max(2.5, (Number(data.duration) || 4.5) + 0.2),
-                  wordTimings: data.wordTimings,
-                  voiceUsed: data.voiceUsed,
-                  narrationHash: narrationHash(sceneText)
-                };
-              } finally {
-                clearTimeout(timeoutId);
+              if (!res.ok) {
+                const detail = await res.json().catch(() => ({} as any));
+                throw new Error(detail?.error || `HTTP ${res.status}`);
               }
-            } catch (err: any) {
-              if (attempt === 0) {
-                await new Promise((resolve) => setTimeout(resolve, 1500));
-              } else {
-                console.warn(`[TTS] Scene ${n + 1} failed:`, err?.message || err);
-              }
+
+              const data = await res.json();
+              if (!data?.audioDataUri) throw new Error('No audio returned');
+
+              // Persist the clip as a server file before committing anything:
+              // the scene stores a durable URL (not a huge inline data URI) so
+              // the finished voice survives a refresh and is skipped on resume.
+              const persistedAudioUrl = await persistBatchAsset(
+                projectRef.current.id || 'project',
+                'audio',
+                scene.id,
+                data.audioDataUri
+              );
+
+              return {
+                sceneId: scene.id,
+                audioUrl: persistedAudioUrl,
+                // The clip already ends with ~0.3s of silence from the voice
+                // chain, so the extra gap is kept small: one breath between
+                // shots. 0.2s on top keeps a 160 wpm read from dragging.
+                duration: Math.max(2.5, (Number(data.duration) || 4.5) + 0.2),
+                wordTimings: data.wordTimings,
+                voiceUsed: data.voiceUsed,
+                narrationHash: narrationHash(sceneText)
+              };
+            } finally {
+              clearTimeout(timeoutId);
+            }
+          } catch (err: any) {
+            if (attempt < MAX_ATTEMPTS - 1) {
+              await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+            } else {
+              console.warn(
+                `[TTS] Scene ${n + 1} (${scene.id}) failed after ${MAX_ATTEMPTS} attempts:`,
+                err?.message || err
+              );
             }
           }
+        }
+        return null;
+      };
 
-          if (!result) {
-            failed.push(scene.id);
-            consecutiveFailures += 1;
-            if (consecutiveFailures >= 3 && !blockedReason) {
-              blockedReason =
-                'Voice synthesis stopped: three scenes in a row failed. The cloned-voice server on port 8880 is not responding.';
+      const runPool = async (queue: RecapScene[]) => {
+        let nextIndex = 0;
+        const worker = async () => {
+          while (!blockedReason) {
+            const n = nextIndex++;
+            if (n >= queue.length) return;
+            const scene = queue[n];
+            const result = await synthesizeOne(scene);
+
+            if (!result) {
+              failedTargets.set(scene.id, scene);
+              consecutiveFailures += 1;
+              if (consecutiveFailures >= 3 && !blockedReason) {
+                const online = await isVoiceServerOnline();
+                if (!online || softBlocks >= MAX_SOFT_BLOCKS) {
+                  blockedReason =
+                    'Voice synthesis stopped: three scenes in a row failed. The cloned-voice server on port 8880 is not responding.';
+                } else {
+                  softBlocks += 1;
+                  consecutiveFailures = 0;
+                }
+              }
+              continue;
             }
-          } else {
+
             consecutiveFailures = 0;
+            failedTargets.delete(scene.id);
             rendered.push(result);
             renderedVoiceRef.current.set(scene.id, result);
 
@@ -754,38 +791,51 @@ export default function App() {
               if (idx >= 0) {
                 scs[idx] = {
                   ...scs[idx],
-                  audioUrl: result!.audioUrl,
-                  duration: result!.duration,
-                  wordTimings: result!.wordTimings
+                  audioUrl: result.audioUrl,
+                  duration: result.duration,
+                  wordTimings: result.wordTimings
                 };
               }
               return { ...prev, scenes: scs, updatedAt: Date.now() };
             });
 
             onSceneDone?.(scene.id, rendered.length, targets.length);
+            completed += 1;
+            if (!quiet) {
+              setProcessingTimer((prev) =>
+                prev ? { ...prev, current: Math.min(completed, targets.length) } : null
+              );
+            }
           }
-
-          completed += 1;
-          if (!quiet) setProcessingTimer((prev) => (prev ? { ...prev, current: completed } : null));
-        }
+        };
+        await Promise.all(
+          Array.from({ length: Math.min(concurrency, queue.length) }, () => worker())
+        );
       };
 
-      await Promise.all(
-        Array.from({ length: Math.min(concurrency, targets.length) }, () => worker())
-      );
+      await runPool(targets);
 
-      if (blockedReason) {
-        // Anything that never finished (not rendered, not already marked failed)
-        // is reported as failed so callers keep the resume banner accurate.
-        const accounted = new Set<string>([...rendered.map((r) => r.sceneId), ...failed]);
-        targets.forEach((t) => {
-          if (!accounted.has(t.id)) failed.push(t.id);
-        });
-        if (!quiet) setErrorMessage(blockedReason);
-        return { rendered, failed, fallback, blocked: true, reason: blockedReason };
+      // Second sweep for stragglers once the queue has drained. A line that
+      // already rendered on the server comes back from its cache in
+      // milliseconds, so recovering a single flaky panel is nearly free.
+      if (!blockedReason && failedTargets.size > 0) {
+        consecutiveFailures = 0;
+        softBlocks = 0;
+        await runPool([...failedTargets.values()]);
       }
 
-      return { rendered, failed, fallback, blocked: false, reason: '' };
+      if (blockedReason) {
+        // Anything that never finished is reported as failed so callers keep
+        // the resume banner accurate.
+        const renderedIds = new Set(rendered.map((r) => r.sceneId));
+        targets.forEach((t) => {
+          if (!renderedIds.has(t.id)) failedTargets.set(t.id, t);
+        });
+        if (!quiet) setErrorMessage(blockedReason);
+      }
+
+      failedTargets.forEach((_, id) => failed.push(id));
+      return { rendered, failed, fallback, blocked: !!blockedReason, reason: blockedReason };
     };
 
     // Serialise runs. A rejected run must not poison the queue for the next one.
