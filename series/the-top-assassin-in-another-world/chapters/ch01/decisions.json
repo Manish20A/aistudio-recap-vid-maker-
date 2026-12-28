@@ -1,0 +1,238 @@
+{
+  "version": 1,
+  "updatedAt": 1798471455731,
+  "storyBible": {
+    "genreTone": "sharp dark isekai action with dry observational commentary",
+    "synopsis": "Kai Shinjo, a 17-year-old high school loner secretly working nights as a lethal assassin, gets teleported along with his entire Kamizo High class to another world by Grand Priestess Leonora of the Holy Nation of Degaraste. While his classmates panic or pick fights with her veteran knight Gaius, Kai calmly sizes up the real threat—just as Leonora drops her gentle smile with a chilling warning.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist",
+        "facts": "17-year-old Kamizo High student (Second Year, Class One) who secretly executes targets at night; perpetually tired loner with lethal reflexes and sharp threat awareness."
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "class leader",
+        "facts": "Student ID No. 35, soccer team ace and unofficial leader of Class One; friendly, tries to protect and calm everyone during the summoning."
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "classmate",
+        "facts": "Student ID No. 22, known as the queen bee; blunt, pink-haired, easily irritated by Kai's attitude."
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "delinquent leader",
+        "facts": "Student ID No. 1, leader of a notorious delinquent group; hot-headed brawler who relies on intimidation and rushes armed foes bare-handed."
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "honor student",
+        "facts": "Student ID No. 8, cool, composed, multi-talented top student watching the class chaos calmly."
+      },
+      {
+        "name": "Mirei Hashimoto",
+        "role": "classmate",
+        "facts": "Student ID No. 29, rule-conscious student who calls out Shunsuke for trying to start a fight."
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "classmate",
+        "facts": "Student ID No. 23, flippant blond punk who snaps at Mirei."
+      },
+      {
+        "name": "Leonora",
+        "role": "Grand Priestess / Saintess",
+        "facts": "Grand Priestess of the Holy Nation of Degaraste who summoned the class as hero candidates; radiates warmth until her final golden-eyed glare demands silence."
+      },
+      {
+        "name": "Gaius",
+        "role": "royal knight escort",
+        "facts": "White-haired veteran swordsman escorting Leonora; his draw is fast enough to leave a warning cut on Shunsuke before Kai can even track the blade."
+      }
+    ],
+    "terms": [
+      "Kamizo High School",
+      "Second Year, Class One",
+      "Holy Nation of Degaraste",
+      "hero candidates",
+      "Grand Priestess"
+    ],
+    "continuity": "Chapter 1 ends inside a stone summoning hall with one guarded exit, right after Gaius warns Shunsuke with a shallow cut across the forehead and Leonora promises to explain everything while flashing a menacing golden eye."
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "cropped running-legs sliver; panic carried on S01 and S03"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "empty city sky filler between night kill and morning commute"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "blurry bird school-exterior transition"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "cropped speech-bubble sliver; Shuji greeting rides on S18"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "cropped skirt/name-card sliver; Reina intro rides on S21"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "text-only speech bubble; Shuji defense rides on S23"
+    },
+    {
+      "sceneId": "S25",
+      "reason": "duplicate sleeping Kai pose; attitude line merged into S23"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "duplicate sleeping Kai pose right before confrontation"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "text-only window caption card; merged into S53"
+    },
+    {
+      "sceneId": "S55",
+      "reason": "duplicate sleeping Kai pose right before his flinch"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "partial edge of magic circle; S59 shows the full summoning circle"
+    },
+    {
+      "sceneId": "S66",
+      "reason": "abstract light-streak transition filler"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "abstract floating-dust fade filler"
+    },
+    {
+      "sceneId": "S82",
+      "reason": "text-only thought bubble; question folded into S81"
+    },
+    {
+      "sceneId": "S83",
+      "reason": "blinding light transition; S84 reveals Leonora and Gaius properly"
+    },
+    {
+      "sceneId": "S88",
+      "reason": "tiny cropped eye sliver; Kai assessment rides on S89"
+    },
+    {
+      "sceneId": "S95",
+      "reason": "redundant pre-reveal lip crop before S96"
+    },
+    {
+      "sceneId": "S113",
+      "reason": "series end credits card"
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S06",
+      "beat": "Kai corners his fleeing target at knifepoint in the alley.",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo"
+      ]
+    },
+    {
+      "sceneId": "S09",
+      "beat": "Kai executes the target cleanly.",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo"
+      ]
+    },
+    {
+      "sceneId": "S12",
+      "beat": "Kai Shinjo is introduced as a 17-year-old student secretly working nights as an assassin.",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo"
+      ]
+    },
+    {
+      "sceneId": "S35",
+      "beat": "Half-asleep Kai catches Shunsuke's attacking wrist effortlessly.",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Shunsuke Arashi"
+      ]
+    },
+    {
+      "sceneId": "S40",
+      "beat": "Kai nearly breaks Shunsuke's wrist without even waking fully.",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Shunsuke Arashi"
+      ]
+    },
+    {
+      "sceneId": "S59",
+      "beat": "A massive cyan magic circle erupts beneath Kamizo High Class One.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S68",
+      "beat": "The entire class wakes up collapsed inside a stone hall.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S84",
+      "beat": "Leonora and her knight Gaius arrive through the stone doorway.",
+      "weight": "key",
+      "characters": [
+        "Leonora",
+        "Gaius"
+      ]
+    },
+    {
+      "sceneId": "S90",
+      "beat": "Leonora introduces herself as Grand Priestess of the Holy Nation of Degaraste with escort Gaius.",
+      "weight": "key",
+      "characters": [
+        "Leonora",
+        "Gaius"
+      ]
+    },
+    {
+      "sceneId": "S96",
+      "beat": "Leonora reveals the class was summoned to another world as hero candidates.",
+      "weight": "key",
+      "characters": [
+        "Leonora"
+      ]
+    },
+    {
+      "sceneId": "S106",
+      "beat": "Gaius draws faster than even Kai can track and cuts Shunsuke's forehead as a warning.",
+      "weight": "key",
+      "characters": [
+        "Gaius",
+        "Shunsuke Arashi",
+        "Kai Shinjo"
+      ]
+    },
+    {
+      "sceneId": "S112",
+      "beat": "Leonora drops her warm smile with a chilling golden glare telling everyone to stay quiet and listen.",
+      "weight": "key",
+      "characters": [
+        "Leonora"
+      ]
+    }
+  ],
+  "notes": ""
+}

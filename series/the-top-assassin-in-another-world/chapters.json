@@ -1,0 +1,1460 @@
+{
+  "seriesTitle": "The Top Assassin in Another World",
+  "altTitle": "The Strongest Assassin Gets Transferred to Another World With His Whole Class",
+  "originalRequestUrl": "https://comix.ws/title/qd10d-the-top-assassin-in-another-world",
+  "note": "comix.ws and comix.to protect /api/v1/.../chapters behind a browser anti-bot token (missing_token). All 160 main chapters extracted and deduplicated from WeebCentral (Ch. 1–60 official), Roliascan (Ch. 61–142 clean WebP & Ch. 143–160 Demonic Scans JPG), and MangaDNA (Ch. 77 & Ch. 121 clean CDN JPG). Chapter 160.5 skipped per user request.",
+  "totalFound": 160,
+  "totalExpected": 160,
+  "skipped": [
+    "160.5 (art only)"
+  ],
+  "missingChapters": [],
+  "sources": {
+    "weebcentralOfficial": 60,
+    "roliascanCleanWebp": 80,
+    "mangadnaCleanJpg": 2,
+    "roliascanLowQuality": 18
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "Chapter 1",
+      "url": "https://weebcentral.com/chapters/01KCPKMYJJ96VMSF72F93QG9Z2",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 2,
+      "title": "Chapter 2",
+      "url": "https://weebcentral.com/chapters/01KCPKMYJJP1AZVKH2GEGX4YDH",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 3,
+      "title": "Chapter 3",
+      "url": "https://weebcentral.com/chapters/01KCPKMYJJNNBE0XCYGQCR4SDT",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 4,
+      "title": "Chapter 4",
+      "url": "https://weebcentral.com/chapters/01KCPKMYJJAN0M8G50W8ZF5ZWJ",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 5,
+      "title": "Chapter 5",
+      "url": "https://weebcentral.com/chapters/01KCPKMYJJ9QYPE26GGNQMJSVK",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 6,
+      "title": "Chapter 6",
+      "url": "https://weebcentral.com/chapters/01KCPKMYJJXYK9M5AD21ZJ0WDT",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 7,
+      "title": "Chapter 7",
+      "url": "https://weebcentral.com/chapters/01KCPKNBE9Y41ETR46647YP78S",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 8,
+      "title": "Chapter 8",
+      "url": "https://weebcentral.com/chapters/01KD4FT4SV3TNSXA6ZZEXFMRD4",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 9,
+      "title": "Chapter 9",
+      "url": "https://weebcentral.com/chapters/01KDPGTF3EHMXBFVRW8ESFBCM0",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 10,
+      "title": "Chapter 10",
+      "url": "https://weebcentral.com/chapters/01KE8HKHER4EJAYDAC47F6VMBA",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 11,
+      "title": "Chapter 11",
+      "url": "https://weebcentral.com/chapters/01KETJDVXWQMGPHR83AW0HCZ8G",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 12,
+      "title": "Chapter 12",
+      "url": "https://weebcentral.com/chapters/01KFCK778Z3ARQGKRX8H50X4T2",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 13,
+      "title": "Chapter 13",
+      "url": "https://weebcentral.com/chapters/01KFYM0KXRPMEDJ1C95J6QBQTG",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 14,
+      "title": "Chapter 14",
+      "url": "https://weebcentral.com/chapters/01KGGMPS0E5GRTDF61BHSZJ9KJ",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 15,
+      "title": "Chapter 15",
+      "url": "https://weebcentral.com/chapters/01KH2NJ3MBZS1WHR6C4W93RT9E",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 16,
+      "title": "Chapter 16",
+      "url": "https://weebcentral.com/chapters/01KHMPBMFATXMPPX8R61M4G0W6",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 17,
+      "title": "Chapter 17",
+      "url": "https://weebcentral.com/chapters/01KJ6Q3EJZWY1T9KHX9R0P8NBE",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 18,
+      "title": "Chapter 18",
+      "url": "https://weebcentral.com/chapters/01KJRQXR13Y4PAY2ZF1B3EXHPA",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 19,
+      "title": "Chapter 19",
+      "url": "https://weebcentral.com/chapters/01KKAN9KE5C4P226A7X1MJNH45",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 20,
+      "title": "Chapter 20",
+      "url": "https://weebcentral.com/chapters/01KKWP67BQX8YN3C84PGH0M0AC",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 21,
+      "title": "Chapter 21",
+      "url": "https://weebcentral.com/chapters/01KMEPYR3WDGA6X5414PAW97JP",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 22,
+      "title": "Chapter 22",
+      "url": "https://weebcentral.com/chapters/01KN0QS3B0ECMYDARM19EWEGFE",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 23,
+      "title": "Chapter 23",
+      "url": "https://weebcentral.com/chapters/01KNJRG9T9K08H0YSFY5P0TRDT",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 24,
+      "title": "Chapter 24",
+      "url": "https://weebcentral.com/chapters/01KP4SAS4531YHKCGBP6585P32",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 25,
+      "title": "Chapter 25",
+      "url": "https://weebcentral.com/chapters/01KPPT9GEVPR99TV3W0HEYTEF4",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 26,
+      "title": "Chapter 26",
+      "url": "https://weebcentral.com/chapters/01KQ8V0JJJDMDA5ZZQBCW5CWHF",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 27,
+      "title": "Chapter 27",
+      "url": "https://weebcentral.com/chapters/01KQTVPACJ1MXG8ACSPRB0C88Z",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 28,
+      "title": "Chapter 28",
+      "url": "https://weebcentral.com/chapters/01KRCWKF02JNB38V74S8BT4GH4",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 29,
+      "title": "Chapter 29",
+      "url": "https://weebcentral.com/chapters/01KRYXKG07NFKBCW9P5M8G0SEA",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 30,
+      "title": "Chapter 30",
+      "url": "https://weebcentral.com/chapters/01KSGYB5M90GHXKERT1H7PA56K",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 31,
+      "title": "Chapter 31",
+      "url": "https://weebcentral.com/chapters/01KT2Z02CFE45PFQQD0MMDN8JP",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 32,
+      "title": "Chapter 32",
+      "url": "https://weebcentral.com/chapters/01KTMZZQ5FCH7F7WCY7BS3HRWF",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 33,
+      "title": "Chapter 33",
+      "url": "https://weebcentral.com/chapters/01KV70PBFSY07PTEBZXTX88C1N",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 34,
+      "title": "Chapter 34",
+      "url": "https://weebcentral.com/chapters/01KVS1GJEYFSAT93P3RN5VKYZ4",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 35,
+      "title": "Chapter 35",
+      "url": "https://weebcentral.com/chapters/01KWB2A0TW8ZJ0TYTETRX8MTXX",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 36,
+      "title": "Chapter 36",
+      "url": "https://weebcentral.com/chapters/01KWX2KW7CARZBQ8JCWAWFB42F",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 37,
+      "title": "Chapter 37",
+      "url": "https://weebcentral.com/chapters/01KXF3SYH8757W1EYKBQGBFXBS",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 38,
+      "title": "Chapter 38",
+      "url": "https://weebcentral.com/chapters/01KY14QZNREPY5YFD82A3R253S",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 39,
+      "title": "Chapter 39",
+      "url": "https://weebcentral.com/chapters/01KYK5HBBJC3D999EEWXHXGQS0",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 40,
+      "title": "Chapter 40",
+      "url": "https://weebcentral.com/chapters/01KZ56B8TTWA2AHVAA4BZ218WK",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 41,
+      "title": "Chapter 41",
+      "url": "https://weebcentral.com/chapters/01KZQ72EZ1NBQVDN2MKXCNZSYX",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 42,
+      "title": "Chapter 42",
+      "url": "https://weebcentral.com/chapters/01M097WF190QC6DSHRM5PTY4RH",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 43,
+      "title": "Chapter 43",
+      "url": "https://weebcentral.com/chapters/01M0V8HFSQBCKFJW1KH62JE1YJ",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 44,
+      "title": "Chapter 44",
+      "url": "https://weebcentral.com/chapters/01M1D9EKP17QXHBMA7K4XAG69E",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 45,
+      "title": "Chapter 45",
+      "url": "https://weebcentral.com/chapters/01M1ZAAQSPS3YJQ8G7C1D2J8SW",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 46,
+      "title": "Chapter 46",
+      "url": "https://weebcentral.com/chapters/01M2HB0Q7XCFGN075TT3B4HJ6Y",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 47,
+      "title": "Chapter 47",
+      "url": "https://weebcentral.com/chapters/01M33BSEKDDZ1H28CTDRJAP0Z4",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 48,
+      "title": "Chapter 48",
+      "url": "https://weebcentral.com/chapters/01M3NCKFXRXA547T9XHW0YHCH9",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 49,
+      "title": "Chapter 49",
+      "url": "https://weebcentral.com/chapters/01M47DDKYQBZ5V74YFFE8JPE56",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 50,
+      "title": "Chapter 50",
+      "url": "https://weebcentral.com/chapters/01M4SE3YJGK9J0MWH3KVFA8ZXM",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 51,
+      "title": "Chapter 51",
+      "url": "https://weebcentral.com/chapters/01M5BEWNTENNH4MVDESFJKJED8",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 52,
+      "title": "Chapter 52",
+      "url": "https://weebcentral.com/chapters/01M5XFK35BDEHJF7A7T26SFGQA",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 53,
+      "title": "Chapter 53",
+      "url": "https://weebcentral.com/chapters/01M6FR3T6M7A8NN756ZTG3Y18Y",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 54,
+      "title": "Chapter 54",
+      "url": "https://weebcentral.com/chapters/01M71M64ASESR2Q47SANFRXK62",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 55,
+      "title": "Chapter 55",
+      "url": "https://weebcentral.com/chapters/01M7KN2G20FTSV9D9QXNFNG6RT",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 56,
+      "title": "Chapter 56",
+      "url": "https://weebcentral.com/chapters/01M85P4WFY3W4G1G8E2J2QF0WV",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 57,
+      "title": "Chapter 57",
+      "url": "https://weebcentral.com/chapters/01M8QPYYSY2M6NY49XHHJH887V",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 58,
+      "title": "Chapter 58",
+      "url": "https://weebcentral.com/chapters/01M99QPAW57JS2F5RJHRZEK9CE",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 59,
+      "title": "Chapter 59",
+      "url": "https://weebcentral.com/chapters/01M9VR7N5J5TG87N23MH00W4TS",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 60,
+      "title": "Chapter 60",
+      "url": "https://weebcentral.com/chapters/01MADS2WM8X3206GZPQ0YXDNB6",
+      "source": "weebcentral",
+      "quality": "official-clean (zero watermark/ads)",
+      "official": true,
+      "group": "Official WebToon"
+    },
+    {
+      "chapter": 61,
+      "title": "Chapter 61",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch61-53815/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 62,
+      "title": "Chapter 62",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch62-53816/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 63,
+      "title": "Chapter 63",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch63-53817/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 64,
+      "title": "Chapter 64",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch64-53818/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 65,
+      "title": "Chapter 65",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch65-53819/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 66,
+      "title": "Chapter 66",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch66-53820/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 67,
+      "title": "Chapter 67",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch67-53821/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 68,
+      "title": "Chapter 68",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch68-53822/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 69,
+      "title": "Chapter 69",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch69-53823/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 70,
+      "title": "Chapter 70",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch70-53824/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 71,
+      "title": "Chapter 71",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch71-53825/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 72,
+      "title": "Chapter 72",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch72-53826/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 73,
+      "title": "Chapter 73",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch73-53827/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 74,
+      "title": "Chapter 74",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch74-53828/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 75,
+      "title": "Chapter 75",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch75-53829/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 76,
+      "title": "Chapter 76",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch76-53830/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 77,
+      "title": "Chapter 77",
+      "url": "https://mangadna.com/manga/the-strongest-assassin-gets-transferred-to-another-world-with-his-whole-class/chapter-77/",
+      "source": "mangadna",
+      "quality": "high-quality (16 CDN JPG strips)",
+      "official": false,
+      "group": "MangaDNA CDN"
+    },
+    {
+      "chapter": 78,
+      "title": "Chapter 78",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch78-53831/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 79,
+      "title": "Chapter 79",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch79-53832/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 80,
+      "title": "Chapter 80",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch80-53833/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 81,
+      "title": "Chapter 81",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch81-53834/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 82,
+      "title": "Chapter 82",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch82-53835/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 83,
+      "title": "Chapter 83",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch83-53836/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 84,
+      "title": "Chapter 84",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch84-53837/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 85,
+      "title": "Chapter 85",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch85-53838/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 86,
+      "title": "Chapter 86",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch86-53839/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 87,
+      "title": "Chapter 87",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch87-53840/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 88,
+      "title": "Chapter 88",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch88-53841/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 89,
+      "title": "Chapter 89",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch89-53842/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 90,
+      "title": "Chapter 90",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch90-53843/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 91,
+      "title": "Chapter 91",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch91-53844/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 92,
+      "title": "Chapter 92",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch92-53845/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 93,
+      "title": "Chapter 93",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch93-53846/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 94,
+      "title": "Chapter 94",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch94-53847/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 95,
+      "title": "Chapter 95",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch95-53848/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 96,
+      "title": "Chapter 96",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch96-53849/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 97,
+      "title": "Chapter 97",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch97-53850/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 98,
+      "title": "Chapter 98",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch98-53851/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 99,
+      "title": "Chapter 99",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch99-53852/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 100,
+      "title": "Chapter 100",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch100-53853/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 101,
+      "title": "Chapter 101",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch101-53854/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 102,
+      "title": "Chapter 102",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch102-53855/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 103,
+      "title": "Chapter 103",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch103-53856/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 104,
+      "title": "Chapter 104",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch104-53857/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 105,
+      "title": "Chapter 105",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch105-53858/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 106,
+      "title": "Chapter 106",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch106-53859/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 107,
+      "title": "Chapter 107",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch107-53860/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 108,
+      "title": "Chapter 108",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch108-53861/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 109,
+      "title": "Chapter 109",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch109-53862/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 110,
+      "title": "Chapter 110",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch110-53863/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 111,
+      "title": "Chapter 111",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch111-53864/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 112,
+      "title": "Chapter 112",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch112-53865/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 113,
+      "title": "Chapter 113",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch113-53866/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 114,
+      "title": "Chapter 114",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch114-53867/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 115,
+      "title": "Chapter 115",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch115-53868/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 116,
+      "title": "Chapter 116",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch116-53869/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 117,
+      "title": "Chapter 117",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch117-53870/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 118,
+      "title": "Chapter 118",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch118-53871/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 119,
+      "title": "Chapter 119",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch119-53872/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 120,
+      "title": "Chapter 120",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch120-53873/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 121,
+      "title": "Chapter 121",
+      "url": "https://mangadna.com/manga/the-strongest-assassin-gets-transferred-to-another-world-with-his-whole-class/chapter-121/",
+      "source": "mangadna",
+      "quality": "high-quality (12 CDN JPG strips)",
+      "official": false,
+      "group": "MangaDNA CDN"
+    },
+    {
+      "chapter": 122,
+      "title": "Chapter 122",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch122-53874/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 123,
+      "title": "Chapter 123",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch123-53875/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 124,
+      "title": "Chapter 124",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch124-53876/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 125,
+      "title": "Chapter 125",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch125-53877/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 126,
+      "title": "Chapter 126",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch126-53878/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 127,
+      "title": "Chapter 127",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch127-53879/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 128,
+      "title": "Chapter 128",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch128-53880/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 129,
+      "title": "Chapter 129",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch129-53881/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 130,
+      "title": "Chapter 130",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch130-53882/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 131,
+      "title": "Chapter 131",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch131-53883/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 132,
+      "title": "Chapter 132",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch132-53884/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 133,
+      "title": "Chapter 133",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch133-90634/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 134,
+      "title": "Chapter 134",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch134-90635/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 135,
+      "title": "Chapter 135",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch135-105528/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 136,
+      "title": "Chapter 136",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch136-165922/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 137,
+      "title": "Chapter 137",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch137-186708/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 138,
+      "title": "Chapter 138",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch138-213097/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 139,
+      "title": "Chapter 139",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch139-245476/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 140,
+      "title": "Chapter 140",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch140-252073/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 141,
+      "title": "Chapter 141",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch141-254506/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 142,
+      "title": "Chapter 142",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch142-261671/",
+      "source": "roliascan",
+      "quality": "high-quality (720px WebP strip)",
+      "official": false,
+      "group": "Default"
+    },
+    {
+      "chapter": 143,
+      "title": "Chapter 143",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch143-328608/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 144,
+      "title": "Chapter 144",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch144-328609/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 145,
+      "title": "Chapter 145",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch145-328610/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 146,
+      "title": "Chapter 146",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch146-328611/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 147,
+      "title": "Chapter 147",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch147-328612/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 148,
+      "title": "Chapter 148",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch148-328613/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 149,
+      "title": "Chapter 149",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch149-328614/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 150,
+      "title": "Chapter 150",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch150-328615/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 151,
+      "title": "Chapter 151",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch151-328616/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 152,
+      "title": "Chapter 152",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch152-328617/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 153,
+      "title": "Chapter 153",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch153-328618/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 154,
+      "title": "Chapter 154",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch154-328619/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 155,
+      "title": "Chapter 155",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch155-328620/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 156,
+      "title": "Chapter 156",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch156-328621/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 157,
+      "title": "Chapter 157",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch157-328622/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 158,
+      "title": "Chapter 158",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch158-328623/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 159,
+      "title": "Chapter 159",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch159-331782/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    },
+    {
+      "chapter": 160,
+      "title": "Chapter 160",
+      "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch160-333908/",
+      "source": "roliascan",
+      "quality": "low-quality (Demonic Scans JPG strip)",
+      "official": false,
+      "group": "Demonic Scans (Low Quality)"
+    }
+  ]
+}

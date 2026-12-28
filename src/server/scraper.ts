@@ -34,19 +34,29 @@ export async function scrapeMangaUrl(rawUrl: string): Promise<ScrapedData> {
   const parsedUrl = new URL(targetUrl);
   const hostname = parsedUrl.hostname.toLowerCase();
 
-  // 1. Specialized Handler: comix.to
-  if (hostname.includes('comix.to')) {
+  // 1. Specialized Handler: comix.to / comix.ws (same platform)
+  if (hostname.includes('comix.to') || hostname.includes('comix.ws')) {
     return await scrapeComixTo(targetUrl);
   }
 
-  // 2. Specialized Handler: roliascan.com
+  // 2. Specialized Handler: weebcentral.com (official clean long-strip SSR)
+  if (hostname.includes('weebcentral.com')) {
+    return await scrapeWeebCentral(targetUrl);
+  }
+
+  // 3. Specialized Handler: roliascan.com
   if (hostname.includes('roliascan.com')) {
     return await scrapeRoLiScan(targetUrl);
   }
 
-  // 3. Specialized Handler: mangadex.org
+  // 4. Specialized Handler: mangadex.org
   if (hostname.includes('mangadex.org')) {
     return await scrapeMangaDex(targetUrl);
+  }
+
+  // 5. Specialized Handler: mangadna.com (clean chapter CDN strips only)
+  if (hostname.includes('mangadna.com')) {
+    return await scrapeMangaDna(targetUrl);
   }
 
   const origin = parsedUrl.origin;
@@ -280,15 +290,19 @@ export async function scrapeMangaUrl(rawUrl: string): Promise<ScrapedData> {
  * Extracts initial-data embedded metadata and maps to high-resolution chapters
  */
 async function scrapeComixTo(targetUrl: string): Promise<ScrapedData> {
+  const parsed = new URL(targetUrl);
+  const siteHost = parsed.hostname.toLowerCase().includes('comix.ws') ? 'comix.ws' : 'comix.to';
   const headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
     'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-    'Accept-Language': 'en-US,en;q=0.9'
+    'Accept-Language': 'en-US,en;q=0.9',
+    'Referer': `https://${siteHost}/`
   };
 
   let initData: any = {};
   let mangaDetail: any = null;
   let isBlocked = false;
+  let tokenBlocked = false;
 
   // Helper: fetch with timeout so VPN-blocked APIs fail fast instead of hanging
   const fetchWithTimeout = async (url: string, options: RequestInit = {}, timeoutMs = 8000) => {
@@ -307,18 +321,46 @@ async function scrapeComixTo(targetUrl: string): Promise<ScrapedData> {
       if (res.status === 403 || res.status === 503 || res.status === 522) {
         isBlocked = true;
       } else {
-        throw new Error(`Failed to load comix.to page (HTTP ${res.status})`);
+        throw new Error(`Failed to load ${siteHost} page (HTTP ${res.status})`);
       }
     } else {
       const html = await res.text();
-      const match = html.match(/<script type="application\/json" id="initial-data">([\s\S]*?)<\/script>/);
-      if (match) {
-        initData = JSON.parse(match[1]);
+      // Legacy format: <script type="application/json" id="initial-data">...</script>
+      const legacyMatch = html.match(/<script type="application\/json" id="initial-data">([\s\S]*?)<\/script>/);
+      if (legacyMatch) {
+        initData = JSON.parse(legacyMatch[1]);
+      } else {
+        // Modern format (comix.ws / updated comix.to): inline <script>{"page":"manga"|"read","queries":{...}}</script>
+        const modernMatch = html.match(/<script[^>]*>(\s*\{"page":"(?:manga|read)"[\s\S]*?\})\s*<\/script>/);
+        if (modernMatch) {
+          initData = JSON.parse(modernMatch[1]);
+        }
       }
       for (const k in initData.queries || {}) {
         if (k.includes('manga') && k.includes('detail')) {
           mangaDetail = initData.queries[k];
           break;
+        }
+      }
+
+      // Probe /api/v1 when pages aren't embedded (newer comix.ws / comix.to builds require an anti-bot token)
+      const hasEmbeddedPages = Array.isArray(initData.read?.pages) && initData.read.pages.length > 0;
+      if (!hasEmbeddedPages && mangaDetail?.hid) {
+        try {
+          const probe = await fetchWithTimeout(
+            `https://${siteHost}/api/v1/manga/${encodeURIComponent(String(mangaDetail.hid))}/chapters?limit=5&page=1`,
+            { headers: { ...headers, Accept: 'application/json' } },
+            6000
+          );
+          if (probe.status === 403) {
+            const body = await probe.text().catch(() => '');
+            if (body.includes('missing_token') || body.includes('Missing token')) {
+              tokenBlocked = true;
+              isBlocked = true;
+            }
+          }
+        } catch {
+          // Leave fallback flow to handle network errors
         }
       }
     }
@@ -329,7 +371,7 @@ async function scrapeComixTo(targetUrl: string): Promise<ScrapedData> {
   }
 
   let seriesTitle = mangaDetail?.title;
-  
+
   if (isBlocked && !seriesTitle) {
     // Fallback: extract title from URL slug (e.g. z0l20-god-level-assassin...)
     const titleSlug = targetUrl.split('/title/')[1]?.split('/')[0];
@@ -371,6 +413,14 @@ async function scrapeComixTo(targetUrl: string): Promise<ScrapedData> {
         allChapters: [{ title: `Chapter ${targetChapterNum}`, url: targetUrl }]
       };
     }
+  }
+
+  // ── Fail loudly if blocked by missing_token BEFORE fuzzy MangaDex search (avoids wrong-series matches!) ──
+  if (tokenBlocked) {
+    throw new Error(
+      `${siteHost} protects its chapter list and image APIs (/api/v1/...) with a browser-generated anti-bot token (missing_token). ` +
+      `Use a direct source like weebcentral.com or roliascan.com (or upload chapter panels directly) instead.`
+    );
   }
 
   // ── FALLBACK 1: Try MangaDex (with timeouts so VPN blocks don't hang) ──
@@ -447,7 +497,7 @@ async function scrapeComixTo(targetUrl: string): Promise<ScrapedData> {
   const fallbackImages = posterUrl ? [`/api/proxy-image?url=${encodeURIComponent(posterUrl)}`] : [];
 
   if (isBlocked && (!mdId || fallbackImages.length === 0)) {
-     throw new Error(`Failed to bypass comix.to Cloudflare block. MangaDex fallback also failed (VPN may block api.mangadex.org). Try disabling VPN, use MangaDex URL, or upload chapter panels directly.`);
+     throw new Error(`Failed to bypass ${siteHost} Cloudflare block. MangaDex fallback also failed. Use weebcentral.com, roliascan.com, MangaDex, or upload chapter panels directly.`);
   }
 
   return {
@@ -542,9 +592,219 @@ async function scrapeMangaDex(targetUrl: string): Promise<ScrapedData> {
 }
 
 /**
+ * Specialized Scraper for mangadna.com chapter URLs
+ * Extracts only real chapter CDN strips (cdn*.mangadna.com/chapters/...) so logos,
+ * loading GIFs, and sidebar recommendation thumbnails never leak into scenes.
+ */
+async function scrapeMangaDna(targetUrl: string): Promise<ScrapedData> {
+  const headers: Record<string, string> = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'Accept-Language': 'en-US,en;q=0.9',
+    'Referer': 'https://mangadna.com/'
+  };
+  const res = await fetch(targetUrl, { headers });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch mangadna.com chapter (HTTP ${res.status})`);
+  }
+  const html = await res.text();
+  const $ = cheerio.load(html);
+  const titleText = $('meta[property="og:title"]').attr('content') || $('h1').first().text().trim() || $('title').text().trim();
+  const chMatch = targetUrl.match(/chapter-([0-9.]+)/i);
+  const chNum = chMatch ? chMatch[1] : '?';
+  const seriesTitle = titleText.replace(/\s*[-–|]\s*chapter.*/i, '').replace(/chapter\s*[0-9.]+.*/i, '').trim() || 'Manga';
+  const seen = new Set<string>();
+  const raw: string[] = [];
+  for (const m of html.matchAll(/https:\/\/cdn[0-9]*\.mangadna\.com\/chapters\/[^"'\s>]+/gi)) {
+    const u = m[0];
+    if (!seen.has(u)) {
+      seen.add(u);
+      raw.push(u);
+    }
+  }
+  raw.sort((a, b) => {
+    const na = Number(a.match(/\/(\d+)-[^/]+$/)?.[1] ?? 9999);
+    const nb = Number(b.match(/\/(\d+)-[^/]+$/)?.[1] ?? 9999);
+    return na - nb;
+  });
+  return {
+    seriesTitle,
+    chapterTitle: `Chapter ${chNum}`,
+    url: targetUrl,
+    imageUrls: raw.map(u => `/api/proxy-image?url=${encodeURIComponent(u)}`),
+    allChapters: [{ title: `Chapter ${chNum}`, url: targetUrl }]
+  };
+}
+
+/**
+ * Rank scanlation/upload rows so deduplication prefers official, higher-quality,
+ * lower-watermark sources over low-quality or ad-heavy uploads.
+ */
+function scoreChapterCandidate(c: {
+  group_name?: string | null;
+  official?: boolean;
+  likes?: string | number | null;
+  language?: string | null;
+}): number {
+  let score = 0;
+  if (c.official) score += 1000;
+  const g = String(c.group_name || '').toLowerCase();
+  if (g.includes('official') || g.includes('webtoon')) score += 500;
+  if (g.includes('low quality')) score -= 300;
+  if (g.includes('demonic')) score -= 120;
+  if (g.includes('watermark')) score -= 150;
+  if (!c.language || c.language.toLowerCase() === 'en') score += 50;
+  const likes = Number(c.likes || 0);
+  if (Number.isFinite(likes)) score += Math.min(likes, 100);
+  return score;
+}
+
+function dedupeChaptersByNumber<T extends {
+  chapterNum: string;
+  group_name?: string | null;
+  official?: boolean;
+  likes?: string | number | null;
+  language?: string | null;
+}>(rows: T[]): T[] {
+  const best = new Map<string, T>();
+  for (const row of rows) {
+    const numKey = String(Number(row.chapterNum));
+    if (numKey === 'NaN') continue;
+    const prev = best.get(numKey);
+    if (!prev || scoreChapterCandidate(row) > scoreChapterCandidate(prev)) {
+      best.set(numKey, row);
+    }
+  }
+  return [...best.values()].sort((a, b) => Number(a.chapterNum) - Number(b.chapterNum));
+}
+
+/**
+ * Specialized Scraper for weebcentral.com URLs
+ * Supports both series pages (/series/:id/:slug) and chapter pages (/chapters/:id)
+ * with clean official long-strip images and deduplicated chapter lists.
+ */
+async function scrapeWeebCentral(targetUrl: string): Promise<ScrapedData> {
+  const headers: Record<string, string> = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+    'Accept-Language': 'en-US,en;q=0.9',
+    'Referer': 'https://weebcentral.com/'
+  };
+
+  const seriesMatch = targetUrl.match(/weebcentral\.com\/series\/([A-Z0-9]+)(?:\/([^/?#]+))?/i);
+  const chapterMatch = targetUrl.match(/weebcentral\.com\/chapters\/([A-Z0-9]+)/i);
+
+  const fetchChapterList = async (seriesId: string, seriesReferer: string) => {
+    const res = await fetch(`https://weebcentral.com/series/${encodeURIComponent(seriesId)}/full-chapter-list`, {
+      headers: { ...headers, Referer: seriesReferer }
+    });
+    if (!res.ok) return [];
+    const html = await res.text();
+    const raw: { title: string; url: string; chapterNum: string; official: boolean }[] = [];
+    const blocks = html.matchAll(/<a href="(\/chapters\/[^"]+)"[\s\S]*?<\/a>/g);
+    for (const m of blocks) {
+      const chunk = m[0];
+      const official = chunk.includes('chapter-badge-official');
+      const titleMatch = chunk.match(/<span class="">\s*([^<]+?)\s*<\/span>/);
+      const title = titleMatch
+        ? titleMatch[1].trim()
+        : chunk.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      const numMatch = title.match(/(\d+(?:\.\d+)?)/);
+      if (!numMatch) continue;
+      raw.push({
+        title,
+        url: `https://weebcentral.com${m[1]}`,
+        chapterNum: numMatch[1],
+        official
+      });
+    }
+    return dedupeChaptersByNumber(raw).map(c => ({ title: c.title, url: c.url }));
+  };
+
+  if (seriesMatch) {
+    const seriesId = seriesMatch[1];
+    const pageRes = await fetch(targetUrl, { headers });
+    const pageHtml = pageRes.ok ? await pageRes.text() : '';
+    const $ = cheerio.load(pageHtml);
+    const seriesTitle = $('h1').first().text().trim() ||
+      $('meta[property="og:title"]').attr('content')?.trim() ||
+      (seriesMatch[2] || '').replace(/-/g, ' ') ||
+      'WeebCentral Series';
+    const allChapters = await fetchChapterList(seriesId, targetUrl);
+    return {
+      seriesTitle,
+      chapterTitle: allChapters[0]?.title || seriesTitle,
+      url: targetUrl,
+      imageUrls: [],
+      allChapters
+    };
+  }
+
+  if (chapterMatch) {
+    const chapterId = chapterMatch[1];
+    const chUrl = `https://weebcentral.com/chapters/${chapterId}`;
+    const [pageRes, imgRes] = await Promise.all([
+      fetch(chUrl, { headers }),
+      fetch(`${chUrl}/images?is_prev=False&current_page=1&reading_style=long_strip`, {
+        headers: { ...headers, Referer: chUrl }
+      })
+    ]);
+    if (!imgRes.ok) {
+      throw new Error(`Failed to fetch WeebCentral chapter images (HTTP ${imgRes.status})`);
+    }
+    const pageHtml = pageRes.ok ? await pageRes.text() : '';
+    const imgHtml = await imgRes.text();
+    const $page = cheerio.load(pageHtml);
+    const seriesAnchor = $page('a[href*="/series/"]').filter((_, el) => {
+      const h = $page(el).attr('href') || '';
+      return /\/series\/[A-Z0-9]{10,}/i.test(h);
+    }).first();
+    const seriesLink = seriesAnchor.attr('href') || '';
+    const pageTitle = $page('title').text().trim();
+    const seriesTitle = seriesAnchor.text().trim() ||
+      pageTitle.split('|')[0]?.trim() ||
+      'WeebCentral Series';
+    const chapterTitle = pageTitle.match(/(Episode|Chapter)\s*\d+(?:\.\d+)?/i)?.[0] ||
+      pageTitle ||
+      `Chapter`;
+
+    const $imgs = cheerio.load(imgHtml);
+    const seen = new Set<string>();
+    const imageUrls: string[] = [];
+    $imgs('img').each((_, el) => {
+      let src = ($imgs(el).attr('src') || $imgs(el).attr('data-src') || '').trim();
+      if (!src || src.startsWith('data:') || src.includes('/static/')) return;
+      if (src.startsWith('//')) src = 'https:' + src;
+      else if (src.startsWith('/')) src = 'https://weebcentral.com' + src;
+      const lower = src.toLowerCase();
+      if (COMMON_AD_DOMAINS.some(d => lower.includes(d))) return;
+      if (!seen.has(src)) {
+        seen.add(src);
+        imageUrls.push(`/api/proxy-image?url=${encodeURIComponent(src)}`);
+      }
+    });
+
+    const sidMatch = seriesLink.match(/\/series\/([A-Z0-9]+)/i);
+    const allChapters = sidMatch
+      ? await fetchChapterList(sidMatch[1], seriesLink.startsWith('http') ? seriesLink : `https://weebcentral.com${seriesLink}`)
+      : [{ title: chapterTitle, url: chUrl }];
+
+    return {
+      seriesTitle,
+      chapterTitle,
+      url: chUrl,
+      imageUrls,
+      allChapters
+    };
+  }
+
+  return await scrapeGenericMangaUrl(targetUrl);
+}
+
+/**
  * Specialized Scraper for roliascan.com URLs
- * Handles scanlation site with ch0-XX, ch1-XX URL patterns
- * Uses the /auth/chapter-content API endpoint to get images
+ * Handles series pages (/manga/:slug/) and chapter pages (ch0-XX, ch1-XX)
+ * Uses /auth/manga-chapters and /auth/chapter-content with duplicate-group deduplication.
  */
 async function scrapeRoLiScan(targetUrl: string): Promise<ScrapedData> {
   const headers: Record<string, string> = {
@@ -554,13 +814,65 @@ async function scrapeRoLiScan(targetUrl: string): Promise<ScrapedData> {
     'Referer': 'https://roliascan.com/',
   };
 
+  const fetchFullChaptersByMangaId = async (mangaId: string): Promise<{ title: string; url: string }[]> => {
+    try {
+      const res = await fetch(`https://roliascan.com/auth/manga-chapters?manga_id=${encodeURIComponent(mangaId)}`, { headers });
+      if (!res.ok) return [];
+      const data = await res.json().catch(() => ({}));
+      if (!data.success || !Array.isArray(data.chapters)) return [];
+      const mapped: Array<{
+        chapterNum: string;
+        title: string;
+        url: string;
+        group_name: string | null;
+        likes: number;
+        language: string;
+      }> = data.chapters
+        .filter((c: any) => c?.url && c?.chapter !== undefined && c?.chapter !== null)
+        .map((c: any) => ({
+          chapterNum: String(c.chapter),
+          title: `Chapter ${c.chapter}${c.group_name ? ` [${c.group_name}]` : ''}`,
+          url: String(c.url),
+          group_name: c.group_name || null,
+          likes: c.likes || 0,
+          language: c.language || 'en'
+        }));
+      return dedupeChaptersByNumber(mapped).map(c => ({ title: c.title, url: c.url }));
+    } catch {
+      return [];
+    }
+  };
+
   // Extract chapter ID and number from URL
   const urlParts = targetUrl.match(/ch(\d+(?:\.\d+)?)-(\d+)/);
   const chapterId = urlParts ? urlParts[2] : null;
   const targetChapterNum = urlParts ? urlParts[1] : '1';
 
+  // Support series pages (/manga/:slug/) by loading /auth/manga-chapters?manga_id=...
   if (!chapterId) {
-    // Fallback to generic scraping
+    if (/\/manga\/[^/?#]+/i.test(targetUrl)) {
+      const pageRes = await fetch(targetUrl, { headers: { ...headers, Accept: 'text/html' } });
+      if (pageRes.ok) {
+        const html = await pageRes.text();
+        const mangaIdMatch = html.match(/data-manga-id="(\d+)"/);
+        const $ = cheerio.load(html);
+        const seriesTitle = $('h1').first().text().trim() ||
+          $('meta[property="og:title"]').attr('content')?.trim() ||
+          'Manga';
+        if (mangaIdMatch) {
+          const allChapters = await fetchFullChaptersByMangaId(mangaIdMatch[1]);
+          if (allChapters.length > 0) {
+            return {
+              seriesTitle,
+              chapterTitle: allChapters[0].title,
+              url: targetUrl,
+              imageUrls: [],
+              allChapters
+            };
+          }
+        }
+      }
+    }
     return await scrapeGenericMangaUrl(targetUrl);
   }
 
@@ -587,14 +899,14 @@ async function scrapeRoLiScan(targetUrl: string): Promise<ScrapedData> {
   }
 
   // Fetch page to get series title
-  let htmlResponse: Response;
+  let htmlResponse: Response | undefined;
   try {
     htmlResponse = await fetch(targetUrl, { headers: { ...headers, 'Accept': 'text/html' } });
   } catch {
     // Continue without series title
   }
 
-  const html = await htmlResponse?.text().catch(() => '');
+  const html = await htmlResponse?.text().catch(() => '') || '';
 
   const $ = cheerio.load(html);
 
@@ -636,31 +948,36 @@ async function scrapeRoLiScan(targetUrl: string): Promise<ScrapedData> {
     }
   }
 
-  // Fetch all chapters list
-  const allChapters: { title: string; url: string }[] = [];
-  const chapterSelect = $('select[name*="chapter"] option, .chapter-list a, .wp-manga-chapter a');
+  // Fetch full deduplicated chapters list when manga_id is present; fallback to HTML select
+  let allChapters: { title: string; url: string }[] = [];
+  const mangaIdMatch = html.match(/data-manga-id="(\d+)"/);
+  if (mangaIdMatch) {
+    allChapters = await fetchFullChaptersByMangaId(mangaIdMatch[1]);
+  }
+  if (allChapters.length === 0) {
+    const chapterSelect = $('select[name*="chapter"] option, .chapter-list a, .wp-manga-chapter a');
+    chapterSelect.each((_, el) => {
+      const $el = $(el);
+      let href = $el.attr('value') || $el.attr('href') || '';
+      const title = $el.text().trim();
 
-  chapterSelect.each((_, el) => {
-    const $el = $(el);
-    let href = $el.attr('value') || $el.attr('href') || '';
-    let title = $el.text().trim();
-
-    if (href && (href.startsWith('http') || href.startsWith('/'))) {
-      if (href.startsWith('/')) {
-        href = 'https://roliascan.com' + href;
+      if (href && (href.startsWith('http') || href.startsWith('/'))) {
+        if (href.startsWith('/')) {
+          href = 'https://roliascan.com' + href;
+        }
+        if (title) {
+          allChapters.push({ title, url: href });
+        }
       }
-      if (title) {
-        allChapters.push({ title, url: href });
-      }
-    }
-  });
+    });
+  }
 
   return {
     seriesTitle: seriesTitle || 'Manga Recap',
     chapterTitle: chapterTitle,
     url: targetUrl,
     imageUrls: cleanImageUrls,
-    allChapters: allChapters.slice(0, 50)
+    allChapters
   };
 }
 
