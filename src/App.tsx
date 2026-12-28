@@ -647,11 +647,12 @@ export default function App() {
 
       // Lines in flight at once. The voice server holds a lock only around
       // model inference; the ffmpeg chain, HTTP and save tail run outside it.
-      // 2–3 workers keep inference fed back-to-back without piling up work:
-      // peak memory is unchanged (still one inference at a time) and a 4th+
-      // worker adds queue wait, not throughput. Lower it to 1 to go back to
-      // strict one-line-at-a-time.
-      const concurrency = Math.max(1, Math.min(6, 3));
+      // 6 workers keep the inference lock fed even through slow lines / OOM
+      // hiccups, while peak memory stays flat (still one inference at a time;
+      // the queued requests just wait their turn in the server's lock queue).
+      // They also cover for other chapters' slow tails. Lower it (1 = strict
+      // one-line-at-a-time) if the queue wait ever feels too long.
+      const concurrency = Math.max(1, Math.min(6, 6));
 
       // A single line can flake (transient 500, reset connection, a lost upload
       // response) while the server is healthy. Each scene therefore gets 3
@@ -687,9 +688,9 @@ export default function App() {
             const controller = new AbortController();
             // Kokoro on CPU runs near realtime and the server adds the preset
             // chain + loudness pass on top, so a long line needs a real budget.
-            // With a few lines queued behind the inference lock this still
-            // leaves plenty of headroom (queue wait is at most a line or two).
-            const timeoutId = setTimeout(() => controller.abort(), 100000);
+            // With 5 lines possibly queued ahead behind the inference lock
+            // (~5 × 8s) plus this line's own render, keep generous headroom.
+            const timeoutId = setTimeout(() => controller.abort(), 140000);
             try {
               const sceneType = detectSceneTypeFromNarration(sceneText);
               const res = await fetch('/api/generate-tts', {

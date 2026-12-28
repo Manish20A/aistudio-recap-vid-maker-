@@ -134,8 +134,10 @@ async function generateLocalKokoroTTS(
   try {
     const controller = new AbortController();
     // Kokoro runs at roughly 2x realtime on CPU, and long narration lines can
-    // take 20s+. The old 12s timeout aborted those mid-synthesis.
-    const timeoutId = setTimeout(() => controller.abort(), 90000);
+    // take 20s+. The old 12s timeout aborted those mid-synthesis. The client
+    // keeps up to 6 lines in flight, so a request may also sit in the server's
+    // inference-lock queue behind a few others: budget 130s for queue + render.
+    const timeoutId = setTimeout(() => controller.abort(), 130000);
 
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -180,7 +182,7 @@ async function generateLocalKokoroTTS(
     };
   } catch (err: any) {
     if (err?.name === 'AbortError') {
-      throw new Error('Cloned-voice synthesis timed out after 90s.');
+      throw new Error('Cloned-voice synthesis timed out after 130s.');
     }
     if (err?.message?.includes('fetch failed') || err?.code === 'ECONNREFUSED') {
       throw new Error('Cloned-voice server is not running on port 8880. Start it with "npm run tts:voice".');

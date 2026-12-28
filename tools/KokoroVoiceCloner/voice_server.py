@@ -64,7 +64,7 @@ CACHE_LOCK = threading.Lock()
 # If another line is still rendering, wait this long — then fail fast. Without
 # this, aborted client requests pile up behind the lock and a 2 minute job turns
 # into 45 minutes.
-QUEUE_WAIT_SECONDS = 90
+QUEUE_WAIT_SECONDS = 120
 
 
 def _cache_key(text, speed, fmt):
