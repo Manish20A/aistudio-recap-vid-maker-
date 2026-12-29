@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "updatedAt": 1798550529408,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "Kai duels traitor knight Lynus Ulter (all B-rank stats), gets trapped midair by Fire-Element Law Sorcery, and ends the fight instantly with a concealed pistol shot to the forehead. Freeing Rin, he learns her cuffs suppressed her Blessing and that the Demonic Order plans to hit the class. After explaining the cult's human threat to Shuji, smoke erupts and robed cultists surround all three in the street.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist, assassin",
+        "facts": ""
+      },
+      {
+        "name": "Lynus Ulter",
+        "role": "Age 28, royal knight / Demonic Order traitor; Attack B, Defense B, Agility B, HP",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "classmate freed from power-suppressing cuffs",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "classmate, hero ace leading the morning search",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Fire-Element Law Sorcery",
+      "Blazing Sword",
+      "Demonic Order",
+      "power-suppressing cuffs"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S06",
+      "reason": "Empty speed-lines cutout"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "Dark shoulder sliver filler"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "SFX-only card (BOOM)"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "SFX-only card (BANG)"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "Close-up blood trickle insert merged into S31/S33"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "Cropped blade tremble filler"
+    },
+    {
+      "sceneId": "S60",
+      "reason": "Cropped chest insert merged into S59/S61"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "Bubble-only roof echo merged into S66"
+    },
+    {
+      "sceneId": "S73",
+      "reason": "Smoke SFX card merged into S72"
+    },
+    {
+      "sceneId": "S75",
+      "reason": "Legs-only SFX card merged into S76"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

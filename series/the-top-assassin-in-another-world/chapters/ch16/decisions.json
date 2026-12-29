@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "updatedAt": 1798550528695,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "Returning late to the palace, Kai learns Rin never came back from town and splits off alone to search. Finding her dropped Student ID, he defeats three cult ambushers, learns where she is held, rescues her from two low-level cultists, and is then ambushed by Paladin Lynus, exposed as a high-ranking member of the Demonic Order.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist, assassin",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "classmate, Mind Control user, abducted by cultists",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "classmate, hero ace leading the search",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "classmate, fire mage",
+        "facts": ""
+      },
+      {
+        "name": "Shiori Honno",
+        "role": "classmate, Rin's roommate",
+        "facts": ""
+      },
+      {
+        "name": "Paladin Lynus",
+        "role": "Degaraste royal knight exposed as a high-ranking member of the Demonic Order",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Demonic Order",
+      "Demon Lord's worshippers",
+      "Student ID"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Content warning text card"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "Bubble-only text fragment merged into S10"
+    },
+    {
+      "sceneId": "S20",
+      "reason": "Empty moon transition frame"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "Lower-body walking filler"
+    },
+    {
+      "sceneId": "S44",
+      "reason": "Bubble-only demand merged into S43"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "Torchlight wall filler"
+    },
+    {
+      "sceneId": "S47",
+      "reason": "Candle wall filler"
+    },
+    {
+      "sceneId": "S49",
+      "reason": "Lower-legs framing filler"
+    },
+    {
+      "sceneId": "S53",
+      "reason": "Bubble-only dialogue merged into S52"
+    },
+    {
+      "sceneId": "S55",
+      "reason": "SFX-only card (REACH)"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "Monetization-safe skip of harassment close-up"
+    },
+    {
+      "sceneId": "S57",
+      "reason": "Monetization-safe skip of clothing tear frame"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "Monetization-safe skip of torn-outfit frame"
+    },
+    {
+      "sceneId": "S59",
+      "reason": "Cropped fragment filler"
+    },
+    {
+      "sceneId": "S73",
+      "reason": "Empty corridor glint transition"
+    },
+    {
+      "sceneId": "S74",
+      "reason": "SFX-only speed-lines card (WHOOSH)"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "Debris impact insert merged into S76"
+    },
+    {
+      "sceneId": "S82",
+      "reason": "Feet shot bubble merged into S83"
+    },
+    {
+      "sceneId": "S87",
+      "reason": "Artist credit strip"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

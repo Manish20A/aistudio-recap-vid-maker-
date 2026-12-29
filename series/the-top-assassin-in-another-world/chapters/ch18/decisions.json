@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "updatedAt": 1798550530015,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "Cultists ambush the split-up class across the capital streets. Kai has Rin freeze four attackers and drops them instantly, forcing Shuji to confront the cost of hesitating after a cultist slashes his arm. Meanwhile Shunsuke obliterates his attackers with brutal explosions, and Reina realizes nobody from the palace stepped in—until Leonora finally arrives smiling.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist, kills cultists decisively and pushes Shuji past hesitation",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "uses Mind Control to freeze four cultists at once",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "hesitates to kill a human cultist, takes an arm wound, then finally finishes the",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "effortlessly blasts cultists with Explosion, winning followers",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "fights cultists with fire magic alongside Chinami and her blond friend",
+        "facts": ""
+      },
+      {
+        "name": "Leonora Degares",
+        "role": "arrives at the end grinning calmly after letting the ambush play out",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Mind Control",
+      "Explosion",
+      "Demonic Order"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Empty smoke SFX card (DA DUN)"
+    },
+    {
+      "sceneId": "S04",
+      "reason": "Feet-only walking shot merged into S03"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "Dark floor fragment"
+    },
+    {
+      "sceneId": "S25",
+      "reason": "Bubble-only question merged into S26"
+    },
+    {
+      "sceneId": "S31",
+      "reason": "Slash effect card merged into S32"
+    },
+    {
+      "sceneId": "S38",
+      "reason": "Red SFX slash card merged into S39"
+    },
+    {
+      "sceneId": "S50",
+      "reason": "Bubble-only line merged into S49"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "Bubble-only line merged into S52"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "Empty sky transition frame"
+    },
+    {
+      "sceneId": "S59",
+      "reason": "Empty alley rooftop transition"
+    },
+    {
+      "sceneId": "S73",
+      "reason": "Flame burst insert merged into S74"
+    },
+    {
+      "sceneId": "S82",
+      "reason": "Bubble-only tail merged into S83"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "Blank black end strip"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

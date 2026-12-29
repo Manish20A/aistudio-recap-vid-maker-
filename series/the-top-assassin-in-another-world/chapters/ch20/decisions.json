@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "updatedAt": 1798550531309,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "After the capital parade celebrating the cult defeat, Leonora assigns Gaius to lead the class to the Sacred City of Alpha—while traumatized classmate Yumi collapses in sheer terror near Leonora. At camp that night, Ryoya lures Gaius into the woods for Shunsuke's Explosion and Landmine ambush. Gaius barely survives using Law Energy and launches a cyan signal flare, convincing Kai that Shunsuke's coup just failed.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist, deduces Shunsuke's coup and watches the signal flare rise",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "sits beside Kai at camp surprised he stays out of the ambush",
+        "facts": ""
+      },
+      {
+        "name": "Leonora Degares",
+        "role": "Saintess who sends the class to the Sacred City of Alpha under Gaius",
+        "facts": ""
+      },
+      {
+        "name": "Gaius",
+        "role": "veteran knight ambushed by Shunsuke and Ryoya, survives via Law Energy and fires",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "rebel leader using Explosion and Landmines to ambush Gaius",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "wind user who lures Gaius into the woods with a fake dragon report",
+        "facts": ""
+      },
+      {
+        "name": "Yumi",
+        "role": "Reina's blond twin-tail friend traumatized by Leonora's Subjugation",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "catches Yumi and glares furiously at Leonora",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Sacred City of Alpha",
+      "Explosion",
+      "Landmines",
+      "Law Energy"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "Fireworks SFX card merged into S01/S03"
+    },
+    {
+      "sceneId": "S06",
+      "reason": "Horse hooves insert merged into S05"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "Chin close-up merged into S10/S12"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "Empty castle sky transition"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "Legs-only stumble insert merged into S27"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "Hair backshot merged into S31/S33"
+    },
+    {
+      "sceneId": "S34",
+      "reason": "Lip-only smirk merged into S35"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "Hair hem SFX shot merged into S35"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "Boots-only walking shot merged into S43"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "Blur fireball card merged into S62"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "Vertical streak insert merged into S62"
+    },
+    {
+      "sceneId": "S86",
+      "reason": "Blank white flash transition merged into S87"
+    },
+    {
+      "sceneId": "S91",
+      "reason": "Creator credit strip"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

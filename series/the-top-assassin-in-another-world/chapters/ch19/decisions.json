@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "updatedAt": 1798550530639,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "Leonora steps into Reina's street fight and effortlessly pins every cultist down with Subjugation Law Sorcery Lv. 3—then forces traumatized students against their will to execute the helpless prisoners. Seeing that display from the rooftop, Kai resolves to counter her sorcery. Back at the palace, he calls Rin into his room and asks her to use Mind Control directly on him.",
+    "characters": [
+      {
+        "name": "Leonora Degares",
+        "role": "Saintess using Subjugation Law Sorcery Lv. 3 to freeze cultists and force terrif",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "survivor horrified by Leonora forcing her classmates to kill",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "furious at Leonora crossing the line",
+        "facts": ""
+      },
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist, resolves to find a countermeasure to Subjugation Law Sorcery",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "classmate whose Mind Control Kai asks her to test on him",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Subjugation Law Sorcery Lv. 3",
+      "Mind Control",
+      "Demonic Order"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "Cropped shoulder sliver merged into S01"
+    },
+    {
+      "sceneId": "S04",
+      "reason": "Lower dress SFX shot merged into S03"
+    },
+    {
+      "sceneId": "S09",
+      "reason": "Bubble-only insult merged into S10"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "Feet-only blur merged into S14"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "Cropped mouth close-up merged into S16/S18"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "Lip-only smile shot merged into S27"
+    },
+    {
+      "sceneId": "S41",
+      "reason": "Red/black SFX slash card (STAB)"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "Splash splatter card merged into S43"
+    },
+    {
+      "sceneId": "S44",
+      "reason": "Roof edge fragment merged into S43"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "Bubble-only fragment merged into S57"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "Bubble-only thought merged into S62"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "Gradient bubble transition merged into S64/S66"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}
