@@ -89,9 +89,17 @@ export type CameraMotion =
 export type SceneTransition = 
   | 'auto'
   | 'cross-fade' 
+  | 'hard-cut'
   | 'flash-cut' 
+  | 'dip-to-black'
   | 'whip-zoom' 
-  | 'hard-cut';
+  | 'whip-left'
+  | 'slide-up'
+  | 'slide-down'
+  | 'zoom-through'
+  | 'blur-dissolve'
+  | 'slash-wipe'
+  | 'glitch-reset';
 
 export type SfxType = 
   | 'none'
@@ -214,6 +222,17 @@ export interface RecapScene {
   wordTimings?: SubtitleWord[];
   cameraMotion: CameraMotion;
   transition: SceneTransition;
+  /**
+   * True when the operator picked this transition by hand in Scene Inspector.
+   * The automatic "upgrade transitions" helper never overwrites manual picks.
+   */
+  transitionManual?: boolean;
+  /**
+   * True when the smart director chose this transition (including its
+   * `cross-fade` / `whip-zoom` picks). Keeps the legacy-upgrade helper
+   * idempotent: those picks are never mistaken for legacy auto values.
+   */
+  transitionSmart?: boolean;
   sfx: SfxType;
   intensity?: 'low' | 'medium' | 'high' | 'climax';
   splitPointPercent?: number;
@@ -687,6 +706,12 @@ export interface RecapProject {
     watermarkOpacity: number;
     aspectRatio: '16:9' | '9:16';
     framingMode?: 'recap-pan-scan' | 'smart-crop' | 'fit-blur'; // YouTube recap channel framing standard
+    /**
+     * Opt-in: automatically upgrade legacy `auto` / `cross-fade` / `whip-zoom`
+     * transitions to smart, varied ones on import and before rendering.
+     * Default OFF so existing project timelines / render hashes stay intact.
+     */
+    autoUpgradeTransitions?: boolean;
     aiProvider?: AIProvider;
     automation?: {
       autoUploadEnabled: boolean; // default OFF

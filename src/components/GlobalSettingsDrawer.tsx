@@ -347,6 +347,24 @@ export const GlobalSettingsDrawer: React.FC<GlobalSettingsDrawerProps> = ({
                 />
               </div>
 
+              <div className="flex items-center justify-between p-2 rounded-lg bg-gray-900 border border-gray-800">
+                <div className="flex flex-col">
+                  <span className="font-bold text-white text-xs">Auto-upgrade transitions</span>
+                  <span className="text-[10px] text-gray-400">
+                    On import/export, replace legacy auto / cross-fade / whip-zoom with smart varied moves.
+                    Manual picks are kept. Off by default — enabling starts a new render hash.
+                  </span>
+                </div>
+                <input
+                  type="checkbox"
+                  checked={!!settings.autoUpgradeTransitions}
+                  onChange={(e) =>
+                    onUpdateSettings({ ...settings, autoUpgradeTransitions: e.target.checked })
+                  }
+                  className="accent-amber-500 w-4 h-4 cursor-pointer"
+                />
+              </div>
+
               {settings.watermarkEnabled && (
                 <div className="flex flex-col gap-1 mt-1">
                   <label className="text-[10px] text-gray-400">Watermark Text</label>

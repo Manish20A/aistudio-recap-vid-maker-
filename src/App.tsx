@@ -43,6 +43,7 @@ import { buildPageTextRequests, fetchPageTextMaps, mergePageTextMaps, buildPageT
 import { isPrintedSetupMarker, printedSetupText } from './utils/printedSetup';
 import { studioAudio } from './utils/audioSynthesizer';
 import { detectSmartCameraMotion } from './utils/cameraMotionDetector';
+import { upgradeLegacyTransitions, sceneNeedsTransitionUpgrade } from './utils/transitionDirector';
 import { seedPronunciations } from './utils/pronunciation';
 import { resilientFetch } from './utils/resilientFetch';
 import { buildPackagingTimeline } from './utils/packaging';
@@ -1379,7 +1380,8 @@ export default function App() {
           narration: '', // will be generated in Step 4 matching this specific scene
           duration: 4.5,
           cameraMotion: 'zoom-in' as const,
-          transition: (idx % 4 === 0 ? 'whip-zoom' : 'cross-fade') as 'whip-zoom' | 'cross-fade',
+          // `auto` resolves to a beat-aware, anti-repetition move at draw time.
+          transition: 'auto' as const,
           sfx: 'none' as const,
           ocrText: summary?.ocrText || '',
           visualDescription: summary?.visualDescription || '',
@@ -2295,6 +2297,10 @@ export default function App() {
       }
 
       let lastMotion: CameraMotion | undefined = undefined;
+      // Anti-repetition state for the smart transition director while mapping
+      // server/rewritten scenes onto the Studio timeline.
+      let lastTransition: string | undefined = undefined;
+      const scriptTransitionHistory: string[] = [];
       const serverSceneList: any[] = Array.isArray(scriptData?.scenes) ? scriptData.scenes : [];
       const usedServerScenes = new Set<any>();
       const sceneSlotById = new Map<string, number>();
@@ -2444,11 +2450,31 @@ export default function App() {
           narration: dynamicNarration,
           sceneIndex: idx,
           totalScenes: scenesToProcess.length,
-          previousMotion: lastMotion
+          previousMotion: lastMotion,
+          previousTransition: lastTransition,
+          transitionHistory: scriptTransitionHistory,
+          duration: dynamicDuration,
+          actionRead: sc?.actionRead || scene.actionRead
         });
 
         const assignedMotion: CameraMotion = smartDecision.cameraMotion;
         lastMotion = assignedMotion;
+
+        // Keep a concrete model/server transition unless it would repeat the
+        // previous scene or overuse one move inside the 10-scene window.
+        const explicitTransition =
+          sc?.transition && sc.transition !== 'auto' && sc.transition !== 'cross-fade'
+            ? (sc.transition as SceneTransition)
+            : undefined;
+        const explicitOverused =
+          !!explicitTransition &&
+          scriptTransitionHistory.slice(-9).filter((t) => t === explicitTransition).length >= 2;
+        const assignedTransition: SceneTransition =
+          explicitTransition && explicitTransition !== lastTransition && !explicitOverused
+            ? explicitTransition
+            : smartDecision.transition;
+        lastTransition = assignedTransition;
+        scriptTransitionHistory.push(assignedTransition);
 
         return {
           ...scene,
@@ -2460,7 +2486,7 @@ export default function App() {
             ? scene.duration
             : (sc?.estimatedSeconds && sc.estimatedSeconds > 3.0) ? Math.max(sc.estimatedSeconds, dynamicDuration) : dynamicDuration,
           cameraMotion: assignedMotion,
-          transition: (sc?.transition && sc.transition !== 'cross-fade') ? (sc.transition as SceneTransition) : smartDecision.transition,
+          transition: assignedTransition,
           sfx: 'none' as SfxType,
           ocrText: sc?.ocrText || scene.ocrText,
           visualDescription: sc?.visualDescription || scene.visualDescription,
@@ -3060,6 +3086,52 @@ export default function App() {
   };
 
   /**
+   * Upgrade legacy `auto` / `cross-fade` / `whip-zoom` transitions to smart,
+   * beat-aware, non-repeating moves. Manual picks (transitionManual) and
+   * already-rich transitions are preserved. Changing transitions changes the
+   * export timeline hash, so a finished render should be re-rendered to see it.
+   */
+  const handleUpgradeTransitions = () => {
+    const current = projectRef.current;
+    const preview = upgradeLegacyTransitions(current.scenes || []);
+    if (preview.changed === 0) {
+      setStatusMessage('Transitions are already smart and varied — manual picks are preserved.');
+      setTimeout(() => setStatusMessage(''), 4500);
+      return;
+    }
+    commitProject((prev) => {
+      const result = upgradeLegacyTransitions(prev.scenes || []);
+      return result.changed > 0 ? { ...prev, scenes: result.scenes, updatedAt: Date.now() } : prev;
+    });
+    setStatusMessage(
+      `Upgraded ${preview.changed} transition${preview.changed === 1 ? '' : 's'} to beat-aware, non-repeating moves. ` +
+      'Preview now; re-render the 1080p video to burn them in (the new timeline starts a fresh render hash).'
+    );
+    setTimeout(() => setStatusMessage(''), 7000);
+  };
+
+  // Opt-in "Auto-upgrade transitions on import/load" (default OFF). Quick,
+  // idempotent check: once upgraded there are no legacy-auto scenes left.
+  useEffect(() => {
+    if (!project.settings?.autoUpgradeTransitions) return;
+    const scenes = project.scenes || [];
+    if (scenes.length === 0) return;
+    const hasLegacy = scenes.some((s) => sceneNeedsTransitionUpgrade(s));
+    if (!hasLegacy) return;
+    const upgraded = upgradeLegacyTransitions(scenes);
+    if (upgraded.changed === 0) return;
+    commitProject((prev) => {
+      const result = upgradeLegacyTransitions(prev.scenes || []);
+      return result.changed > 0 ? { ...prev, scenes: result.scenes, updatedAt: Date.now() } : prev;
+    });
+    setStatusMessage(
+      `Auto-upgraded ${upgraded.changed} legacy transition${upgraded.changed === 1 ? '' : 's'} to smart varied ones.`
+    );
+    setTimeout(() => setStatusMessage(''), 5000);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [project.id, project.settings?.autoUpgradeTransitions, project.scenes]);
+
+  /**
    * Patch the persisted Run Everything pipeline state (or clear it with null).
    * Goes through commitProject so it is applied against the freshest project
    * and autosaved immediately — a refresh keeps the pipeline stage.
@@ -3503,7 +3575,19 @@ export default function App() {
 
   const handleImportProject = async (file: File) => {
     try {
-      const imported = await importProjectFromFile(file);
+      let imported = await importProjectFromFile(file);
+      // Subtle opt-in: upgrade legacy transitions on import when enabled in the
+      // project's settings. Default OFF keeps imported timelines byte-identical.
+      if (imported.settings?.autoUpgradeTransitions && imported.scenes?.length) {
+        const upgraded = upgradeLegacyTransitions(imported.scenes);
+        if (upgraded.changed > 0) {
+          imported = { ...imported, scenes: upgraded.scenes, updatedAt: Date.now() };
+          setStatusMessage(
+            `Imported project — auto-upgraded ${upgraded.changed} legacy transition${upgraded.changed === 1 ? '' : 's'}.`
+          );
+          setTimeout(() => setStatusMessage(''), 5000);
+        }
+      }
       setProject(imported);
       setPackaging(imported.youtubePackaging ?? null);
       if (imported.scenes && imported.scenes.length > 0) {
@@ -3591,9 +3675,14 @@ export default function App() {
         }));
         cleanedScenes.push(...batchResults);
       }
+      // Opt-in "auto-upgrade transitions on export": applied right before the
+      // export screen opens so the render hash reflects the upgraded timeline.
+      const exportScenes = projectRef.current.settings?.autoUpgradeTransitions
+        ? upgradeLegacyTransitions(cleanedScenes).scenes
+        : cleanedScenes;
       const updated = {
         ...projectRef.current,
-        scenes: cleanedScenes,
+        scenes: exportScenes,
         updatedAt: Date.now()
       };
       setProject(updated);
@@ -3718,6 +3807,7 @@ export default function App() {
             onSynthesizeAllVoices={handleSynthesizeAllVoices}
             onRegenerateFullScript={handleProceedToScripting}
             onAutoSliceStrips={handleAutoSliceAllStrips}
+            onUpgradeTransitions={handleUpgradeTransitions}
             onPurgeJunkCards={handlePurgeJunkCards}
             onSplitScene={handleSplitScene}
             onMergeScene={handleMergeScene}

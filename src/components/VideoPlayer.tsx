@@ -17,7 +17,8 @@ import {
   LayoutGrid
 } from 'lucide-react';
 import { RecapProject, RecapScene } from '../types/recap';
-import { drawRecapFrame } from '../utils/videoRenderer';
+import { drawRecapFrame, transitionDurationFor } from '../utils/videoRenderer';
+import { resolveSceneTransition } from '../utils/transitionDirector';
 import { studioAudio } from '../utils/audioSynthesizer';
 import { loadImage } from '../utils/panelSlicer';
 
@@ -347,8 +348,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         const effectiveSceneDur = isAudioActive ? audio.duration : currentInfo.scene.duration;
         const effectiveSceneTime = isAudioActive ? audio.currentTime : currentInfo.sceneTime;
         const timeLeft = Math.max(0, effectiveSceneDur - effectiveSceneTime);
-        const transWindow = Math.min(0.55, Math.max(0.35, effectiveSceneDur * 0.12));
-        const transitionProgress = (timeLeft <= transWindow && timeLeft > 0)
+        // Same beat-appropriate window as the 1080p exporter: hard-cut = 0s,
+        // impact moves ≈ 0.3s, slides/whips ≈ 0.4s, dissolves ≈ 0.55s,
+        // dip-to-black ≈ 0.8s (clamped to 40% of short scenes).
+        const transWindow = transitionDurationFor(
+          resolveSceneTransition(currentInfo.scene, currentInfo.sceneIndex),
+          effectiveSceneDur
+        );
+        const transitionProgress = (transWindow > 0 && timeLeft <= transWindow && timeLeft > 0)
           ? (transWindow - timeLeft) / transWindow
           : 0;
 

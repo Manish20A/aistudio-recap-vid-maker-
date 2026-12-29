@@ -1,4 +1,5 @@
 import { CameraMotion, SceneTransition } from '../types/recap';
+import { chooseSmartTransition, type TransitionSceneLike } from './transitionDirector';
 
 export interface SmartMotionDecision {
   cameraMotion: CameraMotion;
@@ -6,11 +7,7 @@ export interface SmartMotionDecision {
   reason: string;
 }
 
-/**
- * Enhanced camera motion and transition detector with cinematic intelligence.
- * Analyzes composition, action, emotional beats, and visual flow for natural motion.
- */
-export function detectSmartCameraMotion(params: {
+export interface DetectSmartCameraParams {
   aspectRatio?: number;
   visualDescription?: string;
   ocrText?: string;
@@ -20,7 +17,58 @@ export function detectSmartCameraMotion(params: {
   previousMotion?: CameraMotion;
   chapterStoryArc?: any;
   importanceScore?: number;
-}): SmartMotionDecision {
+  /** Transition chosen for the previous scene, used for anti-repetition. */
+  previousTransition?: string | null;
+  /** Full earlier transition history (oldest → newest), optional. */
+  transitionHistory?: ReadonlyArray<string | null | undefined>;
+  /** Optional panel metadata for the beat classifier. */
+  duration?: number;
+  intensity?: string;
+  actionRead?: TransitionSceneLike['actionRead'];
+  prevScene?: TransitionSceneLike | null;
+  nextScene?: TransitionSceneLike | null;
+}
+
+/**
+ * Smart camera motion + transition decision.
+ *
+ * Camera motion comes from the composition/action heuristics below; the
+ * transition is delegated to the shared `transitionDirector`, which uses
+ * narration/metadata/aspect/chapter cues and enforces anti-repetition (never
+ * the same move twice in a row except a legal cross-fade pair in a calm beat,
+ * and at most two uses of any transition per 10-scene window).
+ */
+export function detectSmartCameraMotion(params: DetectSmartCameraParams): SmartMotionDecision {
+  const base = detectCameraMotionBase(params);
+  const sceneIndex = params.sceneIndex ?? 0;
+  const transition = chooseSmartTransition(
+    {
+      narration: params.narration || '',
+      visualDescription: params.visualDescription || '',
+      ocrText: params.ocrText || '',
+      aspectRatio: params.aspectRatio,
+      duration: params.duration,
+      intensity: params.intensity,
+      actionRead: params.actionRead
+    },
+    params.prevScene ?? null,
+    params.nextScene ?? null,
+    sceneIndex,
+    params.previousTransition,
+    params.transitionHistory
+  );
+  return {
+    cameraMotion: base.cameraMotion,
+    transition,
+    reason: `${base.reason} · smart transition: ${transition}`
+  };
+}
+
+/**
+ * Enhanced camera motion detector with cinematic intelligence.
+ * Analyzes composition, action, emotional beats, and visual flow for natural motion.
+ */
+function detectCameraMotionBase(params: DetectSmartCameraParams): SmartMotionDecision {
   const {
     aspectRatio = 1.0,
     visualDescription = '',

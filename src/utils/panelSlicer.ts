@@ -1512,7 +1512,8 @@ export async function autoSliceStripToRecapScenes(
           // Let the camera director choose per panel. Hard-coding pan-down on
           // every other slice made the whole recap dive downward.
           cameraMotion: 'auto' as any,
-          transition: (idx % 3 === 0 ? 'whip-zoom' : 'cross-fade') as any,
+          // `auto` resolves to a beat-aware, non-repeating move at draw time.
+          transition: 'auto' as any,
           isMarginsTrimmed: true,
           inkRatio: p.inkRatio,
           isNearBlank: p.isNearBlank
@@ -1561,7 +1562,8 @@ export async function autoSliceStripToRecapScenes(
           narration: sliceNarration,
           duration: Math.max(3.5, Math.min(6.5, scene.duration / count)),
           cameraMotion: 'auto' as any,
-          transition: (i % 3 === 0 ? 'whip-zoom' : 'cross-fade') as any,
+          // `auto` resolves to a beat-aware, non-repeating move at draw time.
+          transition: 'auto' as any,
           isMarginsTrimmed: true,
           inkRatio: Math.round(ink.inkRatio * 1000) / 1000,
           isNearBlank: ink.isNearBlank

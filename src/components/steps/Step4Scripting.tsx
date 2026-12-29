@@ -42,6 +42,8 @@ interface Step4ScriptingProps {
   isAutoPipelineRunning?: boolean;
   onRegenerateFullScript: () => Promise<void>;
   onAutoSliceStrips?: () => Promise<void>;
+  /** Upgrade legacy auto/cross-fade/whip-zoom transitions to smart varied ones. */
+  onUpgradeTransitions?: () => void;
   onPurgeJunkCards?: () => Promise<void>;
   onSplitScene: (index: number) => Promise<void>;
   onMergeScene: (index: number) => Promise<void>;
@@ -70,6 +72,7 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
   onSynthesizeAllVoices,
   onRegenerateFullScript,
   onAutoSliceStrips,
+  onUpgradeTransitions,
   onPurgeJunkCards,
   onCleanAllSpeechBubbles,
   onRunEverything,
@@ -332,6 +335,18 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
               >
                 <Scissors className="w-3.5 h-3.5 text-amber-400" />
                 <span>Slice Strips</span>
+              </button>
+            )}
+
+            {onUpgradeTransitions && (
+              <button
+                onClick={onUpgradeTransitions}
+                disabled={isGeneratingScript || isGeneratingTTS}
+                title="Upgrade legacy auto / cross-fade / whip-zoom transitions to beat-aware, non-repeating moves (manual picks are kept). Changes the export timeline hash, so re-render to see them."
+                className="px-3 py-1.5 rounded-lg bg-gray-900 hover:bg-amber-950/40 border border-amber-500/30 text-gray-300 hover:text-amber-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>Upgrade Transitions</span>
               </button>
             )}
 

@@ -26,9 +26,9 @@ import {
   countAlnum,
   countSentences,
   countWords,
-  previewText,
-  transitionForIndex
+  previewText
 } from './agentCore.js';
+import { assignSmartTransitions } from '../utils/transitionDirector.js';
 import type {
   AgentDecisions,
   AgentScene,
@@ -629,7 +629,9 @@ export function buildAgentProject(input: BuildAgentProjectInput): BuildAgentProj
       duration: estimateSceneDuration(narration),
       audioUrl: '',
       cameraMotion: 'zoom-in',
-      transition: transitionForIndex(keptIndex),
+      // Replaced below by the history-aware smart director for the whole
+      // finalized sequence (beat-appropriate, never monotonous).
+      transition: 'auto',
       sfx: 'none',
       intensity: beat?.weight === 'key' ? 'high' : beat?.weight === 'silent' ? 'low' : 'medium',
       aspectRatio: scene.aspectRatio,
@@ -722,6 +724,9 @@ export function buildAgentProject(input: BuildAgentProjectInput): BuildAgentProj
     analyzedPageCount: Math.max(0, Math.floor(input.analyzedPageCount ?? source.pageCount ?? 0))
   };
 
+  // Beat-aware, anti-repetition transitions across the kept Agent Mode scenes.
+  const smartScenes = assignSmartTransitions(projectScenes);
+
   const seriesTitle = source.seriesTitle || 'Manga Recap';
   const chapterTitle = source.chapterTitle || 'Agent Mode Chapter';
   const project: RecapProject = {
@@ -729,8 +734,8 @@ export function buildAgentProject(input: BuildAgentProjectInput): BuildAgentProj
     seriesTitle,
     chapterTitle,
     sourceUrl: source.url || '',
-    thumbnailUrl: projectScenes[0]?.imageUrl,
-    scenes: projectScenes,
+    thumbnailUrl: smartScenes[0]?.imageUrl,
+    scenes: smartScenes,
     sceneLedger: ledger,
     slicedPanelCount: scenes.length,
     scriptCoverage,

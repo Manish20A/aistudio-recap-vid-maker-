@@ -1,5 +1,16 @@
 import { BgmTheme, SfxType } from '../types/recap';
+import { sfxHintForTransition } from './transitionDirector';
 
+/*
+ * Transition ↔ optional SFX pairing notes (preview only; OFF by default):
+ *   whip-zoom / whip-left / slide-up / slide-down / zoom-through → whoosh
+ *   flash-cut / slash-wipe                                        → sword_clash (short, gentle)
+ *   dip-to-black                                                  → dramatic_chord (low, soft)
+ *   glitch-reset                                                  → whoosh (short)
+ *   cross-fade / blur-dissolve / hard-cut                         → none
+ * Transition SFX are played at ~35% gain so narration stays 100% clear, and
+ * `playTransitionSfx` is a no-op until `setTransitionSfxEnabled(true)` is set.
+ */
 class StudioAudioEngine {
   private ctx: AudioContext | null = null;
   private bgmGainNode: GainNode | null = null;
@@ -10,6 +21,8 @@ class StudioAudioEngine {
   private currentBgmTheme: BgmTheme = 'none';
   private targetBgmVolume = 0.25;
   private isDucked = false;
+  private sfxBaseVolume = 0.6;
+  private transitionSfxEnabled = false;
 
   private initContext() {
     if (!this.ctx) {
@@ -25,7 +38,7 @@ class StudioAudioEngine {
       this.bgmGainNode.connect(this.masterGainNode);
 
       this.sfxGainNode = this.ctx.createGain();
-      this.sfxGainNode.gain.value = 0.6;
+      this.sfxGainNode.gain.value = this.sfxBaseVolume;
       this.sfxGainNode.connect(this.masterGainNode);
     }
 
@@ -40,9 +53,43 @@ class StudioAudioEngine {
       const effectiveVol = this.isDucked ? this.targetBgmVolume * 0.25 : this.targetBgmVolume;
       this.bgmGainNode.gain.setTargetAtTime(effectiveVol, this.ctx.currentTime, 0.05);
     }
+    this.sfxBaseVolume = Math.max(0, Math.min(1, sfxVol));
     if (this.sfxGainNode && this.ctx) {
-      this.sfxGainNode.gain.setTargetAtTime(Math.max(0, Math.min(1, sfxVol)), this.ctx.currentTime, 0.05);
+      this.sfxGainNode.gain.setTargetAtTime(this.sfxBaseVolume, this.ctx.currentTime, 0.05);
     }
+  }
+
+  /** Opt-in switch for soft transition SFX during Studio preview (default OFF). */
+  public setTransitionSfxEnabled(enabled: boolean) {
+    this.transitionSfxEnabled = enabled;
+  }
+
+  /**
+   * Optional gentle SFX paired with a scene transition. No-op unless the
+   * operator enabled transition SFX; plays at a fraction of the SFX bus volume
+   * so the narration stays completely clear.
+   */
+  public playTransitionSfx(transition: string | null | undefined, gainScale = 0.35) {
+    if (!this.transitionSfxEnabled) return;
+    const hint = sfxHintForTransition(transition);
+    if (hint === 'none') return;
+    this.initContext();
+    if (!this.ctx || !this.sfxGainNode) return;
+    const scale = Math.max(0.05, Math.min(1, gainScale));
+    const gentle = Math.min(this.sfxGainNode.gain.value, this.sfxBaseVolume * scale) || this.sfxBaseVolume * scale;
+    try {
+      this.sfxGainNode.gain.setValueAtTime(gentle, this.ctx.currentTime);
+    } catch {}
+    this.playSfx(hint);
+    const restoreMs =
+      hint === 'dramatic_chord' ? 1750 : hint === 'tension_riser' ? 1450 : hint === 'whoosh' ? 480 : 430;
+    window.setTimeout(() => {
+      try {
+        if (this.sfxGainNode && this.ctx) {
+          this.sfxGainNode.gain.setTargetAtTime(this.sfxBaseVolume, this.ctx.currentTime, 0.05);
+        }
+      } catch {}
+    }, restoreMs);
   }
 
   /**

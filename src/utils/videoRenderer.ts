@@ -2,6 +2,7 @@ import { RecapProject, RecapScene } from '../types/recap';
 import { loadImage } from './panelSlicer';
 import { bestVerticalWindow } from './panelQuality';
 import { detectSmartCameraMotion } from './cameraMotionDetector';
+import { resolveSceneTransition, type ConcreteTransition } from './transitionDirector';
 import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
 
 export interface RenderFrameOptions {
@@ -86,6 +87,343 @@ export function getOrCreateBlurredBackground(
   return canvas;
 }
 
+function clamp01(v: number): number {
+  return v < 0 ? 0 : v > 1 ? 1 : Number.isFinite(v) ? v : 0;
+}
+
+function easeInOut(p: number): number {
+  return 0.5 - 0.5 * Math.cos(clamp01(p) * Math.PI);
+}
+
+function smoothstep01(a: number): number {
+  const x = clamp01(a);
+  return x * x * (3 - 2 * x);
+}
+
+function transitionSeed(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function glitchRand(seed: number, tick: number, salt: number): number {
+  let x =
+    Math.imul(seed + 374761393, 668265263) ^
+    Math.imul(tick + 2246822519, 3266489917) ^
+    Math.imul(salt + 668265263, 374761393);
+  x = Math.imul(x ^ (x >>> 13), 1274126177);
+  return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+}
+
+interface SceneLayerOptions {
+  img: HTMLImageElement;
+  scene: RecapScene;
+  progress: number;
+  projectSettings: RecapProject['settings'];
+  canvasWidth: number;
+  canvasHeight: number;
+  /** Layer opacity 0..1 (multiplied into the current context alpha). */
+  alpha?: number;
+  /** Pixel offset in canvas space. */
+  dx?: number;
+  dy?: number;
+  /** Scale about the canvas centre. */
+  scale?: number;
+  /** GPU blur radius in px; a tiny edge-cover scale prevents blurred borders. */
+  blurPx?: number;
+}
+
+/**
+ * Draw one full scene "layer": cached ambient background + dark tint + framed
+ * panel with camera motion. Used for the steady frame, for the outgoing scene
+ * and for the incoming scene of every transition.
+ */
+function drawSceneLayer(ctx: CanvasRenderingContext2D, opts: SceneLayerOptions): void {
+  const {
+    img,
+    scene,
+    progress,
+    projectSettings,
+    canvasWidth: W,
+    canvasHeight: H,
+    alpha = 1,
+    dx = 0,
+    dy = 0,
+    scale = 1,
+    blurPx = 0
+  } = opts;
+  if (alpha <= 0.002) return;
+
+  const framingMode = projectSettings.framingMode || 'fit-blur';
+  let motion = scene.cameraMotion;
+  if (!motion || motion === 'auto') {
+    const imgAspect =
+      (img.naturalWidth || img.width || 1) / (img.naturalHeight || img.height || 1);
+    motion = detectSmartCameraMotion({
+      aspectRatio: imgAspect,
+      visualDescription: scene.visualDescription,
+      ocrText: scene.ocrText,
+      narration: scene.narration
+    }).cameraMotion;
+  }
+
+  const hasBlur = blurPx > 0.25;
+  // Slight overscan while blurred so the filter's transparent feathering at the
+  // canvas border can never show as a flicker/black edge.
+  const effectiveScale = scale * (hasBlur ? 1 + Math.min(0.09, blurPx * 0.008) : 1);
+
+  ctx.save();
+  if (alpha < 1) {
+    ctx.globalAlpha *= clamp01(alpha);
+  }
+  if (hasBlur) {
+    ctx.filter = `blur(${blurPx.toFixed(2)}px)`;
+  }
+  if (dx !== 0 || dy !== 0 || effectiveScale !== 1) {
+    ctx.translate(W / 2 + dx, H / 2 + dy);
+    ctx.scale(effectiveScale, effectiveScale);
+    ctx.translate(-W / 2, -H / 2);
+  }
+
+  // 1. Ambient blurred background (pre-cached offscreen canvas, 60 FPS friendly)
+  const bgCanvas = getOrCreateBlurredBackground(
+    img,
+    scene.imageUrl,
+    projectSettings.backgroundBlur
+  );
+  ctx.drawImage(bgCanvas, 0, 0, W, H);
+
+  // Dark overlay tint
+  ctx.fillStyle = `rgba(0, 0, 0, ${projectSettings.darkOverlayOpacity})`;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Foreground panel with recap framing + camera motion
+  drawFramedPanel(
+    ctx,
+    img,
+    progress,
+    framingMode,
+    motion,
+    W,
+    H,
+    projectSettings.kenBurnsIntensity
+  );
+  ctx.restore();
+}
+
+interface TransitionInput {
+  transition: ConcreteTransition;
+  /** Raw linear progress 0..1 through the transition window. */
+  p: number;
+  outgoing: SceneLayerOptions;
+  incoming: SceneLayerOptions;
+  ctx: CanvasRenderingContext2D;
+  W: number;
+  H: number;
+  seed: number;
+}
+
+/**
+ * Draw every scene transition with both layers fully rendered (no empty frame
+ * gaps except the deliberate dip-to-black). Only canvas transforms, clip
+ * paths, alpha and short GPU `filter: blur` pulses are used — no pixel loops.
+ */
+function drawTransitionFrame(input: TransitionInput): void {
+  const { ctx, transition, p, outgoing, incoming, W, H, seed } = input;
+  const out = (extra: Partial<SceneLayerOptions> = {}) =>
+    drawSceneLayer(ctx, { ...outgoing, ...extra });
+  const inc = (extra: Partial<SceneLayerOptions> = {}) =>
+    drawSceneLayer(ctx, { ...incoming, ...extra });
+
+  const q = easeInOut(p);
+
+  switch (transition) {
+    case 'cross-fade': {
+      out();
+      inc({ alpha: q });
+      break;
+    }
+
+    case 'blur-dissolve': {
+      const env = Math.sin(Math.PI * p);
+      out({ blurPx: env * 3 });
+      inc({ alpha: q, blurPx: env * 9 });
+      break;
+    }
+
+    case 'flash-cut': {
+      // Peak white flash at 50%; the scene swap happens underneath the peak.
+      const flash = Math.max(0, 1 - Math.abs(q - 0.5) * 2);
+      if (q < 0.5) {
+        out();
+      } else {
+        // Incoming lands with a tiny impact punch-in.
+        inc({ scale: 1.05 - 0.05 * clamp01((q - 0.5) * 2) });
+      }
+      ctx.save();
+      ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.95, flash * 1.1).toFixed(3)})`;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
+      break;
+    }
+
+    case 'slash-wipe': {
+      // Diagonal blade wipe. Fast attack, soft settle.
+      const sq = 1 - Math.pow(1 - p, 2.2);
+      const slant = H * 0.36;
+      const bxTop = -slant + sq * (W + 2 * slant);
+      const bxBottom = bxTop + slant;
+      out();
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(bxTop, 0);
+      ctx.lineTo(bxBottom, H);
+      ctx.lineTo(0, H);
+      ctx.closePath();
+      ctx.clip();
+      inc();
+      ctx.restore();
+      // Bright blade edge sweeping across the cut.
+      const edgeAlpha = Math.sin(Math.PI * p);
+      if (edgeAlpha > 0.01 && bxTop < W + slant) {
+        ctx.save();
+        ctx.lineCap = 'butt';
+        ctx.strokeStyle = `rgba(190, 230, 255, ${(0.28 * edgeAlpha).toFixed(3)})`;
+        ctx.lineWidth = Math.max(6, W * 0.012);
+        ctx.beginPath();
+        ctx.moveTo(bxTop, 0);
+        ctx.lineTo(bxBottom, H);
+        ctx.stroke();
+        ctx.strokeStyle = `rgba(255, 255, 255, ${(0.85 * edgeAlpha).toFixed(3)})`;
+        ctx.lineWidth = Math.max(2, W * 0.0035);
+        ctx.beginPath();
+        ctx.moveTo(bxTop, 0);
+        ctx.lineTo(bxBottom, H);
+        ctx.stroke();
+        ctx.restore();
+      }
+      break;
+    }
+
+    case 'whip-zoom': {
+      // Outgoing pushes left while incoming whips in from the right.
+      const env = Math.sin(Math.PI * q);
+      out({ dx: -q * W * 0.42, scale: 1 + 0.05 * env, blurPx: env * 3.2 });
+      inc({ dx: (1 - q) * W, scale: 1.07 - 0.07 * q, blurPx: env * 3.2 });
+      break;
+    }
+
+    case 'whip-left': {
+      // Reverse whip pan: outgoing pushes right, incoming arrives from the left.
+      const env = Math.sin(Math.PI * q);
+      out({ dx: q * W * 0.42, scale: 1 + 0.05 * env, blurPx: env * 3.2 });
+      inc({ dx: -(1 - q) * W, scale: 1.07 - 0.07 * q, blurPx: env * 3.2 });
+      break;
+    }
+
+    case 'slide-up': {
+      // Webtoon-style vertical scroll: both frames travel upward together.
+      out({ dy: -q * H * 0.55 });
+      inc({ dy: (1 - q) * H });
+      break;
+    }
+
+    case 'slide-down': {
+      out({ dy: q * H * 0.55 });
+      inc({ dy: -(1 - q) * H });
+      break;
+    }
+
+    case 'zoom-through': {
+      // Push into the outgoing panel while the new scene scales up from wide.
+      out({ scale: 1 + q * 0.5 });
+      inc({ alpha: Math.pow(q, 1.15), scale: 0.86 + 0.14 * q });
+      break;
+    }
+
+    case 'dip-to-black': {
+      // Deliberate fade to full black at the midpoint, then fade in.
+      if (p < 0.5) {
+        out();
+        const a = smoothstep01(p * 2);
+        ctx.save();
+        ctx.fillStyle = `rgba(0, 0, 0, ${a.toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      } else {
+        inc();
+        const a = smoothstep01((p - 0.5) * 2);
+        ctx.save();
+        ctx.fillStyle = `rgba(0, 0, 0, ${(1 - a).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+      break;
+    }
+
+    case 'glitch-reset': {
+      // Discrete, subtle slices over 0.3s (5 holds ≈ 16.7 Hz), with a soft
+      // luminance-safe flash at the swap. Never a full-screen strobe.
+      const tickCount = 5;
+      const tick = Math.min(tickCount - 1, Math.floor(p * tickCount));
+      const env = Math.sin(Math.PI * p);
+      const switched = tick >= 3; // swap at 60% under the flash
+      const base = switched ? inc : out;
+      const alt = switched ? out : inc;
+      base();
+
+      if (env > 0.02) {
+        // Three displaced horizontal slices of the other scene.
+        const bandCount = 3;
+        for (let b = 0; b < bandCount; b++) {
+          const h = H * (0.05 + 0.1 * glitchRand(seed, tick, b));
+          const y = H * glitchRand(seed, tick, b + 11) * (1 - h / H);
+          const dx = (glitchRand(seed, tick, b + 23) - 0.5) * W * 0.06 * env;
+          const bandAlpha = 0.5 + 0.35 * glitchRand(seed, tick, b + 37);
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, y, W, h);
+          ctx.clip();
+          alt({ dx, alpha: bandAlpha });
+          ctx.restore();
+        }
+        // Thin cyan / red scanline tints.
+        for (let s = 0; s < 2; s++) {
+          const ly = H * glitchRand(seed, tick, s + 51);
+          const lh = Math.max(2, H * 0.004);
+          ctx.save();
+          ctx.globalAlpha = 0.12 * env;
+          ctx.fillStyle = s === 0 ? '#22d3ee' : '#f43f5e';
+          ctx.fillRect(0, ly, W, lh);
+          ctx.restore();
+        }
+      }
+
+      // Soft pale flash centred on the outgoing→incoming swap.
+      const flash = Math.max(0, 1 - Math.abs(p - 0.6) * 3.4);
+      if (flash > 0.01) {
+        ctx.save();
+        ctx.fillStyle = `rgba(220, 240, 255, ${(flash * 0.22).toFixed(3)})`;
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+      break;
+    }
+
+    case 'hard-cut':
+    default: {
+      // Zero-length window: keep drawing the outgoing frame; the next scene
+      // starts cleanly on its own first frame.
+      out();
+      break;
+    }
+  }
+}
+
 /**
  * Draws a single cinematic frame formatted according to top YouTube recap channels
  */
@@ -107,131 +445,53 @@ export function drawRecapFrame(
   const currentImg = imagesCache.get(scene.imageUrl);
   if (!currentImg) return;
 
-  const progress = Math.min(1.0, Math.max(0.0, sceneTime / Math.max(0.1, scene.duration)));
+  const progress = clamp01(sceneTime / Math.max(0.1, scene.duration));
 
-  // Clear canvas
   ctx.save();
   ctx.clearRect(0, 0, canvasWidth, canvasHeight);
 
-  // 1. Ambient Blurred Background (drawn from pre-cached offscreen canvas at 60 FPS!)
-  const bgCanvas = getOrCreateBlurredBackground(currentImg, scene.imageUrl, projectSettings.backgroundBlur);
-  ctx.drawImage(bgCanvas, 0, 0, canvasWidth, canvasHeight);
+  // Resolve `auto` to a beat-appropriate transition at draw time (existing
+  // saved projects keep working untouched; no timeline hash changes).
+  const transition = resolveSceneTransition(scene, 0);
+  const nextImg =
+    nextScene && transitionProgress > 0 ? imagesCache.get(nextScene.imageUrl) : undefined;
 
-  // Dark overlay tint
-  ctx.fillStyle = `rgba(0, 0, 0, ${projectSettings.darkOverlayOpacity})`;
-  ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-  // 2. Foreground Panel with YouTube Recap Channel Framing
-
-  // 2. Foreground Panel with YouTube Recap Channel Framing
-  ctx.save();
-
-  const framingMode = projectSettings.framingMode || 'fit-blur';
-  let motion = scene.cameraMotion;
-  if (!motion || motion === 'auto') {
-    const imgAspect = (currentImg.naturalWidth || currentImg.width || 1) / (currentImg.naturalHeight || currentImg.height || 1);
-    motion = detectSmartCameraMotion({
-      aspectRatio: imgAspect,
-      visualDescription: scene.visualDescription,
-      ocrText: scene.ocrText,
-      narration: scene.narration
-    }).cameraMotion;
-  }
-
-  drawFramedPanel(
-    ctx,
-    currentImg,
-    progress,
-    framingMode,
-    motion,
-    canvasWidth,
-    canvasHeight,
-    projectSettings.kenBurnsIntensity
-  );
-
-  ctx.restore();
-
-  // 3. Scene Transition Blending (at end of scene, silky smooth S-curve fade)
-  if (transitionProgress > 0 && nextScene) {
-    const nextImg = imagesCache.get(nextScene.imageUrl);
-    if (nextImg) {
-      ctx.save();
-      const transition = (scene.transition === 'auto' || !scene.transition) ? 'cross-fade' : scene.transition;
-      // Cosine S-curve smooth ease-in-out
-      const smoothProgress = 0.5 - 0.5 * Math.cos(Math.min(1.0, Math.max(0.0, transitionProgress)) * Math.PI);
-
-      if (transition === 'cross-fade') {
-        ctx.globalAlpha = smoothProgress;
-        
-        // Next ambient blurred background
-        const nextBg = getOrCreateBlurredBackground(nextImg, nextScene.imageUrl, projectSettings.backgroundBlur);
-        ctx.drawImage(nextBg, 0, 0, canvasWidth, canvasHeight);
-        ctx.fillStyle = `rgba(0, 0, 0, ${projectSettings.darkOverlayOpacity})`;
-        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-        // Next foreground artwork with YouTube recap framing
-        drawFramedPanel(
-          ctx,
-          nextImg,
-          0,
-          framingMode,
-          nextScene.cameraMotion || 'zoom-in',
-          canvasWidth,
-          canvasHeight,
-          projectSettings.kenBurnsIntensity
-        );
-      } else if (transition === 'flash-cut') {
-        // High impact action flash cut:
-        // Peak white flash at 50% progress.
-        // Once past midpoint, draw incoming scene under the fading white burst
-        if (smoothProgress >= 0.5) {
-          const nextBg = getOrCreateBlurredBackground(nextImg, nextScene.imageUrl, projectSettings.backgroundBlur);
-          ctx.drawImage(nextBg, 0, 0, canvasWidth, canvasHeight);
-          ctx.fillStyle = `rgba(0, 0, 0, ${projectSettings.darkOverlayOpacity})`;
-          ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-          drawFramedPanel(
-            ctx,
-            nextImg,
-            0,
-            framingMode,
-            nextScene.cameraMotion || 'zoom-in',
-            canvasWidth,
-            canvasHeight,
-            projectSettings.kenBurnsIntensity
-          );
-        }
-
-        // White impact flash overlay
-        const flashIntensity = 1 - Math.abs(smoothProgress - 0.5) * 2; // 0 -> 1 -> 0
-        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(0.95, flashIntensity * 1.1)})`;
-        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-      } else if (transition === 'whip-zoom') {
-        // Dynamic whip pan: incoming scene slides in rapidly from the right
-        ctx.globalAlpha = smoothProgress;
-        const nextBg = getOrCreateBlurredBackground(nextImg, nextScene.imageUrl, projectSettings.backgroundBlur);
-        ctx.drawImage(nextBg, 0, 0, canvasWidth, canvasHeight);
-        ctx.fillStyle = `rgba(0, 0, 0, ${projectSettings.darkOverlayOpacity})`;
-        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-        const slideOffset = (1 - smoothProgress) * canvasWidth * 0.45;
-        ctx.save();
-        ctx.translate(slideOffset, 0);
-        drawFramedPanel(
-          ctx,
-          nextImg,
-          0,
-          framingMode,
-          nextScene.cameraMotion || 'zoom-in',
-          canvasWidth,
-          canvasHeight,
-          projectSettings.kenBurnsIntensity
-        );
-        ctx.restore();
+  if (nextScene && nextImg && transitionProgress > 0 && transition !== 'hard-cut') {
+    drawTransitionFrame({
+      ctx,
+      transition,
+      p: clamp01(transitionProgress),
+      W: canvasWidth,
+      H: canvasHeight,
+      seed: transitionSeed(`${scene.id || scene.imageUrl}|${nextScene.id || nextScene.imageUrl}`),
+      outgoing: {
+        img: currentImg,
+        scene,
+        progress,
+        projectSettings,
+        canvasWidth,
+        canvasHeight
+      },
+      incoming: {
+        img: nextImg,
+        scene: nextScene,
+        progress: 0,
+        projectSettings,
+        canvasWidth,
+        canvasHeight
       }
-      ctx.restore();
-    }
+    });
+  } else {
+    drawSceneLayer(ctx, {
+      img: currentImg,
+      scene,
+      progress,
+      projectSettings,
+      canvasWidth,
+      canvasHeight
+    });
   }
+  ctx.restore();
 
   renderOverlays(ctx, scene, sceneTime, projectSettings, canvasWidth, canvasHeight);
 }
@@ -1132,7 +1392,9 @@ export async function export1080pVideo(
         if (nextScene) await ensureImage(nextScene.imageUrl);
 
         const sceneDur = plan.durationSec;
-        const transitionWindow = transitionDurationFor(scene.transition, sceneDur);
+        // `auto` resolves to a beat-appropriate transition at draw time, so the
+        // window length follows the resolved move (e.g. 0.4s whip, 0.8s dip).
+        const transitionWindow = transitionDurationFor(resolveSceneTransition(scene, 0), sceneDur);
         const frames = plan.frames;
 
         for (let k = 0; k < frames; k++) {

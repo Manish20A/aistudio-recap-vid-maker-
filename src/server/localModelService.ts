@@ -391,6 +391,9 @@ export async function executeContinuous3PassScriptwriter(
   const finalScenes: any[] = [];
   const usedNarrations = new Set<string>();
   let lastCameraMotion: CameraMotion | undefined = undefined;
+  // Anti-repetition history for the smart transition director.
+  let lastTransition: SceneTransition | undefined = undefined;
+  const transitionHistory: string[] = [];
   let previousSceneContext = '';
 
   const BATCH_SIZE = 6;
@@ -505,9 +508,14 @@ ${chunk.map(p => `[SCENE ${p.sceneNumber}] <voiceover narration>`).join('\n')}`;
         narration,
         sceneIndex: b + ci,
         totalScenes,
-        previousMotion: lastCameraMotion
+        previousMotion: lastCameraMotion,
+        previousTransition: lastTransition,
+        transitionHistory,
+        duration: estimatedSeconds
       });
       lastCameraMotion = smartDecision.cameraMotion;
+      lastTransition = smartDecision.transition;
+      transitionHistory.push(smartDecision.transition);
 
       // Update sliding window context for next batch
       previousSceneContext = narration.slice(-120);

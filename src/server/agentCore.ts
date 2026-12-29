@@ -18,6 +18,10 @@ import {
   isGarbledText
 } from '../utils/scanlationCleaner.js';
 import { hasGarbledOcrToken } from '../utils/printedVoice.js';
+import {
+  chooseSmartTransition as chooseSmartTransitionBase,
+  type TransitionSceneLike
+} from '../utils/transitionDirector.js';
 import type { SceneTransition } from '../types/recap.js';
 
 // ---------------------------------------------------------------------------
@@ -903,6 +907,52 @@ export function previewText(text: unknown, max = 160): string {
   return clean.length > max ? clean.slice(0, max - 1) + '…' : clean;
 }
 
+const VARIED_TRANSITION_ORDER: SceneTransition[] = [
+  'cross-fade',
+  'whip-zoom',
+  'slide-up',
+  'flash-cut',
+  'blur-dissolve',
+  'zoom-through',
+  'slash-wipe',
+  'dip-to-black',
+  'hard-cut',
+  'whip-left',
+  'glitch-reset',
+  'slide-down'
+];
+
+/**
+ * Position-only fallback kept for backward compatibility. It no longer
+ * alternates two values: it walks a balanced 12-move ring so no two adjacent
+ * indices (or two moves inside a 10-scene window) repeat.
+ * New code should use `chooseSmartTransition` / `assignSmartTransitions`.
+ */
 export function transitionForIndex(index: number): SceneTransition {
-  return index % 2 === 0 ? 'whip-zoom' : 'cross-fade';
+  const n = VARIED_TRANSITION_ORDER.length;
+  return VARIED_TRANSITION_ORDER[((Math.trunc(index) % n) + n) % n];
+}
+
+/**
+ * Narratively smart transition pick: narration/visual/OCR cues + panel
+ * aspect ratio + chapter continuity, with strict anti-repetition (never the
+ * same move twice in a row except a legal cross-fade pair inside a calm beat,
+ * and at most two uses of any move per sliding 10-scene window).
+ */
+export function chooseSmartTransition(
+  scene: TransitionSceneLike | null | undefined,
+  prevScene: TransitionSceneLike | null | undefined,
+  nextScene: TransitionSceneLike | null | undefined,
+  index: number = 0,
+  prevTransition?: SceneTransition | string | null,
+  transitionHistory?: ReadonlyArray<string | null | undefined>
+): SceneTransition {
+  return chooseSmartTransitionBase(
+    scene,
+    prevScene,
+    nextScene,
+    index,
+    prevTransition,
+    transitionHistory
+  );
 }

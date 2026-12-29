@@ -18,6 +18,11 @@ import {
   Check
 } from 'lucide-react';
 import { RecapScene, CameraMotion, SceneTransition, SfxType } from '../types/recap';
+import {
+  TRANSITION_GROUPS,
+  TRANSITION_META,
+  sfxHintForTransition
+} from '../utils/transitionDirector';
 import { studioAudio } from '../utils/audioSynthesizer';
 import { isScanlationOrPromoText, sanitizeRecapNarration } from '../utils/scanlationCleaner';
 import { cleanSpeechBubblesInImage } from '../utils/speechBubbleCleaner';
@@ -113,7 +118,14 @@ export const SceneInspector: React.FC<SceneInspectorProps> = ({
   };
 
   const handleTransitionChange = (transition: SceneTransition) => {
-    onUpdateScene({ ...scene, transition });
+    // Any concrete pick is a manual override that automatic upgrades must keep;
+    // "auto" hands the scene back to the smart director.
+    onUpdateScene({
+      ...scene,
+      transition,
+      transitionManual: transition === 'auto' ? undefined : true,
+      transitionSmart: undefined
+    });
   };
 
   const handleSfxChange = (sfx: SfxType) => {
@@ -474,14 +486,33 @@ export const SceneInspector: React.FC<SceneInspectorProps> = ({
           <select
             value={scene.transition}
             onChange={(e) => handleTransitionChange(e.target.value as SceneTransition)}
+            title={TRANSITION_META[scene.transition]?.hint}
             className="w-full bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-gray-200 focus:outline-none focus:border-amber-500"
           >
-            <option value="auto">Auto (Context)</option>
-            <option value="cross-fade">Cross Fade (Cinematic)</option>
-            <option value="flash-cut">Flash Cut (Impact / Combat)</option>
-            <option value="whip-zoom">Whip Zoom (Fast Beat)</option>
-            <option value="hard-cut">Hard Cut</option>
+            <option value="auto">Auto (Smart Beat)</option>
+            {TRANSITION_GROUPS.map((group) => (
+              <optgroup key={group.label} label={group.label}>
+                {group.transitions.map((t) => (
+                  <option key={t} value={t}>
+                    {TRANSITION_META[t].label}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
           </select>
+          <p className="text-[10px] text-gray-500 leading-tight">
+            {scene.transitionManual ? 'Manual override · ' : ''}
+            {TRANSITION_META[scene.transition]?.hint}
+            {sfxHintForTransition(scene.transition) !== 'none' && (
+              <>
+                {' '}
+                <span className="text-gray-400">
+                  Optional soft SFX:{' '}
+                  {sfxHintForTransition(scene.transition).replace('_', ' ')}.
+                </span>
+              </>
+            )}
+          </p>
         </div>
 
         {/* Impact SFX */}

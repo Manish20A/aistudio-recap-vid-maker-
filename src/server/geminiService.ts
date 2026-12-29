@@ -20,6 +20,7 @@ import {
   stripCardTextFromNarration
 } from '../utils/scanlationCleaner.js';
 import { isPrintedSetupLine, printedSetupText } from '../utils/printedSetup.js';
+import { chooseSmartTransition, isConcreteTransition } from '../utils/transitionDirector.js';
 import { cleanPrintedNarration, hasGarbledOcrToken, repeatsNarration } from '../utils/printedVoice.js';
 import { isGarbledOcr } from './storyTreatment.js';
 import { looksLikePanelDescription } from './storyTreatment.js';
@@ -853,7 +854,21 @@ export interface GeneratedSceneScript {
   narration: string;
   estimatedSeconds: number;
   cameraMotion: 'pan-down' | 'zoom-in' | 'zoom-out' | 'pan-left' | 'drift' | 'static' | 'whip-zoom' | string;
-  transition: 'cross-fade' | 'flash-cut' | 'whip-zoom' | 'hard-cut' | string;
+  transition:
+    | 'auto'
+    | 'cross-fade'
+    | 'hard-cut'
+    | 'flash-cut'
+    | 'dip-to-black'
+    | 'whip-zoom'
+    | 'whip-left'
+    | 'slide-up'
+    | 'slide-down'
+    | 'zoom-through'
+    | 'blur-dissolve'
+    | 'slash-wipe'
+    | 'glitch-reset'
+    | string;
   sfx: 'none' | 'whoosh' | 'dramatic_chord' | 'sword_clash' | 'tension_riser' | string;
   intensity: 'low' | 'medium' | 'high' | 'climax';
   keep?: boolean;
@@ -1491,9 +1506,15 @@ RULE 9B: SENTENCE, IDENTITY AND VISUAL ACCURACY
 RULE 10: CINEMATIC DIRECTING (CAMERA & AUDIO CUES)
 - Default cameraMotion is "zoom-in" or "drift". Use "pan-down" only for a genuinely very long vertical crop, and never two scenes in a row.
 - Dramatic reveals / eyes widening -> cameraMotion: "zoom-in", sfx: "dramatic_chord"
-- Lethal strikes / clashing weapons -> transition: "flash-cut", sfx: "sword_clash"
-- Rapid movement / dodge -> transition: "whip-zoom", sfx: "whoosh"
-- Calm scene transitions -> transition: "cross-fade", sfx: "none"
+- Death / loop reset / system window / regression -> transition: "glitch-reset" or "dip-to-black"
+- Sword / slash / ambush / lethal strike / clash -> transition: "slash-wipe" or "flash-cut", sfx: "sword_clash" (gentle)
+- Memory / flashback / thought / regret / dream -> transition: "blur-dissolve" or "slide-down"
+- Time skip / days later / arrives at / enters -> transition: "dip-to-black" or "zoom-through"
+- Rapid dodge / chase / reaction / back-and-forth exchange -> transition: "whip-zoom" or "whip-left", sfx: "whoosh"
+- Tall vertical reveal / establishing drop -> transition: "slide-up"
+- Short punchline / sharp twist / sudden silence -> transition: "hard-cut"
+- Calm emotional flow -> transition: "cross-fade", sfx: "none"
+- NEVER use the same transition on two consecutive scenes (except "cross-fade" at most twice in a long calm beat). Rotate across the full vocabulary; the renderer will also rebalance repetitive choices.
 
 PASS 1 INTELLIGENCE & SCENE PURGING:
 - Use Pass 1 visual descriptions, dialogue context, and character names as ground truth.
@@ -1510,7 +1531,7 @@ Output strictly valid JSON:
       "narration": "Recap narration line matching exact rules...",
       "estimatedSeconds": 3.5,
       "cameraMotion": "zoom-in" | "pan-down" | "zoom-out" | "drift",
-      "transition": "cross-fade" | "flash-cut" | "whip-zoom" | "hard-cut",
+      "transition": "cross-fade" | "hard-cut" | "flash-cut" | "dip-to-black" | "whip-zoom" | "whip-left" | "slide-up" | "slide-down" | "zoom-through" | "blur-dissolve" | "slash-wipe" | "glitch-reset",
       "sfx": "none" | "whoosh" | "dramatic_chord" | "sword_clash" | "tension_riser",
       "intensity": "low" | "medium" | "high" | "climax"
     }
@@ -5511,6 +5532,9 @@ GROUNDING RETRY: each CURRENT line above ignored its own panel. Rewrite each one
   // checked against the previous five so a fallback action/dialogue line never
   // restates a beat the audience just heard.
   const safetyNetRecent: string[] = [];
+  // Transitions already chosen for earlier scenes in this pass (oldest →
+  // newest), fed to the shared anti-repetition director.
+  const chosenTransitions: string[] = [];
   const finalScenes: GeneratedSceneScript[] = kept.map(({ panelIndex, found, narration: rawNarration }, i) => {
     // Repair a caption the writer paraphrased into a false name claim before the
     // line is scored, voiced or audited.
@@ -5646,22 +5670,52 @@ GROUNDING RETRY: each CURRENT line above ignored its own panel. Rewrite each one
 
     const visLower = `${found.visualDescription || ''} ${narration}`.toLowerCase();
     let cameraMotion = (found as any).cameraMotion || (i % 3 === 0 ? 'zoom-in' : (i % 3 === 1 ? 'drift' : 'zoom-in'));
-    let transition = (found as any).transition || (i % 4 === 0 ? 'whip-zoom' : 'cross-fade');
     let sfx = (found as any).sfx || 'none';
 
     if (visLower.includes('strike') || visLower.includes('slash') || visLower.includes('sword') || visLower.includes('clash') || visLower.includes('blade')) {
-      transition = 'flash-cut';
       sfx = 'sword_clash';
       cameraMotion = 'zoom-in';
     } else if (visLower.includes('reveal') || visLower.includes('shock') || visLower.includes('eyes widen') || visLower.includes('glow') || visLower.includes('aura')) {
       cameraMotion = 'zoom-in';
       sfx = 'dramatic_chord';
     } else if (visLower.includes('dodge') || visLower.includes('teleport') || visLower.includes('dash') || visLower.includes('fast') || visLower.includes('disappear')) {
-      transition = 'whip-zoom';
       sfx = 'whoosh';
     } else if (visLower.includes('trap') || visLower.includes('ominous') || visLower.includes('countdown') || visLower.includes('danger')) {
       sfx = 'tension_riser';
     }
+
+    // Smart, anti-repetition transition. A concrete model choice is honoured
+    // unless it would repeat the previous scene's move (or overuse the same
+    // move); otherwise the shared director picks from narration, OCR/visual
+    // cues, aspect and history.
+    const prevChosen = chosenTransitions.length
+      ? chosenTransitions[chosenTransitions.length - 1]
+      : undefined;
+    const cueChoice = (found as any).transition;
+    const cueIsConcrete = typeof cueChoice === 'string' && cueChoice !== 'auto' && isConcreteTransition(cueChoice);
+    const beatScene = {
+      narration: voicedNarration,
+      visualDescription: found.visualDescription || '',
+      ocrText: found.ocrText || '',
+      aspectRatio: typeof (found as any).aspectRatio === 'number' ? (found as any).aspectRatio : undefined,
+      actionRead: found.actionRead
+    };
+    const recentCount = (t: string) =>
+      chosenTransitions.slice(-9).filter((entry) => entry === t).length;
+    let transition: string;
+    if (cueIsConcrete && cueChoice !== prevChosen && recentCount(cueChoice) < 2) {
+      transition = cueChoice;
+    } else {
+      transition = chooseSmartTransition(
+        beatScene,
+        null,
+        null,
+        i,
+        prevChosen,
+        chosenTransitions
+      );
+    }
+    chosenTransitions.push(transition);
 
     return {
       panelIndex,
@@ -6287,7 +6341,7 @@ function normalizeScenes(
       narration: s.narration.trim(),
       estimatedSeconds: typeof s.estimatedSeconds === 'number' ? s.estimatedSeconds : (s.narration.trim().length > 0 ? 3.5 : 1.8),
       cameraMotion: s.cameraMotion || 'zoom-in',
-      transition: s.transition || 'cut',
+      transition: s.transition || 'hard-cut',
       sfx: s.sfx || 'none',
       intensity: s.intensity || 'medium'
     });
@@ -6311,7 +6365,7 @@ export function generateFallbackRecapScript(
       narration: `Scene ${i + 1}: The story continues with intense action and dramatic developments.`,
       estimatedSeconds: 3.5,
       cameraMotion: 'zoom-in',
-      transition: 'cut',
+      transition: 'hard-cut',
       sfx: 'none',
       intensity: 'medium'
     });
