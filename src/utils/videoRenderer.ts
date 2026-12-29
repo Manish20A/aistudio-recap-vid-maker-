@@ -744,8 +744,35 @@ const RENDER_PART_MAX_SCENES = 48;
 const RENDER_WIDTH = 1920;
 const RENDER_HEIGHT = 1080;
 const RENDER_VIDEO_BITRATE = 12_000_000;
+/** How many render parts are encoded at the same time. */
+const RENDER_CONCURRENCY = 2;
+/** Frames allowed to sit in the encoder queue before the draw loop waits. */
+const ENCODE_QUEUE_HIGH_WATER = 8;
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Yield to the event loop WITHOUT a timer. A hidden/background tab throttles
+ * setTimeout to about once per second, which used to stall the whole encode
+ * loop (a 2-minute part took 15+ minutes while the tab was in the background).
+ * MessageChannel messages are not throttled, so the loop keeps full speed.
+ */
+function createUnthrottledYield(): () => Promise<void> {
+  if (typeof MessageChannel === 'undefined') {
+    return () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+  }
+  const channel = new MessageChannel();
+  const waiting: Array<() => void> = [];
+  channel.port1.onmessage = () => {
+    const next = waiting.shift();
+    if (next) next();
+  };
+  return () =>
+    new Promise<void>((resolve) => {
+      waiting.push(resolve);
+      channel.port2.postMessage(0);
+    });
+}
 
 function safeFileStem(raw: string): string {
   const cleaned = String(raw || '')
@@ -790,22 +817,33 @@ export async function export1080pVideo(
   }
   const codecCandidates = ['avc1.640028', 'avc1.4d0028', 'avc1.42e028'];
   let chosenCodec: string | null = null;
-  for (const codec of codecCandidates) {
-    try {
-      const support = await VideoEncoderCtor.isConfigSupported({
-        codec,
-        width,
-        height,
-        bitrate: RENDER_VIDEO_BITRATE,
-        framerate: safeFps
-      });
-      if (support?.supported) {
-        chosenCodec = codec;
-        break;
+  let preferHardware = false;
+  // Prefer the GPU's hardware H.264 encoder when the browser exposes one (it is
+  // markedly faster than the software encoder for 1080p). Fall back silently to
+  // whatever the browser picks by default. Output is the same 1080p H.264 at
+  // 12 Mbps either way, so existing render parts stay valid.
+  for (const hw of [true, false]) {
+    for (const codec of codecCandidates) {
+      try {
+        const probe: any = {
+          codec,
+          width,
+          height,
+          bitrate: RENDER_VIDEO_BITRATE,
+          framerate: safeFps
+        };
+        if (hw) probe.hardwareAcceleration = 'prefer-hardware';
+        const support = await VideoEncoderCtor.isConfigSupported(probe);
+        if (support?.supported) {
+          chosenCodec = codec;
+          preferHardware = hw;
+          break;
+        }
+      } catch {
+        // try the next profile
       }
-    } catch {
-      // try the next profile
     }
+    if (chosenCodec) break;
   }
   if (!chosenCodec) {
     throw new Error(
@@ -961,32 +999,48 @@ export async function export1080pVideo(
   }
   const resumedPartCount = parts.filter((p) => finishedParts.get(p.index) === partFingerprint(p)).length;
 
-  // 5. Canvas, bounded image LRU and blob: audio conversion.
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext('2d', { alpha: false });
-  if (!ctx) throw new Error('Could not create Canvas rendering context');
-
-  const MAX_CACHED_IMAGES = 8; // ~8 decoded 1080p panels at most (~50–80 MB)
-  const imageCache = new Map<string, HTMLImageElement>();
-  const ensureImage = async (url: string): Promise<HTMLImageElement> => {
-    if (!url) throw new Error('A scene is missing its panel artwork.');
-    const hit = imageCache.get(url);
-    if (hit) {
-      imageCache.delete(url);
-      imageCache.set(url, hit);
-      return hit;
-    }
-    const img = await loadImage(url);
-    while (imageCache.size >= MAX_CACHED_IMAGES) {
-      const oldest = imageCache.keys().next().value;
-      if (oldest === undefined) break;
-      imageCache.delete(oldest);
-    }
-    imageCache.set(url, img);
-    return img;
+  // 5. Per-worker canvas and bounded image LRU (each encoder worker gets its own
+  //    so two parts can be drawn/encoded concurrently).
+  const makeWorkerSurface = () => {
+    const c = document.createElement('canvas');
+    c.width = width;
+    c.height = height;
+    const context = c.getContext('2d', { alpha: false });
+    if (!context) throw new Error('Could not create Canvas rendering context');
+    const MAX_CACHED_IMAGES = 8; // ~8 decoded panels at most (~40–80 MB per worker)
+    const cache = new Map<string, HTMLImageElement>();
+    const ensure = async (url: string): Promise<HTMLImageElement> => {
+      if (!url) throw new Error('A scene is missing its panel artwork.');
+      const hit = cache.get(url);
+      if (hit) {
+        cache.delete(url);
+        cache.set(url, hit);
+        return hit;
+      }
+      const img = await loadImage(url);
+      while (cache.size >= MAX_CACHED_IMAGES) {
+        const oldest = cache.keys().next().value;
+        if (oldest === undefined) break;
+        cache.delete(oldest);
+      }
+      cache.set(url, img);
+      return img;
+    };
+    return { canvas: c, ctx: context, imageCache: cache, ensureImage: ensure };
   };
+
+  interface EncodeWorker {
+    id: number;
+    canvas: HTMLCanvasElement;
+    ctx: CanvasRenderingContext2D;
+    imageCache: Map<string, HTMLImageElement>;
+    ensureImage: (url: string) => Promise<HTMLImageElement>;
+    yieldNow: () => Promise<void>;
+    onFrame: (localFrame: number) => void;
+    readonly abortError: any;
+  }
+  let abortError: any = null;
+  let finalResult: ExportRenderRef | null = null;
 
   const inlineAudioByScene = new Map<string, string | undefined>();
   const manifestAudioUrl = async (scene: RecapScene): Promise<string | undefined> => {
@@ -1014,7 +1068,12 @@ export async function export1080pVideo(
   const rise = (v: number) => Math.min(1, Math.max(0, v));
 
   /** Encode ONE part (video only) and return its MP4 bytes. */
-  const encodePart = async (part: RenderPartPlan, partIndex: number): Promise<Blob> => {
+  const encodePart = async (
+    part: RenderPartPlan,
+    partIndex: number,
+    worker: EncodeWorker
+  ): Promise<Blob> => {
+    const { canvas, ctx, imageCache, ensureImage, yieldNow } = worker;
     const muxer: any = new Muxer({
       target: new ArrayBufferTarget(),
       video: { codec: 'avc', width, height, frameRate: safeFps },
@@ -1023,6 +1082,17 @@ export async function export1080pVideo(
     });
 
     let encoderFailure: any = null;
+    // Event-driven backpressure: the draw loop waits for the encoder's own
+    // output callback instead of polling with setTimeout. Timer polling added
+    // dead time on every queued frame and collapsed to ~1 wake/second whenever
+    // the tab was in the background.
+    let drainWaiters: Array<() => void> = [];
+    const wakeEncoder = () => {
+      if (drainWaiters.length === 0) return;
+      const waiters = drainWaiters;
+      drainWaiters = [];
+      for (const wake of waiters) wake();
+    };
     const encoder = new VideoEncoderCtor({
       output: (chunk: any, meta: any) => {
         try {
@@ -1030,18 +1100,22 @@ export async function export1080pVideo(
         } catch (err) {
           encoderFailure = err;
         }
+        wakeEncoder();
       },
       error: (err: any) => {
         encoderFailure = err;
+        wakeEncoder();
       }
     });
-    encoder.configure({
+    const encoderConfig: any = {
       codec: chosenCodec,
       width,
       height,
       bitrate: RENDER_VIDEO_BITRATE,
       framerate: safeFps
-    });
+    };
+    if (preferHardware) encoderConfig.hardwareAcceleration = 'prefer-hardware';
+    encoder.configure(encoderConfig);
 
     const frameDurationMicros = Math.round(1_000_000 / safeFps);
     const keyEvery = Math.max(1, safeFps * 2);
@@ -1062,6 +1136,7 @@ export async function export1080pVideo(
         const frames = plan.frames;
 
         for (let k = 0; k < frames; k++) {
+          if (worker.abortError) throw worker.abortError;
           const sceneTime = k / safeFps;
           const timeLeft = sceneDur - sceneTime;
           const transitionProgress =
@@ -1082,25 +1157,40 @@ export async function export1080pVideo(
 
           const videoFrame = new VideoFrameCtor(canvas, {
             timestamp: Math.round(localFrame * frameDurationMicros),
-            duration: frameDurationMicros
+            duration: frameDurationMicros,
+            alpha: 'discard'
           });
           encoder.encode(videoFrame, { keyFrame: localFrame % keyEvery === 0 });
           videoFrame.close();
           localFrame++;
+          worker.onFrame(localFrame);
 
-          while (encoder.encodeQueueSize > 4 && !encoderFailure) {
-            await sleep(4);
+          if (!encoderFailure && encoder.encodeQueueSize >= ENCODE_QUEUE_HIGH_WATER) {
+            await new Promise<void>((resolve) => {
+              let timer: any = null;
+              const done = () => {
+                if (timer !== null) {
+                  clearTimeout(timer);
+                  timer = null;
+                }
+                resolve();
+              };
+              drainWaiters.push(done);
+              // Safety net only: the output callback normally wakes this within
+              // milliseconds. Keep it long because hidden tabs throttle timers.
+              timer = setTimeout(done, 1000);
+            });
           }
           if (encoderFailure) throw encoderFailure;
 
-          // Keep the UI alive and report ~once per second of video.
+          // Report ~once per second of video and let the UI / network breathe.
           if (localFrame % Math.max(1, safeFps) === 0) {
             report(
-              part.startFrame + localFrame,
+              framesCommitted + inflightFrames(),
               globalSceneIndex,
               `Rendering part ${partIndex + 1}/${totalParts} — scene ${globalSceneIndex + 1}/${exportScenes.length} (1080p, low-memory)`
             );
-            await sleep(0);
+            await yieldNow();
           }
         }
       }
@@ -1132,23 +1222,47 @@ export async function export1080pVideo(
     if (!res.ok) throw new Error(data?.error || `Could not save render part (HTTP ${res.status}).`);
   };
 
-  // 6. Render part by part, releasing memory after every upload.
+  // 6. Render the unfinished parts. Up to RENDER_CONCURRENCY parts are encoded
+  // at the same time: a single encoder session does not saturate the GPU's
+  // H.264 encoder, and while one part is uploading/muxing on the server the
+  // other keeps encoding. Parts are claimed in ascending order and each one is
+  // committed on the server the moment its upload completes, so a refresh or
+  // crash still resumes from the first unfinished part without losing any
+  // part that already finished (the part plan and fingerprints are unchanged).
+  const fingerprintByIndex = new Map<number, string>();
+  for (const part of parts) fingerprintByIndex.set(part.index, partFingerprint(part));
+  const pendingParts = parts.filter(
+    (part) => finishedParts.get(part.index) !== fingerprintByIndex.get(part.index)
+  );
   let framesCommitted = 0;
   for (const part of parts) {
-    const partFrames = part.frames;
-    const fingerprint = partFingerprint(part);
-
-    // Resume: already finished on the server with identical content.
-    if (finishedParts.get(part.index) === fingerprint) {
-      framesCommitted += partFrames;
-      report(
-        framesCommitted,
-        scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
-        `Resumed: part ${part.index + 1}/${totalParts} already rendered (${Math.round((framesCommitted / totalFrames) * 100)}%)`
-      );
-      continue;
+    if (finishedParts.get(part.index) === fingerprintByIndex.get(part.index)) {
+      framesCommitted += part.frames;
     }
+  }
+  const inFlightByWorker = new Map<number, number>();
+  const inflightFrames = () => {
+    let sum = 0;
+    for (const n of inFlightByWorker.values()) sum += n;
+    return sum;
+  };
+  if (resumedPartCount > 0) {
+    const lastResumed = [...parts]
+      .reverse()
+      .find((p) => finishedParts.get(p.index) === fingerprintByIndex.get(p.index));
+    report(
+      framesCommitted,
+      lastResumed ? scenePlans.indexOf(lastResumed.scenes[lastResumed.scenes.length - 1]) : 0,
+      `Resumed: ${resumedPartCount}/${totalParts} parts already rendered (${Math.round((framesCommitted / totalFrames) * 100)}%)`
+    );
+  }
 
+  /** Prepare, encode and upload ONE part. Returns a finished-render ref if the server already finalized it. */
+  const savePart = async (
+    part: RenderPartPlan,
+    fingerprint: string,
+    worker: EncodeWorker
+  ): Promise<ExportRenderRef | null> => {
     // Build the audio manifest for this part (scene clips are muxed server-side).
     const manifestScenes: Array<{ audioUrl?: string; durationSec: number }> = [];
     for (const plan of part.scenes) {
@@ -1164,18 +1278,19 @@ export async function export1080pVideo(
       durationSec: part.durationSec,
       scenes: manifestScenes
     };
+    const prepareBody = JSON.stringify({
+      projectId,
+      renderId,
+      index: part.index,
+      totalParts,
+      fingerprint,
+      manifest
+    });
 
     const prepareRes = await fetch('/api/render/part/prepare', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        projectId,
-        renderId,
-        index: part.index,
-        totalParts,
-        fingerprint,
-        manifest
-      })
+      body: prepareBody
     });
     const prepareData = await prepareRes.json().catch(() => ({} as any));
     if (!prepareRes.ok) {
@@ -1193,16 +1308,12 @@ export async function export1080pVideo(
         fileName: `${fileNameBase}_1080p_recap.mp4`
       };
     }
-    if (prepareData?.skip) {
-      framesCommitted += partFrames;
-      imageCache.clear();
-      continue;
-    }
+    if (prepareData?.skip) return null;
     const uploadUrl = String(prepareData?.uploadUrl || '');
     if (!uploadUrl) throw new Error(`Server did not return an upload URL for part ${part.index + 1}.`);
 
     report(
-      framesCommitted,
+      framesCommitted + inflightFrames(),
       scenePlans.indexOf(part.scenes[0]),
       `Rendering part ${part.index + 1}/${totalParts} — starting at scene ${scenePlans.indexOf(part.scenes[0]) + 1}/${exportScenes.length}...`
     );
@@ -1212,11 +1323,13 @@ export async function export1080pVideo(
     let lastEncodeError: any = null;
     for (let attempt = 0; attempt < 2 && !blob; attempt++) {
       try {
-        blob = await encodePart(part, part.index);
+        blob = await encodePart(part, part.index, worker);
       } catch (err: any) {
         lastEncodeError = err;
+        if (abortError) throw abortError;
         if (attempt === 0) {
           console.warn(`[Render] Part ${part.index + 1} encode retry:`, err?.message || err);
+          inFlightByWorker.set(worker.id, 0);
           await sleep(600);
         }
       }
@@ -1224,7 +1337,7 @@ export async function export1080pVideo(
     if (!blob) throw new Error(`Part ${part.index + 1} could not be encoded: ${lastEncodeError?.message || lastEncodeError}`);
 
     report(
-      framesCommitted,
+      framesCommitted + inflightFrames(),
       scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
       `Saving part ${part.index + 1}/${totalParts} to the Studio server (audio mux + H.264 copy)...`
     );
@@ -1240,14 +1353,7 @@ export async function export1080pVideo(
           const retryPrepare = await fetch('/api/render/part/prepare', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              projectId,
-              renderId,
-              index: part.index,
-              totalParts,
-              fingerprint,
-              manifest
-            })
+            body: prepareBody
           });
           const retryData = await retryPrepare.json().catch(() => ({} as any));
           if (retryPrepare.ok && retryData?.skip) {
@@ -1271,17 +1377,64 @@ export async function export1080pVideo(
     if (!uploaded) {
       throw new Error(`Part ${part.index + 1} could not be saved: ${lastUploadError?.message || lastUploadError}`);
     }
+    return null;
+  };
 
-    // Free this part's decoded panels; the next part loads its own on demand.
-    imageCache.clear();
-    framesCommitted += partFrames;
-    finishedParts.set(part.index, fingerprint);
-    report(
-      framesCommitted,
-      scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
-      `Saved part ${part.index + 1}/${totalParts} on the server (${Math.round((framesCommitted / totalFrames) * 100)}%)`
-    );
-  }
+  let nextPending = 0;
+  const runWorker = async (workerId: number): Promise<void> => {
+    const surface = makeWorkerSurface();
+    const worker: EncodeWorker = {
+      id: workerId,
+      canvas: surface.canvas,
+      ctx: surface.ctx,
+      imageCache: surface.imageCache,
+      ensureImage: surface.ensureImage,
+      yieldNow: createUnthrottledYield(),
+      onFrame: (localFrame: number) => inFlightByWorker.set(workerId, localFrame),
+      get abortError() {
+        return abortError;
+      }
+    };
+    while (!abortError && !finalResult) {
+      // Claim the next unfinished part (synchronous, so two workers never take
+      // the same part).
+      const pendingIdx = nextPending++;
+      if (pendingIdx >= pendingParts.length) break;
+      const part = pendingParts[pendingIdx];
+      const fingerprint = fingerprintByIndex.get(part.index) as string;
+      try {
+        const final = await savePart(part, fingerprint, worker);
+        inFlightByWorker.delete(workerId);
+        framesCommitted += part.frames;
+        finishedParts.set(part.index, fingerprint);
+        if (final) {
+          finalResult = final;
+          break;
+        }
+        // Free this part's decoded panels; the next part loads its own on demand.
+        worker.imageCache.clear();
+        report(
+          framesCommitted + inflightFrames(),
+          scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
+          `Saved part ${part.index + 1}/${totalParts} on the server (${Math.round((framesCommitted / totalFrames) * 100)}%)`
+        );
+      } catch (err: any) {
+        if (!abortError) abortError = err;
+        throw err;
+      }
+    }
+    inFlightByWorker.delete(workerId);
+  };
+
+  const workerCount = Math.max(1, Math.min(RENDER_CONCURRENCY, pendingParts.length));
+  const workerOutcomes = await Promise.allSettled(
+    Array.from({ length: workerCount }, (_, i) => runWorker(i))
+  );
+  const failedWorker = workerOutcomes.find(
+    (outcome): outcome is PromiseRejectedResult => outcome.status === 'rejected'
+  );
+  if (failedWorker) throw failedWorker.reason;
+  if (finalResult) return finalResult;
 
   // 7. Join all parts losslessly on the server.
   report(totalFrames, exportScenes.length - 1, 'Joining rendered parts into the final 1080p MP4 (lossless concat)...', 99);
