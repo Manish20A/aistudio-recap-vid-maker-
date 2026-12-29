@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "updatedAt": 1798542632815,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, crisp intrigue and mystery, light grounded commentary, monetization-sa",
+    "synopsis": "The summoned class arrives in the bustling Royal Capital of Degaraste for a grand parade and is welcomed into the palace by Paladin Lynus. While classmates celebrate baths, feasts, and soft beds, Kai slips out to gather intel—overhearing Lynus worry about Demon Lord worshippers before questioning a tavern barkeep about the extremist cult. Rin finds Kai in the evening crowd and insists on helping him, unaware a hooded stalker is smirking right behind her.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "Slips out of the palace to gather intel on Demon Lord worshippers.",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "Tracks Kai through the capital insisting on helping him investigate.",
+        "facts": ""
+      },
+      {
+        "name": "Paladin Lynus",
+        "role": "Blond palace paladin welcoming the class and privately worried about cult backla",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "Waves calmly during the parade and trains nonstop even inside the palace.",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "Scowls resentfully during the parade and palace feast.",
+        "facts": ""
+      },
+      {
+        "name": "Barkeep",
+        "role": "Older tavern owner who explains the Demon Lord's worshippers are an extremist cu",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Royal Capital",
+      "Paladin Lynus",
+      "Demon Lord's Worshippers"
+    ],
+    "continuity": "The class stays at the Degaraste Royal Capital palace. Kai discovers Demon Lord worshippers burned a noble's estate and may target the capital. A hooded stalker smirks behind Rin as the chapter closes."
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "Brief building/banner BUSTLE transition merged into S01/S03."
+    },
+    {
+      "sceneId": "S08",
+      "reason": "CLOP horses top-down strip merged into S07."
+    },
+    {
+      "sceneId": "S17",
+      "reason": "Close-up eyes sliver redundant with S16."
+    },
+    {
+      "sceneId": "S25",
+      "reason": "Empty blue brick wall transition filler."
+    },
+    {
+      "sceneId": "S27",
+      "reason": "Repeated overhead town map redundant with S26."
+    },
+    {
+      "sceneId": "S29",
+      "reason": "Back-shot guards marching redundant with S28."
+    },
+    {
+      "sceneId": "S42",
+      "reason": "Dark bush corner transition redundant with S41."
+    },
+    {
+      "sceneId": "S47",
+      "reason": "Coin close-up sliver redundant with S45."
+    },
+    {
+      "sceneId": "S54",
+      "reason": "Pure speech-bubble card merged into S55."
+    },
+    {
+      "sceneId": "S58",
+      "reason": "Pure speech-bubble card merged into S57/S59."
+    },
+    {
+      "sceneId": "S62",
+      "reason": "Black thought-bubble card merged into S61."
+    },
+    {
+      "sceneId": "S67",
+      "reason": "Single eye GLANCE sliver merged into S66."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S01",
+      "beat": "The class reaches the bustling Royal Capital of Degaraste.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S19",
+      "beat": "Paladin Lynus welcomes the hero candidates to the palace.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S36",
+      "beat": "Kai overhears guards worrying about Demon Lord worshippers.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S56",
+      "beat": "The tavern barkeep reveals Demon Lord worshippers are an extremist human cult.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S64",
+      "beat": "Rin catches up to Kai in the evening market insisting on helping.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S73",
+      "beat": "A hooded figure looms behind Rin with a chilling smirk.",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose smooth, vivid, active third-person, zero em-dashes, zero copied dialogue."
+}

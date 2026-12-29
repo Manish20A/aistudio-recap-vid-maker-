@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "updatedAt": 1798474358183,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Kai Shinjo — reluctantly teams up with Rin Kanzaki, detects four hidden monsters",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki — proud, cool-headed honor student with blonde hair and red ribbon; ",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido, Reina Nagase, and the blond classmate — form a three-person team.",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi and two lackeys — form another team.",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi and brown-ponytail teammate (earth user) — reluctantly pair up, unl",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Goblin-like Monsters — green club-wielding pack that ambushes Kai and Rin; kille",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Red-Armored Bear Monster — colossal beast shrugging off Ryoya's combined attack ",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Rin Kanzaki's Mind Control — magenta blessing forcing targets to obey spoken commands, draining heav"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S11",
+      "reason": "Small eye-glint sliver between Rin's intro S10 and dialogue S12."
+    },
+    {
+      "sceneId": "S15",
+      "reason": "Pure sky bubble panel; start signal rides on S14."
+    },
+    {
+      "sceneId": "S16",
+      "reason": "Empty sunlit forest canopy transition."
+    },
+    {
+      "sceneId": "S29",
+      "reason": "Brief eye close-up redundant between S28 immobilization and S30 reveal."
+    },
+    {
+      "sceneId": "S31",
+      "reason": "Bubble-only explanation panel; rule rides on S30."
+    },
+    {
+      "sceneId": "S36",
+      "reason": "Bubble-only Law Energy drain note folded onto S35."
+    },
+    {
+      "sceneId": "S42",
+      "reason": "Pure white RUSTLE SFX panel."
+    },
+    {
+      "sceneId": "S45",
+      "reason": "Tiny goblin-teeth sliver redundant before wide standoff S46."
+    },
+    {
+      "sceneId": "S51",
+      "reason": "Canopy speech-bubble panel; taunt rides on S50/S52."
+    },
+    {
+      "sceneId": "S60",
+      "reason": "Tiny eye sliver completing S59's survival line."
+    },
+    {
+      "sceneId": "S67",
+      "reason": "Blue-sky transition bubble folded onto S66."
+    },
+    {
+      "sceneId": "S68",
+      "reason": "Empty treetop DASH transition panel."
+    },
+    {
+      "sceneId": "S69",
+      "reason": "Running-boot sliver redundant before Ryoya fleeing in S70."
+    },
+    {
+      "sceneId": "S77",
+      "reason": "Small paw-crumble fragment duplicated by S76 and S80."
+    },
+    {
+      "sceneId": "S81",
+      "reason": "Tiny end-of-chapter credits strip."
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

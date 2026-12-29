@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "updatedAt": 1798542548151,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, kinetic combat pacing, grounded commentary, monetization-safe phrasing",
+    "synopsis": "Steady Arkheim overrides Rin's Mind Control with his Half-Demon Demonic Subjugation skill and unleashes his ultimate weapon: a massive Red Dragon. Kai spots its weak point with Expose Weakness but shatters his dagger on its scales, while Shunsuke explodes onto the scene, gets singed by dragon fire, and receives Kai's blunt proposal to team up and kill the beast together.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "Defends Rin, exposes Steady's Half-Demon status, shatters a dagger on the Red Dr",
+        "facts": ""
+      },
+      {
+        "name": "Steady Arkheim",
+        "role": "Age 28 Half-Demon (F-rank stats, Demonic Subjugation Lv. 1) who summons a Red Dr",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "Tries Mind Control on Steady's horde until Demonic Subjugation overrides her.",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya",
+        "role": "Helps fight alongside Kai and Rin with wind magic.",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "Blasts the Red Dragon in the face with Explosion and survives a fiery counteratt",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Half-Demon",
+      "Demonic Subjugation Lv. 1",
+      "Red Dragon",
+      "Expose Weakness",
+      "Explosion"
+    ],
+    "continuity": "Steady Arkheim revealed as Age 28 Half-Demon with all-F stats and Demonic Subjugation Lv. 1. Kai's first dagger shatters on the Red Dragon's scales; Kai asks Shunsuke to team up against the dragon."
+  },
+  "drops": [
+    {
+      "sceneId": "S03",
+      "reason": "Empty brick tower corner transition filler."
+    },
+    {
+      "sceneId": "S07",
+      "reason": "Narrow monster head sliver merged into S06/S08."
+    },
+    {
+      "sceneId": "S14",
+      "reason": "Goblin GLARE close-up redundant with S13."
+    },
+    {
+      "sceneId": "S24",
+      "reason": "Blurred LEAP footstep merged into S23/S25."
+    },
+    {
+      "sceneId": "S32",
+      "reason": "Narrow boots on stone sliver transition filler."
+    },
+    {
+      "sceneId": "S40",
+      "reason": "Split thought-bubble card merged into S39."
+    },
+    {
+      "sceneId": "S42",
+      "reason": "Pure WHISTLE SFX panel merged into S41/S43."
+    },
+    {
+      "sceneId": "S55",
+      "reason": "Bright yellow roar flash redundant with S54."
+    },
+    {
+      "sceneId": "S58",
+      "reason": "Pure speech-bubble strip merged into S57/S59."
+    },
+    {
+      "sceneId": "S60",
+      "reason": "Pure WHIP tail blur merged into S59/S61."
+    },
+    {
+      "sceneId": "S69",
+      "reason": "Blurred motion streaks merged into S68/S70."
+    },
+    {
+      "sceneId": "S73",
+      "reason": "Black knife sliver redundant with S74."
+    },
+    {
+      "sceneId": "S80",
+      "reason": "Extreme eye blur redundant with S79/S81."
+    },
+    {
+      "sceneId": "S88",
+      "reason": "Burning legs blur merged into S87/S89."
+    },
+    {
+      "sceneId": "S95",
+      "reason": "Narrow torso sliver redundant with S94."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S12",
+      "beat": "Steady breaks Rin's Mind Control using Demonic Subjugation.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S37",
+      "beat": "Appraisal exposes Steady Arkheim as a Half-Demon with Demonic Subjugation Lv. 1.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S52",
+      "beat": "Steady summons his secret weapon: a massive Red Dragon.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S70",
+      "beat": "Expose Weakness lights up a glowing diamond mark on the dragon's chest.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S74",
+      "beat": "Kai's dagger shatters completely against the dragon's tough scales.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S81",
+      "beat": "Shunsuke blindsides the dragon with an explosive blast.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S93",
+      "beat": "Kai proposes teaming up with Shunsuke to kill the Red Dragon.",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose punchy, smooth, varied openings, zero em-dashes, zero copied dialogue."
+}

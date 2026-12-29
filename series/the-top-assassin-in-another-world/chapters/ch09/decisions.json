@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "updatedAt": 1798539068369,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, smooth escalating narration, grounded creator commentary, monetization",
+    "synopsis": "Monster researcher Steady leads combat training inside his facility holding Goblins, Veil Lizards, and Ogres. Reina defeats an Ogre through willpower and fire, prompting Kai to check Shuji with Appraisal and reveal his new secondary Blessing: Monster Slayer Lv. 1. Shuji tears through the next Ogre effortlessly, while Kai secretly discovers Shunsuke awakened Landmine Lv. 1 alongside Explosion Lv. 2 and chooses to keep quiet. That night, Shunsuke recruits a conflicted Ryoya into a deadly plot to kill Gaius and seize Leonora.",
+    "characters": [
+      {
+        "name": "Steady",
+        "role": "Monster researcher running brutal combat drills at Leonora's order.",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "Fire-magic hero candidate who pushes past fear to defeat an Ogre.",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "Hero ace awakening secondary Blessing: Monster Slayer Lv. 1.",
+        "facts": ""
+      },
+      {
+        "name": "Kai Shinjo",
+        "role": "Spots both Shuji's and Shunsuke's secondary Blessings via Appraisal.",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "Hotheaded rebel awakening Landmine Lv. 1 and plotting to kill Gaius.",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya",
+        "role": "Mirei's partner, reluctantly recruited into Shunsuke's rebellion.",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Monster Slayer",
+      "Demon Slayer",
+      "Explosion",
+      "Landmine",
+      "Veil Lizard",
+      "Ogre",
+      "Goblin"
+    ],
+    "continuity": "Shuji awakens Monster Slayer Lv. 1. Shunsuke awakens Landmine Lv. 1 (Kai stays silent). Shunsuke recruits Ryoya at night to assassinate Gaius and take Leonora to escape this world."
+  },
+  "drops": [
+    {
+      "sceneId": "S07",
+      "reason": "Small dialogue inset merged into S08."
+    },
+    {
+      "sceneId": "S13",
+      "reason": "Pure CREAK/CLANK SFX card merged into S12."
+    },
+    {
+      "sceneId": "S26",
+      "reason": "Black thought-bubble card merged into S25."
+    },
+    {
+      "sceneId": "S33",
+      "reason": "Pure speech-bubble strip merged into S32/S34."
+    },
+    {
+      "sceneId": "S34",
+      "reason": "Brief glasses glint transition merged into S32/S35."
+    },
+    {
+      "sceneId": "S42",
+      "reason": "Tiny horizontal fire sliver transition filler."
+    },
+    {
+      "sceneId": "S53",
+      "reason": "Pure speech-bubble strip merged into S52/S54."
+    },
+    {
+      "sceneId": "S55",
+      "reason": "Monster back roar beat merged into S54/S56."
+    },
+    {
+      "sceneId": "S65",
+      "reason": "Narrow debris sliver redundant with S64 and S66."
+    },
+    {
+      "sceneId": "S71",
+      "reason": "Narrow clipped thought-burst sliver merged into S70."
+    },
+    {
+      "sceneId": "S77",
+      "reason": "Black thought-bubble card merged into S76."
+    },
+    {
+      "sceneId": "S78",
+      "reason": "Pure crescent moon sky card merged into S79."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S02",
+      "beat": "Monster researcher Steady takes over combat training.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S16",
+      "beat": "Steady unveils caged Goblins, Veil Lizards, and Ogres.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S40",
+      "beat": "Reina defeats the Ogre through willpower and roaring flames.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S50",
+      "beat": "Kai discovers Shuji awakened Monster Slayer Lv. 1 alongside Demon Slayer Lv. 2.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S64",
+      "beat": "Shuji slices off the Ogre's arm and dominates the arena.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S74",
+      "beat": "Kai secretly discovers Shunsuke awakened Landmine Lv. 1 and keeps silent.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S81",
+      "beat": "Shunsuke plots to kill Gaius and seize Leonora to go home.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S88",
+      "beat": "Thinking of Mirei's injuries, Ryoya reluctantly joins Shunsuke's plot.",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose smooth, active, varied openings, zero em-dashes, zero copied dialogue."
+}

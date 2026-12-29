@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "updatedAt": 1798539018291,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, crisp smooth narration, escalating tension, monetization-safe phrasing",
+    "synopsis": "Kai reveals to Rin that Delphis was a Demon Lord assassin who controlled the monsters, admits he comes from an assassin family, and swears her to secrecy while quietly eyeing her Mind Control as a future asset. Back at camp, healer Shiori Honno saves Mirei before Gaius and Saintess Leonora arrive to reveal they watched the entire attack without helping. When Leonora vows harsher training, Shunsuke snaps and blasts Gaius, only to be crushed flat and left swearing he will kill the old knight.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "Reveals his assassin roots to Rin while keeping his true motive hidden.",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "Blonde heiress sworn to silence over Delphis's corpse.",
+        "facts": ""
+      },
+      {
+        "name": "Shiori Honno",
+        "role": "Student ID No. 34, healer wielding Blessing: Heal.",
+        "facts": ""
+      },
+      {
+        "name": "Gaius",
+        "role": "White-haired veteran knight enforcing Leonora's ruthless training.",
+        "facts": ""
+      },
+      {
+        "name": "Leonora",
+        "role": "Smiling saintess who treats the summoned students as pawns.",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "Hotheaded student with explosive magic who attacks Gaius and vows revenge.",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "Hero candidate trying to protect classmates and prevent rebellion.",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Blessing: Heal",
+      "Demon Lord",
+      "Armor Bear",
+      "Saintess Leonora",
+      "Shiori Honno"
+    ],
+    "continuity": "Mirei survives thanks to Shiori Honno's Heal. Gaius crushes Shunsuke effortlessly, sparking Shunsuke's murderous vow against him. Leonora announces tougher training and tighter security."
+  },
+  "drops": [
+    {
+      "sceneId": "S04",
+      "reason": "Pure speech-bubble card merged into S03/S05."
+    },
+    {
+      "sceneId": "S06",
+      "reason": "Pure speech-bubble card merged into S05/S07."
+    },
+    {
+      "sceneId": "S21",
+      "reason": "Pure speech-bubble card merged into S22."
+    },
+    {
+      "sceneId": "S37",
+      "reason": "Narrow close-up eyes sliver transition filler."
+    },
+    {
+      "sceneId": "S42",
+      "reason": "Pure speech-bubble strip merged into S41/S43."
+    },
+    {
+      "sceneId": "S56",
+      "reason": "Pure speech-bubble strip merged into S55/S57."
+    },
+    {
+      "sceneId": "S62",
+      "reason": "Pure speech-bubble strip merged into S61/S63."
+    },
+    {
+      "sceneId": "S69",
+      "reason": "Partial mouth smirk sliver merged into S70."
+    },
+    {
+      "sceneId": "S74",
+      "reason": "Pure KABOOM SFX graphic merged into S72/S75."
+    },
+    {
+      "sceneId": "S79",
+      "reason": "Speed-line impact smear redundant with S78 and S80."
+    },
+    {
+      "sceneId": "S87",
+      "reason": "Text/SFX beat card merged into S88."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S13",
+      "beat": "Kai admits to Rin that he comes from a family of assassins.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S27",
+      "beat": "Kai privately decides Rin's Mind Control will be useful later.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S29",
+      "beat": "Shiori Honno (Student ID No. 34) saves Mirei with Blessing: Heal.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S39",
+      "beat": "Leonora and Gaius finally step out of the woods.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S51",
+      "beat": "Leonora blames a demon assassin for bringing the Armor Bear.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S61",
+      "beat": "Gaius declares the students are merely Saintess Leonora's pawns.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S72",
+      "beat": "Shunsuke erupts and blasts Gaius with explosive magic.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S77",
+      "beat": "Gaius tears through the smoke unharmed and flattens Shunsuke.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S88",
+      "beat": "A battered Shunsuke swears he will kill Gaius.",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose smooth, varied openings, zero em-dashes, zero copied dialogue."
+}

@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "updatedAt": 1798474199641,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Kai Shinjo — sneaks out at night to scout Degaraste's fortress, appraises a guar",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Dean — 31-year-old castle patrol guard; low stats (Attack E, Defense D, Agility ",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase — sneaks outside with two friends to practice flame magic, trips du",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Chinami — brown-haired classmate practicing green magic alongside Reina and a bl",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Veil Lizard — 4-year-old male monster (Attack B, Defense C, Agility B, HP C, Dem",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Hooded Stranger — unknown observer in cloak and armored boots who crushes the de",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Veil Lizard — predatory reptile whose Subjugated status hints someone intentionally loosed or contro",
+      "Dean's Patrol — low-tier castle security proving not every soldier wields Law Sorcery."
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S05",
+      "reason": "Cropped window-sill movement sliver redundant between S04 and S06."
+    },
+    {
+      "sceneId": "S14",
+      "reason": "Brief side-profile dash beat duplicated between S13 and fortress overview S15."
+    },
+    {
+      "sceneId": "S20",
+      "reason": "Blurred rock-and-bush transition sliver between S19 and S21."
+    },
+    {
+      "sceneId": "S28",
+      "reason": "Tiny hand-on-rock fragment carrying the tail of S27's danger-sense reaction."
+    },
+    {
+      "sceneId": "S32",
+      "reason": "Vertical torso sliver of the Veil Lizard between S31 reveal and S33 reaction."
+    },
+    {
+      "sceneId": "S38",
+      "reason": "Inhale cut immediately eclipsed by the full roar in S39."
+    },
+    {
+      "sceneId": "S49",
+      "reason": "Sky-and-roar SFX panel with minimal story art."
+    },
+    {
+      "sceneId": "S51",
+      "reason": "Bubble-only continuation panel; line rides on S50."
+    },
+    {
+      "sceneId": "S60",
+      "reason": "Blurry claw-swing SFX sliver covered cleanly by looming claw S61."
+    },
+    {
+      "sceneId": "S63",
+      "reason": "Pure black CRASH sound-effect panel."
+    },
+    {
+      "sceneId": "S79",
+      "reason": "Pure black STEP sound-effect panel."
+    },
+    {
+      "sceneId": "S83",
+      "reason": "Tiny end-of-chapter credits strip."
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

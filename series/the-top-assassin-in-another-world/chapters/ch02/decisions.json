@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "updatedAt": 1798473990754,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Kai Shinjo — 17, Kamizo High assassin; awakens Blessing: Appraisal Lv. 1 alongsi",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Leonora Degares — 18, Saintess of Degaraste; Attack A, Defense D, Agility D, HP ",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Gaius — veteran white-haired sword escort serving Leonora; warns the class there",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido — soccer ace; manifests a glowing cyan sword blessing and rallies the",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi — hot-headed delinquent leader; healed by Leonora's Law Sorcery,",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Mirei Hashimoto — awakens Telekinesis.",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase — sharp-tongued classmate; manifests flame and revels in Shunsuke a",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi — skeptical blond classmate; manifests green energy.",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Law Sorcery — power granted by Degaraste, the Creator God, used to temporarily rewrite a law of real",
+      "Blessing — latent combat or utility ability awakened in each summoned hero candidate.",
+      "Subjugation Law Sorcery — Leonora's hidden Level 3 ability revealed only through Kai's Appraisal.",
+      "Demon Lord — invading threat Leonora claims pushed the world to the brink of extinction."
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S27",
+      "reason": "Cropped smile fragment between full-shot lore panel S26 and Kai's deduction S28."
+    },
+    {
+      "sceneId": "S39",
+      "reason": "Tiny chin sliver whose acceptance beat flows directly into Shuji addressing the class in S40."
+    },
+    {
+      "sceneId": "S43",
+      "reason": "Pure speech-bubble panel with no artwork; gratitude line rides on S42/S44."
+    },
+    {
+      "sceneId": "S55",
+      "reason": "Brief throat-and-hand pause duplicated by Leonora noticing Kai's crimson eyes in S56."
+    },
+    {
+      "sceneId": "S60",
+      "reason": "Reversed duplicate view of Kai's status screen already revealed cleanly in S59."
+    },
+    {
+      "sceneId": "S61",
+      "reason": "Redundant eye-glare beat right before Shunsuke interrupts with the explosion in S62."
+    },
+    {
+      "sceneId": "S64",
+      "reason": "Single boot-skid motion sliver between Kai's airborne dodge S63 and the blast crater S65."
+    },
+    {
+      "sceneId": "S69",
+      "reason": "Second crater-and-feet repeat immediately following S65."
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

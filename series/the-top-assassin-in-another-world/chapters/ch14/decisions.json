@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "updatedAt": 1798542632153,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, crisp political tension and confrontation, monetization-safe phrasing.",
+    "synopsis": "Returning after the siege, Leonora dismisses the deadly monster attack as training while Gaius blames the students for skipping night watch. Leonora announces a royal parade in the capital, and on the march Shunsuke spots only thirty guards and prepares his rebellion. Tipped off by Kai, Shuji intercepts Shunsuke and Ryoya before camp explodes into civil war, blocking Shunsuke's strike until night guards interrupt the standoff.",
+    "characters": [
+      {
+        "name": "Leonora Degares",
+        "role": "Shrugs off Steady's massacre as training and announces the Royal Capital parade.",
+        "facts": ""
+      },
+      {
+        "name": "Gaius",
+        "role": "Blames the teenagers for failing to post a night watch.",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "Leads the loyalist classmates to stop Shunsuke's rebellion and blocks his punch.",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "Tries to spark his rebellion at night before Shuji blocks his assault.",
+        "facts": ""
+      },
+      {
+        "name": "Kai Shinjo",
+        "role": "Deduces Leonora left few guards on purpose and warns Shuji privately.",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya",
+        "role": "Marches alongside Shunsuke's rebel group at night.",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Royal Capital",
+      "Parade",
+      "Night Watch",
+      "Rebellion"
+    ],
+    "continuity": "The class marches toward the Royal Capital for a public parade. Shuji and Shunsuke's factions clash openly at night over rebellion vs. cooperation before guards break it up; Shunsuke refuses to back down."
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "Blue castle tower shot redundant with S01 and S03."
+    },
+    {
+      "sceneId": "S06",
+      "reason": "Wide empty floor shot redundant with S05/S07."
+    },
+    {
+      "sceneId": "S14",
+      "reason": "Pure speech-bubble card merged into S13/S15."
+    },
+    {
+      "sceneId": "S17",
+      "reason": "Split thought-bubble strip merged into S16."
+    },
+    {
+      "sceneId": "S25",
+      "reason": "Dark sky card merged into S26."
+    },
+    {
+      "sceneId": "S29",
+      "reason": "Repeated campfire sit shot redundant with S28."
+    },
+    {
+      "sceneId": "S44",
+      "reason": "Torso/dress sliver redundant with S43."
+    },
+    {
+      "sceneId": "S48",
+      "reason": "Repeated tent top view redundant with S47."
+    },
+    {
+      "sceneId": "S49",
+      "reason": "Dark silhouettes in forest merged into S50/S51."
+    },
+    {
+      "sceneId": "S50",
+      "reason": "Narrow eyes strip redundant with S51."
+    },
+    {
+      "sceneId": "S56",
+      "reason": "Overhead standoff framing redundant with S54/S55."
+    },
+    {
+      "sceneId": "S63",
+      "reason": "Moon sky speech-bubble card merged into S64."
+    },
+    {
+      "sceneId": "S75",
+      "reason": "Pure SWISH knockback blur merged into S74/S76."
+    },
+    {
+      "sceneId": "S80",
+      "reason": "Pure CLANK SFX card merged into S79/S81."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S08",
+      "beat": "Leonora dismisses Steady's massacre as mere training.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S22",
+      "beat": "Leonora announces a Royal Capital parade introducing the hero candidates.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S35",
+      "beat": "Shunsuke counts thirty guards and decides tonight is the time to strike.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S46",
+      "beat": "Kai quietly tips off Shuji before the rebellion begins.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S57",
+      "beat": "Shuji intercepts Shunsuke's squad and confronts their murder plot.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S74",
+      "beat": "Shuji blocks Shunsuke's sudden punch cleanly.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S86",
+      "beat": "Shunsuke storms off swearing his faction will never agree.",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose crisp, smooth, varied openings, zero em-dashes, zero copied dialogue."
+}

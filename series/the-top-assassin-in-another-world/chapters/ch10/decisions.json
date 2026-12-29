@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "updatedAt": 1798539090525,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, crisp escalating narration, light grounded creator commentary, monetiz",
+    "synopsis": "While Shuji vows to gain enough strength to force Leonora to free everyone, Leonora and Gaius depart for several days leaving a smirking Steady in charge. In their carriage, Leonora reveals she already knows about Shunsuke's rebellion and chillingly plans to crush it. That night, Kai hunts alone in the woods, checks his evolved Appraisal to discover secondary Blessing: Expose Weakness Lv. 1, and uses its glowing blue target mark to one-shot an Ogre his knives could not pierce.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "Awakens secondary Blessing: Expose Weakness Lv. 1 and one-shots an Ogre.",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "Plans to grow strong enough to force Leonora to send classmates home.",
+        "facts": ""
+      },
+      {
+        "name": "Leonora",
+        "role": "Knows about Shunsuke's rebellion and plans to crush their insolence permanently.",
+        "facts": ""
+      },
+      {
+        "name": "Gaius",
+        "role": "Reports Shunsuke's plotting to Leonora during their carriage ride.",
+        "facts": ""
+      },
+      {
+        "name": "Steady",
+        "role": "Monster researcher left in charge of the class with a suspicious smirk.",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Expose Weakness",
+      "Appraisal",
+      "Veil Lizard",
+      "Ogre",
+      "Assassination Lv. 5",
+      "Dagger Mastery Lv. 5",
+      "Throwing Mastery Lv. 5",
+      "Stealth Lv. 5"
+    ],
+    "continuity": "Kai Shinjo's updated stats: Attack B, Defense F, Agility B, HP C, Law Energy E; Blessings: Appraisal Lv. 2, Expose Weakness Lv. 1; Skills: Assassination Lv. 5, Dagger Mastery Lv. 5, Throwing Mastery Lv. 5, Stealth Lv. 5. Leonora and Gaius leave Steady in charge while aware of Shunsuke's rebellion."
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "Boots on grass / FWIP transition sliver redundant with S01 and S03."
+    },
+    {
+      "sceneId": "S07",
+      "reason": "Single eye close-up transition merged into S06/S08."
+    },
+    {
+      "sceneId": "S16",
+      "reason": "Legs/boots standing transition redundant with S15."
+    },
+    {
+      "sceneId": "S20",
+      "reason": "Pure speech-bubble card merged into S19/S21."
+    },
+    {
+      "sceneId": "S28",
+      "reason": "Top-down horses carriage transition merged into S27."
+    },
+    {
+      "sceneId": "S30",
+      "reason": "Pure speech-bubble card merged into S29/S31."
+    },
+    {
+      "sceneId": "S32",
+      "reason": "Pure speech-bubble card merged into S31/S33."
+    },
+    {
+      "sceneId": "S39",
+      "reason": "Distant cows and carriage landscape transition merged into S40."
+    },
+    {
+      "sceneId": "S46",
+      "reason": "Trees beneath moon transition merged into S45."
+    },
+    {
+      "sceneId": "S48",
+      "reason": "Blurred LEAP motion frame merged into S47/S49."
+    },
+    {
+      "sceneId": "S52",
+      "reason": "Pure vertical blue speed-line strip redundant with S51 and S53."
+    },
+    {
+      "sceneId": "S61",
+      "reason": "Pure SLAM close-up merged into S60/S62."
+    },
+    {
+      "sceneId": "S67",
+      "reason": "Pure SWISH knife lines frame merged into S66/S68."
+    },
+    {
+      "sceneId": "S72",
+      "reason": "Pure PING SFX graphic merged into S73."
+    },
+    {
+      "sceneId": "S79",
+      "reason": "Pure GRAAAHH roar text burst merged into S78/S80."
+    },
+    {
+      "sceneId": "S82",
+      "reason": "Pure speech-bubble strip merged into S83."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S15",
+      "beat": "Shuji declares he will grow strong enough to leave Leonora no choice.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S26",
+      "beat": "Steady smirks darkly once Leonora and Gaius leave him in charge.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S42",
+      "beat": "Leonora flashes golden eyes, vowing to crush Shunsuke's rebellion for good.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S53",
+      "beat": "Kai kills a Veil Lizard with a silent plunging strike.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S57",
+      "beat": "Kai appraises himself and discovers secondary Blessing: Expose Weakness Lv. 1.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S68",
+      "beat": "Kai's throwing knives bounce harmlessly off an Ogre's hide.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S74",
+      "beat": "Expose Weakness lights up a glowing blue weak point on the Ogre.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S78",
+      "beat": "Kai drives a single dagger into the mark and drops the Ogre dead.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S85",
+      "beat": "Kai vows to grow stronger before the coming storm hits.",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose smooth, vivid, active third-person, zero em-dashes, zero copied dialogue."
+}

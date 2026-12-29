@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "updatedAt": 1798538776795,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Rin Kanzaki — motivated to return home to her grandfather who raised her; briefl",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Kai Shinjo — deduces Rin's blessing scales with target strength, orders Ryoya to",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi — refuses to abandon injured Mirei at first before carrying her awa",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Mirei Hashimoto — injured protecting Ryoya; barely breathing through pain as Ryo",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Armor Bear [Mutant] — 10-year-old male beast (Attack B, Defense A, Agility C, HP",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido — arrives in armor with Reina and their blond friend, activating Demo",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Armor Bear [Mutant] — Subjugated, Dominated mutant monster far tougher than ordinary forest beasts.",
+      "Assassin 101 — Kai's hidden Earth gear brought over during the summoning (pistol, tactical knife, ja"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S09",
+      "reason": "Cropped boot and glancing sliver duplicated between S08 and S10."
+    },
+    {
+      "sceneId": "S10",
+      "reason": "Treetop scream bubble panel; scream rides cleanly on S11."
+    },
+    {
+      "sceneId": "S15",
+      "reason": "Empty sunlit forest canopy THUD transition."
+    },
+    {
+      "sceneId": "S27",
+      "reason": "Pure white GLANCE SFX panel."
+    },
+    {
+      "sceneId": "S34",
+      "reason": "Small eye close-up folded into S35 Appraisal setup."
+    },
+    {
+      "sceneId": "S40",
+      "reason": "Standalone MUTANT banner already displayed in S37's Appraisal window."
+    },
+    {
+      "sceneId": "S41",
+      "reason": "Mouth-panting sliver bridged between S40 and bear counter S42."
+    },
+    {
+      "sceneId": "S45",
+      "reason": "Quick head-turn sliver redundant between S44 order and S46 collapse."
+    },
+    {
+      "sceneId": "S52",
+      "reason": "Blurry smoke-dash sliver covered cleanly by S54 princess-carry reveal."
+    },
+    {
+      "sceneId": "S53",
+      "reason": "Redundant chin close-up right before S54."
+    },
+    {
+      "sceneId": "S75",
+      "reason": "Empty black divider strip at the very end of the chapter."
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

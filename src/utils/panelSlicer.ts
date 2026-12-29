@@ -443,14 +443,17 @@ export function detectPanelContentBounds(
   const bgR = median(0);
   const bgG = median(1);
   const bgB = median(2);
+  const bgLum = 0.299 * bgR + 0.587 * bgG + 0.114 * bgB;
 
   // Any pixel this close to the page background counts as empty margin.
-  const TOLERANCE = 22;
+  // Only treat pure white as margin on light borders (and pure black on dark
+  // borders) so black box outlines/text on white pages are never ignored.
+  const TOLERANCE = 28;
+  const STRONG_DIFF = 90;
   const isBackgroundPixel = (r: number, g: number, b: number, a: number) => {
     if (a < 24) return true;
-    // Pure paper / pure void, even when the page mixes both.
-    if (r > 238 && g > 238 && b > 238) return true;
-    if (r < 20 && g < 20 && b < 20) return true;
+    if (bgLum > 180 && r > 232 && g > 232 && b > 232) return true;
+    if (bgLum < 75 && r < 26 && g < 26 && b < 26) return true;
     return (
       Math.abs(r - bgR) <= TOLERANCE &&
       Math.abs(g - bgG) <= TOLERANCE &&
@@ -459,31 +462,58 @@ export function detectPanelContentBounds(
   };
 
   const UNIFORM_RATIO = 0.92;
+  const STRONG_FG_CAP = 0.015;
   const rowIsBackground = (y: number) => {
-    const step = Math.max(1, Math.floor(width / 64));
+    const step = Math.max(1, Math.floor(width / 128));
     let samples = 0;
     let background = 0;
+    let strongFg = 0;
     for (let x = 0; x < width; x += step) {
       const [r, g, b, a] = at(x, y);
       samples++;
-      if (isBackgroundPixel(r, g, b, a)) background++;
+      if (isBackgroundPixel(r, g, b, a)) {
+        background++;
+      } else if (
+        Math.abs(r - bgR) > STRONG_DIFF ||
+        Math.abs(g - bgG) > STRONG_DIFF ||
+        Math.abs(b - bgB) > STRONG_DIFF
+      ) {
+        strongFg++;
+      }
     }
-    return samples > 0 && background / samples >= UNIFORM_RATIO;
+    return (
+      samples > 0 &&
+      background / samples >= UNIFORM_RATIO &&
+      strongFg / samples <= STRONG_FG_CAP
+    );
   };
 
   const columnIsBackground = (x: number) => {
-    const step = Math.max(1, Math.floor(height / 64));
+    const step = Math.max(1, Math.floor(height / 128));
     let samples = 0;
     let background = 0;
+    let strongFg = 0;
     for (let y = 0; y < height; y += step) {
       const [r, g, b, a] = at(x, y);
       samples++;
-      if (isBackgroundPixel(r, g, b, a)) background++;
+      if (isBackgroundPixel(r, g, b, a)) {
+        background++;
+      } else if (
+        Math.abs(r - bgR) > STRONG_DIFF ||
+        Math.abs(g - bgG) > STRONG_DIFF ||
+        Math.abs(b - bgB) > STRONG_DIFF
+      ) {
+        strongFg++;
+      }
     }
-    return samples > 0 && background / samples >= UNIFORM_RATIO;
+    return (
+      samples > 0 &&
+      background / samples >= UNIFORM_RATIO &&
+      strongFg / samples <= STRONG_FG_CAP
+    );
   };
 
-  const MAX_SIDE_TRIM = 0.40;
+  const MAX_SIDE_TRIM = 0.55;
   let top = 0;
   const maxTop = Math.floor(height * MAX_SIDE_TRIM);
   while (top < maxTop && rowIsBackground(top)) top++;
@@ -500,9 +530,9 @@ export function detectPanelContentBounds(
   const maxRight = Math.floor(width * MAX_SIDE_TRIM);
   while (right < maxRight && columnIsBackground(width - 1 - right)) right++;
 
-  // Keep a sliver of the margin so lineart sitting on the edge is never cut.
-  const insetX = Math.min(10, Math.round(width * 0.012));
-  const insetY = Math.min(10, Math.round(height * 0.012));
+  // Keep a tiny sliver of margin so lineart sitting on the edge is never cut.
+  const insetX = Math.min(4, Math.round(width * 0.005));
+  const insetY = Math.min(4, Math.round(height * 0.005));
   left = Math.max(0, left - insetX);
   right = Math.max(0, right - insetX);
   top = Math.max(0, top - insetY);
@@ -510,7 +540,7 @@ export function detectPanelContentBounds(
 
   const cropW = width - left - right;
   const cropH = height - top - bottom;
-  if (cropW < Math.max(64, width * 0.40) || cropH < Math.max(64, height * 0.40)) {
+  if (cropW < Math.max(64, width * 0.30) || cropH < Math.max(64, height * 0.30)) {
     return null;
   }
   if (cropW === width && cropH === height) {

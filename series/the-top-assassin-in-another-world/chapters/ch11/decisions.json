@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "updatedAt": 1798542544344,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, smooth cause-to-effect narration, grounded creator commentary, monetiz",
+    "synopsis": "While testing Expose Weakness on goblins at night, Kai gets found by a worried Rin in the dark woods. Suddenly fire engulfs the students' quarters as caged Goblins, Veil Lizards, and Ogres break loose across the courtyard. When Kai rushes back with Rin and Ryoya, monster researcher Steady appears atop the burning wall and confesses he unleashed the horde as a spy serving the Demon Lord.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "Tests Expose Weakness at night before confronting Steady during the siege.",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "Finds Kai in the woods worried about him and races back into the fire.",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "Rescues Shiori from a rampaging Ogre amidst the burning courtyard.",
+        "facts": ""
+      },
+      {
+        "name": "Shiori Honno",
+        "role": "Healer saved by Shuji from a charging Ogre.",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "Rouses her fire magic annoyed at being woken by monsters.",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "Steps beside Reina eager to fight the invading horde.",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya",
+        "role": "Reports waking up to the fire and monster breakout.",
+        "facts": ""
+      },
+      {
+        "name": "Steady Arkheim",
+        "role": "Reveals himself as a Demon Lord spy who freed the monsters for research.",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Expose Weakness",
+      "Demon Lord",
+      "Ogre",
+      "Veil Lizard",
+      "Goblin"
+    ],
+    "continuity": "Steady betrays Degaraste, sets the student quarters ablaze, frees every captive monster, and openly declares allegiance to the Demon Lord to uncover the true essence of monsters."
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "Pure PING SFX overlay merged into S03."
+    },
+    {
+      "sceneId": "S05",
+      "reason": "Blurred dagger motion streak redundant with S04 and S06."
+    },
+    {
+      "sceneId": "S10",
+      "reason": "Ear PERK close-up merged into S11."
+    },
+    {
+      "sceneId": "S21",
+      "reason": "Pure speech-bubble card merged into S22."
+    },
+    {
+      "sceneId": "S30",
+      "reason": "Eyes glance transition redundant with S31."
+    },
+    {
+      "sceneId": "S32",
+      "reason": "BILLOW smoke card merged into S31/S33."
+    },
+    {
+      "sceneId": "S39",
+      "reason": "Pure SLASH cyan burst merged into S38/S40."
+    },
+    {
+      "sceneId": "S41",
+      "reason": "Boots/legs sliver redundant with S40."
+    },
+    {
+      "sceneId": "S50",
+      "reason": "Clipped skirt/flame sliver redundant with S49/S51."
+    },
+    {
+      "sceneId": "S56",
+      "reason": "Pure speech-bubble card merged into S55/S57."
+    },
+    {
+      "sceneId": "S62",
+      "reason": "Empty brick wall footstep transition filler."
+    },
+    {
+      "sceneId": "S71",
+      "reason": "Pure speech-bubble card merged into S70/S72."
+    },
+    {
+      "sceneId": "S76",
+      "reason": "Boots standing on glowing wall merged into S75."
+    },
+    {
+      "sceneId": "S77",
+      "reason": "Credits strip at end of chapter."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S03",
+      "beat": "Expose Weakness marks goblins' heads and hearts.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S12",
+      "beat": "Rin finds Kai in the dark woods carrying a lantern.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S33",
+      "beat": "The student quarters explode into flames as monsters break loose.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S40",
+      "beat": "Shuji rescues Shiori from a charging Ogre.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S61",
+      "beat": "Steady sits calmly atop the burning wall watching the chaos.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S68",
+      "beat": "Steady declares he serves the Demon Lord, not Saintess Leonora.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S75",
+      "beat": "Steady grins wildly, ready to abandon his humanity for science.",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose smooth, vivid, active third-person, zero em-dashes, zero copied dialogue."
+}

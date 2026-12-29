@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "updatedAt": 1798538998166,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, razor-sharp, smooth cause-and-effect narration with light grounded com",
+    "synopsis": "Shuji, Reina, and their blond classmate battle the mutant Armor Bear while Delphis, a veteran demon assassin, watches from the shadows. After Shuji finishes the beast, Kai intercepts Delphis with a blade to his throat, cripples him, and tries to interrogate him about the demons. Delphis swallows poison from his own tooth to die silently, awakening a glowing system ping beside Kai just before a trembling Rin steps out of hiding.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "Former top Earth assassin who baited the demon spy out using Shuji's team.",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "Lead hero candidate wielding Demon Slayer against the mutant Armor Bear.",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "Fire-magic hero candidate who weakens and slows the Armor Bear.",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "Blonde student with Mind Control, hiding nearby until the fight ends.",
+        "facts": ""
+      },
+      {
+        "name": "Delphis",
+        "role": "Horned demon assassin who was secretly watching the students and controlling mon",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Armor Bear",
+      "Demon Slayer",
+      "Delphis",
+      "Blessing"
+    ],
+    "continuity": "Delphis dies by biting poison hidden in his tooth before answering Kai's questions. Kai's blue status ping fires right after the kill (revealed in Ch. 10 as his secondary Blessing: Expose Weakness Lv. 1). Rin arrives trembling as the chapter closes."
+  },
+  "drops": [
+    {
+      "sceneId": "S05",
+      "reason": "Motion blur of the bear's mouth/swing redundant with S04 and S06."
+    },
+    {
+      "sceneId": "S07",
+      "reason": "Pure SLASH SFX graphic without character framing."
+    },
+    {
+      "sceneId": "S16",
+      "reason": "Close-up GLARE reaction redundant with S15 and S17."
+    },
+    {
+      "sceneId": "S26",
+      "reason": "Black thought-burst card merged into S25."
+    },
+    {
+      "sceneId": "S33",
+      "reason": "Repeated teeth smirk with SWISH SFX redundant with S28 and S34."
+    },
+    {
+      "sceneId": "S38",
+      "reason": "Narrow sliver of cloak/legs transition filler."
+    },
+    {
+      "sceneId": "S49",
+      "reason": "Pure GRIT teeth close-up merged into S48."
+    },
+    {
+      "sceneId": "S56",
+      "reason": "Pure WHACK explosion SFX panel merged into S55/S57."
+    },
+    {
+      "sceneId": "S65",
+      "reason": "Pure PING SFX graphic merged into S66."
+    },
+    {
+      "sceneId": "S67",
+      "reason": "Wide RUSTLE SFX strip with no artwork."
+    },
+    {
+      "sceneId": "S69",
+      "reason": "Tiny diagonal ground sliver transition filler."
+    },
+    {
+      "sceneId": "S71",
+      "reason": "Series credits strip at end of chapter."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S01",
+      "beat": "Shuji, Reina, and their blond teammate square off against the mutant Armor Bear.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S11",
+      "beat": "Reina engulfs the bear in fire to slow its charge.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S24",
+      "beat": "Delphis, a veteran demon assassin, watches from the shadows.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S32",
+      "beat": "Shuji finishes off the mutant Armor Bear.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S37",
+      "beat": "Kai ambushes Delphis from behind with a knife at his throat.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S44",
+      "beat": "Kai slices Delphis's legs to pin him silently.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S60",
+      "beat": "Delphis crushes a poison capsule in his tooth rather than talk.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S66",
+      "beat": "A glowing blue system notification triggers beside Kai after the kill.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S70",
+      "beat": "Rin steps out of cover trembling as Kai locks eyes on her.",
+      "weight": "support",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose smooth, vivid, cause-to-effect, zero em-dashes, zero copied dialogue."
+}

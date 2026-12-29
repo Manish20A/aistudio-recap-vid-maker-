@@ -214,47 +214,48 @@ def trim_border_gutters(arr: np.ndarray) -> tuple[np.ndarray, dict[str, int] | N
         ring.append(arr[y, width - 1])
     ring_arr = np.asarray(ring, dtype=np.float32)
     bg = np.median(ring_arr, axis=0)
-    tolerance = 22.0
+    bg_lum = 0.299 * float(bg[0]) + 0.587 * float(bg[1]) + 0.114 * float(bg[2])
+    tolerance = 28.0
+    strong_diff = 90.0
 
-    def is_bg(r: np.ndarray, g: np.ndarray, b: np.ndarray) -> np.ndarray:
-        return (
-            ((r > 238) & (g > 238) & (b > 238))
-            | ((r < 20) & (g < 20) & (b < 20))
-            | (
-                (np.abs(r - bg[0]) <= tolerance)
-                & (np.abs(g - bg[1]) <= tolerance)
-                & (np.abs(b - bg[2]) <= tolerance)
-            )
+    def classify_line(
+        r: np.ndarray, g: np.ndarray, b: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray]:
+        dr = np.abs(r - bg[0])
+        dg = np.abs(g - bg[1])
+        db = np.abs(b - bg[2])
+        is_bg = (dr <= tolerance) & (dg <= tolerance) & (db <= tolerance)
+        if bg_lum > 180.0:
+            is_bg = is_bg | ((r > 232) & (g > 232) & (b > 232))
+        elif bg_lum < 75.0:
+            is_bg = is_bg | ((r < 26) & (g < 26) & (b < 26))
+        strong_fg = (~is_bg) & (
+            (dr > strong_diff) | (dg > strong_diff) | (db > strong_diff)
         )
+        return is_bg, strong_fg
 
     uniform_ratio = 0.92
-    x_step = max(1, int(math.floor(width / 64)))
-    y_step = max(1, int(math.floor(height / 64)))
+    strong_fg_cap = 0.015
+    x_step = max(1, int(math.floor(width / 128)))
+    y_step = max(1, int(math.floor(height / 128)))
     xs = np.arange(0, width, x_step)
     ys = np.arange(0, height, y_step)
 
-    # Precompute which sampled pixels are background on the sampled grid.
-    sampled = arr[np.ix_(ys, xs)].astype(np.float32)
-    bg_mask = is_bg(sampled[:, :, 0], sampled[:, :, 1], sampled[:, :, 2])
-
-    # Each sampled row corresponds to y value ys[j]; width samples at xs.
-    row_bg = bg_mask.mean(axis=1) >= uniform_ratio  # indexed by sampled y
-    col_bg = bg_mask.mean(axis=0) >= uniform_ratio  # indexed by sampled x
-
     def row_is_bg(y: int) -> bool:
-        # JS samples every x = 0, step, ... < width; nearest sampled y row is y
-        # only when y is a sample; rows are scanned one pixel at a time, so
-        # sample the actual row for exactness.
         row = arr[y].astype(np.float32)
-        vals = is_bg(row[xs, 0], row[xs, 1], row[xs, 2])
-        return bool(vals.mean() >= uniform_ratio)
+        bg_mask, strong_mask = classify_line(row[xs, 0], row[xs, 1], row[xs, 2])
+        return bool(
+            bg_mask.mean() >= uniform_ratio and strong_mask.mean() <= strong_fg_cap
+        )
 
     def col_is_bg(x: int) -> bool:
         col = arr[:, x].astype(np.float32)
-        vals = is_bg(col[ys, 0], col[ys, 1], col[ys, 2])
-        return bool(vals.mean() >= uniform_ratio)
+        bg_mask, strong_mask = classify_line(col[ys, 0], col[ys, 1], col[ys, 2])
+        return bool(
+            bg_mask.mean() >= uniform_ratio and strong_mask.mean() <= strong_fg_cap
+        )
 
-    max_side_trim = 0.40
+    max_side_trim = 0.55
     top = 0
     max_top = int(math.floor(height * max_side_trim))
     while top < max_top and row_is_bg(top):
@@ -275,8 +276,8 @@ def trim_border_gutters(arr: np.ndarray) -> tuple[np.ndarray, dict[str, int] | N
     while right < max_right and col_is_bg(width - 1 - right):
         right += 1
 
-    inset_x = min(10, js_round(width * 0.012))
-    inset_y = min(10, js_round(height * 0.012))
+    inset_x = min(4, js_round(width * 0.005))
+    inset_y = min(4, js_round(height * 0.005))
     left = max(0, left - inset_x)
     right = max(0, right - inset_x)
     top = max(0, top - inset_y)
@@ -284,7 +285,7 @@ def trim_border_gutters(arr: np.ndarray) -> tuple[np.ndarray, dict[str, int] | N
 
     crop_w = width - left - right
     crop_h = height - top - bottom
-    if crop_w < max(64, width * 0.40) or crop_h < max(64, height * 0.40):
+    if crop_w < max(64, width * 0.30) or crop_h < max(64, height * 0.30):
         return arr, None
     if crop_w == width and crop_h == height:
         return arr, None

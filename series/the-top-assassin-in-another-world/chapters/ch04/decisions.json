@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "updatedAt": 1798474280055,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [
+      {
+        "name": "Kai Shinjo — connects Steady's report about demon Subjugation to last night's cl",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Steady — eccentric blond bespectacled researcher in a lab coat who examines the ",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido — after one week leaps from D–F stats to Attack A, Defense B, Agility",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi, Shunsuke Arashi, Rin Kanzaki, Mirei Hashimoto, Reina Nagase — the ",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Leonora Degares — politely benches Kai in the library, praises the class's rapid",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Demonism / Demonic Energy — power originating from the God of Death, granted to the Demon Lord and d",
+      "Demon Slayer Lv. 1 — Shuji Mido's newly revealed hero blessing."
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S07",
+      "reason": "Pure white speech-bubble panel; monster-diet lore rides on S06/S08."
+    },
+    {
+      "sceneId": "S15",
+      "reason": "Tiny AHEM interruption sliver bridged smoothly between S14 and S16."
+    },
+    {
+      "sceneId": "S23",
+      "reason": "Redundant shudder effect panel duplicating Kai's dread in S22 and S24."
+    },
+    {
+      "sceneId": "S30",
+      "reason": "Heels-clicking sliver redundant before Leonora speaks in S31."
+    },
+    {
+      "sceneId": "S41",
+      "reason": "Empty blue sky panel with clipped narration edge."
+    },
+    {
+      "sceneId": "S50",
+      "reason": "Duplicate flying-sword panel right after S49 disarm."
+    },
+    {
+      "sceneId": "S53",
+      "reason": "Small sleeve motion fragment between S52 victory and S54 grin."
+    },
+    {
+      "sceneId": "S69",
+      "reason": "Small doorway STEP sliver redundant before S70 full entrance."
+    },
+    {
+      "sceneId": "S73",
+      "reason": "Smiling THANK YOU close-up folded into S74 schedule announcement."
+    },
+    {
+      "sceneId": "S80",
+      "reason": "Cropped chin-sweat ending fragment; tension lands cleanly on S79."
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

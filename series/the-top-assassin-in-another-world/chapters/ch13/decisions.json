@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "updatedAt": 1798542573752,
+  "storyBible": {
+    "genreTone": "Dark fantasy isekai thriller, crisp action pacing, grounded commentary, monetization-safe phrasing.",
+    "synopsis": "Kai convinces a reluctant Shunsuke to team up by revealing the Red Dragon's flipped weak scale. Kai draws the beast's fury so Shunsuke can blow the weak spot sky-high, finishing the dragon while Shuji's squad wipes out the remaining monsters. Ryoya knocks Steady off the wall into a water-bubble trap, but the traitor dies instantly from a demonic curse just as he begs to confess everything.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "Baits the Red Dragon so Shunsuke can detonate its inverted scale.",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "Reluctantly teams up with Kai and blows up the dragon's weak scale.",
+        "facts": ""
+      },
+      {
+        "name": "Steady Arkheim",
+        "role": "Captured in a water bubble trap and killed by a demonic curse before talking.",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya",
+        "role": "Blasts Steady off the tower wall using wind magic.",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "Finishes off the remaining Ogres, Goblins, and Veil Lizards with Reina and allie",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Red Dragon",
+      "Explosion",
+      "Demonic Curse",
+      "Weak Scale"
+    ],
+    "continuity": "Red Dragon slain via Kai and Shunsuke's team-up. Steady Arkheim captured but killed instantly by a demonic curse (same fail-safe pattern as Delphis), convincing Kai the demons are far more dangerous than expected."
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "Repeated back-shot matching S01."
+    },
+    {
+      "sceneId": "S08",
+      "reason": "Pure fire speed-blur streak merged into S07/S09."
+    },
+    {
+      "sceneId": "S11",
+      "reason": "Vertical claw blur redundant with S10/S12."
+    },
+    {
+      "sceneId": "S17",
+      "reason": "Narrow foot/claw sliver redundant with S16."
+    },
+    {
+      "sceneId": "S26",
+      "reason": "Pure ROAR text burst merged into S27."
+    },
+    {
+      "sceneId": "S37",
+      "reason": "Boot step sliver transition redundant with S36/S38."
+    },
+    {
+      "sceneId": "S40",
+      "reason": "Open jaws close-up redundant with S39/S41."
+    },
+    {
+      "sceneId": "S50",
+      "reason": "TSSS dust cloud card merged into S49/S51."
+    },
+    {
+      "sceneId": "S54",
+      "reason": "Legs beside dead dragon jaw sliver redundant with S53."
+    },
+    {
+      "sceneId": "S63",
+      "reason": "Boots standing sliver redundant with S62."
+    },
+    {
+      "sceneId": "S69",
+      "reason": "Vertical WHOOSH fall line redundant with S68/S70."
+    },
+    {
+      "sceneId": "S79",
+      "reason": "SLUMP water bubble blur merged into S80."
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S21",
+      "beat": "Kai points out the Red Dragon's inverted weak scale.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S47",
+      "beat": "Shunsuke blows open the dragon's flipped scale and drops the beast.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S62",
+      "beat": "Shuji, Reina, and their ally finish the remaining monsters.",
+      "weight": "support",
+      "characters": []
+    },
+    {
+      "sceneId": "S66",
+      "beat": "Ryoya blasts Steady off the tower wall into a water bubble trap.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S77",
+      "beat": "A demonic curse kills Steady before he can spill a single secret.",
+      "weight": "key",
+      "characters": []
+    },
+    {
+      "sceneId": "S83",
+      "beat": "Kai realizes the demons are far more dangerous than anyone imagined.",
+      "weight": "key",
+      "characters": []
+    }
+  ],
+  "notes": "Keep prose smooth, vivid, active third-person, zero em-dashes, zero copied dialogue."
+}
