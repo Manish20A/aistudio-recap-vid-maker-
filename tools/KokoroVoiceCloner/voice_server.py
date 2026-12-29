@@ -12,6 +12,7 @@ Run with the project venv:
     .venv\\Scripts\\python.exe voice_server.py --port 8880
 """
 import argparse
+import gc
 import io
 import json
 import os
@@ -50,6 +51,26 @@ TARGET_TP = -1.5
 
 # Kokoro is ~2x realtime on CPU; a long narration line can take 8-10s.
 FFMPEG_TIMEOUT = 120
+# At most this many ffmpeg preset chains at once. The studio keeps 6 requests in
+# flight to hide the slow audio tail, but running 6 loudnorm/filter graphs at the
+# same time was what pushed the host into OOM when the browser/render was busy.
+# Two keeps the tail overlapped with the next line's inference while peak memory
+# stays flat.
+FFMPEG_MAX_CONCURRENT = 2
+FFMPEG_SEM = threading.BoundedSemaphore(FFMPEG_MAX_CONCURRENT)
+
+# A host-memory spike makes PyTorch's CPU allocator throw RuntimeError("...
+# DefaultCPUAllocator: not enough memory ..."). It is transient: free caches,
+# collect garbage, let whatever else was using RAM finish, and try again instead
+# of failing the scene (and, before, pausing the whole voice run).
+SYNTH_OOM_RETRIES = 3
+OOM_HINTS = (
+    "not enough memory",
+    "defaultcpuallocator",
+    "out of memory",
+    "bad_alloc",
+    "cannot allocate memory",
+)
 
 STATE = {"pack": None, "pipe": None, "ready": False, "error": None}
 SYNTH_LOCK = threading.Lock()
@@ -75,6 +96,14 @@ def _cache_key(text, speed, fmt):
 def _cache_get(key):
     with CACHE_LOCK:
         return CACHE.get(key)
+
+
+def _cache_trim_to(max_bytes):
+    with CACHE_LOCK:
+        while CACHE_BYTES[0] > max_bytes and CACHE:
+            oldest = next(iter(CACHE))
+            dropped = CACHE.pop(oldest)
+            CACHE_BYTES[0] -= len(dropped[0])
 
 
 def _cache_put(key, data, duration):
@@ -129,16 +158,43 @@ def synthesize_raw(text, speed):
     return audio
 
 
+def _is_oom(exc):
+    if isinstance(exc, MemoryError):
+        return True
+    msg = str(exc).lower()
+    return any(hint in msg for hint in OOM_HINTS)
+
+
+def synthesize_with_retry(text, speed):
+    """Run Kokoro, retrying transient host-OOM failures. Caller holds SYNTH_LOCK."""
+    for attempt in range(1, SYNTH_OOM_RETRIES + 1):
+        try:
+            return synthesize_raw(text, speed)
+        except Exception as exc:
+            if attempt >= SYNTH_OOM_RETRIES or not _is_oom(exc):
+                raise
+            print(
+                f"[!] Synthesis hit host OOM (attempt {attempt}/{SYNTH_OOM_RETRIES}); "
+                "freeing caches and retrying..."
+            )
+            # Give the memory back before retrying: drop older rendered-line
+            # cache entries (they are re-renderable) and collect any garbage.
+            _cache_trim_to(CACHE_MAX_BYTES // 2)
+            gc.collect()
+            time.sleep(0.75 * attempt)
+
+
 # --------------------------------------------------------------------------- #
 # processing
 # --------------------------------------------------------------------------- #
 def run_ffmpeg(args):
-    proc = subprocess.run(
-        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + args,
-        capture_output=True,
-        text=True,
-        timeout=FFMPEG_TIMEOUT,
-    )
+    with FFMPEG_SEM:
+        proc = subprocess.run(
+            ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"] + args,
+            capture_output=True,
+            text=True,
+            timeout=FFMPEG_TIMEOUT,
+        )
     if proc.returncode != 0:
         raise RuntimeError(proc.stderr.strip()[-800:] or "ffmpeg failed")
 
@@ -276,7 +332,7 @@ class Handler(BaseHTTPRequestHandler):
             })
 
         try:
-            raw = synthesize_raw(text, speed)
+            raw = synthesize_with_retry(text, speed)
         except Exception as exc:
             traceback.print_exc()
             return self._json(500, {"error": str(exc)})
@@ -306,7 +362,7 @@ def prewarm():
     started = time.time()
     try:
         with SYNTH_LOCK:
-            raw = synthesize_raw(text, 1.0)
+            raw = synthesize_with_retry(text, 1.0)
         data, duration = process(raw, "mp3")
         _cache_put(_cache_key(text, 1.0, "mp3"), data, duration)
         print(f"[*] Prewarm complete in {time.time() - started:.1f}s")

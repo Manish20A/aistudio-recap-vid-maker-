@@ -654,23 +654,36 @@ export default function App() {
       // one-line-at-a-time) if the queue wait ever feels too long.
       const concurrency = Math.max(1, Math.min(6, 6));
 
-      // A single line can flake (transient 500, reset connection, a lost upload
-      // response) while the server is healthy. Each scene therefore gets 3
-      // attempts, and whatever still failed gets one more sweep after the queue
-      // has drained, before the run reports itself paused with missing audio.
+      // A single line can flake (transient 500 / host OOM, reset connection, a
+      // lost upload response) while the server is healthy. Each scene therefore
+      // gets 3 attempts, and whatever still failed is re-swept after the queue
+      // has drained while the voice server keeps answering.
       const MAX_ATTEMPTS = 3;
-      const MAX_SOFT_BLOCKS = 2;
+      // A paused run should mean the voice server is really gone, not that a few
+      // lines hit a transient host-memory spike. Only a server that is offline,
+      // or one that stays online but finishes nothing at all for this long,
+      // hard-stops the batch. Everything else is retried with a shared cooldown.
+      const STALL_MS = 8 * 60 * 1000;
+      const COOLDOWNS_MS = [0, 2000, 5000, 10000, 20000, 30000];
+      const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
-      // Three failures in a row *usually* means the server died mid-run, but with
-      // three workers it can also be three lines hitting the same hiccup at once.
-      // Stop immediately only when the voice server is really unreachable (so a
-      // dead server never burns 100s per remaining scene); a healthy server gets
-      // a couple of soft resets first.
       let consecutiveFailures = 0;
-      let softBlocks = 0;
+      let cooldownLevel = 0;
+      let cooldownUntil = 0;
+      let lastProgressAt = Date.now();
       let completed = 0;
       let blockedReason = '';
       const failedTargets = new Map<string, RecapScene>();
+
+      // Workers share a cooldown: when a burst of failures hits a still-healthy
+      // server, everyone backs off together instead of hammering it.
+      const waitForCooldown = async () => {
+        while (!blockedReason) {
+          const left = cooldownUntil - Date.now();
+          if (left <= 0) return;
+          await sleep(Math.min(left, 1000));
+        }
+      };
 
       const synthesizeOne = async (scene: RecapScene): Promise<SynthResult | null> => {
         const sceneText = (scene.narration || '').trim();
@@ -758,6 +771,8 @@ export default function App() {
         let nextIndex = 0;
         const worker = async () => {
           while (!blockedReason) {
+            await waitForCooldown();
+            if (blockedReason) return;
             const n = nextIndex++;
             if (n >= queue.length) return;
             const scene = queue[n];
@@ -767,12 +782,20 @@ export default function App() {
               failedTargets.set(scene.id, scene);
               consecutiveFailures += 1;
               if (consecutiveFailures >= 3 && !blockedReason) {
+                const now = Date.now();
                 const online = await isVoiceServerOnline();
-                if (!online || softBlocks >= MAX_SOFT_BLOCKS) {
+                if (!online) {
                   blockedReason =
-                    'Voice synthesis stopped: three scenes in a row failed. The cloned-voice server on port 8880 is not responding.';
+                    'Voice synthesis stopped: three scenes in a row failed and the cloned-voice server on port 8880 is not responding. Start it with "npm run tts:voice", then click Continue.';
+                } else if (now - lastProgressAt >= STALL_MS) {
+                  blockedReason =
+                    'Voice synthesis stopped: the cloned-voice server on port 8880 is online but no scene has finished for over 8 minutes. Finished panels are saved — check the voice server, then click Continue.';
                 } else {
-                  softBlocks += 1;
+                  // Healthy server, transient failure burst (e.g. host OOM while
+                  // rendering): back off for everyone and keep going. No pause,
+                  // no lost progress — each finished scene is committed already.
+                  cooldownLevel = Math.min(cooldownLevel + 1, COOLDOWNS_MS.length - 1);
+                  cooldownUntil = Date.now() + COOLDOWNS_MS[cooldownLevel];
                   consecutiveFailures = 0;
                 }
               }
@@ -780,6 +803,9 @@ export default function App() {
             }
 
             consecutiveFailures = 0;
+            cooldownLevel = 0;
+            cooldownUntil = 0;
+            lastProgressAt = Date.now();
             failedTargets.delete(scene.id);
             rendered.push(result);
             renderedVoiceRef.current.set(scene.id, result);
@@ -816,13 +842,33 @@ export default function App() {
 
       await runPool(targets);
 
-      // Second sweep for stragglers once the queue has drained. A line that
+      // Straggler sweeps after the queue has drained: re-run every scene that
+      // still has no audio, as long as the server keeps answering. A line that
       // already rendered on the server comes back from its cache in
-      // milliseconds, so recovering a single flaky panel is nearly free.
-      if (!blockedReason && failedTargets.size > 0) {
+      // milliseconds, so recovering a flaky panel is nearly free. We stop after
+      // three sweeps that recover nothing (so one permanently broken line can
+      // never loop forever) or when the server goes offline / stalls.
+      let drySweeps = 0;
+      while (!blockedReason && failedTargets.size > 0 && drySweeps < 3) {
+        if (Date.now() - lastProgressAt >= STALL_MS) {
+          if (!(await isVoiceServerOnline())) {
+            blockedReason =
+              'Voice synthesis stopped: the cloned-voice server on port 8880 is not responding. Start it with "npm run tts:voice", then click Continue.';
+          } else {
+            blockedReason =
+              'Voice synthesis stopped: the cloned-voice server on port 8880 is online but no scene has finished for over 8 minutes. Finished panels are saved — check the voice server, then click Continue.';
+          }
+          break;
+        }
+        const before = failedTargets.size;
+        await sleep(COOLDOWNS_MS[Math.min(drySweeps + 1, COOLDOWNS_MS.length - 1)]);
         consecutiveFailures = 0;
-        softBlocks = 0;
+        cooldownLevel = 0;
+        cooldownUntil = 0;
         await runPool([...failedTargets.values()]);
+        if (blockedReason) break;
+        if (failedTargets.size >= before) drySweeps += 1;
+        else drySweeps = 0;
       }
 
       if (blockedReason) {
