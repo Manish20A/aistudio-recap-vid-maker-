@@ -26,7 +26,10 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 if hasattr(sys.stdout, "reconfigure"):
-    sys.stdout.reconfigure(encoding="utf-8")
+    # line_buffering: when stdout is redirected to a log file Python would
+    # otherwise hold lines in a block buffer, so the log lagged behind reality
+    # and the last requests before an error were missing from it.
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TMP_DIR = os.path.join(HERE, ".server-tmp")

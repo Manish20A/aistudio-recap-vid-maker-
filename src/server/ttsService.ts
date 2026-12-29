@@ -69,7 +69,9 @@ export async function checkLocalTTSStatus(url = DEFAULT_LOCAL_TTS_URL): Promise<
   try {
     const baseUrl = url.replace(/\/v1\/audio\/speech\/?$/, '');
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 1200);
+    // Generous enough that a busy host does not make a live server look offline
+    // (a false "offline" used to hard-stop an in-progress voice run).
+    const timeoutId = setTimeout(() => controller.abort(), 3000);
     const res = await fetch(baseUrl || url, { method: 'GET', signal: controller.signal });
     clearTimeout(timeoutId);
     return {

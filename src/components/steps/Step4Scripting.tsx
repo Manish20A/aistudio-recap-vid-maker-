@@ -161,6 +161,18 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
   })();
 
   const pipelineNote = autoPipeline?.error || autoPipeline?.message || '';
+  // A persisted pause message can go stale: the remaining panels may have been
+  // finished afterwards with "Continue Voicing" / "Continue Blanking" (those
+  // save scenes but do not run the pipeline). Never tell the user panels are
+  // still pending when the live project says prep is complete.
+  const prepPauseIsStale =
+    !autoPipelineInProgress &&
+    prepRemaining === 0 &&
+    (pipelineStage === 'paused' || pipelineStage === 'error') &&
+    /still to (blank|voice)|still pending/i.test(pipelineNote);
+  const shownPipelineNote = prepPauseIsStale
+    ? 'Prep is complete — every panel is blanked and voiced. Click "Continue Everything (Render + Upload)" to render the 1080p video and upload it to YouTube as Unlisted.'
+    : pipelineNote;
 
   return (
     <div className="max-w-7xl mx-auto py-5 flex flex-col gap-5">
@@ -458,24 +470,28 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
         </div>
 
         {/* Run Everything pipeline status: last message / error from the persisted stage */}
-        {autoPipeline && !autoPipelineInProgress && pipelineNote && (
+        {autoPipeline && !autoPipelineInProgress && shownPipelineNote && (
           <div
             className={`p-3 rounded-xl border text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 ${
               pipelineStage === 'done'
                 ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200'
-                : pipelineStage === 'paused' || pipelineStage === 'error'
-                  ? 'bg-amber-500/10 border-amber-500/40 text-amber-200'
-                  : 'bg-sky-500/10 border-sky-500/40 text-sky-100'
+                : prepPauseIsStale
+                  ? 'bg-sky-500/10 border-sky-500/40 text-sky-100'
+                  : pipelineStage === 'paused' || pipelineStage === 'error'
+                    ? 'bg-amber-500/10 border-amber-500/40 text-amber-200'
+                    : 'bg-sky-500/10 border-sky-500/40 text-sky-100'
             }`}
           >
             <div className="flex items-start gap-2">
               {pipelineStage === 'done' ? (
                 <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              ) : prepPauseIsStale ? (
+                <Check className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
               ) : (
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
               )}
               <span>
-                <span className="font-bold">Run Everything:</span> {pipelineNote}
+                <span className="font-bold">Run Everything:</span> {shownPipelineNote}
               </span>
             </div>
             {autoPipeline.uploadedUrl && (

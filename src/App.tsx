@@ -12,6 +12,7 @@ import {
   createDefaultProject, 
   clearProjectStorage,
   loadProjectSnapshot,
+  queueProjectSnapshot,
   saveProjectToStorage, 
   loadProjectFromStorage, 
   loadProjectFromIDB,
@@ -27,7 +28,7 @@ import {
 } from './utils/panelSlicer';
 import { cleanAndCropScenePanel, trimPanelMargins, trimBlankDialogueEdges } from './utils/speechBubbleCleaner';
 import { persistBatchAsset, BUBBLE_BATCH_VERSION, isBubbleBatchDone } from './utils/batchAssets';
-import { clearProjectFromIDB } from './utils/indexedDbStorage';
+import { clearProjectFromIDB, saveProjectToIDB } from './utils/indexedDbStorage';
 import { findNearDuplicatePanels } from './utils/panelDedupe';
 import { 
   isScanlationCreditImage, 
@@ -299,50 +300,96 @@ export default function App() {
   /** Guards the one-click "Run Everything" pipeline against a double click. */
   const autoPipelineRunningRef = useRef(false);
 
-  // If a full saved project with high-resolution artwork exists in IndexedDB, restore it
+  // Restore the saved project. Two copies exist: IndexedDB in the browser and
+  // the crash-proof disk snapshot on the server (written on every commit). Both
+  // are read and the one with MORE finished work wins — an async IndexedDB write
+  // cut short by a reload/restart can lag dozens of voiced/blanked scenes behind
+  // the disk copy, and adopting that stale copy used to make finished panels look
+  // unvoiced again (and re-render them).
   const [projectHydrated, setProjectHydrated] = useState(false);
   useEffect(() => {
     const run = (async () => {
       try {
-        const idbProj = await loadProjectFromIDB();
-        if (idbProj && idbProj.scenes && idbProj.scenes.length > 0) {
+        const [idbProj, snapshot] = await Promise.all([
+          loadProjectFromIDB().catch(() => null),
+          loadProjectSnapshot().catch(() => null)
+        ]);
+        const usable = (p: RecapProject | null | undefined): p is RecapProject =>
+          !!p && Array.isArray(p.scenes) && p.scenes.length > 0;
+        // Completed work = voiced scenes + blanked panels. Higher is more progress;
+        // ties fall back to the newer updatedAt, then to the IndexedDB copy.
+        const progress = (p: RecapProject) => {
+          let done = 0;
+          for (const s of p.scenes) {
+            if (s.audioUrl) done += 1;
+            if (s.bubbleBatchVersion === BUBBLE_BATCH_VERSION) done += 1;
+          }
+          return {
+            done,
+            updatedAt: Number(p.updatedAt) || 0,
+            artwork: p.scenes.filter((s) => !!s.imageUrl).length
+          };
+        };
+        let localArtwork = 0;
+        try {
+          localArtwork = (loadProjectFromStorage()?.scenes || []).filter((s) => !!s.imageUrl).length;
+        } catch {}
+
+        let chosen: RecapProject | null = null;
+        let fromDisk = false;
+        let diskNeedsSync = false;
+        if (usable(idbProj) && usable(snapshot)) {
+          const a = progress(idbProj);
+          const b = progress(snapshot);
+          const diskMoreProgress =
+            b.done > a.done || (b.done === a.done && b.updatedAt > a.updatedAt);
+          // Never adopt a copy with no artwork when the other one has some and
+          // the localStorage mirror is stripped (it can't substitute artwork).
+          const idbHasNoArtwork = a.artwork === 0 && localArtwork === 0 && b.artwork > 0;
+          if (diskMoreProgress || idbHasNoArtwork) {
+            chosen = snapshot;
+            fromDisk = true;
+          } else {
+            chosen = idbProj;
+            // Browser copy is ahead (e.g. an earlier snapshot POST failed):
+            // push it to the server snapshot so the crash copy catches up.
+            diskNeedsSync = a.done > b.done || a.updatedAt > b.updatedAt;
+          }
+        } else if (usable(idbProj)) {
+          const a = progress(idbProj);
           // Only adopt the IndexedDB copy when it actually holds artwork. The
           // localStorage mirror strips data URLs, so a stripped copy must never
           // overwrite scenes that still have their images.
-          const idbArtwork = idbProj.scenes.filter(s => s.imageUrl).length;
-          const localArtwork = (loadProjectFromStorage()?.scenes || []).filter(s => s.imageUrl).length;
-          if (idbArtwork > 0 || localArtwork === 0) {
-            const hydrated: RecapProject = {
-              ...idbProj,
-              scenes: idbProj.scenes.map(s => ({ ...s, sfx: 'none' as const }))
-            };
-            // Publish the slice before the awaited promise resolves: React state
-            // lands on a later render, so a handler waiting on hydration would
-            // otherwise still read the stripped pre-hydration project.
-            projectRef.current = hydrated;
-            setProject(hydrated);
-            if (hydrated.youtubePackaging) setPackaging(hydrated.youtubePackaging);
-            const savedStep = localStorage.getItem('recap_current_step');
-            if (!savedStep && idbProj.scenes.some(s => s.narration)) {
-              setCurrentStep(4);
-            }
-            return;
-          }
+          if (a.artwork > 0 || localArtwork === 0) chosen = idbProj;
+        } else if (usable(snapshot)) {
+          // Browser store is empty (renderer crash, error-screen reset, fresh
+          // profile): the disk snapshot still holds artwork and script.
+          chosen = snapshot;
+          fromDisk = true;
         }
-        // The browser store is empty: a renderer crash or the error screen's
-        // reset takes the whole origin with it. The disk snapshot still holds
-        // the artwork and the script, so the chapter is not lost.
-        const snapshot = await loadProjectSnapshot();
-        if (snapshot) {
+
+        if (chosen) {
           const hydrated: RecapProject = {
-            ...snapshot,
-            scenes: snapshot.scenes.map(s => ({ ...s, sfx: 'none' as const }))
+            ...chosen,
+            scenes: chosen.scenes.map((s) => ({ ...s, sfx: 'none' as const }))
           };
+          // Publish through the ref before the awaited promise resolves: React
+          // state lands on a later render, so a handler waiting on hydration
+          // would otherwise still read the stripped pre-hydration project.
           projectRef.current = hydrated;
           setProject(hydrated);
           if (hydrated.youtubePackaging) setPackaging(hydrated.youtubePackaging);
-          setCurrentStep(4);
-          setStatusMessage('Restored the last saved chapter from the disk snapshot.');
+          const savedStep = localStorage.getItem('recap_current_step');
+          if (!savedStep && hydrated.scenes.some((s) => s.narration)) {
+            setCurrentStep(4);
+          }
+          if (fromDisk) {
+            setStatusMessage('Restored the most complete saved chapter from the disk snapshot.');
+            // Bring the browser copy up to date so the next load has the same state.
+            saveProjectToIDB(hydrated).catch(() => {});
+          } else if (diskNeedsSync) {
+            queueProjectSnapshot(hydrated);
+          }
         }
       } catch {
       } finally {
@@ -612,18 +659,30 @@ export default function App() {
         return { rendered, failed, fallback, blocked: false, reason: '' };
       }
 
+      const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+      // Two probes with a small gap: a single slow status reply while the host is
+      // under memory pressure must not be mistaken for a dead voice server and
+      // hard-stop a healthy run.
       const isVoiceServerOnline = async (): Promise<boolean> => {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-        try {
-          const res = await fetch('/api/local-tts/status', { signal: controller.signal });
-          const status = res.ok ? await res.json() : null;
-          return !!status?.online;
-        } catch {
-          return false;
-        } finally {
-          clearTimeout(timeoutId);
+        for (let probe = 0; probe < 2; probe++) {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 4000);
+          try {
+            const res = await fetch(`/api/local-tts/status?t=${Date.now()}`, {
+              signal: controller.signal,
+              cache: 'no-store'
+            });
+            const status = res.ok ? await res.json() : null;
+            if (status?.online) return true;
+          } catch {
+            // try once more below
+          } finally {
+            clearTimeout(timeoutId);
+          }
+          if (probe === 0) await sleep(800);
         }
+        return false;
       };
 
       // Hard gate: never start against a dead voice server. The old path silently
@@ -665,7 +724,6 @@ export default function App() {
       // hard-stops the batch. Everything else is retried with a shared cooldown.
       const STALL_MS = 8 * 60 * 1000;
       const COOLDOWNS_MS = [0, 2000, 5000, 10000, 20000, 30000];
-      const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
       let consecutiveFailures = 0;
       let cooldownLevel = 0;
@@ -812,26 +870,42 @@ export default function App() {
 
             // Commit per scene (through the synchronous ref) so every finished
             // clip is autosaved right away and a refresh resumes at the next one.
-            commitProject((prev) => {
-              const scs = [...prev.scenes];
-              const idx = scs.findIndex((s) => s.id === scene.id);
-              if (idx >= 0) {
-                scs[idx] = {
-                  ...scs[idx],
-                  audioUrl: result.audioUrl,
-                  duration: result.duration,
-                  wordTimings: result.wordTimings
-                };
-              }
-              return { ...prev, scenes: scs, updatedAt: Date.now() };
-            });
+            // A bookkeeping/UI-callback error must never reject the worker: that
+            // would reject Promise.all and abort the whole batch (every other
+            // in-flight line would be dropped even though TTS already rendered
+            // it). Treat it as a failed scene instead; the straggler sweep then
+            // re-commits it from the voice server's cache.
+            try {
+              commitProject((prev) => {
+                const scs = [...prev.scenes];
+                const idx = scs.findIndex((s) => s.id === scene.id);
+                if (idx >= 0) {
+                  scs[idx] = {
+                    ...scs[idx],
+                    audioUrl: result.audioUrl,
+                    duration: result.duration,
+                    wordTimings: result.wordTimings
+                  };
+                }
+                return { ...prev, scenes: scs, updatedAt: Date.now() };
+              });
+              onSceneDone?.(scene.id, rendered.length, targets.length);
+            } catch (commitErr) {
+              console.warn(
+                `[TTS] Saving the finished line for scene ${scene.id} failed; it stays pending and will be retried:`,
+                commitErr
+              );
+              failedTargets.set(scene.id, scene);
+              continue;
+            }
 
-            onSceneDone?.(scene.id, rendered.length, targets.length);
             completed += 1;
             if (!quiet) {
-              setProcessingTimer((prev) =>
-                prev ? { ...prev, current: Math.min(completed, targets.length) } : null
-              );
+              try {
+                setProcessingTimer((prev) =>
+                  prev ? { ...prev, current: Math.min(completed, targets.length) } : null
+                );
+              } catch {}
             }
           }
         };
@@ -2730,7 +2804,8 @@ export default function App() {
       }
       return { rendered: rendered.length, failed: failed.length, remaining, blocked: false };
     } catch (e: any) {
-      if (!quiet) setErrorMessage(`Voice synthesis error: ${e.message}`);
+      console.error('[TTS] Batch aborted by an unexpected error:', e);
+      if (!quiet) setErrorMessage(`Voice synthesis error: ${e?.message || e}`);
       const after = projectRef.current.scenes.filter((s) => (s.narration || '').trim());
       const remaining = after.filter((s) => !s.audioUrl).length;
       return { rendered: 0, failed: remaining, remaining, blocked: true };
@@ -3142,8 +3217,8 @@ export default function App() {
     });
     updateBanner();
 
-    try {
-      await Promise.all([
+    const runPrepPass = () =>
+      Promise.all([
         runBubbleCleanBatch({
           quiet: true,
           onProgress: (done) => {
@@ -3159,6 +3234,35 @@ export default function App() {
           }
         })
       ]);
+
+    try {
+      await runPrepPass();
+
+      // Both prep passes are resumable and only touch panels that are still
+      // missing work, so if something cut a pass short while the server is
+      // healthy, continue automatically instead of stopping on "Prep paused"
+      // and making the user click again. Only a reachable-server check decides:
+      // a missing voice server still pauses for the user to start it.
+      for (let retryPass = 0; retryPass < 3; retryPass++) {
+        const nowScenes = projectRef.current.scenes;
+        const leftBlank = nowScenes.filter((sc) => !isBubbleBatchDone(sc)).length;
+        const leftVoice = nowScenes.filter((s) => (s.narration || '').trim() && !s.audioUrl).length;
+        if (leftBlank === 0 && leftVoice === 0) break;
+        if (leftVoice > 0) {
+          const voiceAlive = await fetch(`/api/local-tts/status?t=${Date.now()}`, { cache: 'no-store' })
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null);
+          if (!voiceAlive?.online) break;
+        }
+        voiceDoneBase = voiceTotal - leftVoice;
+        voiceDone = voiceDoneBase;
+        blankDone = blankTotal - leftBlank;
+        setStatusMessage(
+          `Run Everything — finishing ${leftBlank} panel${leftBlank === 1 ? '' : 's'} to blank and ${leftVoice} line${leftVoice === 1 ? '' : 's'} to voice...`
+        );
+        await new Promise((resolve) => setTimeout(resolve, 2500));
+        await runPrepPass();
+      }
 
       const after = projectRef.current.scenes;
       const remainingBlank = after.filter((sc) => !isBubbleBatchDone(sc)).length;
