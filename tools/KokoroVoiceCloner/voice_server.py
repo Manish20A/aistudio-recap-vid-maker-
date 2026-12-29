@@ -334,6 +334,17 @@ class Handler(BaseHTTPRequestHandler):
                 "error": f"voice server busy: another line has been rendering for over {QUEUE_WAIT_SECONDS}s"
             })
 
+        # A duplicate request for the same line may have finished and cached its
+        # audio while this one waited for the lock; serve that instead of paying
+        # for a second inference. Release the lock before sending the response.
+        cached = _cache_get(key)
+        if cached is not None:
+            SYNTH_LOCK.release()
+            data, duration = cached
+            self._send_audio(data, duration, fmt, cached=True)
+            print(f"[CACHE] {len(text)} chars -> {duration:.2f}s in {fmt}")
+            return
+
         try:
             raw = synthesize_with_retry(text, speed)
         except Exception as exc:

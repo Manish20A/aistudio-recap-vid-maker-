@@ -1,4 +1,4 @@
-import json, os, sys
+import json, math, os, sys
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 
@@ -31,86 +31,125 @@ def load_composite(pages):
     return comp
 
 
+def _js_round(x):
+    """JS Math.round: nearest integer, ties toward +infinity."""
+    return int(math.floor(x + 0.5))
+
+
 def detect_bounds(im):
-    """Faithful port of detectPanelContentBounds from src/utils/panelSlicer.ts."""
+    """Exact port of detectPanelContentBounds from src/utils/panelSlicer.ts
+    (same algorithm as trim_border_gutters in scripts/agent_artifacts.py).
+
+    Rules:
+      - page background = per-channel lower median of the outermost ring;
+      - bg_lum = 0.299*bgR + 0.587*bgG + 0.114*bgB;
+      - a pixel is background when all channels are within TOLERANCE=28 of the
+        page background, or (only on light pages, bg_lum>180) pure white
+        r,g,b>232, or (only on dark pages, bg_lum<75) pure black r,g,b<26;
+      - an edge row/column is background when >=92% of samples (step
+        max(1, floor(dim/128))) are background AND strong-foreground samples
+        (any channel differing from bg by >90, not already background) are
+        <=1.5%;
+      - each side trims at most 55%, then a small inset (min(4, round(dim*0.005)))
+        is added back, and the remaining box must keep >= max(64, 30%) per side.
+    """
     width, height = im.size
     if width < 60 or height < 60:
         return None
     px = im.load()
 
-    def at(x, y):
-        return px[x, y]
-
-    ring_step = max(1, min(width, height) // 120)
-    ring = []
+    ring_step = max(1, int(math.floor(min(width, height) / 120)))
+    ring_r = []
+    ring_g = []
+    ring_b = []
     x = 0
     while x < width:
-        ring.append(at(x, 0))
-        ring.append(at(x, height - 1))
+        p0 = px[x, 0]
+        p1 = px[x, height - 1]
+        ring_r.append(p0[0]); ring_g.append(p0[1]); ring_b.append(p0[2])
+        ring_r.append(p1[0]); ring_g.append(p1[1]); ring_b.append(p1[2])
         x += ring_step
     y = 0
     while y < height:
-        ring.append(at(0, y))
-        ring.append(at(width - 1, y))
+        p0 = px[0, y]
+        p1 = px[width - 1, y]
+        ring_r.append(p0[0]); ring_g.append(p0[1]); ring_b.append(p0[2])
+        ring_r.append(p1[0]); ring_g.append(p1[1]); ring_b.append(p1[2])
         y += ring_step
-    n = len(ring)
-    bgR = sorted(p[0] for p in ring)[n // 2]
-    bgG = sorted(p[1] for p in ring)[n // 2]
-    bgB = sorted(p[2] for p in ring)[n // 2]
+    n = len(ring_r)
+    mid = n // 2
+    bgR = sorted(ring_r)[mid]
+    bgG = sorted(ring_g)[mid]
+    bgB = sorted(ring_b)[mid]
+    bgLum = 0.299 * bgR + 0.587 * bgG + 0.114 * bgB
+    light_bg = bgLum > 180
+    dark_bg = bgLum < 75
 
-    def is_bg(r, g, b):
-        if r > 238 and g > 238 and b > 238:
-            return True
-        if r < 20 and g < 20 and b < 20:
-            return True
-        return abs(r - bgR) <= 22 and abs(g - bgG) <= 22 and abs(b - bgB) <= 22
+    TOLERANCE = 28
+    STRONG_DIFF = 90
+    UNIFORM_RATIO = 0.92
+    STRONG_FG_CAP = 0.015
+
+    def line_is_bg(pts):
+        samples = 0
+        background = 0
+        strong_fg = 0
+        for r, g, b in pts:
+            samples += 1
+            dr = r - bgR
+            gr = g - bgG
+            br = b - bgB
+            if dr < 0: dr = -dr
+            if gr < 0: gr = -gr
+            if br < 0: br = -br
+            is_bg = dr <= TOLERANCE and gr <= TOLERANCE and br <= TOLERANCE
+            if not is_bg:
+                if light_bg and r > 232 and g > 232 and b > 232:
+                    is_bg = True
+                elif dark_bg and r < 26 and g < 26 and b < 26:
+                    is_bg = True
+            if is_bg:
+                background += 1
+            elif dr > STRONG_DIFF or gr > STRONG_DIFF or br > STRONG_DIFF:
+                strong_fg += 1
+        return (
+            samples > 0
+            and background / samples >= UNIFORM_RATIO
+            and strong_fg / samples <= STRONG_FG_CAP
+        )
+
+    x_step = max(1, width // 128)
+    y_step = max(1, height // 128)
+    xs = range(0, width, x_step)
+    ys = range(0, height, y_step)
 
     def row_is_bg(yy):
-        step = max(1, width // 64)
-        samples = 0
-        bg = 0
-        xx = 0
-        while xx < width:
-            r, g, b = at(xx, yy)
-            samples += 1
-            if is_bg(r, g, b):
-                bg += 1
-            xx += step
-        return samples > 0 and bg / samples >= 0.92
+        return line_is_bg([px[xx, yy] for xx in xs])
 
     def col_is_bg(xx):
-        step = max(1, height // 64)
-        samples = 0
-        bg = 0
-        yy = 0
-        while yy < height:
-            r, g, b = at(xx, yy)
-            samples += 1
-            if is_bg(r, g, b):
-                bg += 1
-            yy += step
-        return samples > 0 and bg / samples >= 0.92
+        return line_is_bg([px[xx, yy] for yy in ys])
 
-    max_trim = 0.40
+    MAX_SIDE_TRIM = 0.55
     top = 0
-    max_top = int(height * max_trim)
+    max_top = int(math.floor(height * MAX_SIDE_TRIM))
     while top < max_top and row_is_bg(top):
         top += 1
     bottom = 0
-    max_bottom = int(height * max_trim)
+    max_bottom = int(math.floor(height * MAX_SIDE_TRIM))
     while bottom < max_bottom and row_is_bg(height - 1 - bottom):
         bottom += 1
     left = 0
-    max_left = int(width * max_trim)
+    max_left = int(math.floor(width * MAX_SIDE_TRIM))
     while left < max_left and col_is_bg(left):
         left += 1
     right = 0
-    max_right = int(width * max_trim)
+    max_right = int(math.floor(width * MAX_SIDE_TRIM))
     while right < max_right and col_is_bg(width - 1 - right):
         right += 1
 
-    inset_x = min(10, round(width * 0.012))
-    inset_y = min(10, round(height * 0.012))
+    # Keep a tiny sliver of margin so lineart sitting on the edge is never cut.
+    inset_x = min(4, _js_round(width * 0.005))
+    inset_y = min(4, _js_round(height * 0.005))
     left = max(0, left - inset_x)
     right = max(0, right - inset_x)
     top = max(0, top - inset_y)
@@ -118,7 +157,7 @@ def detect_bounds(im):
 
     crop_w = width - left - right
     crop_h = height - top - bottom
-    if crop_w < max(64, width * 0.40) or crop_h < max(64, height * 0.40):
+    if crop_w < max(64, width * 0.30) or crop_h < max(64, height * 0.30):
         return None
     if crop_w == width and crop_h == height:
         return None
@@ -136,27 +175,16 @@ def process(task):
         raw = comp.crop((0, top, comp.width, bottom))
         exp_w, exp_h = int(task['width']), int(task['height'])
         bounds = detect_bounds(raw)
+        # Save exactly what detect_bounds returns — the same bounds the browser
+        # (detectPanelContentBounds) and agent_artifacts.trim_border_gutters
+        # produce. Recorded v2 dims (exp_w/exp_h) were made by the older trimmer,
+        # so they are reported for comparison only and never override the crop.
         if bounds:
             x, y, w, h = bounds
             panel = raw.crop((x, y, x + w, y + h))
         else:
             panel = raw
         exact = panel.width == exp_w and panel.height == exp_h
-        # If our browser-canvas port misses the recorded dimensions by a few
-        # pixels, trust the recorded crop size anchored at the detected bounds
-        # (or centre) so the rendered aspect ratio matches the v2 project.
-        if not exact:
-            if bounds:
-                x, y, w, h = bounds
-            else:
-                x, y, w, h = 0, 0, raw.width, raw.height
-            if panel.width != exp_w and exp_w <= raw.width:
-                x = max(0, min(raw.width - exp_w, x + (panel.width - exp_w) // 2))
-                w = exp_w
-            if panel.height != exp_h and exp_h <= raw.height:
-                y = max(0, min(raw.height - exp_h, y + (panel.height - exp_h) // 2))
-                h = exp_h
-            panel = raw.crop((x, y, x + w, y + h))
         out = os.path.join(ROOT, task['out'])
         os.makedirs(os.path.dirname(out), exist_ok=True)
         panel.save(out, 'JPEG', quality=92)

@@ -533,9 +533,11 @@ export default function App() {
   // ---------------------------------------------------------------------------
   // Voice synthesis plumbing
   //
-  // Every scene audio request funnels through `synthesizeScenes`, which renders
-  // one scene at a time (the cloned-voice server serialises internally, so
-  // parallel batches only pile up). Two refs matter here:
+  // Every scene audio request funnels through `synthesizeScenes`, which runs a
+  // 6-worker pool: each worker claims the next still-missing scene from a shared
+  // counter and immediately moves on when its line finishes (the cloned-voice
+  // server keeps one Kokoro inference at a time, but overlaps up to 2 ffmpeg
+  // preset chains and all network/save tails). Two refs matter here:
   //   • projectRef        - freshest project inside long async loops
   //   • renderedVoiceRef  - audio that is done but not yet committed to state
   //                         (React state updates land later than the await)
@@ -646,10 +648,12 @@ export default function App() {
         .filter((s): s is RecapScene => !!s && !!(s.narration || '').trim())
         .filter((s) => {
           if (force) return true;
-          if (s.audioUrl) return false;
-          const pending = renderedVoiceRef.current.get(s.id);
-          // A cached render is only reusable while the line is unchanged.
-          return !pending || pending.narrationHash !== narrationHash(s.narration);
+          // Only a scene that actually carries audio is skipped. A matching
+          // in-memory pending render WITHOUT an audioUrl means its earlier
+          // commit failed; re-requesting it is safe (the voice server answers
+          // from cache in milliseconds) and lets it commit on this pass instead
+          // of being skipped forever.
+          return !s.audioUrl;
         });
 
       const rendered: SynthResult[] = [];
@@ -896,6 +900,12 @@ export default function App() {
                 `[TTS] Saving the finished line for scene ${scene.id} failed; it stays pending and will be retried:`,
                 commitErr
               );
+              // Do not leave the uncommitted render in the pending cache: a
+              // later run would mistake it for finished audio and skip the
+              // scene, even though the scene still has no audioUrl.
+              renderedVoiceRef.current.delete(scene.id);
+              const ri = rendered.findIndex((r) => r.sceneId === scene.id);
+              if (ri >= 0) rendered.splice(ri, 1);
               failedTargets.set(scene.id, scene);
               continue;
             }
@@ -2988,20 +2998,30 @@ export default function App() {
     let failedThisRun = 0;
 
     try {
-      // Small fixed concurrency: canvas cleaning is CPU/memory heavy compared
-      // with the old unbounded Promise.all over thousands of panels.
-      const CONCURRENCY = Math.min(2, pending.length);
+      // Canvas cleaning is mostly synchronous main-thread work, but each panel
+      // still waits on image load, server upload and commit, so a few workers
+      // overlap those waits without piling thousands of panels into memory
+      // (the old unbounded Promise.all did that). Failed panels are retried in
+      // short sweeps after the main pass so a transient timeout recovers in-run.
+      const CONCURRENCY = Math.min(4, pending.length);
+      const MAX_RETRY_SWEEPS = 2;
+      const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+      const failedIds = new Set<string>();
+      let queue: RecapScene[] = pending;
       let nextIndex = 0;
 
       const worker = async () => {
         while (true) {
           const index = nextIndex++;
-          if (index >= pending.length) return;
-          const queued = pending[index];
+          if (index >= queue.length) return;
+          const queued = queue[index];
           // Re-read the live scene: it may have been removed or already
-          // finished by the other worker while this one was busy.
+          // finished by another worker while this one was busy.
           const live = projectRef.current.scenes.find((s) => s.id === queued.id);
-          if (!live || isBubbleBatchDone(live)) continue;
+          if (!live || isBubbleBatchDone(live)) {
+            failedIds.delete(queued.id);
+            continue;
+          }
 
           try {
             const patch = await cleanScenePanelToAsset(projectRef.current.id, live);
@@ -3016,8 +3036,9 @@ export default function App() {
             });
             if (!applied) continue;
             finishedThisRun++;
+            failedIds.delete(live.id);
           } catch (err) {
-            failedThisRun++;
+            failedIds.add(live.id);
             console.warn(
               `Speech bubble blanking failed for scene ${live.id}; leaving it pending for retry:`,
               err
@@ -3026,8 +3047,8 @@ export default function App() {
           }
 
           const currentDone = alreadyDone + finishedThisRun;
-          const left = pending.length - finishedThisRun;
-          onProgress?.(currentDone, total, Math.max(0, left));
+          const left = Math.max(0, pending.length - finishedThisRun);
+          onProgress?.(currentDone, total, left);
           if (!quiet) {
             setProcessingTimer((prev) => (prev ? { ...prev, current: currentDone } : prev));
             setStatusMessage(
@@ -3038,7 +3059,29 @@ export default function App() {
         }
       };
 
-      await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+      const runQueue = async (items: RecapScene[]) => {
+        queue = items;
+        nextIndex = 0;
+        await Promise.all(
+          Array.from({ length: Math.min(CONCURRENCY, items.length) }, () => worker())
+        );
+      };
+
+      await runQueue(pending);
+
+      // Retry sweep: only panels that actually failed this run and are still
+      // pending in the live project. Successful ones drop out via failedIds.
+      for (let sweep = 0; sweep < MAX_RETRY_SWEEPS && failedIds.size > 0; sweep++) {
+        const retry = pending.filter((sc) => {
+          if (!failedIds.has(sc.id)) return false;
+          const live = projectRef.current.scenes.find((s) => s.id === sc.id);
+          return !!live && !isBubbleBatchDone(live);
+        });
+        if (retry.length === 0) break;
+        await sleep(600 * (sweep + 1));
+        await runQueue(retry);
+      }
+      failedThisRun = failedIds.size;
 
       const finalScenes = projectRef.current.scenes;
       const doneTotal = finalScenes.filter((sc) => isBubbleBatchDone(sc)).length;
