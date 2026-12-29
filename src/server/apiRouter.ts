@@ -33,8 +33,11 @@ import {
   youtubeOAuthCallbackHandler,
   youtubeDisconnectHandler,
   youtubeUploadInitHandler,
-  youtubeUploadHandler
+  youtubeUploadHandler,
+  youtubeUploadFromRenderHandler,
+  youtubeUploadProgressHandler
 } from './youtubeUpload.js';
+import { renderRouter } from './renderPipeline.js';
 
 export const apiRouter = Router();
 
@@ -49,7 +52,15 @@ apiRouter.get('/youtube/oauth/start', youtubeOAuthStartHandler);
 apiRouter.get('/youtube/oauth/callback', youtubeOAuthCallbackHandler);
 apiRouter.post('/youtube/disconnect', youtubeDisconnectHandler);
 apiRouter.post('/youtube/upload/init', youtubeUploadInitHandler);
+// Upload the server-side finished render (no 40 GB browser upload / memory hit).
+apiRouter.post('/youtube/upload/:uploadId/from-render', youtubeUploadFromRenderHandler);
+apiRouter.get('/youtube/upload/:uploadId/progress', youtubeUploadProgressHandler);
+// Legacy raw-body upload retained for compatibility.
 apiRouter.post('/youtube/upload/:uploadId', youtubeUploadHandler);
+
+// Segmented 1080p render storage: low-memory browser parts + server-side audio
+// mux and lossless concat. Keeps multi-hour renders out of the tab's memory.
+apiRouter.use('/render', renderRouter);
 
 // One OCR per page at a time. Two tabs (or the automatic pass plus the manual
 // Character Sheet button) can ask for the same page simultaneously; without

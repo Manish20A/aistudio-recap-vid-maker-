@@ -3053,22 +3053,10 @@ export default function App() {
       return;
     }
 
-    // Be honest about very long timelines: the 1080p render builds the whole
-    // MP4 plus an offline audio buffer in this browser tab's memory.
-    const estMinutes = start.scenes.reduce(
-      (acc, s) => acc + Math.max(0.5, Number(s.duration) || 0),
-      0
-    ) / 60;
-    if (estMinutes > 90) {
-      const hours = estMinutes / 60;
-      const ok = window.confirm(
-        `This project is about ${hours >= 2 ? `${hours.toFixed(1)} hours` : `${Math.round(estMinutes)} minutes`} long (${start.scenes.length} scenes).\n\n` +
-        `Blanking bubbles + voicing panels run in parallel and are saved panel by panel, so they can stop and resume safely.\n\n` +
-        `The 1080p render is different: it builds the entire MP4 and its audio track inside this browser tab's memory. A video this long will very likely fail during render (out of memory).\n\n` +
-        `Continue anyway? For a multi-hour combined video it is safer to let Run Everything do blank + voice only, then render shorter chapters/parts separately.`
-      );
-      if (!ok) return;
-    }
+    // Long timelines are fine now: the 1080p export renders in short
+    // scene-aligned parts, uploads each to the Studio server and frees the
+    // memory, then ffmpeg muxes audio and joins the parts losslessly. No
+    // multi-hour full-video confirm / OOM warning is needed any more.
 
     autoPipelineRunningRef.current = true;
     setIsAutoPipelineRunning(true);

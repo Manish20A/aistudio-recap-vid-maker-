@@ -48,7 +48,12 @@ export function getOrCreateBlurredBackground(
   blurRadius: number = 24
 ): HTMLCanvasElement {
   let cached = blurredBackgroundCache.get(cacheKey);
-  if (cached) return cached;
+  if (cached) {
+    // LRU touch: keep backgrounds near the playhead, evict far-away ones.
+    blurredBackgroundCache.delete(cacheKey);
+    blurredBackgroundCache.set(cacheKey, cached);
+    return cached;
+  }
 
   const canvas = document.createElement('canvas');
   // 320x180 (16:9) downsampled canvas for ultra-fast GPU-accelerated drawing
@@ -70,6 +75,14 @@ export function getOrCreateBlurredBackground(
   ctx.drawImage(img, coverX, coverY, coverW, coverH);
 
   blurredBackgroundCache.set(cacheKey, canvas);
+  // Bounded cache: a 7.8 hour recap has ~4900 scenes; keeping every blurred
+  // canvas alive wasted hundreds of MB during long renders.
+  const MAX_BLUR_CACHE = 24;
+  while (blurredBackgroundCache.size > MAX_BLUR_CACHE) {
+    const oldest = blurredBackgroundCache.keys().next().value;
+    if (oldest === undefined) break;
+    blurredBackgroundCache.delete(oldest);
+  }
   return canvas;
 }
 
@@ -107,13 +120,6 @@ export function drawRecapFrame(
   // Dark overlay tint
   ctx.fillStyle = `rgba(0, 0, 0, ${projectSettings.darkOverlayOpacity})`;
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-  // DEBUG: Log camera motion being applied (visible in console during development)
-  // Only log if cameraMotion is changing - once per scene type
-  const motionId = scene.cameraMotion || 'auto';
-  if (motionId !== 'auto') {
-    console.log(`[Camera Debug] Scene ${scene.id}: applying motion="${motionId}"`);
-  }
 
   // 2. Foreground Panel with YouTube Recap Channel Framing
 
@@ -638,356 +644,664 @@ export interface ExportProgress {
   status: string;
 }
 
+/** Reference to a finished 1080p MP4 stored on the Studio server. */
+export interface ExportRenderRef {
+  /** Same-origin URL of the final MP4 (/api/render/final?...). */
+  url: string;
+  renderId: string;
+  bytes: number;
+  durationSec: number;
+  parts: number;
+  fileName: string;
+}
+
 /**
- * Professional 1080p Video Exporter (Canvas 1920x1080 + mp4-muxer + WebCodecs Video/AudioEncoder)
- * Encodes frame-by-frame with exact microsecond presentation timestamps.
- * Guarantees exact playback speed (1.0x) and exact duration matching scene definitions (no 10-second fast-forward glitch).
+ * Beat-appropriate transition lengths. `hard-cut` is a true zero-frame cut so
+ * the next panel lands on the first frame of its scene; the other values are
+ * deliberately short enough that a 3–8s narration scene never feels like a
+ * lingering slideshow dissolve.
+ */
+export function transitionDurationFor(transition: string | undefined | null, sceneDur: number): number {
+  const t = !transition || transition === 'auto' ? 'cross-fade' : transition;
+  let base: number;
+  switch (t) {
+    case 'hard-cut':
+      return 0;
+    case 'flash-cut':
+    case 'slash-wipe':
+    case 'glitch-reset':
+      base = 0.3;
+      break;
+    case 'whip-zoom':
+    case 'whip-left':
+    case 'slide-up':
+    case 'slide-down':
+    case 'zoom-through':
+      base = 0.4;
+      break;
+    case 'dip-to-black':
+      base = 0.8;
+      break;
+    case 'cross-fade':
+    case 'blur-dissolve':
+      base = 0.55;
+      break;
+    default:
+      base = 0.55;
+  }
+  // never eat more than 40% of a short scene
+  return Math.min(base, Math.max(0, sceneDur) * 0.4);
+}
+
+// --- Segmented low-memory exporter helpers ---------------------------------
+
+function createStringHasher() {
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  const feed = (value: string) => {
+    for (let i = 0; i < value.length; i++) {
+      const c = value.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 ^ c, 0x85ebca6b) >>> 0;
+    }
+  };
+  const feedNumber = (n: number) => feed(Number.isFinite(n) ? String(n) : '0');
+  const hex = () =>
+    h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0');
+  return { feed, feedNumber, hex };
+}
+
+function audioKeyForHash(url: string | undefined): string {
+  const u = String(url || '');
+  if (!u) return '-';
+  if (u.startsWith('data:')) {
+    // Never feed multi-MB base64 into the timeline hash; a short digest plus
+    // the length is enough to notice a changed clip.
+    const h = createStringHasher();
+    h.feed(u);
+    return `inline:${u.length}:${h.hex()}`;
+  }
+  return u;
+}
+
+interface SceneFramePlan {
+  scene: RecapScene;
+  frames: number;
+  durationSec: number;
+  startFrame: number;
+}
+
+interface RenderPartPlan {
+  index: number;
+  scenes: SceneFramePlan[];
+  startFrame: number;
+  frames: number;
+  durationSec: number;
+}
+
+const RENDER_PART_TARGET_SEC = 140;
+const RENDER_PART_MAX_SCENES = 48;
+const RENDER_WIDTH = 1920;
+const RENDER_HEIGHT = 1080;
+const RENDER_VIDEO_BITRATE = 12_000_000;
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+function safeFileStem(raw: string): string {
+  const cleaned = String(raw || '')
+    .replace(/[^a-z0-9]+/gi, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 70);
+  return cleaned || 'manga_recap';
+}
+
+/**
+ * Low-memory 1080p exporter.
+ *
+ * Encodes VIDEO ONLY in short scene-aligned parts with WebCodecs + mp4-muxer
+ * (releasing every part as soon as it is uploaded), uploads each part to the
+ * Studio server, where ffmpeg muxes that part's narration audio and finally
+ * joins all parts losslessly. Peak tab memory is one ~2 minute part (~200 MB)
+ * instead of the whole multi-hour MP4 plus a multi-GB audio buffer.
+ *
+ * Progress is resumable: the render id is derived from the project timeline,
+ * and the server reports which parts are already finished. Refreshing the tab
+ * (or restarting the Studio server) continues at the first missing part.
  */
 export async function export1080pVideo(
   project: RecapProject,
   fps = 30,
   onProgress?: (progress: ExportProgress) => void
-): Promise<Blob> {
-  const width = 1920;
-  const height = 1080;
+): Promise<ExportRenderRef> {
+  const width = RENDER_WIDTH;
+  const height = RENDER_HEIGHT;
+  const safeFps = Math.max(1, Math.round(Number(fps) || 30));
 
   if (!project.scenes || project.scenes.length === 0) {
     throw new Error('Project has no scenes to export.');
   }
 
-  // Wide frames are exported like any other scene. The aspect gate is a
-  // warning now; a wide close-up may be the only frame that carries a beat and
-  // the renderer already cover-crops the frame to 16:9.
-  const exportScenes = project.scenes;
+  const VideoEncoderCtor = (window as any).VideoEncoder;
+  const VideoFrameCtor = (window as any).VideoFrame;
+  if (typeof VideoEncoderCtor === 'undefined' || typeof VideoFrameCtor === 'undefined') {
+    throw new Error(
+      'This browser is missing WebCodecs, which the low-memory 1080p renderer needs. Open the Studio in Chrome or Edge and try again.'
+    );
+  }
+  const codecCandidates = ['avc1.640028', 'avc1.4d0028', 'avc1.42e028'];
+  let chosenCodec: string | null = null;
+  for (const codec of codecCandidates) {
+    try {
+      const support = await VideoEncoderCtor.isConfigSupported({
+        codec,
+        width,
+        height,
+        bitrate: RENDER_VIDEO_BITRATE,
+        framerate: safeFps
+      });
+      if (support?.supported) {
+        chosenCodec = codec;
+        break;
+      }
+    } catch {
+      // try the next profile
+    }
+  }
+  if (!chosenCodec) {
+    throw new Error(
+      'This browser cannot encode H.264 1080p with WebCodecs. Update Chrome/Edge (or enable hardware acceleration) and try again.'
+    );
+  }
 
+  const exportScenes = project.scenes;
+  const projectId = String(project.id || 'project');
+  const settings = project.settings || ({} as RecapProject['settings']);
+  const fileNameBase = safeFileStem(
+    [project.seriesTitle, project.chapterTitle].filter(Boolean).join('_') || projectId
+  );
+
+  // 1. Frame-accurate plan (scene boundaries snap to whole frames).
+  const scenePlans: SceneFramePlan[] = [];
+  let totalFrames = 0;
+  for (const scene of exportScenes) {
+    const frames = Math.max(1, Math.round(Math.max(0.5, Number(scene.duration) || 0.5) * safeFps));
+    scenePlans.push({
+      scene,
+      frames,
+      durationSec: frames / safeFps,
+      startFrame: totalFrames
+    });
+    totalFrames += frames;
+  }
+
+  // 2. Deterministic render id from everything that affects the pixels/audio.
+  const timeline = createStringHasher();
+  timeline.feed('recap-segmented-v2');
+  timeline.feedNumber(safeFps);
+  timeline.feedNumber(width);
+  timeline.feedNumber(height);
+  timeline.feedNumber(RENDER_VIDEO_BITRATE);
+  timeline.feed(String(settings.framingMode || ''));
+  timeline.feed(String(settings.backgroundBlur ?? ''));
+  timeline.feed(String(settings.darkOverlayOpacity ?? ''));
+  timeline.feed(String(settings.kenBurnsIntensity ?? ''));
+  timeline.feed(String(!!settings.subtitlesEnabled));
+  timeline.feed(String(settings.watermarkEnabled ? settings.watermarkText || '' : ''));
+  timeline.feed(String(settings.watermarkOpacity ?? ''));
+  for (const plan of scenePlans) {
+    const s = plan.scene;
+    timeline.feed('\u0001');
+    timeline.feed(String(s.id || ''));
+    timeline.feed(String(s.imageUrl || ''));
+    timeline.feedNumber(plan.frames);
+    timeline.feed(audioKeyForHash(s.audioUrl));
+    timeline.feed(String(s.transition || ''));
+    timeline.feed(String(s.cameraMotion || ''));
+    timeline.feed(String((s.narration || '').length));
+  }
+  const timelineHash = timeline.hex();
+  const renderId = `seg-${timelineHash}`;
+
+  // 3. Group scenes into ~140s parts (capped at 48 scenes so the audio mux
+  //    command line stays comfortably small).
+  const parts: RenderPartPlan[] = [];
+  {
+    let current: RenderPartPlan | null = null;
+    for (const plan of scenePlans) {
+      if (
+        !current ||
+        (current.scenes.length >= RENDER_PART_MAX_SCENES) ||
+        (current.scenes.length > 0 && current.durationSec + plan.durationSec > RENDER_PART_TARGET_SEC)
+      ) {
+        current = {
+          index: parts.length,
+          scenes: [],
+          startFrame: plan.startFrame,
+          frames: 0,
+          durationSec: 0
+        };
+        parts.push(current);
+      }
+      current.scenes.push(plan);
+      current.frames += plan.frames;
+      current.durationSec += plan.durationSec;
+    }
+  }
+  const totalParts = parts.length;
+
+  const partFingerprint = (part: RenderPartPlan): string => {
+    const h = createStringHasher();
+    h.feed(timelineHash);
+    h.feedNumber(part.index);
+    h.feedNumber(totalParts);
+    h.feedNumber(safeFps);
+    for (const plan of part.scenes) {
+      h.feed('\u0001');
+      h.feed(String(plan.scene.id || ''));
+      h.feedNumber(plan.frames);
+      h.feed(audioKeyForHash(plan.scene.audioUrl));
+    }
+    return h.hex();
+  };
+
+  const finalUrl = (rid: string) =>
+    `/api/render/final?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(rid)}`;
+
+  const report = (
+    framesDone: number,
+    sceneIndex: number,
+    status: string,
+    forcePercent?: number
+  ) => {
+    const percent =
+      forcePercent !== undefined
+        ? forcePercent
+        : Math.min(98, Math.max(1, Math.floor((framesDone / Math.max(1, totalFrames)) * 97) + 1));
+    onProgress?.({
+      currentFrame: Math.min(totalFrames, Math.max(0, Math.round(framesDone))),
+      totalFrames,
+      percent,
+      currentSceneIndex: sceneIndex,
+      status
+    });
+  };
+
+  const getServerStatus = async (): Promise<{
+    parts: Array<{ index: number; fingerprint: string }>;
+    final: { url: string; bytes: number; parts: number; durationSec: number } | null;
+  }> => {
+    const res = await fetch(
+      `/api/render/status?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(renderId)}`,
+      { cache: 'no-store' }
+    );
+    const data = await res.json().catch(() => ({} as any));
+    if (!res.ok) {
+      throw new Error(data?.error || `Could not read render status (HTTP ${res.status}).`);
+    }
+    return { parts: Array.isArray(data.parts) ? data.parts : [], final: data.final || null };
+  };
+
+  // 4. Resume: reuse finished parts / a finished final from an earlier attempt.
+  report(0, 0, 'Checking for an unfinished render to resume...');
+  const serverStatus = await getServerStatus();
+  if (serverStatus.final) {
+    report(totalFrames, exportScenes.length - 1, '1080p MP4 is ready (resumed finished render).', 100);
+    return {
+      url: serverStatus.final.url || finalUrl(renderId),
+      renderId,
+      bytes: Number(serverStatus.final.bytes) || 0,
+      durationSec: Number(serverStatus.final.durationSec) || totalFrames / safeFps,
+      parts: Number(serverStatus.final.parts) || totalParts,
+      fileName: `${fileNameBase}_1080p_recap.mp4`
+    };
+  }
+  const finishedParts = new Map<number, string>();
+  for (const p of serverStatus.parts) {
+    if (p && typeof p.index === 'number' && p.fingerprint) finishedParts.set(p.index, p.fingerprint);
+  }
+  const resumedPartCount = parts.filter((p) => finishedParts.get(p.index) === partFingerprint(p)).length;
+
+  // 5. Canvas, bounded image LRU and blob: audio conversion.
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) throw new Error('Could not create Canvas rendering context');
 
-  // 1. Preload all panel artwork
-  const imagesCache = new Map<string, HTMLImageElement>();
-  for (let i = 0; i < exportScenes.length; i++) {
-    const scene = exportScenes[i];
-    onProgress?.({
-      currentFrame: 0,
-      totalFrames: 0,
-      percent: Math.round((i / exportScenes.length) * 12),
-      currentSceneIndex: i,
-      status: `Preloading panel artwork ${i + 1}/${exportScenes.length}...`
-    });
-    if (!imagesCache.has(scene.imageUrl)) {
-      const img = await loadImage(scene.imageUrl);
-      imagesCache.set(scene.imageUrl, img);
+  const MAX_CACHED_IMAGES = 8; // ~8 decoded 1080p panels at most (~50–80 MB)
+  const imageCache = new Map<string, HTMLImageElement>();
+  const ensureImage = async (url: string): Promise<HTMLImageElement> => {
+    if (!url) throw new Error('A scene is missing its panel artwork.');
+    const hit = imageCache.get(url);
+    if (hit) {
+      imageCache.delete(url);
+      imageCache.set(url, hit);
+      return hit;
     }
-  }
-
-  // 2. Calculate exact total duration and frames
-  const totalDuration = exportScenes.reduce((acc, s) => acc + Math.max(0.5, s.duration), 0);
-  const totalFrames = Math.ceil(totalDuration * fps);
-  const sampleRate = 44100;
-
-  // 3. Render complete composite audio track offline with exact scene timings
-  let renderedAudioBuffer: AudioBuffer | null = null;
-  try {
-    const OfflineAudioCtx = window.OfflineAudioContext || (window as any).webkitOfflineAudioContext;
-    const totalAudioSamples = Math.max(sampleRate, Math.ceil(totalDuration * sampleRate));
-    const offlineCtx = new OfflineAudioCtx(2, totalAudioSamples, sampleRate);
-
-    let currentTimeOffset = 0;
-    let hasAnyAudio = false;
-
-    for (let i = 0; i < exportScenes.length; i++) {
-      const scene = exportScenes[i];
-      // Accept inline data URIs, absolute http(s) URLs and same-origin server
-      // asset URLs (/api/batch-assets/... from the resumable Voice All pass).
-      if (scene.audioUrl) {
-        try {
-          const res = await fetch(scene.audioUrl);
-          const arrayBuffer = await res.arrayBuffer();
-          // Decode audio data safely
-          const decoded = await offlineCtx.decodeAudioData(arrayBuffer);
-          const source = offlineCtx.createBufferSource();
-          source.buffer = decoded;
-          source.connect(offlineCtx.destination);
-          source.start(currentTimeOffset);
-          hasAnyAudio = true;
-        } catch (e) {
-          console.warn(`[Audio Mix] Scene ${i + 1} audio decode note:`, e);
-        }
-      }
-      currentTimeOffset += Math.max(0.5, scene.duration);
+    const img = await loadImage(url);
+    while (imageCache.size >= MAX_CACHED_IMAGES) {
+      const oldest = imageCache.keys().next().value;
+      if (oldest === undefined) break;
+      imageCache.delete(oldest);
     }
+    imageCache.set(url, img);
+    return img;
+  };
 
-    if (hasAnyAudio) {
-      onProgress?.({
-        currentFrame: 0,
-        totalFrames,
-        percent: 15,
-        currentSceneIndex: 0,
-        status: 'Compositing high-fidelity voiceover soundtrack...'
+  const inlineAudioByScene = new Map<string, string | undefined>();
+  const manifestAudioUrl = async (scene: RecapScene): Promise<string | undefined> => {
+    const key = String(scene.id || '');
+    if (inlineAudioByScene.has(key)) return inlineAudioByScene.get(key);
+    const url = String(scene.audioUrl || '').trim();
+    let value: string | undefined = url || undefined;
+    if (url.startsWith('blob:')) {
+      // Server-side ffmpeg cannot read a tab-local blob URL: send those bytes
+      // inline (usually only older projects that have not persisted clips).
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Could not read narration audio for scene "${scene.id}".`);
+      const blob = await res.blob();
+      value = await new Promise<string>((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result || ''));
+        fr.onerror = () => reject(fr.error || new Error('Could not read narration blob.'));
+        fr.readAsDataURL(blob);
       });
-      renderedAudioBuffer = await offlineCtx.startRendering();
     }
-  } catch (audioErr) {
-    console.warn('[Audio Mix] Offline audio compositing notice:', audioErr);
-  }
+    inlineAudioByScene.set(key, value);
+    return value;
+  };
 
-  // 4. Check WebCodecs support for fast, exact offline MP4 muxing
-  const hasWebCodecs = typeof (window as any).VideoEncoder !== 'undefined' && 
-                       typeof (window as any).VideoFrame !== 'undefined';
+  const rise = (v: number) => Math.min(1, Math.max(0, v));
 
-  if (hasWebCodecs) {
-    // --- WEBDCODECS + MP4-MUXER PIPELINE (EXACT 1.0X SPEED & ZERO FAST-FORWARD BUG) ---
-    let canEncodeAudio = false;
-    if (typeof (window as any).AudioEncoder !== 'undefined' && renderedAudioBuffer) {
-      try {
-        const support = await (window as any).AudioEncoder.isConfigSupported({
-          codec: 'mp4a.40.2',
-          numberOfChannels: 2,
-          sampleRate: sampleRate,
-          bitrate: 192000
-        });
-        canEncodeAudio = !!support.supported;
-      } catch {
-        canEncodeAudio = false;
-      }
-    }
-
-    const muxer = new Muxer({
+  /** Encode ONE part (video only) and return its MP4 bytes. */
+  const encodePart = async (part: RenderPartPlan, partIndex: number): Promise<Blob> => {
+    const muxer: any = new Muxer({
       target: new ArrayBufferTarget(),
-      video: {
-        codec: 'avc',
-        width,
-        height,
-        frameRate: fps
-      },
-      audio: (canEncodeAudio && renderedAudioBuffer) ? {
-        codec: 'aac',
-        numberOfChannels: 2,
-        sampleRate: sampleRate
-      } : undefined,
+      video: { codec: 'avc', width, height, frameRate: safeFps },
       fastStart: 'in-memory',
       firstTimestampBehavior: 'strict'
     });
 
-    const videoEncoder = new (window as any).VideoEncoder({
-      output: (chunk: any, meta: any) => muxer.addVideoChunk(chunk, meta),
-      error: (e: any) => console.error('[VideoEncoder Error]', e)
+    let encoderFailure: any = null;
+    const encoder = new VideoEncoderCtor({
+      output: (chunk: any, meta: any) => {
+        try {
+          muxer.addVideoChunk(chunk, meta);
+        } catch (err) {
+          encoderFailure = err;
+        }
+      },
+      error: (err: any) => {
+        encoderFailure = err;
+      }
     });
-
-    videoEncoder.configure({
-      codec: 'avc1.640028', // H.264 High Profile 1080p
+    encoder.configure({
+      codec: chosenCodec,
       width,
       height,
-      bitrate: 12_000_000, // 12 Mbps crystal clear
-      framerate: fps
+      bitrate: RENDER_VIDEO_BITRATE,
+      framerate: safeFps
     });
 
-    // Encode audio track if available
-    let audioEncoder: any = null;
-    if (canEncodeAudio && renderedAudioBuffer) {
-      try {
-        audioEncoder = new (window as any).AudioEncoder({
-          output: (chunk: any, meta: any) => muxer.addAudioChunk(chunk, meta),
-          error: (e: any) => console.error('[AudioEncoder Error]', e)
-        });
+    const frameDurationMicros = Math.round(1_000_000 / safeFps);
+    const keyEvery = Math.max(1, safeFps * 2);
+    let localFrame = 0;
 
-        audioEncoder.configure({
-          codec: 'mp4a.40.2',
-          numberOfChannels: 2,
-          sampleRate: sampleRate,
-          bitrate: 192000
-        });
+    try {
+      for (let si = 0; si < part.scenes.length; si++) {
+        const plan = part.scenes[si];
+        const scene = plan.scene;
+        const globalSceneIndex = scenePlans.indexOf(plan);
+        const nextScene = exportScenes[globalSceneIndex + 1];
 
-        const leftChannel = renderedAudioBuffer.getChannelData(0);
-        const rightChannel = renderedAudioBuffer.numberOfChannels > 1 
-          ? renderedAudioBuffer.getChannelData(1) 
-          : leftChannel;
-        const totalSamples = renderedAudioBuffer.length;
-        const chunkSize = 2048;
+        await ensureImage(scene.imageUrl);
+        if (nextScene) await ensureImage(nextScene.imageUrl);
 
-        for (let offset = 0; offset < totalSamples; offset += chunkSize) {
-          const framesThisChunk = Math.min(chunkSize, totalSamples - offset);
-          const planarData = new Float32Array(framesThisChunk * 2);
-          planarData.set(leftChannel.subarray(offset, offset + framesThisChunk), 0);
-          planarData.set(rightChannel.subarray(offset, offset + framesThisChunk), framesThisChunk);
+        const sceneDur = plan.durationSec;
+        const transitionWindow = transitionDurationFor(scene.transition, sceneDur);
+        const frames = plan.frames;
 
-          const audioTimestamp = Math.round((offset / sampleRate) * 1_000_000);
-          const audioData = new (window as any).AudioData({
-            format: 'f32-planar',
-            sampleRate: sampleRate,
-            numberOfFrames: framesThisChunk,
-            numberOfChannels: 2,
-            timestamp: audioTimestamp,
-            data: planarData
+        for (let k = 0; k < frames; k++) {
+          const sceneTime = k / safeFps;
+          const timeLeft = sceneDur - sceneTime;
+          const transitionProgress =
+            transitionWindow > 0 && nextScene && timeLeft <= transitionWindow
+              ? rise((transitionWindow - timeLeft) / transitionWindow)
+              : 0;
+
+          drawRecapFrame(ctx, {
+            scene,
+            nextScene,
+            sceneTime,
+            transitionProgress,
+            projectSettings: project.settings,
+            canvasWidth: width,
+            canvasHeight: height,
+            imagesCache: imageCache
           });
 
-          audioEncoder.encode(audioData);
-          audioData.close();
-        }
+          const videoFrame = new VideoFrameCtor(canvas, {
+            timestamp: Math.round(localFrame * frameDurationMicros),
+            duration: frameDurationMicros
+          });
+          encoder.encode(videoFrame, { keyFrame: localFrame % keyEvery === 0 });
+          videoFrame.close();
+          localFrame++;
 
-        await audioEncoder.flush();
-      } catch (aEncErr) {
-        console.warn('[AudioEncoder] Encoding note:', aEncErr);
+          while (encoder.encodeQueueSize > 4 && !encoderFailure) {
+            await sleep(4);
+          }
+          if (encoderFailure) throw encoderFailure;
+
+          // Keep the UI alive and report ~once per second of video.
+          if (localFrame % Math.max(1, safeFps) === 0) {
+            report(
+              part.startFrame + localFrame,
+              globalSceneIndex,
+              `Rendering part ${partIndex + 1}/${totalParts} — scene ${globalSceneIndex + 1}/${exportScenes.length} (1080p, low-memory)`
+            );
+            await sleep(0);
+          }
+        }
+      }
+
+      await encoder.flush();
+      if (encoderFailure) throw encoderFailure;
+    } finally {
+      try {
+        if (encoder.state !== 'closed') encoder.close();
+      } catch {
+        // already closed
       }
     }
+    if (encoderFailure) throw encoderFailure;
 
-    // Render video frame-by-frame with exact microsecond timestamps
-    const frameDurationMicros = Math.round(1_000_000 / fps);
-    const frameInterval = 1 / fps;
-
-    for (let f = 0; f < totalFrames; f++) {
-      const globalTime = f * frameInterval;
-
-      // Locate active scene and relative elapsed time
-      let accumulatedTime = 0;
-      let currentSceneIdx = 0;
-      let sceneTime = 0;
-
-      for (let i = 0; i < exportScenes.length; i++) {
-        const s = exportScenes[i];
-        const sDur = Math.max(0.5, s.duration);
-        if (globalTime >= accumulatedTime && globalTime < accumulatedTime + sDur) {
-          currentSceneIdx = i;
-          sceneTime = globalTime - accumulatedTime;
-          break;
-        }
-        accumulatedTime += sDur;
-      }
-
-      const currentScene = exportScenes[currentSceneIdx] || exportScenes[exportScenes.length - 1];
-      const nextScene = exportScenes[currentSceneIdx + 1];
-      const sceneDur = Math.max(0.5, currentScene.duration);
-      const transitionWindow = Math.min(0.65, sceneDur * 0.2);
-      const timeLeftInScene = sceneDur - sceneTime;
-      const transitionProgress = timeLeftInScene <= transitionWindow 
-        ? (transitionWindow - timeLeftInScene) / transitionWindow 
-        : 0;
-
-      drawRecapFrame(ctx, {
-        scene: currentScene,
-        nextScene,
-        sceneTime,
-        transitionProgress,
-        projectSettings: project.settings,
-        canvasWidth: width,
-        canvasHeight: height,
-        imagesCache
-      });
-
-      const frameTimestamp = Math.round(f * frameDurationMicros);
-      const videoFrame = new (window as any).VideoFrame(canvas, {
-        timestamp: frameTimestamp,
-        duration: frameDurationMicros
-      });
-
-      // Keyframe every 2 seconds for high seeking performance
-      videoEncoder.encode(videoFrame, { keyFrame: f % (fps * 2) === 0 });
-      videoFrame.close();
-
-      // Backpressure management: wait if queue fills up
-      while (videoEncoder.encodeQueueSize > 6) {
-        await new Promise(r => setTimeout(r, 6));
-      }
-
-      if (f % 15 === 0 || f === totalFrames - 1) {
-        const percent = Math.min(99, 18 + Math.round((f / totalFrames) * 81));
-        onProgress?.({
-          currentFrame: f + 1,
-          totalFrames,
-          percent,
-          currentSceneIndex: currentSceneIdx,
-          status: `Encoding 1080p frame ${f + 1}/${totalFrames} (${percent}%)...`
-        });
-        await new Promise(r => setTimeout(r, 0));
-      }
-    }
-
-    await videoEncoder.flush();
     muxer.finalize();
-
-    onProgress?.({
-      currentFrame: totalFrames,
-      totalFrames,
-      percent: 100,
-      currentSceneIndex: exportScenes.length - 1,
-      status: '1080p MP4 ready for download!'
-    });
-
-    const buffer = muxer.target.buffer;
+    const buffer: ArrayBuffer = muxer.target.buffer;
+    if (!buffer || buffer.byteLength === 0) throw new Error(`Part ${partIndex + 1} produced no video data.`);
     return new Blob([buffer], { type: 'video/mp4' });
-  }
-
-  // --- FALLBACK: Paced Real-Time MediaRecorder (Guarantees exact duration if WebCodecs is absent) ---
-  const videoStream = canvas.captureStream(fps);
-  const mimeType = MediaRecorder.isTypeSupported('video/mp4;codecs=avc1')
-    ? 'video/mp4;codecs=avc1'
-    : MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-    ? 'video/webm;codecs=vp9'
-    : 'video/webm';
-
-  const recordedChunks: Blob[] = [];
-  const recorder = new MediaRecorder(videoStream, {
-    mimeType,
-    videoBitsPerSecond: 10000000
-  });
-
-  recorder.ondataavailable = (e) => {
-    if (e.data && e.data.size > 0) recordedChunks.push(e.data);
   };
 
-  recorder.start();
+  const uploadPart = async (uploadUrl: string, blob: Blob): Promise<void> => {
+    const res = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'video/mp4' },
+      body: blob
+    });
+    const data = await res.json().catch(() => ({} as any));
+    if (!res.ok) throw new Error(data?.error || `Could not save render part (HTTP ${res.status}).`);
+  };
 
-  const frameIntervalMs = 1000 / fps;
-  for (let f = 0; f < totalFrames; f++) {
-    const globalTime = f / fps;
-    let accumulatedTime = 0;
-    let currentSceneIdx = 0;
-    let sceneTime = 0;
-    for (let i = 0; i < exportScenes.length; i++) {
-      const s = exportScenes[i];
-      const sDur = Math.max(0.5, s.duration);
-      if (globalTime >= accumulatedTime && globalTime < accumulatedTime + sDur) {
-        currentSceneIdx = i;
-        sceneTime = globalTime - accumulatedTime;
-        break;
-      }
-      accumulatedTime += sDur;
+  // 6. Render part by part, releasing memory after every upload.
+  let framesCommitted = 0;
+  for (const part of parts) {
+    const partFrames = part.frames;
+    const fingerprint = partFingerprint(part);
+
+    // Resume: already finished on the server with identical content.
+    if (finishedParts.get(part.index) === fingerprint) {
+      framesCommitted += partFrames;
+      report(
+        framesCommitted,
+        scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
+        `Resumed: part ${part.index + 1}/${totalParts} already rendered (${Math.round((framesCommitted / totalFrames) * 100)}%)`
+      );
+      continue;
     }
 
-    const currentScene = exportScenes[currentSceneIdx] || exportScenes[exportScenes.length - 1];
-    drawRecapFrame(ctx, {
-      scene: currentScene,
-      nextScene: exportScenes[currentSceneIdx + 1],
-      sceneTime,
-      transitionProgress: 0,
-      projectSettings: project.settings,
-      canvasWidth: width,
-      canvasHeight: height,
-      imagesCache
-    });
-
-    if (f % 10 === 0) {
-      const percent = Math.min(99, 15 + Math.round((f / totalFrames) * 84));
-      onProgress?.({
-        currentFrame: f + 1,
-        totalFrames,
-        percent,
-        currentSceneIndex: currentSceneIdx,
-        status: `Rendering frame ${f + 1}/${totalFrames}...`
+    // Build the audio manifest for this part (scene clips are muxed server-side).
+    const manifestScenes: Array<{ audioUrl?: string; durationSec: number }> = [];
+    for (const plan of part.scenes) {
+      manifestScenes.push({
+        audioUrl: await manifestAudioUrl(plan.scene),
+        durationSec: plan.durationSec
       });
     }
+    const manifest = {
+      fps: safeFps,
+      width,
+      height,
+      durationSec: part.durationSec,
+      scenes: manifestScenes
+    };
 
-    await new Promise(r => setTimeout(r, frameIntervalMs));
+    const prepareRes = await fetch('/api/render/part/prepare', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        projectId,
+        renderId,
+        index: part.index,
+        totalParts,
+        fingerprint,
+        manifest
+      })
+    });
+    const prepareData = await prepareRes.json().catch(() => ({} as any));
+    if (!prepareRes.ok) {
+      throw new Error(prepareData?.error || `Could not prepare render part ${part.index + 1} (HTTP ${prepareRes.status}).`);
+    }
+    if (prepareData?.final?.url) {
+      // A previous attempt already finalized this exact timeline.
+      report(totalFrames, exportScenes.length - 1, '1080p MP4 is ready (resumed finished render).', 100);
+      return {
+        url: prepareData.final.url,
+        renderId,
+        bytes: Number(prepareData.final.bytes) || 0,
+        durationSec: Number(prepareData.final.durationSec) || totalFrames / safeFps,
+        parts: Number(prepareData.final.parts) || totalParts,
+        fileName: `${fileNameBase}_1080p_recap.mp4`
+      };
+    }
+    if (prepareData?.skip) {
+      framesCommitted += partFrames;
+      imageCache.clear();
+      continue;
+    }
+    const uploadUrl = String(prepareData?.uploadUrl || '');
+    if (!uploadUrl) throw new Error(`Server did not return an upload URL for part ${part.index + 1}.`);
+
+    report(
+      framesCommitted,
+      scenePlans.indexOf(part.scenes[0]),
+      `Rendering part ${part.index + 1}/${totalParts} — starting at scene ${scenePlans.indexOf(part.scenes[0]) + 1}/${exportScenes.length}...`
+    );
+
+    // Encode with one retry: a transient encoder hiccup restarts only this part.
+    let blob: Blob | null = null;
+    let lastEncodeError: any = null;
+    for (let attempt = 0; attempt < 2 && !blob; attempt++) {
+      try {
+        blob = await encodePart(part, part.index);
+      } catch (err: any) {
+        lastEncodeError = err;
+        if (attempt === 0) {
+          console.warn(`[Render] Part ${part.index + 1} encode retry:`, err?.message || err);
+          await sleep(600);
+        }
+      }
+    }
+    if (!blob) throw new Error(`Part ${part.index + 1} could not be encoded: ${lastEncodeError?.message || lastEncodeError}`);
+
+    report(
+      framesCommitted,
+      scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
+      `Saving part ${part.index + 1}/${totalParts} to the Studio server (audio mux + H.264 copy)...`
+    );
+
+    let uploaded = false;
+    let lastUploadError: any = null;
+    for (let attempt = 0; attempt < 2 && !uploaded; attempt++) {
+      try {
+        if (attempt === 0) {
+          await uploadPart(uploadUrl, blob);
+        } else {
+          // Re-prepare: the first upload may have left a partial file.
+          const retryPrepare = await fetch('/api/render/part/prepare', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              projectId,
+              renderId,
+              index: part.index,
+              totalParts,
+              fingerprint,
+              manifest
+            })
+          });
+          const retryData = await retryPrepare.json().catch(() => ({} as any));
+          if (retryPrepare.ok && retryData?.skip) {
+            uploaded = true;
+          } else if (retryPrepare.ok && retryData?.uploadUrl) {
+            await uploadPart(String(retryData.uploadUrl), blob);
+            uploaded = true;
+          } else {
+            throw new Error(retryData?.error || `HTTP ${retryPrepare.status}`);
+          }
+        }
+        uploaded = true;
+      } catch (err: any) {
+        lastUploadError = err;
+        if (attempt === 0) {
+          console.warn(`[Render] Part ${part.index + 1} upload retry:`, err?.message || err);
+          await sleep(1500);
+        }
+      }
+    }
+    if (!uploaded) {
+      throw new Error(`Part ${part.index + 1} could not be saved: ${lastUploadError?.message || lastUploadError}`);
+    }
+
+    // Free this part's decoded panels; the next part loads its own on demand.
+    imageCache.clear();
+    framesCommitted += partFrames;
+    finishedParts.set(part.index, fingerprint);
+    report(
+      framesCommitted,
+      scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
+      `Saved part ${part.index + 1}/${totalParts} on the server (${Math.round((framesCommitted / totalFrames) * 100)}%)`
+    );
   }
 
-  return new Promise((resolve, reject) => {
-    recorder.onstop = () => {
-      resolve(new Blob(recordedChunks, { type: mimeType }));
-    };
-    recorder.onerror = (e) => reject(e);
-    setTimeout(() => recorder.stop(), 200);
+  // 7. Join all parts losslessly on the server.
+  report(totalFrames, exportScenes.length - 1, 'Joining rendered parts into the final 1080p MP4 (lossless concat)...', 99);
+  const finalizeRes = await fetch('/api/render/finalize', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ projectId, renderId, expectedParts: totalParts })
   });
+  const finalizeData = await finalizeRes.json().catch(() => ({} as any));
+  if (!finalizeRes.ok) {
+    throw new Error(finalizeData?.error || `Could not join the render parts (HTTP ${finalizeRes.status}).`);
+  }
+
+  report(totalFrames, exportScenes.length - 1, '1080p MP4 ready — stored on the Studio server.', 100);
+  return {
+    url: String(finalizeData.url || finalUrl(renderId)),
+    renderId,
+    bytes: Number(finalizeData.bytes) || 0,
+    durationSec: Number(finalizeData.durationSec) || totalFrames / safeFps,
+    parts: Number(finalizeData.parts) || totalParts,
+    fileName: `${fileNameBase}_1080p_recap.mp4`
+  };
 }

@@ -16,6 +16,7 @@ import crypto from 'node:crypto';
 import { Readable } from 'node:stream';
 import type { Request, Response } from 'express';
 import { MAX_THUMBNAIL_BYTES } from '../utils/packaging.js';
+import { resolveFinalRenderPath } from './renderPipeline.js';
 
 export const YOUTUBE_SCOPES = [
   'https://www.googleapis.com/auth/youtube.upload',
@@ -875,6 +876,144 @@ export async function youtubeUploadHandler(req: Request, res: Response) {
     const status = err instanceof YouTubeError ? err.status : 500;
     const code = err instanceof YouTubeError ? err.code : 'api_error';
     // If the client disconnected mid-upload the response is simply dropped.
+    if (!res.headersSent) {
+      return res.status(status).json({ error: err?.message || 'YouTube upload failed.', code });
+    }
+    return undefined;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Server-side rendered video upload
+//
+// The segmented renderer leaves the finished MP4 on the Studio machine at
+// scratch/render_parts/<project>/<renderId>/final.mp4. Instead of asking the
+// browser to re-upload tens of GB, this handler streams that file from disk
+// straight into YouTube's resumable session with pull-based backpressure.
+// Progress is tracked so the browser can poll a percentage.
+// ---------------------------------------------------------------------------
+
+interface UploadProgress {
+  loaded: number;
+  total: number;
+  percent: number;
+  updatedAt: number;
+  done?: boolean;
+  error?: string;
+}
+
+const renderUploadProgress = new Map<string, UploadProgress>();
+
+export function youtubeUploadProgressHandler(req: Request, res: Response) {
+  const uploadId = String(req.params.uploadId || '');
+  const now = Date.now();
+  for (const [key, value] of renderUploadProgress) {
+    if (now - value.updatedAt > 2 * 60 * 60 * 1000) renderUploadProgress.delete(key);
+  }
+  return res.json({ progress: renderUploadProgress.get(uploadId) || null });
+}
+
+export async function youtubeUploadFromRenderHandler(req: Request, res: Response) {
+  const uploadId = String(req.params.uploadId || '');
+  const pending = takePendingUpload(uploadId);
+  if (!pending) {
+    return res.status(404).json({ error: 'Upload session expired or was not found. Start the upload again.' });
+  }
+  const { metadata, thumbnail } = pending;
+  if (!isYouTubeConfigured()) {
+    return res.status(400).json({
+      error:
+        'YouTube is not configured. Add YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET to .env, then restart the Studio server.'
+    });
+  }
+
+  const projectId = String(req.body?.projectId || '');
+  const renderId = String(req.body?.renderId || '');
+  const finalPath = resolveFinalRenderPath(projectId, renderId);
+  if (!finalPath) {
+    return res.status(404).json({
+      error: 'The rendered 1080p video was not found on the Studio server. Render it again, then upload.'
+    });
+  }
+  let total = 0;
+  try {
+    total = fs.statSync(finalPath).size;
+  } catch {
+    total = 0;
+  }
+  if (total <= 0) {
+    return res.status(404).json({ error: 'The rendered 1080p video file is empty. Render it again.' });
+  }
+
+  let accessToken: string;
+  try {
+    ({ accessToken } = await getValidAccessToken(getYouTubeConfig()));
+  } catch (err: any) {
+    const status = err instanceof YouTubeError ? err.status : 500;
+    const code = err instanceof YouTubeError ? err.code : 'api_error';
+    return res.status(status).json({ error: err?.message || 'YouTube authorization failed.', code });
+  }
+
+  const nodeStream = fs.createReadStream(finalPath, { highWaterMark: 4 * 1024 * 1024 });
+  const iterator = nodeStream[Symbol.asyncIterator]() as AsyncIterator<Buffer>;
+  let loaded = 0;
+  renderUploadProgress.set(uploadId, { loaded: 0, total, percent: 0, updatedAt: Date.now() });
+
+  // pull()-driven stream: the file is only read as fast as YouTube accepts it.
+  const countedStream = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const { value, done } = await iterator.next();
+        if (done) {
+          controller.close();
+          return;
+        }
+        const chunk = Buffer.isBuffer(value) ? value : Buffer.from(value as any);
+        loaded += chunk.length;
+        renderUploadProgress.set(uploadId, {
+          loaded,
+          total,
+          percent: Math.min(99, Math.floor((loaded / total) * 100)),
+          updatedAt: Date.now()
+        });
+        controller.enqueue(new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength));
+      } catch (err: any) {
+        controller.error(err);
+      }
+    },
+    async cancel() {
+      nodeStream.destroy();
+    }
+  });
+
+  try {
+    const result = await uploadVideo({
+      accessToken,
+      metadata,
+      video: countedStream as any,
+      videoLength: total,
+      contentType: 'video/mp4',
+      thumbnail
+    });
+    renderUploadProgress.set(uploadId, {
+      loaded: total,
+      total,
+      percent: 100,
+      updatedAt: Date.now(),
+      done: true
+    });
+    return res.json({ success: true, ...result });
+  } catch (err: any) {
+    nodeStream.destroy();
+    renderUploadProgress.set(uploadId, {
+      loaded,
+      total,
+      percent: total ? Math.min(99, Math.floor((loaded / total) * 100)) : 0,
+      updatedAt: Date.now(),
+      error: err?.message || 'YouTube upload failed.'
+    });
+    const status = err instanceof YouTubeError ? err.status : 500;
+    const code = err instanceof YouTubeError ? err.code : 'api_error';
     if (!res.headersSent) {
       return res.status(status).json({ error: err?.message || 'YouTube upload failed.', code });
     }

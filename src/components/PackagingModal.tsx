@@ -15,7 +15,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { RecapProject, YouTubePackaging } from '../types/recap';
-import { export1080pVideo, ExportProgress } from '../utils/videoRenderer';
+import { export1080pVideo, ExportProgress, ExportRenderRef } from '../utils/videoRenderer';
 
 interface PackagingModalProps {
   project: RecapProject;
@@ -47,7 +47,7 @@ export const PackagingModal: React.FC<PackagingModalProps> = ({
   // Video Export state
   const [isExporting, setIsExporting] = useState(false);
   const [exportProgress, setExportProgress] = useState<ExportProgress | null>(null);
-  const [exportedVideoBlob, setExportedVideoBlob] = useState<Blob | null>(null);
+  const [exportedRender, setExportedRender] = useState<ExportRenderRef | null>(null);
   const [exportedVideoUrl, setExportedVideoUrl] = useState<string | null>(null);
 
   // YouTube Upload state
@@ -74,12 +74,11 @@ export const PackagingModal: React.FC<PackagingModalProps> = ({
     setExportProgress(null);
 
     try {
-      const blob = await export1080pVideo(project, 30, (prog) => {
+      const render = await export1080pVideo(project, 30, (prog) => {
         setExportProgress(prog);
       });
-      setExportedVideoBlob(blob);
-      const url = URL.createObjectURL(blob);
-      setExportedVideoUrl(url);
+      setExportedRender(render);
+      setExportedVideoUrl(`${render.url}&download=1`);
     } catch (e: any) {
       setUploadError(`Export failed: ${e.message}`);
     } finally {
@@ -100,7 +99,7 @@ export const PackagingModal: React.FC<PackagingModalProps> = ({
     setUploadError(null);
     setUploadSuccessMessage(null);
 
-    if (!exportedVideoBlob) {
+    if (!exportedRender) {
       setUploadError('Render the 1080p video first, then upload it directly to YouTube.');
       return;
     }
@@ -109,7 +108,7 @@ export const PackagingModal: React.FC<PackagingModalProps> = ({
 
     try {
       // Same real OAuth-backed pipeline as Step 5: metadata handshake first,
-      // then the rendered blob goes to /api/youtube/upload/:uploadId. The
+      // then the server streams the finished render from disk to YouTube. The
       // server holds the OAuth token and defaults uploads to Unlisted.
       const initRes = await fetch('/api/youtube/upload/init', {
         method: 'POST',
@@ -126,11 +125,14 @@ export const PackagingModal: React.FC<PackagingModalProps> = ({
         throw new Error(initData?.error || 'YouTube upload could not be started');
       }
 
-      const uploadRes = await fetch(`/api/youtube/upload/${encodeURIComponent(initData.uploadId)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': exportedVideoBlob.type || 'video/mp4' },
-        body: exportedVideoBlob
-      });
+      const uploadRes = await fetch(
+        `/api/youtube/upload/${encodeURIComponent(initData.uploadId)}/from-render`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId: project.id || 'project', renderId: exportedRender.renderId })
+        }
+      );
       const data = await uploadRes.json().catch(() => ({} as any));
       if (!uploadRes.ok || !data?.videoId) {
         throw new Error(data?.error || 'YouTube upload rejected');

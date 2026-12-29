@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { AutoPipelineState, RecapProject, YouTubePackaging } from '../../types/recap';
 import { ThumbnailStudio } from '../ThumbnailStudio';
-import { export1080pVideo, ExportProgress } from '../../utils/videoRenderer';
+import { export1080pVideo, ExportProgress, ExportRenderRef } from '../../utils/videoRenderer';
 import { pickBestTitle, prepareYouTubeThumbnail } from '../../utils/packaging';
 
 interface YouTubeStatusInfo {
@@ -101,7 +101,8 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
   const [isExporting, setIsExporting] = useState(false);
   const [exportProgress, setExportProgress] = useState<ExportProgress | null>(null);
   const [exportedVideoUrl, setExportedVideoUrl] = useState<string | null>(null);
-  const [exportedVideoBlob, setExportedVideoBlob] = useState<Blob | null>(null);
+  // Finished renders live on the Studio server (no multi-GB Blob in the tab).
+  const [exportedRender, setExportedRender] = useState<ExportRenderRef | null>(null);
 
   // YouTube Upload state
   const [isUploading, setIsUploading] = useState(false);
@@ -325,18 +326,17 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       onPipelineChange?.({
         stage: 'render',
         error: undefined,
-        message: 'Rendering the 1080p video in this browser tab, then uploading to YouTube as Unlisted...'
+        message: 'Rendering the 1080p video in resumable low-memory parts, then uploading to YouTube as Unlisted...'
       });
     }
 
     try {
-      const blob = await export1080pVideo(project, 30, (prog) => {
+      const render = await export1080pVideo(project, 30, (prog) => {
         setExportProgress(prog);
       });
-      if (exportedVideoUrl) URL.revokeObjectURL(exportedVideoUrl);
-      const url = URL.createObjectURL(blob);
-      setExportedVideoBlob(blob);
-      setExportedVideoUrl(url);
+      setExportedRender(render);
+      // Download link asks the server for an attachment response.
+      setExportedVideoUrl(`${render.url}&download=1`);
 
       const shouldAutoUpload =
         opts.autoUpload ?? !!project.settings.automation?.autoUploadEnabled;
@@ -357,7 +357,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
           });
         }
         setTimeout(() => {
-          void handleDirectYouTubeUpload(blob, privacy, { fromPipeline });
+          void handleDirectYouTubeUpload(render, privacy, { fromPipeline });
         }, 800);
       }
     } catch (e: any) {
@@ -366,7 +366,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       if (fromPipeline) {
         onPipelineChange?.({
           stage: 'error',
-          error: `${msg} The 1080p render runs inside this browser tab and holds the whole video in memory; very long projects can run out of memory.`
+          error: `${msg} Finished parts stay saved on the Studio server — click Continue Everything to resume from the first unfinished part.`
         });
       }
     } finally {
@@ -385,17 +385,17 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
 
   /**
    * Real direct upload: ask the server for a one-time upload id (metadata
-   * handshake), then POST the rendered video blob. The server injects the
+   * handshake), then ask the server to stream the finished render from disk. It injects the
    * stored OAuth token and streams the bytes to Google's resumable session.
    * Privacy defaults to Unlisted.
    */
   const handleDirectYouTubeUpload = async (
-    blobOverride?: Blob,
+    renderOverride?: ExportRenderRef,
     privacyOverride?: UploadPrivacy,
     opts?: { fromPipeline?: boolean }
   ) => {
     const fromPipeline = !!opts?.fromPipeline;
-    const blob = blobOverride ?? exportedVideoBlob;
+    const render = renderOverride ?? exportedRender;
     const privacy: UploadPrivacy = privacyOverride || privacyStatus || 'unlisted';
     setUploadError(null);
     setUploadSuccessMessage(null);
@@ -411,7 +411,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       if (fromPipeline) onPipelineChange?.({ stage: 'error', error: message });
     };
 
-    if (!blob) {
+    if (!render) {
       failUpload('Render the 1080p video first, then upload it directly to YouTube.');
       return;
     }
@@ -464,43 +464,52 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
         throw new Error(initData?.error || `Could not start the YouTube upload (HTTP ${initRes.status}).`);
       }
 
-      const result = await new Promise<{
+      // The finished MP4 already lives on the Studio server, so the browser
+      // sends only a tiny JSON reference. The server streams the file from disk
+      // straight to YouTube (no 40 GB browser upload, no extra memory). The
+      // upload runs even if this tab is closed; we poll for its percentage.
+      const pollUploadProgress = async () => {
+        try {
+          const r = await fetch(`/api/youtube/upload/${encodeURIComponent(initData.uploadId)}/progress`, {
+            cache: 'no-store'
+          });
+          const d = await r.json().catch(() => ({} as any));
+          if (d?.progress && typeof d.progress.percent === 'number') {
+            setUploadPercent(Math.min(99, Math.max(0, d.progress.percent)));
+          }
+        } catch {
+          // progress is cosmetic; the upload itself continues server-side
+        }
+      };
+      const progressTimer = setInterval(() => {
+        void pollUploadProgress();
+      }, 2000);
+      let result: {
         videoId: string;
         url: string;
         watchUrl: string;
         privacyStatus: string;
         thumbnailSet?: boolean;
         thumbnailWarning?: string;
-      }>((resolve, reject) => {
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', `/api/youtube/upload/${encodeURIComponent(initData.uploadId)}`);
-        xhr.setRequestHeader('Content-Type', blob.type || 'video/mp4');
-        xhr.timeout = 0;
-        xhr.upload.onprogress = (ev) => {
-          if (ev.lengthComputable && ev.total > 0) {
-            // 100% here only means the browser finished sending to the local
-            // server; the server is still forwarding to YouTube until onload.
-            setUploadPercent(Math.min(99, Math.round((ev.loaded / ev.total) * 100)));
+      };
+      try {
+        const uploadRes = await fetch(
+          `/api/youtube/upload/${encodeURIComponent(initData.uploadId)}/from-render`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: project.id || 'project', renderId: render.renderId })
           }
-        };
-        xhr.onload = () => {
-          let data: any = {};
-          try {
-            data = JSON.parse(xhr.responseText || '{}');
-          } catch {
-            data = {};
-          }
-          if (xhr.status >= 200 && xhr.status < 300 && data.videoId) {
-            setUploadPercent(100);
-            resolve(data);
-          } else {
-            reject(new Error(data.error || `YouTube upload failed (HTTP ${xhr.status}).`));
-          }
-        };
-        xhr.onerror = () => reject(new Error('Upload connection failed. Is the Studio server still running?'));
-        xhr.onabort = () => reject(new Error('Upload was cancelled.'));
-        xhr.send(blob);
-      });
+        );
+        const data = await uploadRes.json().catch(() => ({} as any));
+        if (!uploadRes.ok || !data?.videoId) {
+          throw new Error(data?.error || `YouTube upload failed (HTTP ${uploadRes.status}).`);
+        }
+        setUploadPercent(100);
+        result = data;
+      } finally {
+        clearInterval(progressTimer);
+      }
 
       setUploadedVideoUrl(result.url);
       setUploadedPrivacy(result.privacyStatus || privacy);
@@ -1243,13 +1252,13 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
 
               <button
                 onClick={() => void handleDirectYouTubeUpload()}
-                disabled={isUploading || !exportedVideoBlob || !ytStatus?.configured || !ytStatus?.connected}
+                disabled={isUploading || !exportedRender || !ytStatus?.configured || !ytStatus?.connected}
                 title={
                   !ytStatus?.configured
                     ? 'Add YouTube OAuth keys to .env and restart the server'
                     : !ytStatus?.connected
                       ? 'Connect your YouTube channel first'
-                      : !exportedVideoBlob
+                      : !exportedRender
                         ? 'Render the 1080p video first'
                         : undefined
                 }
@@ -1262,7 +1271,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
                     : 'Uploading to YouTube...'
                   : `Upload Directly to YouTube as ${privacyLabel(privacyStatus)}`}
               </button>
-              {!exportedVideoBlob && (
+              {!exportedRender && (
                 <span className="text-[10px] text-gray-500">
                   * Render the 1080p video file above first, then upload it here.
                 </span>
