@@ -57,10 +57,21 @@ FFMPEG_TIMEOUT = 120
 # At most this many ffmpeg preset chains at once. The studio keeps 6 requests in
 # flight to hide the slow audio tail, but running 6 loudnorm/filter graphs at the
 # same time was what pushed the host into OOM when the browser/render was busy.
-# Two keeps the tail overlapped with the next line's inference while peak memory
-# stays flat.
-FFMPEG_MAX_CONCURRENT = 2
+# Three overlaps the tail of two syntheses with the next line's inference while
+# peak memory stays flat.
+FFMPEG_MAX_CONCURRENT = max(1, int(os.environ.get("VOICE_FFMPEG_CONCURRENCY", "3")))
 FFMPEG_SEM = threading.BoundedSemaphore(FFMPEG_MAX_CONCURRENT)
+
+# How many lines may run Kokoro inference at the same time. Kokoro is a small
+# 82M model; a single CPU inference leaves several cores idle (and the old
+# single lock made the studio's 6 parallel requests queue one by one at ~7-13 s
+# per line). The model forward pass is read-only eval/no_grad, so two lines can
+# safely infer in parallel on a 6-core/12-thread CPU. Set VOICE_SYNTH_CONCURRENCY=1
+# on low-memory machines. G2P (text -> phonemes) is NOT thread-safe (espeak
+# fallback), so it stays behind its own lock (see _LockedG2P).
+SYNTH_MAX_CONCURRENT = max(1, int(os.environ.get("VOICE_SYNTH_CONCURRENCY", "2")))
+SYNTH_SEM = threading.BoundedSemaphore(SYNTH_MAX_CONCURRENT)
+G2P_LOCK = threading.Lock()
 
 # A host-memory spike makes PyTorch's CPU allocator throw RuntimeError("...
 # DefaultCPUAllocator: not enough memory ..."). It is transient: free caches,
@@ -76,7 +87,22 @@ OOM_HINTS = (
 )
 
 STATE = {"pack": None, "pipe": None, "ready": False, "error": None}
-SYNTH_LOCK = threading.Lock()
+
+
+class _LockedG2P:
+    """Serialise text->phoneme conversion (espeak fallback is not thread-safe)
+    while letting the heavy model inference run concurrently."""
+
+    def __init__(self, inner, lock):
+        self._inner = inner
+        self._lock = lock
+
+    def __call__(self, *args, **kwargs):
+        with self._lock:
+            return self._inner(*args, **kwargs)
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
 
 # Rendered-line cache. Re-running a chapter, re-rendering after an edit that did
 # not change a line, or clicking "regenerate" twice should not re-run the model.
@@ -143,8 +169,11 @@ def load_model(pack_path):
 
     print("[*] Loading Kokoro pipeline...")
     pipe = KPipeline(lang_code="a", device="cpu")
+    # g2p is shared by concurrent requests; wrap it so only one call at a time
+    # runs (the model inference itself stays parallel).
+    pipe.g2p = _LockedG2P(pipe.g2p, G2P_LOCK)
     STATE.update(pack=pack, pipe=pipe, ready=True)
-    print(f"[+] Ready - voice pack {tuple(pack.shape)}")
+    print(f"[+] Ready - voice pack {tuple(pack.shape)} (concurrent syntheses: {SYNTH_MAX_CONCURRENT})")
 
 
 def synthesize_raw(text, speed):
@@ -169,7 +198,7 @@ def _is_oom(exc):
 
 
 def synthesize_with_retry(text, speed):
-    """Run Kokoro, retrying transient host-OOM failures. Caller holds SYNTH_LOCK."""
+    """Run Kokoro, retrying transient host-OOM failures. Caller holds a SYNTH_SEM slot."""
     for attempt in range(1, SYNTH_OOM_RETRIES + 1):
         try:
             return synthesize_raw(text, speed)
@@ -329,29 +358,31 @@ class Handler(BaseHTTPRequestHandler):
             print(f"[CACHE] {len(text)} chars -> {duration:.2f}s in {fmt}")
             return
 
-        if not SYNTH_LOCK.acquire(timeout=QUEUE_WAIT_SECONDS):
+        if not SYNTH_SEM.acquire(timeout=QUEUE_WAIT_SECONDS):
             return self._json(503, {
-                "error": f"voice server busy: another line has been rendering for over {QUEUE_WAIT_SECONDS}s"
+                "error": f"voice server busy: all {SYNTH_MAX_CONCURRENT} synthesis slots have been busy for over {QUEUE_WAIT_SECONDS}s"
             })
 
         # A duplicate request for the same line may have finished and cached its
-        # audio while this one waited for the lock; serve that instead of paying
-        # for a second inference. Release the lock before sending the response.
+        # audio while this one waited for a slot; serve that instead of paying
+        # for a second inference. Release the slot before sending the response.
         cached = _cache_get(key)
         if cached is not None:
-            SYNTH_LOCK.release()
+            SYNTH_SEM.release()
             data, duration = cached
             self._send_audio(data, duration, fmt, cached=True)
             print(f"[CACHE] {len(text)} chars -> {duration:.2f}s in {fmt}")
             return
 
+        started = time.time()
         try:
             raw = synthesize_with_retry(text, speed)
         except Exception as exc:
             traceback.print_exc()
             return self._json(500, {"error": str(exc)})
         finally:
-            SYNTH_LOCK.release()
+            SYNTH_SEM.release()
+        synth_secs = time.time() - started
 
         try:
             data, duration = process(raw, fmt)
@@ -361,7 +392,10 @@ class Handler(BaseHTTPRequestHandler):
 
         _cache_put(key, data, duration)
         self._send_audio(data, duration, fmt)
-        print(f"[OK] {len(text)} chars -> {duration:.2f}s in {fmt}")
+        print(
+            f"[OK] {len(text)} chars -> {duration:.2f}s audio in {fmt} "
+            f"(synth {synth_secs:.2f}s, total {time.time() - started:.2f}s)"
+        )
 
 
 def prewarm():
@@ -375,7 +409,7 @@ def prewarm():
     text = "Warming up the cloned voice before the first line."
     started = time.time()
     try:
-        with SYNTH_LOCK:
+        with SYNTH_SEM:
             raw = synthesize_with_retry(text, 1.0)
         data, duration = process(raw, "mp3")
         _cache_put(_cache_key(text, 1.0, "mp3"), data, duration)

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, Suspense, lazy, Profiler } from 'react';
+import React, { useState, useEffect, useRef, useCallback, Suspense, lazy, Profiler } from 'react';
 import { NavigationStepper, AppStep } from './components/NavigationStepper';
 const Step1Upload = lazy(() => import('./components/steps/Step1Upload').then(m => ({ default: m.Step1Upload })));
 const Step2ChapterSelect = lazy(() => import('./components/steps/Step2ChapterSelect').then(m => ({ default: m.Step2ChapterSelect })));
@@ -50,7 +50,8 @@ import { buildPackagingTimeline } from './utils/packaging';
 import { discoverAndTrackCharacters } from './server/aiCharacterLearner.js';
 import { renderReadyChunks, renderDebug, markStudioActivity } from './utils/videoRenderer';
 import type { BackgroundRenderProgress } from './utils/videoRenderer';
-import { CheckCircle2, Bell, Sparkles } from 'lucide-react';
+import { CheckCircle2, Bell, Sparkles, MonitorOff } from 'lucide-react';
+import { BlackScreenOverlay } from './components/BlackScreenOverlay';
 import { ProgressTimerBadge } from './components/ProgressTimerBadge';
 
 // Keys come from localStorage (user-entered in settings) or from environment variables.
@@ -501,6 +502,11 @@ export default function App() {
     return localStorage.getItem('recap_nvidia_key') || USER_NVIDIA_KEY;
   });
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  // Overnight "Black Screen" mode: a full-screen black overlay that keeps the
+  // tab visible/awake so background rendering keeps running with the display
+  // dark. Esc / double-click exits.
+  const [isBlackScreen, setIsBlackScreen] = useState(false);
+  const exitBlackScreen = useCallback(() => setIsBlackScreen(false), []);
 
   // Clear the progress timer when nothing is running. The visible elapsed/ETA
   // tick lives in <ProgressTimerBadge> itself: re-rendering the whole Studio
@@ -4045,6 +4051,20 @@ export default function App() {
         onUpdateNvidiaKey={handleUpdateNvidiaKey}
         aiProviderStatus={aiProviderStatus}
       />
+
+      {/* Overnight Black Screen mode button (visible in every step) */}
+      {!isBlackScreen && (
+        <button
+          type="button"
+          onClick={() => setIsBlackScreen(true)}
+          title="Turn the screen fully black while the workflow keeps running (overnight mode). Press Esc or double-click to exit."
+          className="fixed bottom-4 left-4 z-[60] px-3 py-2 rounded-full bg-gray-900/95 hover:bg-black text-gray-300 hover:text-white border border-gray-700 text-xs font-bold flex items-center gap-1.5 shadow-xl cursor-pointer transition-colors"
+        >
+          <MonitorOff className="w-3.5 h-3.5" />
+          <span>Black Screen</span>
+        </button>
+      )}
+      <BlackScreenOverlay active={isBlackScreen} onExit={exitBlackScreen} />
 
       {/* Floating Completion Toast Alert */}
       {toastNotification && (

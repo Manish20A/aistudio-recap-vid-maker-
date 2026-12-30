@@ -1145,8 +1145,17 @@ interface RenderPlan {
 
 /** Scenes per content-keyed chunk (~2 minutes of video on a long recap). */
 const RENDER_CHUNK_SCENES = 16;
-/** How many chunks are encoded at the same time during a full export. */
-const RENDER_CONCURRENCY = 2;
+/**
+ * How many chunks are encoded at the same time during a full export.
+ * A single WebCodecs H.264 session leaves CPU cores idle waiting on its own
+ * encoder pipeline, so scaling with the logical cores raises throughput
+ * without changing a single encoded bit (same 1080p H.264 12 Mbps chunks):
+ * 12 logical cores -> 3 workers, 8 -> 2, 16+ -> 4 (capped to bound memory).
+ */
+const RENDER_CONCURRENCY = Math.max(
+  1,
+  Math.min(4, Math.floor((typeof navigator !== 'undefined' ? navigator.hardwareConcurrency || 4 : 4) / 4))
+);
 const RENDER_WIDTH = 1920;
 const RENDER_HEIGHT = 1080;
 const RENDER_VIDEO_BITRATE = 12_000_000;
