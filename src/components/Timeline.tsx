@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { 
   Plus, 
   Trash2, 
@@ -26,6 +26,15 @@ interface TimelineProps {
   onAddScene: () => void;
 }
 
+// Card geometry: w-44 (176px) + gap-2.5 (10px).
+const CARD_WIDTH = 176;
+const CARD_GAP = 10;
+const CARD_STEP = CARD_WIDTH + CARD_GAP;
+/** Extra cards rendered on each side of the visible range. */
+const OVERSCAN = 4;
+/** Cap rendered cards so a tiny/zero-width container never mounts everything. */
+const MAX_WINDOW = 60;
+
 export const Timeline: React.FC<TimelineProps> = ({
   scenes,
   selectedIndex,
@@ -36,6 +45,57 @@ export const Timeline: React.FC<TimelineProps> = ({
   onMergeScene,
   onAddScene
 }) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  // Only the cards near the horizontal scroll viewport are mounted. A chapter
+  // can hold ~5000 scenes and prep re-renders Studio every second or so; going
+  // from ~5000 cards (plus <img> elements) to ~20-30 keeps each render cheap so
+  // the background encoder's callbacks are never stuck behind a multi-second
+  // React commit.
+  const [range, setRange] = useState<{ start: number; end: number }>({ start: 0, end: Math.min(scenes.length, 16) });
+
+  const updateRange = useCallback(() => {
+    const el = scrollRef.current;
+    const count = scenes.length;
+    if (!el || count === 0) {
+      setRange((prev) => (prev.start === 0 && prev.end === 0 ? prev : { start: 0, end: 0 }));
+      return;
+    }
+    const first = Math.max(0, Math.floor(el.scrollLeft / CARD_STEP));
+    const perView = Math.max(1, Math.ceil(el.clientWidth / CARD_STEP) + 1);
+    const start = Math.max(0, first - OVERSCAN);
+    const end = Math.min(count, first + Math.min(MAX_WINDOW, perView + OVERSCAN * 2));
+    setRange((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
+  }, [scenes.length]);
+
+  // Recompute the window when the scene list length changes (slicing, delete,
+  // add, or initial load) and on mount.
+  useEffect(() => {
+    updateRange();
+  }, [updateRange]);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => updateRange());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [updateRange]);
+
+  // Keep the selected scene in view (playback advancing, inspector changes).
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || selectedIndex < 0 || selectedIndex >= scenes.length) return;
+    const left = selectedIndex * CARD_STEP;
+    const right = left + CARD_WIDTH;
+    const viewLeft = el.scrollLeft;
+    const viewRight = viewLeft + el.clientWidth;
+    if (left < viewLeft) {
+      el.scrollTo({ left: Math.max(0, left - OVERSCAN * CARD_STEP) });
+    } else if (right > viewRight) {
+      el.scrollTo({ left: right - el.clientWidth + OVERSCAN * CARD_STEP });
+    }
+  }, [selectedIndex, scenes.length]);
+
   const getMotionIcon = (motion: string) => {
     switch (motion) {
       case 'pan-down': return <MoveDown className="w-3 h-3 text-cyan-400" />;
@@ -44,6 +104,11 @@ export const Timeline: React.FC<TimelineProps> = ({
       default: return <Sparkles className="w-3 h-3 text-emerald-400" />;
     }
   };
+
+  const start = Math.max(0, Math.min(range.start, scenes.length));
+  const end = Math.max(start, Math.min(range.end, scenes.length));
+  const leftPad = start > 0 ? start * CARD_STEP - CARD_GAP : 0;
+  const rightPad = end < scenes.length ? (scenes.length - end) * CARD_STEP - CARD_GAP : 0;
 
   return (
     <div className="bg-[#0f1117] rounded-xl border border-gray-800/80 p-3 shadow-xl">
@@ -64,9 +129,16 @@ export const Timeline: React.FC<TimelineProps> = ({
         </button>
       </div>
 
-      {/* Horizontal Storyboard Track */}
-      <div className="flex items-stretch gap-2.5 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-700">
-        {scenes.map((scene, idx) => {
+      {/* Horizontal Storyboard Track (windowed: only nearby cards are mounted) */}
+      <div
+        ref={scrollRef}
+        onScroll={updateRange}
+        className="flex items-stretch gap-2.5 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-gray-700"
+      >
+        {leftPad > 0 && <div aria-hidden className="shrink-0" style={{ width: leftPad }} />}
+
+        {scenes.slice(start, end).map((scene, offset) => {
+          const idx = start + offset;
           const isSelected = idx === selectedIndex;
 
           return (
@@ -102,6 +174,8 @@ export const Timeline: React.FC<TimelineProps> = ({
                 <img
                   src={scene.imageUrl}
                   alt={`Scene ${idx + 1}`}
+                  loading="lazy"
+                  draggable={false}
                   className="w-full h-full object-contain group-hover/card:scale-105 transition-transform duration-300"
                 />
 
@@ -180,6 +254,8 @@ export const Timeline: React.FC<TimelineProps> = ({
             </div>
           );
         })}
+
+        {rightPad > 0 && <div aria-hidden className="shrink-0" style={{ width: rightPad }} />}
 
         {scenes.length === 0 && (
           <div className="w-full py-8 text-center text-xs text-gray-500 italic">

@@ -295,6 +295,9 @@ export default function App() {
   // ref: a reload boots from the stripped localStorage mirror and the artwork
   // only lands after IndexedDB / the disk snapshot is read.
   const projectRef = useRef(project);
+  /** Trailing flush + timestamp for the rate-limited React publication in commitProject. */
+  const projectPublishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const projectLastPublishAtRef = useRef(0);
   /** Resolves once the IndexedDB / disk-snapshot restore has finished. */
   const hydrationPromiseRef = useRef<Promise<void>>(Promise.resolve());
   /** Guards the hydration wait so a double click cannot start two script runs. */
@@ -408,9 +411,10 @@ export default function App() {
   }, []);
 
   // Keep the ref in step with every state update so long async handlers see the
-  // freshest project.
+  // freshest project. While a throttled commit is waiting to be published the
+  // ref is already ahead of state, so an older render must not clobber it.
   useEffect(() => {
-    projectRef.current = project;
+    if (!projectPublishTimerRef.current) projectRef.current = project;
   }, [project]);
 
   // Multi-chapter queue
@@ -577,17 +581,38 @@ export default function App() {
 
   /**
    * Apply a mutation against the freshest project (projectRef) and publish it
-   * to the ref synchronously before scheduled state. Long batch loops call
-   * this after every panel so a voice render and a bubble-clean pass can never
-   * overwrite each other's progress, and so the autosave effect that follows
-   * each state change persists the finished panel immediately.
+   * to React state. The ref is updated synchronously on every call so parallel
+   * batch loops (blanking + voicing) always build on each other's progress and
+   * the background renderer sees finished panels immediately.
+   *
+   * React publication (and therefore the full Studio re-render + autosave) is
+   * rate-limited to roughly once per PUBLISH_MIN_MS with a trailing flush:
+   * during prep, panels finish several times per second and publishing each one
+   * kept the main thread busy re-rendering Studio, starving the background
+   * encoder's output callbacks. The final state is always published.
    */
+  const PUBLISH_MIN_MS = 750;
   const commitProject = (mutator: (prev: RecapProject) => RecapProject): RecapProject => {
     const prev = projectRef.current;
     const next = mutator(prev);
     if (!next || next === prev) return prev;
     projectRef.current = next;
-    setProject(next);
+    const now = Date.now();
+    const elapsed = now - projectLastPublishAtRef.current;
+    if (elapsed >= PUBLISH_MIN_MS) {
+      if (projectPublishTimerRef.current) {
+        clearTimeout(projectPublishTimerRef.current);
+        projectPublishTimerRef.current = null;
+      }
+      projectLastPublishAtRef.current = now;
+      setProject(next);
+    } else if (!projectPublishTimerRef.current) {
+      projectPublishTimerRef.current = setTimeout(() => {
+        projectPublishTimerRef.current = null;
+        projectLastPublishAtRef.current = Date.now();
+        setProject(projectRef.current);
+      }, PUBLISH_MIN_MS - elapsed);
+    }
     return next;
   };
 

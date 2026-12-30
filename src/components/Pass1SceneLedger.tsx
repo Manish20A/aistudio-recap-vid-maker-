@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { 
   Sparkles, 
   FileText, 
@@ -32,6 +32,11 @@ export const Pass1SceneLedger: React.FC<Pass1SceneLedgerProps> = ({
 }) => {
   const [filterMode, setFilterMode] = useState<'all' | 'kept' | 'pruned'>('all');
   const [copiedNotification, setCopiedNotification] = useState(false);
+  // The ledger can hold ~5000 panels. Rendering every card (with an <img>, two
+  // textareas and O(n) lookups each) on every Studio re-render starved the
+  // background renderer; only a page at a time is mounted now.
+  const LEDGER_PAGE = 40;
+  const [visibleCount, setVisibleCount] = useState(LEDGER_PAGE);
 
   // Derive ledger items either from explicit project.sceneLedger or from scenes
   const rawLedger: SceneLedgerItem[] = (project.sceneLedger && project.sceneLedger.length > 0)
@@ -56,6 +61,22 @@ export const Pass1SceneLedger: React.FC<Pass1SceneLedgerProps> = ({
 
   const keptCount = rawLedger.filter(i => i.keep).length;
   const prunedCount = rawLedger.filter(i => !i.keep).length;
+
+  // Precomputed lookups (rebuilt only when the underlying arrays change) so
+  // rendering N visible cards is O(N) instead of O(N * totalScenes).
+  const rawIndexByKey = useMemo(() => {
+    const map = new Map<string, number>();
+    rawLedger.forEach((r, i) => map.set(`${r.panelIndex}:${r.sceneIndex}`, i));
+    return map;
+  }, [rawLedger]);
+  const sceneByPanelIndex = useMemo(() => {
+    const map = new Map<number, RecapScene>();
+    for (const s of project.scenes) {
+      if (s.panelIndex !== undefined && !map.has(s.panelIndex)) map.set(s.panelIndex, s);
+    }
+    return map;
+  }, [project.scenes]);
+  const shownItems = filteredItems.slice(0, visibleCount);
 
   const handleUpdateItem = (index: number, updates: Partial<SceneLedgerItem>) => {
     const updatedLedger = [...rawLedger];
@@ -213,10 +234,10 @@ export const Pass1SceneLedger: React.FC<Pass1SceneLedgerProps> = ({
 
       {/* Ledger Cards Grid */}
       <div className="flex flex-col gap-3">
-        {filteredItems.map((item, idx) => {
-          const originalIndex = rawLedger.findIndex(r => r.panelIndex === item.panelIndex && r.sceneIndex === item.sceneIndex);
+        {shownItems.map((item, idx) => {
+          const originalIndex = rawIndexByKey.get(`${item.panelIndex}:${item.sceneIndex}`) ?? -1;
           const activeIndex = originalIndex !== -1 ? originalIndex : idx;
-          const matchingScene = project.scenes.find(s => s.panelIndex === item.panelIndex) || project.scenes[item.sceneIndex];
+          const matchingScene = sceneByPanelIndex.get(item.panelIndex) || project.scenes[item.sceneIndex];
           const imgUrl = matchingScene?.imageUrl || matchingScene?.uncleanedImageUrl || matchingScene?.originalImageUrl || '';
 
           return (
@@ -367,6 +388,24 @@ export const Pass1SceneLedger: React.FC<Pass1SceneLedgerProps> = ({
             </div>
           );
         })}
+
+        {filteredItems.length > shownItems.length && (
+          <div className="flex items-center justify-center gap-2 py-2">
+            <button
+              onClick={() => setVisibleCount((n) => n + LEDGER_PAGE)}
+              className="px-4 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-bold cursor-pointer"
+            >
+              Show {Math.min(LEDGER_PAGE, filteredItems.length - shownItems.length)} more
+              ({filteredItems.length - shownItems.length} remaining)
+            </button>
+            <button
+              onClick={() => setVisibleCount(filteredItems.length)}
+              className="px-3 py-1.5 rounded-lg bg-gray-900 border border-gray-800 hover:bg-gray-800 text-gray-400 text-xs font-semibold cursor-pointer"
+            >
+              Show all ({filteredItems.length})
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { 
   Play, 
   Pause, 
@@ -47,8 +47,13 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
 
   const imagesCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const animFrameIdRef = useRef<number | null>(null);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastTimestampRef = useRef<number | null>(null);
   const prevSceneIndexRef = useRef<number>(-1);
+  // While paused the canvas only needs one redraw per React update / seek, not
+  // a continuous 60 FPS 1080p redraw loop that competes with prep + encoding.
+  const needsRedrawRef = useRef(true);
+  needsRedrawRef.current = true;
 
   // Audio-driven scene advancement: tracks when rendered audio is actively playing
   const isAudioPlayingRef = useRef(false);
@@ -68,27 +73,75 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
   // Calculate total duration
   const totalDuration = project.scenes.reduce((sum, s) => sum + Math.max(1, s.duration), 0);
 
-  // Preload images into cache
+  // Scene cut ticks on the scrubber. Computing an O(n) sampled tick list once
+  // per scene-list change replaces the old O(n^2) inline loop + ~5000 DOM nodes
+  // that ran on every Studio re-render.
+  const sceneTicks = useMemo(() => {
+    const scenes = project.scenes;
+    const n = scenes.length;
+    if (n === 0 || totalDuration <= 0) return [] as { key: string; leftPct: number }[];
+    const maxTicks = 160;
+    const step = Math.max(1, Math.ceil(n / maxTicks));
+    const ticks: { key: string; leftPct: number }[] = [];
+    let acc = 0;
+    for (let i = 0; i < n; i++) {
+      if (i > 0 && i % step === 0) {
+        ticks.push({ key: scenes[i].id, leftPct: (acc / totalDuration) * 100 });
+      }
+      acc += scenes[i].duration;
+    }
+    return ticks;
+  }, [project.scenes, totalDuration]);
+
+  // Preload artwork only for the scenes around the selected/playhead scene.
+  // The previous version walked (and decoded) all ~5000 panels whenever the
+  // scenes array identity changed — i.e. on every prep commit — which flooded
+  // memory and the main thread while the background encoder was running.
+  const nearImageUrls = useMemo(() => {
+    const urls: string[] = [];
+    const from = Math.max(0, currentSceneIndex - 1);
+    const to = Math.min(project.scenes.length - 1, currentSceneIndex + 2);
+    for (let i = from; i <= to; i++) {
+      const url = project.scenes[i]?.imageUrl;
+      if (url && !urls.includes(url)) urls.push(url);
+    }
+    return urls;
+  }, [project.scenes, currentSceneIndex]);
+
   useEffect(() => {
     let isCancelled = false;
-    const loadAll = async () => {
-      for (const scene of project.scenes) {
-        if (!imagesCacheRef.current.has(scene.imageUrl)) {
+    const cache = imagesCacheRef.current;
+    const missing = nearImageUrls.filter((url) => !cache.has(url));
+    if (missing.length > 0) {
+      (async () => {
+        for (const url of missing) {
+          if (isCancelled) return;
+          if (cache.has(url)) continue;
           try {
-            const img = await loadImage(scene.imageUrl);
-            if (!isCancelled) {
-              imagesCacheRef.current.set(scene.imageUrl, img);
+            const img = await loadImage(url);
+            if (isCancelled) return;
+            cache.set(url, img);
+            needsRedrawRef.current = true;
+            // Keep the preview cache small: drop images that are no longer near
+            // the playhead so long playback does not accumulate thousands of
+            // decoded 1080p bitmaps.
+            if (cache.size > 10) {
+              const keep = new Set(nearImageUrls);
+              for (const key of Array.from(cache.keys())) {
+                if (cache.size <= 10) break;
+                if (!keep.has(key)) cache.delete(key);
+              }
             }
-          } catch (e) {
-            console.warn('Failed to load image for scene:', scene.id);
+          } catch {
+            console.warn('Failed to load preview image:', url.slice(0, 90));
           }
         }
-      }
-      if (!isCancelled) setImagesLoaded(true);
-    };
-    loadAll();
+      })();
+    }
+    if (!imagesLoaded && missing.length === 0) setImagesLoaded(true);
     return () => { isCancelled = true; };
-  }, [project.scenes]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [nearImageUrls.join('\n')]);
 
   // Sync BGM with project settings
   useEffect(() => {
@@ -275,6 +328,15 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
     let animId: number;
 
     const renderLoop = (timestamp: number) => {
+      // Idle while paused with nothing new to draw: skip all canvas work and
+      // just poll cheaply for a play press or a new React render/seek.
+      if (!isPlayingRef.current && !needsRedrawRef.current) {
+        lastTimestampRef.current = null;
+        idleTimerRef.current = setTimeout(() => {
+          animId = requestAnimationFrame(renderLoop);
+        }, 250);
+        return;
+      }
       if (!lastTimestampRef.current) lastTimestampRef.current = timestamp;
       const rawDelta = (timestamp - lastTimestampRef.current) / 1000;
       const delta = Math.min(0.08, Math.max(0, rawDelta));
@@ -377,20 +439,35 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
         });
       }
 
-      // Periodically sync React state (every 120ms) so external UI stays synchronized
-      const now = performance.now();
-      if (now - lastStateSyncTimeRef.current > 120) {
-        lastStateSyncTimeRef.current = now;
-        setGlobalTime(currentTime);
+      // Periodically sync React state (every 120ms) while playing so external
+      // UI stays synchronized without re-rendering Studio 8 times a second when
+      // paused.
+      if (isPlayingRef.current) {
+        const now = performance.now();
+        if (now - lastStateSyncTimeRef.current > 120) {
+          lastStateSyncTimeRef.current = now;
+          setGlobalTime(currentTime);
+        }
       }
 
-      animId = requestAnimationFrame(renderLoop);
+      needsRedrawRef.current = false;
+      if (isPlayingRef.current) {
+        animId = requestAnimationFrame(renderLoop);
+      } else {
+        idleTimerRef.current = setTimeout(() => {
+          animId = requestAnimationFrame(renderLoop);
+        }, 250);
+      }
     };
 
     animId = requestAnimationFrame(renderLoop);
 
     return () => {
       cancelAnimationFrame(animId);
+      if (idleTimerRef.current) {
+        clearTimeout(idleTimerRef.current);
+        idleTimerRef.current = null;
+      }
     };
   }, [totalDuration, getSceneAtTime, project.scenes.length, project.settings, onSelectScene, playSceneAudio, advanceToNextScene]);
 
@@ -523,19 +600,14 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
             style={{ width: `${totalDuration > 0 ? (globalTime / totalDuration) * 100 : 0}%` }}
           />
 
-          {/* Scene cut ticks */}
-          {project.scenes.map((s, idx) => {
-            let prevDur = 0;
-            for (let i = 0; i < idx; i++) prevDur += project.scenes[i].duration;
-            const leftPct = totalDuration > 0 ? (prevDur / totalDuration) * 100 : 0;
-            return (
-              <div 
-                key={s.id} 
-                className="absolute top-0 bottom-0 w-0.5 bg-black/50 pointer-events-none"
-                style={{ left: `${leftPct}%` }}
-              />
-            );
-          })}
+          {/* Scene cut ticks (sampled to <=160 markers, memoized) */}
+          {sceneTicks.map((t) => (
+            <div
+              key={t.key}
+              className="absolute top-0 bottom-0 w-0.5 bg-black/50 pointer-events-none"
+              style={{ left: `${t.leftPct}%` }}
+            />
+          ))}
         </div>
       </div>
 
