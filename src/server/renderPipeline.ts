@@ -467,6 +467,33 @@ function finalUrlFor(projectId: string, renderId: string): string {
 
 export const renderRouter = Router();
 
+const RENDER_DEBUG_LOG = path.resolve(process.cwd(), 'scratch', 'render_debug.log');
+const RENDER_DEBUG_MAX_BYTES = 2 * 1024 * 1024;
+
+/**
+ * POST /api/render/debug
+ * Appends one JSON line from the client's background render loop to
+ * scratch/render_debug.log (truncated when it grows past 2 MB). Diagnostics
+ * only; never fails the request because of a logging error.
+ */
+renderRouter.post('/debug', (req, res) => {
+  try {
+    fs.mkdirSync(path.dirname(RENDER_DEBUG_LOG), { recursive: true });
+    try {
+      const st = fs.statSync(RENDER_DEBUG_LOG);
+      if (st.size > RENDER_DEBUG_MAX_BYTES) fs.truncateSync(RENDER_DEBUG_LOG, 0);
+    } catch {
+      // no log yet
+    }
+    const payload = req.body && typeof req.body === 'object' ? req.body : {};
+    const line = JSON.stringify({ serverAt: Date.now(), ...payload });
+    fs.appendFileSync(RENDER_DEBUG_LOG, line + '\n', 'utf-8');
+  } catch {
+    // ignore diagnostics failures
+  }
+  return res.json({ ok: true });
+});
+
 /**
  * POST /api/render/status
  * Body: { projectId, renderId, keys: string[] }

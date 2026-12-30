@@ -1074,6 +1074,32 @@ async function fetchWithTimeout(
   }
 }
 
+/**
+ * Lightweight fire-and-forget diagnostics for the render loop. Each event is
+ * appended by the Studio server to scratch/render_debug.log so a stall in a
+ * background/hidden tab can be diagnosed after the fact (queue size, frame
+ * age, visibility, timings). It never throws, never blocks, and never retries.
+ */
+function renderDebug(event: string, data: Record<string, unknown> = {}): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const body = JSON.stringify({
+      t: Date.now(),
+      vis: typeof document !== 'undefined' ? document.visibilityState : '?',
+      event,
+      ...data
+    });
+    fetch('/api/render/debug', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+      keepalive: true
+    }).catch(() => {});
+  } catch {
+    // diagnostics must never affect rendering
+  }
+}
+
 interface SceneFramePlan {
   scene: RecapScene;
   frames: number;
@@ -1279,6 +1305,12 @@ function buildRenderPlan(project: RecapProject, fpsRaw = 30): RenderPlan {
 interface EncoderConfigChoice {
   codec: string;
   preferHardware: boolean;
+  /** Explicit WebCodecs hardwareAcceleration hint when one was probed. */
+  hardwareAcceleration?: 'prefer-hardware' | 'prefer-software';
+  /** Short label for diagnostics ("hw" | "sw" | "auto"). */
+  label?: string;
+  /** Software H.264 config to retry with if the hardware encoder stalls. */
+  fallback?: EncoderConfigChoice;
 }
 
 async function chooseEncoderConfig(plan: RenderPlan): Promise<EncoderConfigChoice> {
@@ -1290,11 +1322,9 @@ async function chooseEncoderConfig(plan: RenderPlan): Promise<EncoderConfigChoic
     );
   }
   const codecCandidates = ['avc1.640028', 'avc1.4d0028', 'avc1.42e028'];
-  // Prefer the GPU's hardware H.264 encoder when the browser exposes one (it is
-  // markedly faster than the software encoder for 1080p). Fall back silently to
-  // whatever the browser picks by default. Output is the same 1080p H.264 at
-  // 12 Mbps either way.
-  for (const hw of [true, false]) {
+  const probeFor = async (
+    mode: 'prefer-hardware' | 'prefer-software' | 'default'
+  ): Promise<EncoderConfigChoice | null> => {
     for (const codec of codecCandidates) {
       try {
         const probe: any = {
@@ -1304,16 +1334,33 @@ async function chooseEncoderConfig(plan: RenderPlan): Promise<EncoderConfigChoic
           bitrate: RENDER_VIDEO_BITRATE,
           framerate: plan.fps
         };
-        if (hw) probe.hardwareAcceleration = 'prefer-hardware';
+        if (mode !== 'default') probe.hardwareAcceleration = mode;
         const support = await VideoEncoderCtor.isConfigSupported(probe);
         if (support?.supported) {
-          return { codec, preferHardware: hw };
+          if (mode === 'default') return { codec, preferHardware: false, label: 'auto' };
+          return {
+            codec,
+            preferHardware: mode === 'prefer-hardware',
+            hardwareAcceleration: mode,
+            label: mode === 'prefer-hardware' ? 'hw' : 'sw'
+          };
         }
       } catch {
         // try the next profile
       }
     }
-  }
+    return null;
+  };
+  // Prefer the GPU's hardware H.264 encoder when the browser exposes one (it is
+  // markedly faster than the software encoder for 1080p). Keep a probed
+  // software config as fallback: on some machines the hardware encoder wedges
+  // in a hidden tab (no output callbacks at all), and the software encoder is
+  // slower but reliable. Output is the same 1080p H.264 at 12 Mbps either way.
+  const hw = await probeFor('prefer-hardware');
+  const sw = await probeFor('prefer-software');
+  const auto = sw || (await probeFor('default'));
+  if (hw) return { ...hw, fallback: sw || auto || undefined };
+  if (auto) return auto;
   throw new Error(
     'This browser cannot encode H.264 1080p with WebCodecs. Update Chrome/Edge (or enable hardware acceleration) and try again.'
   );
@@ -1457,6 +1504,13 @@ async function encodeChunkVideo(
       wakeEncoder();
     }
   });
+  // WebCodecs fires 'dequeue' whenever the encode queue shrinks — the natural
+  // event to drive backpressure waits (output callbacks already wake too).
+  try {
+    (encoder as any).addEventListener?.('dequeue', wakeEncoder);
+  } catch {
+    // older implementations: output callback still wakes the waiter
+  }
   const encoderConfig: any = {
     codec: cfg.codec,
     width: plan.width,
@@ -1464,7 +1518,7 @@ async function encodeChunkVideo(
     bitrate: RENDER_VIDEO_BITRATE,
     framerate: fps
   };
-  if (cfg.preferHardware) encoderConfig.hardwareAcceleration = 'prefer-hardware';
+  if (cfg.hardwareAcceleration) encoderConfig.hardwareAcceleration = cfg.hardwareAcceleration;
   encoder.configure(encoderConfig);
 
   const frameDurationMicros = Math.round(1_000_000 / fps);
@@ -1475,6 +1529,15 @@ async function encodeChunkVideo(
   let localFrame = 0;
   const encodeStartedAt = Date.now();
   worker.lastFrameAt = encodeStartedAt;
+  let lastDebugAt = encodeStartedAt;
+  renderDebug('chunk:encode-start', {
+    chunk: chunk.index,
+    key: chunk.key,
+    scenes: chunk.scenes.length,
+    frames: chunk.frames,
+    enc: cfg.label || cfg.codec,
+    hw: cfg.preferHardware
+  });
 
   try {
     for (const sp of chunk.scenes) {
@@ -1530,22 +1593,70 @@ async function encodeChunkVideo(
         worker.onFrame(localFrame);
 
         if (!encoderFailure && encoder.encodeQueueSize >= ENCODE_QUEUE_HIGH_WATER) {
+          const waitStart = Date.now();
+          renderDebug('queue:wait', {
+            chunk: chunk.index,
+            localFrame,
+            q: encoder.encodeQueueSize
+          });
           await new Promise<void>((resolve) => {
             let timer: any = null;
-            const done = () => {
+            let settled = false;
+            const done = (reason: string) => {
+              if (settled) return;
+              settled = true;
               if (timer !== null) {
                 clearTimeout(timer);
                 timer = null;
               }
+              renderDebug('queue:resume', {
+                chunk: chunk.index,
+                localFrame,
+                waitedMs: Date.now() - waitStart,
+                reason,
+                q: encoder.encodeQueueSize
+              });
               resolve();
             };
-            drainWaiters.push(done);
-            // Safety net only; the output callback normally wakes this within
-            // milliseconds. Kept long because hidden tabs throttle timers.
-            timer = setTimeout(done, 1000);
+            drainWaiters.push(() => done('wake'));
+            // Output / dequeue events normally wake this within milliseconds.
+            // If the encoder produces nothing for 15s (wedged hardware encoder
+            // or starved GPU process), fail this attempt so the caller retries
+            // with a fresh encoder — and software H.264 as fallback — instead
+            // of waiting forever. A hidden tab may throttle this timer to ~1/min,
+            // which still bounds the stall.
+            timer = setTimeout(() => {
+              if (encoderFailure) {
+                done('error');
+                return;
+              }
+              encoderFailure = new Error('Encoder queue stalled (no output for 15s)');
+              renderDebug('queue:watchdog', {
+                chunk: chunk.index,
+                localFrame,
+                q: encoder.encodeQueueSize
+              });
+              done('watchdog');
+            }, 15_000);
           });
         }
         if (encoderFailure) throw encoderFailure;
+
+        // Periodic breadcrumb (~every 2s) so a stall can be diagnosed from
+        // scratch/render_debug.log: how fast frames advance, queue depth,
+        // elapsed time, and whether the tab was hidden.
+        if (Date.now() - lastDebugAt >= 2000) {
+          lastDebugAt = Date.now();
+          renderDebug('frame', {
+            chunk: chunk.index,
+            localFrame,
+            chunkFrames: chunk.frames,
+            q: encoder.encodeQueueSize,
+            frameAgeMs: Date.now() - worker.lastFrameAt,
+            elapsedMs: Date.now() - encodeStartedAt,
+            globalScene: sp.globalIndex
+          });
+        }
 
         const isSecond = localFrame % fps === 0;
         if (isSecond) hooks?.onSecond?.(sp.globalIndex);
@@ -1553,8 +1664,19 @@ async function encodeChunkVideo(
       }
     }
 
+    renderDebug('chunk:flush-start', {
+      chunk: chunk.index,
+      localFrame,
+      q: encoder.encodeQueueSize,
+      elapsedMs: Date.now() - encodeStartedAt
+    });
     await withTimeout(encoder.flush(), 60_000, 'Encoder flush timed out');
     if (encoderFailure) throw encoderFailure;
+    renderDebug('chunk:flush-done', {
+      chunk: chunk.index,
+      localFrame,
+      elapsedMs: Date.now() - encodeStartedAt
+    });
   } finally {
     try {
       if (encoder.state !== 'closed') encoder.close();
@@ -1693,23 +1815,40 @@ function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
     if (!prepared.ok) {
       throw new Error(prepared.data?.error || `Could not prepare render chunk ${chunk.index + 1} (HTTP ${prepared.status}).`);
     }
-    if (prepared.data?.skip) return false;
+    if (prepared.data?.skip) {
+      renderDebug('chunk:skip', { chunk: chunk.index, key: chunk.key });
+      return false;
+    }
     const uploadUrl = String(prepared.data?.uploadUrl || '');
     if (!uploadUrl) throw new Error(`Server did not return an upload URL for render chunk ${chunk.index + 1}.`);
+    renderDebug('chunk:prepared', { chunk: chunk.index, key: chunk.key, enc: cfg.label || cfg.codec });
 
     hooks?.onEncoding?.();
 
-    // Encode with one retry: a transient encoder hiccup restarts only this chunk.
+    // Encode with one retry: a transient encoder hiccup restarts only this
+    // chunk. If the hardware encoder was the one stalling, the retry switches
+    // to the software H.264 config (slower but reliable).
+    let activeCfg = cfg;
     let blob: Blob | null = null;
     let lastEncodeError: any = null;
     for (let attempt = 0; attempt < 2 && !blob; attempt++) {
       try {
-        blob = await encodeChunkVideo(plan, chunk, cfg, worker, hooks);
+        blob = await encodeChunkVideo(plan, chunk, activeCfg, worker, hooks);
       } catch (err: any) {
         lastEncodeError = err;
         if (worker.abortError) throw err;
+        renderDebug('chunk:encode-retry', {
+          chunk: chunk.index,
+          attempt,
+          enc: activeCfg.label || activeCfg.codec,
+          error: String(err?.message || err)
+        });
         if (attempt === 0) {
           console.warn(`[Render] Chunk ${chunk.index + 1} encode retry:`, err?.message || err);
+          if (activeCfg.preferHardware && activeCfg.fallback) {
+            console.warn('[Render] Switching to software H.264 encoder for retry.');
+            activeCfg = activeCfg.fallback;
+          }
           worker.onFrame(0);
           await sleep(600);
         }
@@ -1752,6 +1891,12 @@ function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
     if (!uploaded) {
       throw new Error(`Chunk ${chunk.index + 1} could not be saved: ${lastUploadError?.message || lastUploadError}`);
     }
+    renderDebug('chunk:uploaded', {
+      chunk: chunk.index,
+      key: chunk.key,
+      bytes: blob.size,
+      enc: activeCfg.label || activeCfg.codec
+    });
     return true;
   };
 
@@ -2014,13 +2159,23 @@ export async function renderReadyChunks(
   const cancelled = () => !!options.isCancelled?.();
   const pollMs = Math.max(500, Number(options.pollMs) || 2500);
 
+  renderDebug('bg:loop-start', { fps });
   let cfg: EncoderConfigChoice | null = null;
   try {
     cfg = await chooseEncoderConfig(buildRenderPlan(getProject(), fps));
   } catch (err: any) {
     console.warn('[Render] Background chunk rendering unavailable:', err?.message || err);
+    renderDebug('bg:unavailable', { error: String(err?.message || err) });
     return;
   }
+  renderDebug('bg:encoder-chosen', {
+    enc: cfg.label || cfg.codec,
+    hw: cfg.preferHardware,
+    fallback: cfg.fallback ? cfg.fallback.label || cfg.fallback.codec : null
+  });
+
+  const onVisibility = () => renderDebug('visibility', { state: document.visibilityState });
+  document.addEventListener('visibilitychange', onVisibility);
 
   const confirmed = new Set<string>();
   let worker: EncodeWorker | null = null;
@@ -2103,6 +2258,12 @@ export async function renderReadyChunks(
 
     const totalChunks = plan.chunks.length;
     const chunkLabel = `chunk ${next.index + 1}/${totalChunks}`;
+    renderDebug('bg:chunk-start', {
+      chunk: next.index,
+      key: next.key,
+      frames: next.frames,
+      failCount
+    });
     try {
       if (!worker) {
         const abortToken = { aborted: true };
@@ -2132,6 +2293,7 @@ export async function renderReadyChunks(
       }
       failCount = 0;
       liveStatus = '';
+      renderDebug('bg:chunk-done', { chunk: next.index, rendered });
       emit(plan, false);
     } catch (err: any) {
       if (worker) worker.imageCache.clear();
@@ -2146,9 +2308,12 @@ export async function renderReadyChunks(
         `[Render] Background ${chunkLabel} failed (attempt ${failCount}, will retry):`,
         detail
       );
+      renderDebug('bg:chunk-error', { chunk: next.index, failCount, error: detail });
       liveStatus = `${chunkLabel} failed (${detail}) — retrying`;
       emit(plan, false);
       await sleep(Math.min(60_000, 4000 * Math.pow(2, failCount - 1)));
     }
   }
+  document.removeEventListener('visibilitychange', onVisibility);
+  renderDebug('bg:loop-end', {});
 }
