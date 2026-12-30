@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "sessionId": "ag-mya4r1cl-23ce",
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 3,
+  "kept": 70,
+  "dropped": 24,
+  "narrated": 70,
+  "silent": 0,
+  "words": 884,
+  "estSeconds": 332,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 3,
+      "sceneIds": [
+        "S14",
+        "S22",
+        "S25"
+      ],
+      "items": [
+        {
+          "sceneId": "S14",
+          "detail": "Possible identity swap: names \"Kai Shinjo\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S22",
+          "detail": "Possible identity swap: names \"Hector Ainsworth\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S25",
+          "detail": "Possible identity swap: names \"Kai Shinjo\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "scenes": 94,
+    "kept": 70,
+    "dropped": 24,
+    "narrated": 70,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 884,
+    "estSeconds": 332,
+    "estMinutes": 5.5
+  },
+  "checkedAt": 1798635406902
+}

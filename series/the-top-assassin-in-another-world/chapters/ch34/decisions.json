@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "updatedAt": 1798635232876,
+  "storyBible": {
+    "genreTone": "Survival action and power progression culminating in a rescue cliffhanger",
+    "synopsis": "Climbing Reaper Wolf Peak, Kai fights a coordinated pack of Wolfen, learns to reinforce weapons and his body with Law Energy, awakens Blessing Foresight Lv. 1, and races to rescue the Sage's elf disciple from Hector Ainsworth's demons.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Hector Ainsworth",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Wolfen",
+      "Coordination Lv. 3",
+      "Blessing: Appraisal Lv. 3",
+      "Blessing: Foresight Lv. 1",
+      "Reaper Wolf Peak"
+    ],
+    "continuity": "Directly follows Chapter 33 as Kai climbs ahead of Hector's unit toward the summit."
+  },
+  "drops": [
+    {
+      "sceneId": "S03",
+      "reason": "clipped GRAB effect sliver duplicating S04 handhold"
+    },
+    {
+      "sceneId": "S06",
+      "reason": "cropped cloak-and-boot sliver overlapping S05"
+    },
+    {
+      "sceneId": "S09",
+      "reason": "plain text-only STEP sliver"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "empty night-sky cloud transition before S12"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "narrow cropped fur motion sliver after S17"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "blank black-burst divider between S21 and S23"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "clipped splatter boot sliver after S35"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "single wolf face shock panel overlapping S38 and S40"
+    },
+    {
+      "sceneId": "S45",
+      "reason": "thought-bubble text card; folded into S44"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "thought-bubble text card; folded into S47"
+    },
+    {
+      "sceneId": "S49",
+      "reason": "thought-bubble text card; folded into S50"
+    },
+    {
+      "sceneId": "S57",
+      "reason": "cropped white-bar transition sliver after S56"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "blood-splatter THUD card after S62 kill"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "brief side-eye pause overlapping S65"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "empty rustling forest panel before S68 dash"
+    },
+    {
+      "sceneId": "S71",
+      "reason": "diagonal black-line divider sliver"
+    },
+    {
+      "sceneId": "S73",
+      "reason": "cropped preview shadow duplicating S74"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "tiny wolf back-angle sliver after S76"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "blood-splatter THUD sliver right after S83"
+    },
+    {
+      "sceneId": "S88",
+      "reason": "empty blue sky sliver before S89"
+    },
+    {
+      "sceneId": "S91",
+      "reason": "still corpse close-up duplicating S90"
+    },
+    {
+      "sceneId": "S93",
+      "reason": "extreme cropped red-eye sliver overlapping S92 and S94"
+    },
+    {
+      "sceneId": "S99",
+      "reason": "silent startled eye close-up right after S98"
+    },
+    {
+      "sceneId": "S102",
+      "reason": "redundant overhead peak shot overlapping S101"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

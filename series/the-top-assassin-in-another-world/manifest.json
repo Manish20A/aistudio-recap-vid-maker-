@@ -5,7 +5,7 @@
   "updatedAt": "2026-12-30T11:32:17.000Z",
   "style": "YouTube monetization-safe: smooth story flow, grounded creator commentary, zero repetitive panel-captioning",
   "totalSourceChapters": 160,
-  "completedCount": 30,
+  "completedCount": 35,
   "chapters": [
     {
       "order": 1,
@@ -701,7 +701,19 @@
       "url": "https://weebcentral.com/chapters/01KT2Z02CFE45PFQQD0MMDN8JP",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch31",
+      "sessionId": "ag-mya4r02x-bea1",
+      "scenes": 83,
+      "kept": 71,
+      "dropped": 12,
+      "narrated": 71,
+      "words": 937,
+      "estSeconds": 351,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 2,
+      "updatedAt": 1798635403272
     },
     {
       "order": 32,
@@ -712,7 +724,19 @@
       "url": "https://weebcentral.com/chapters/01KTMZZQ5FCH7F7WCY7BS3HRWF",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch32",
+      "sessionId": "ag-mya4r0a8-f8ce",
+      "scenes": 80,
+      "kept": 70,
+      "dropped": 10,
+      "narrated": 70,
+      "words": 922,
+      "estSeconds": 346,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 5,
+      "updatedAt": 1798635404173
     },
     {
       "order": 33,
@@ -723,7 +747,19 @@
       "url": "https://weebcentral.com/chapters/01KV70PBFSY07PTEBZXTX88C1N",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch33",
+      "sessionId": "ag-mya4r0kk-e56b",
+      "scenes": 91,
+      "kept": 74,
+      "dropped": 17,
+      "narrated": 74,
+      "words": 906,
+      "estSeconds": 340,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 5,
+      "updatedAt": 1798635405065
     },
     {
       "order": 34,
@@ -734,7 +770,19 @@
       "url": "https://weebcentral.com/chapters/01KVS1GJEYFSAT93P3RN5VKYZ4",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch34",
+      "sessionId": "ag-mya4r0y3-13d6",
+      "scenes": 107,
+      "kept": 83,
+      "dropped": 24,
+      "narrated": 83,
+      "words": 1011,
+      "estSeconds": 379,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 5,
+      "updatedAt": 1798635405979
     },
     {
       "order": 35,
@@ -745,7 +793,19 @@
       "url": "https://weebcentral.com/chapters/01KWB2A0TW8ZJ0TYTETRX8MTXX",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch35",
+      "sessionId": "ag-mya4r1cl-23ce",
+      "scenes": 94,
+      "kept": 70,
+      "dropped": 24,
+      "narrated": 70,
+      "words": 884,
+      "estSeconds": 332,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 3,
+      "updatedAt": 1798635406902
     },
     {
       "order": 36,

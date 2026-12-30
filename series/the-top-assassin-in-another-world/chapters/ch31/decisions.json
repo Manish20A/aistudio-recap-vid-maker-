@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "updatedAt": 1798635229979,
+  "storyBible": {
+    "genreTone": "Tense, dark isekai action-thriller with crisp third-person recap narration",
+    "synopsis": "While marching to Fort Truss on Degaraste's western border, Shunsuke Arashi vents his obsession with surpassing Kai by slaughtering a pack of Sharp Rabbits, before the class arrives just as demon-front alarms clang.",
+    "characters": [
+      {
+        "name": "Shunsuke Arashi",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Heinrich",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Amelia",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Kai Shinjo",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Sharp Rabbits — towering bipedal rabbit monsters armed with razor-sharp steel-like claws",
+      "Fort Truss — Degaraste border fortress on the western front",
+      "Captain Vanken — former commander who died a week before the class arrived"
+    ],
+    "continuity": "Directly follows Chapter 30's deployment orders from Sacred City of Alpha."
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "duplicate overhead convoy shot overlapping S01 and S03"
+    },
+    {
+      "sceneId": "S21",
+      "reason": "clipped claw-slash sliver duplicating S20"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "cropped motion sliver between S28 and S30"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "floating text-only Explosion banner with no drawn scene"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "thin flinch sliver duplicating S41 reaction"
+    },
+    {
+      "sceneId": "S49",
+      "reason": "cropped SLAM banner sliver right after S48"
+    },
+    {
+      "sceneId": "S52",
+      "reason": "duplicate close-up of steaming rabbit corpse already shown in S51"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "blank dark smoke transition sliver after S60"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "blank white flash sliver after S62"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "cropped dark thought-burst text card folded into S64"
+    },
+    {
+      "sceneId": "S70",
+      "reason": "blank stone-wall sliver immediately after S69 establishing shot"
+    },
+    {
+      "sceneId": "S72",
+      "reason": "near-duplicate guard panel right after S71"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

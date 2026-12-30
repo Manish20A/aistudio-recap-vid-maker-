@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "updatedAt": 1798635233865,
+  "storyBible": {
+    "genreTone": "High-speed tactical sword-and-magic duel ending on a dangerous cliffhanger",
+    "synopsis": "Kai rescues Maia, the half-elf disciple of Sage Elbana Kellet, holds off Hector Ainsworth's demon squad with Foresight while Maia scatters Demonic Bullets with Sylph wind Wizardry, and suffers a deep cut from Hector before deciding to gamble on a new tactic.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Maia",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Hector Ainsworth",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Sylph, Spirit of the Wind",
+      "Demonic Bullets",
+      "Demonism",
+      "Wizardry",
+      "Foresight"
+    ],
+    "continuity": "Directly resumes Chapter 34's summit ambush cliffhanger."
+  },
+  "drops": [
+    {
+      "sceneId": "S04",
+      "reason": "narrow cropped dash sliver right after S03"
+    },
+    {
+      "sceneId": "S07",
+      "reason": "extreme squeezed-eyes reaction sliver before S08 rescue"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "silent eye close-up duplicating S11 and S14"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "tiny eye glance sliver before S20 Appraisal note"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "narrow clipped DASH foot sliver after S23"
+    },
+    {
+      "sceneId": "S27",
+      "reason": "boot-step sliver between S26 and S28"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "redundant red ghost close-up overlapping S31"
+    },
+    {
+      "sceneId": "S37",
+      "reason": "dark speech-bubble gradient card; folded into S36"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "duplicate black-and-white SLASH burst right after S38"
+    },
+    {
+      "sceneId": "S40",
+      "reason": "blank gray slash trail sliver before S41 result"
+    },
+    {
+      "sceneId": "S48",
+      "reason": "duplicate purple bullet streak after S47"
+    },
+    {
+      "sceneId": "S50",
+      "reason": "cropped lips close-up before S51 spell card"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "floating spell-name bubble; folded into S52 wind blast"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "abstract sword-arc bubble panel; folded into S57"
+    },
+    {
+      "sceneId": "S62",
+      "reason": "cropped boots stepping panel duplicating S61"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "plain speech-bubble card CALL ME MAIA; folded into S63"
+    },
+    {
+      "sceneId": "S66",
+      "reason": "empty white DASH burst before S67 dive"
+    },
+    {
+      "sceneId": "S74",
+      "reason": "blank blade-tip graphic duplicating S73"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "duplicate clang impact montage after S75"
+    },
+    {
+      "sceneId": "S79",
+      "reason": "dark tremble sliver between S78 and S80"
+    },
+    {
+      "sceneId": "S83",
+      "reason": "foot-plant landing sliver duplicating S82"
+    },
+    {
+      "sceneId": "S87",
+      "reason": "thought-bubble text card; folded into S86"
+    },
+    {
+      "sceneId": "S92",
+      "reason": "thought-bubble text card; folded into S91"
+    },
+    {
+      "sceneId": "S93",
+      "reason": "foggy cliff transition sliver before S94"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "updatedAt": 1798635230968,
+  "storyBible": {
+    "genreTone": "High-stakes fantasy siege action transitioning into an ominous demon-army reveal",
+    "synopsis": "The demon army assaults Fort Truss; Shunsuke, Shuji, Mirei, Reina, and Rin rally the garrison to drive back low- and mid-rank demons, but Heinrich warns of high-ranking elites just as Stone Gaia of the Elite Four learns of their failure.",
+    "characters": [
+      {
+        "name": "Shuji Mido",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Mirei Hashimoto",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Heinrich",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Amelia",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Stone Gaia",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Sword, extend! — Shuji's extended glowing cyan blade technique",
+      "Low- to mid-rank demons — the bulk of the Fort Truss assault force",
+      "Elite Four — top demon army generals including Stone Gaia"
+    ],
+    "continuity": "Follows Chapter 31's alarm bells at Fort Truss."
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "plain text-only DING banner; folded into S02"
+    },
+    {
+      "sceneId": "S14",
+      "reason": "redundant shocked close-up duplicating S12 and S13"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "silent question-mark reaction duplicating S16"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "standalone BOOM flash duplicating S28"
+    },
+    {
+      "sceneId": "S35",
+      "reason": "clipped blood-slash aftermath sliver right after S34"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "duplicate cyan beam close-up right after S41"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "thin blood-spatter sliver immediately after S50"
+    },
+    {
+      "sceneId": "S60",
+      "reason": "empty smoke-and-cliff sliver right before S61 aftermath wide shot"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "cropped boots shot duplicating S62 arrival"
+    },
+    {
+      "sceneId": "S66",
+      "reason": "thin speech-bubble banner; folded into S65 and S67"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

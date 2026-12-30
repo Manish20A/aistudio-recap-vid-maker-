@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "sessionId": "ag-mya4r02x-bea1",
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 2,
+  "kept": 71,
+  "dropped": 12,
+  "narrated": 71,
+  "silent": 0,
+  "words": 937,
+  "estSeconds": 351,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S22"
+      ],
+      "items": [
+        {
+          "sceneId": "S22",
+          "detail": "Possible identity swap: names \"Shunsuke Arashi\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    },
+    {
+      "code": "quality_repetition",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S71"
+      ],
+      "items": [
+        {
+          "sceneId": "S71",
+          "detail": "Repeats the same information as a nearby line."
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "scenes": 83,
+    "kept": 71,
+    "dropped": 12,
+    "narrated": 71,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 937,
+    "estSeconds": 351,
+    "estMinutes": 5.9
+  },
+  "checkedAt": 1798635403272
+}

@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "sessionId": "ag-mya4r0y3-13d6",
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 5,
+  "kept": 83,
+  "dropped": 24,
+  "narrated": 83,
+  "silent": 0,
+  "words": 1011,
+  "estSeconds": 379,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 2,
+      "sceneIds": [
+        "S19",
+        "S106"
+      ],
+      "items": [
+        {
+          "sceneId": "S19",
+          "detail": "Possible identity swap: names \"Kai Shinjo\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S106",
+          "detail": "Possible identity swap: names \"Hector Ainsworth\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    },
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 3,
+      "sceneIds": [
+        "S38",
+        "S44",
+        "S94"
+      ],
+      "items": [
+        {
+          "sceneId": "S38",
+          "detail": "Line opens on \"kai\" for the 5th time."
+        },
+        {
+          "sceneId": "S44",
+          "detail": "Line opens on \"he\" for the 5th time."
+        },
+        {
+          "sceneId": "S94",
+          "detail": "Opens with the same word as the previous line (\"appraisal\")."
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "scenes": 107,
+    "kept": 83,
+    "dropped": 24,
+    "narrated": 83,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 1011,
+    "estSeconds": 379,
+    "estMinutes": 6.3
+  },
+  "checkedAt": 1798635405978
+}

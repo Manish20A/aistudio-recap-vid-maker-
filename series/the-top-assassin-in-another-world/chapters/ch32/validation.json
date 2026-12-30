@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "sessionId": "ag-mya4r0a8-f8ce",
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 5,
+  "kept": 70,
+  "dropped": 10,
+  "narrated": 70,
+  "silent": 0,
+  "words": 922,
+  "estSeconds": 346,
+  "errors": [],
+  "warnings": [
+    {
+      "code": "quality_repetition",
+      "severity": "warning",
+      "count": 4,
+      "sceneIds": [
+        "S08",
+        "S11",
+        "S39",
+        "S75"
+      ],
+      "items": [
+        {
+          "sceneId": "S08",
+          "detail": "Repeats the same information as a nearby line."
+        },
+        {
+          "sceneId": "S11",
+          "detail": "Repeats the same information as a nearby line."
+        },
+        {
+          "sceneId": "S39",
+          "detail": "Repeats the same information as a nearby line."
+        },
+        {
+          "sceneId": "S75",
+          "detail": "Repeats the same information as a nearby line."
+        }
+      ]
+    },
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S13"
+      ],
+      "items": [
+        {
+          "sceneId": "S13",
+          "detail": "Possible identity swap: names \"Amelia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "scenes": 80,
+    "kept": 70,
+    "dropped": 10,
+    "narrated": 70,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 922,
+    "estSeconds": 346,
+    "estMinutes": 5.8
+  },
+  "checkedAt": 1798635404173
+}

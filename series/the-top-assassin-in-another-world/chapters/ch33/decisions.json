@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "updatedAt": 1798635231968,
+  "storyBible": {
+    "genreTone": "Tense infiltration fantasy thriller leading into a high-rank demon ambush",
+    "synopsis": "Crossing the Great Forest of Ecote, Kai defeats Long-Tongued Monkeys, enters the Urugano Mountains, and discovers Hector Ainsworth's elite demon unit burning the town below Reaper Wolf Peak to capture the Sage Elbana Kellet.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Hector Ainsworth",
+        "role": "",
+        "facts": ""
+      },
+      {
+        "name": "Elbana Kellet",
+        "role": "",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Great Forest of Ecote",
+      "Long-Tongued Monkey",
+      "Urugano Mountains",
+      "Reaper Wolf Peak",
+      "Demonic Subjugation Lv. 1"
+    ],
+    "continuity": "Kai travels west along the Urugano Mountains toward the Sage while Hector Ainsworth searches for the exact same target."
+  },
+  "drops": [
+    {
+      "sceneId": "S03",
+      "reason": "diagonal cliff sky transition fragment duplicating S02"
+    },
+    {
+      "sceneId": "S05",
+      "reason": "cropped walking boots fragment; folded into S04 and S06"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "redundant eye close-up right after S10"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "text-only APPRAISAL shout card; folded into S14 and S16"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "static monster mouth close-up duplicating S20 attack"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "reaction jaw close-up overlapping S27 stab and S29 slash"
+    },
+    {
+      "sceneId": "S34",
+      "reason": "cropped knife-wiping close-up overlapping S35"
+    },
+    {
+      "sceneId": "S38",
+      "reason": "black blood puddle sliver duplicating S39 corpses"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "silent eye close-up between S45 and S47"
+    },
+    {
+      "sceneId": "S50",
+      "reason": "plain text-only STEP graphic with no art"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "thought-bubble text card; folded into S53"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "text-only YES SIR bubble; folded into S62"
+    },
+    {
+      "sceneId": "S66",
+      "reason": "redundant eye-and-mountain split right after S65"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "tiny rooftop crouch sliver duplicating S75"
+    },
+    {
+      "sceneId": "S83",
+      "reason": "narrow eye close-up duplicating S82 and S84"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "side-profile pause overlapping S84 and S86"
+    },
+    {
+      "sceneId": "S91",
+      "reason": "cropped cloak-hem DASH banner after S90"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}
