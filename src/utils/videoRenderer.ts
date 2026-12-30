@@ -1351,16 +1351,17 @@ async function chooseEncoderConfig(plan: RenderPlan): Promise<EncoderConfigChoic
     }
     return null;
   };
-  // Prefer the GPU's hardware H.264 encoder when the browser exposes one (it is
-  // markedly faster than the software encoder for 1080p). Keep a probed
-  // software config as fallback: on some machines the hardware encoder wedges
-  // in a hidden tab (no output callbacks at all), and the software encoder is
-  // slower but reliable. Output is the same 1080p H.264 at 12 Mbps either way.
+  // Prefer the browser's default ("auto") H.264 configuration when supported:
+  // on this machine it is the fastest path (measured ~38 fps vs ~27 fps with an
+  // explicit prefer-hardware hint for 1080p, same 12 Mbps H.264 output). Keep a
+  // probed software config as fallback: if the default/hardware encoder ever
+  // wedges or crawls (hidden tab, GPU reset), the chunk retries on software.
+  const autoCfg = await probeFor('default');
   const hw = await probeFor('prefer-hardware');
   const sw = await probeFor('prefer-software');
-  const auto = sw || (await probeFor('default'));
-  if (hw) return { ...hw, fallback: sw || auto || undefined };
-  if (auto) return auto;
+  if (autoCfg) return { ...autoCfg, fallback: sw || hw || undefined };
+  if (hw) return { ...hw, fallback: sw || undefined };
+  if (sw) return sw;
   throw new Error(
     'This browser cannot encode H.264 1080p with WebCodecs. Update Chrome/Edge (or enable hardware acceleration) and try again.'
   );
@@ -1372,6 +1373,8 @@ interface EncodeWorker {
   ctx: CanvasRenderingContext2D;
   imageCache: Map<string, HTMLImageElement>;
   ensureImage: (url: string) => Promise<HTMLImageElement>;
+  /** Warm the image cache ahead of the render loop without blocking it. */
+  prefetchImage: (url: string) => void;
   yieldNow: () => Promise<void>;
   onFrame: (localFrame: number) => void;
   /** Timestamp (ms) of the last encoded frame; used to detect a stalled encoder. */
@@ -1393,45 +1396,64 @@ function createEncodeWorker(
   if (!context) throw new Error('Could not create Canvas rendering context');
   const MAX_CACHED_IMAGES = 8; // ~8 decoded panels at most (~40–80 MB per worker)
   const cache = new Map<string, HTMLImageElement>();
-  const ensure = async (url: string): Promise<HTMLImageElement> => {
-    if (!url) throw new Error('A scene is missing its panel artwork.');
+  // In-flight loads are shared so prefetching a panel never duplicates the
+  // fetch/decode when the render loop reaches that scene.
+  const inflight = new Map<string, Promise<HTMLImageElement>>();
+  const ensure = (url: string): Promise<HTMLImageElement> => {
+    if (!url) return Promise.reject(new Error('A scene is missing its panel artwork.'));
     const hit = cache.get(url);
     if (hit) {
       cache.delete(url);
       cache.set(url, hit);
-      return hit;
+      return Promise.resolve(hit);
     }
+    const pending = inflight.get(url);
+    if (pending) return pending;
     // Bounded fetch + decode: an image request that never completes used to
     // hang the whole chunk render silently. Fetch with a timeout, decode with
     // a timeout, retry once, then fail loudly so the caller retries the chunk.
-    let lastErr: any = null;
-    let img: HTMLImageElement | null = null;
-    for (let attempt = 0; attempt < 2 && !img; attempt++) {
-      try {
-        const res = await fetchWithTimeout(url, {}, 25_000, 'Panel image load');
-        if (!res.ok) throw new Error(`Panel image HTTP ${res.status}`);
-        const blob = await res.blob();
-        const bitmap = await withTimeout(
-          createImageBitmap(blob),
-          20_000,
-          'Panel image decode timed out'
-        );
-        // ImageBitmap is a valid CanvasImageSource with width/height; the
-        // renderer only ever calls drawImage + (naturalWidth || width).
-        img = bitmap as unknown as HTMLImageElement;
-      } catch (err: any) {
-        lastErr = err;
-        if (attempt === 0) await sleep(400);
+    const load = (async (): Promise<HTMLImageElement> => {
+      let lastErr: any = null;
+      let img: HTMLImageElement | null = null;
+      for (let attempt = 0; attempt < 2 && !img; attempt++) {
+        try {
+          const res = await fetchWithTimeout(url, {}, 25_000, 'Panel image load');
+          if (!res.ok) throw new Error(`Panel image HTTP ${res.status}`);
+          const blob = await res.blob();
+          const bitmap = await withTimeout(
+            createImageBitmap(blob),
+            20_000,
+            'Panel image decode timed out'
+          );
+          // ImageBitmap is a valid CanvasImageSource with width/height; the
+          // renderer only ever calls drawImage + (naturalWidth || width).
+          img = bitmap as unknown as HTMLImageElement;
+        } catch (err: any) {
+          lastErr = err;
+          if (attempt === 0) await sleep(400);
+        }
       }
-    }
-    if (!img) throw lastErr || new Error('Could not load panel image.');
-    while (cache.size >= MAX_CACHED_IMAGES) {
-      const oldest = cache.keys().next().value;
-      if (oldest === undefined) break;
-      cache.delete(oldest);
-    }
-    cache.set(url, img);
-    return img;
+      if (!img) throw lastErr || new Error('Could not load panel image.');
+      while (cache.size >= MAX_CACHED_IMAGES) {
+        const oldest = cache.keys().next().value;
+        if (oldest === undefined) break;
+        cache.delete(oldest);
+      }
+      cache.set(url, img);
+      return img;
+    })();
+    inflight.set(url, load);
+    load.then(
+      () => inflight.delete(url),
+      () => inflight.delete(url)
+    );
+    return load;
+  };
+  const prefetchImage = (url: string) => {
+    if (!url || cache.has(url) || inflight.has(url)) return;
+    // Warm the next scenes' artwork while the current scene encodes so a scene
+    // boundary does not stall the encoder for 1-3 seconds per panel.
+    ensure(url).catch(() => {});
   };
   let self: EncodeWorker;
   const worker: EncodeWorker = {
@@ -1440,6 +1462,7 @@ function createEncodeWorker(
     ctx: context,
     imageCache: cache,
     ensureImage: ensure,
+    prefetchImage,
     yieldNow: createUnthrottledYield(),
     onFrame: (n: number) => {
       if (self) self.lastFrameAt = Date.now();
@@ -1469,7 +1492,7 @@ async function encodeChunkVideo(
   worker: EncodeWorker,
   hooks?: EncodeHooks
 ): Promise<Blob> {
-  const { canvas, ctx, ensureImage, yieldNow } = worker;
+  const { canvas, ctx, ensureImage, prefetchImage, yieldNow } = worker;
   const VideoEncoderCtor = (window as any).VideoEncoder;
   const VideoFrameCtor = (window as any).VideoFrame;
   const fps = plan.fps;
@@ -1596,9 +1619,16 @@ async function encodeChunkVideo(
   });
 
   try {
-    for (const sp of chunk.scenes) {
+    for (let sceneIdx = 0; sceneIdx < chunk.scenes.length; sceneIdx++) {
+      const sp = chunk.scenes[sceneIdx];
       const scene = sp.scene;
       const nextScene = plan.scenePlans[sp.globalIndex + 1]?.scene;
+      // Start loading the following scenes' panels in the background while
+      // this scene renders (the cache + inflight map keep it to one load each).
+      for (let ahead = 2; ahead <= 3; ahead++) {
+        const aheadScene = plan.scenePlans[sp.globalIndex + ahead]?.scene;
+        if (aheadScene?.imageUrl) prefetchImage(aheadScene.imageUrl);
+      }
 
       const imgStart = performance.now();
       await ensureImage(scene.imageUrl);
@@ -1946,8 +1976,8 @@ function createRenderSession(plan: RenderPlan, cfgOrHolder: EncoderConfigChoice 
         });
         if (attempt === 0) {
           console.warn(`[Render] Chunk ${chunk.index + 1} encode retry:`, err?.message || err);
-          if (activeCfg.preferHardware && activeCfg.fallback) {
-            console.warn('[Render] Switching to software H.264 encoder for retry and later chunks.');
+          if (activeCfg.fallback) {
+            console.warn('[Render] Switching to fallback H.264 encoder for retry and later chunks.');
             activeCfg = activeCfg.fallback;
             holder.current = activeCfg;
           }
