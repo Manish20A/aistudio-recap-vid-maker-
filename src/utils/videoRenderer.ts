@@ -1490,8 +1490,25 @@ async function encodeChunkVideo(
     drainWaiters = [];
     for (const wake of waiters) wake();
   };
+  const encodeInitAt = Date.now();
+  let outputCount = 0;
+  let lastOutputAt = encodeInitAt;
   const encoder = new VideoEncoderCtor({
     output: (encodedChunk: any, meta: any) => {
+      outputCount++;
+      const now = Date.now();
+      // Log slow outputs individually; fast outputs are summarized in the
+      // periodic 'frame' breadcrumb so we never flood the log at 50 fps.
+      if (outputCount <= 3 || now - lastOutputAt > 1000) {
+        renderDebug('output', {
+          chunk: chunk.index,
+          outputs: outputCount,
+          sinceLastMs: now - lastOutputAt,
+          q: encoder.encodeQueueSize,
+          elapsedMs: now - encodeInitAt
+        });
+      }
+      lastOutputAt = now;
       try {
         muxer.addVideoChunk(encodedChunk, meta);
       } catch (err) {
@@ -1506,8 +1523,12 @@ async function encodeChunkVideo(
   });
   // WebCodecs fires 'dequeue' whenever the encode queue shrinks — the natural
   // event to drive backpressure waits (output callbacks already wake too).
+  let dequeueCount = 0;
   try {
-    (encoder as any).addEventListener?.('dequeue', wakeEncoder);
+    (encoder as any).addEventListener?.('dequeue', () => {
+      dequeueCount++;
+      wakeEncoder();
+    });
   } catch {
     // older implementations: output callback still wakes the waiter
   }
@@ -1530,6 +1551,41 @@ async function encodeChunkVideo(
   const encodeStartedAt = Date.now();
   worker.lastFrameAt = encodeStartedAt;
   let lastDebugAt = encodeStartedAt;
+  // Per-section time accounting (ms) since the last breadcrumb. This separates
+  // "the encoder is slow" from "the main thread is starved by prep work".
+  let accImage = 0;
+  let accDraw = 0;
+  let accEncode = 0;
+  let accWait = 0;
+  let accYield = 0;
+  let accFrames = 0;
+  let slowChecked = false;
+  // An attempt that cannot even average 2 fps for 20s is useless (a full chunk
+  // would take hours): abort it so the caller retries with the other encoder.
+  const checkTooSlow = () => {
+    if (slowChecked) return;
+    const elapsed = Date.now() - encodeStartedAt;
+    if (elapsed < 20_000) return;
+    slowChecked = true;
+    const rate = localFrame / (elapsed / 1000);
+    if (rate < 2) {
+      renderDebug('chunk:too-slow', {
+        chunk: chunk.index,
+        localFrame,
+        elapsedMs: elapsed,
+        enc: cfg.label || cfg.codec,
+        rateFps: rate.toFixed(2),
+        canFallback: !!cfg.fallback
+      });
+      // Only abort when there is another encoder to switch to. If this already
+      // is the last-resort encoder, keep going (slow is better than never).
+      if (cfg.fallback) {
+        throw new Error(
+          `Encoder too slow (${rate.toFixed(2)} fps with ${cfg.label || cfg.codec} H.264) — switching encoder`
+        );
+      }
+    }
+  };
   renderDebug('chunk:encode-start', {
     chunk: chunk.index,
     key: chunk.key,
@@ -1544,8 +1600,10 @@ async function encodeChunkVideo(
       const scene = sp.scene;
       const nextScene = plan.scenePlans[sp.globalIndex + 1]?.scene;
 
+      const imgStart = performance.now();
       await ensureImage(scene.imageUrl);
       if (nextScene) await ensureImage(nextScene.imageUrl);
+      accImage += performance.now() - imgStart;
 
       const sceneDur = sp.durationSec;
       // `auto` resolves to a beat-appropriate transition at draw time, so the
@@ -1571,6 +1629,7 @@ async function encodeChunkVideo(
             ? rise((transitionWindow - timeLeft) / transitionWindow)
             : 0;
 
+        const drawStart = performance.now();
         drawRecapFrame(ctx, {
           scene,
           nextScene,
@@ -1581,7 +1640,9 @@ async function encodeChunkVideo(
           canvasHeight: plan.height,
           imagesCache: worker.imageCache
         });
+        accDraw += performance.now() - drawStart;
 
+        const encStart = performance.now();
         const videoFrame = new VideoFrameCtor(canvas, {
           timestamp: Math.round(localFrame * frameDurationMicros),
           duration: frameDurationMicros,
@@ -1589,7 +1650,9 @@ async function encodeChunkVideo(
         });
         encoder.encode(videoFrame, { keyFrame: localFrame % keyEvery === 0 });
         videoFrame.close();
+        accEncode += performance.now() - encStart;
         localFrame++;
+        accFrames++;
         worker.onFrame(localFrame);
 
         if (!encoderFailure && encoder.encodeQueueSize >= ENCODE_QUEUE_HIGH_WATER) {
@@ -1597,72 +1660,102 @@ async function encodeChunkVideo(
           renderDebug('queue:wait', {
             chunk: chunk.index,
             localFrame,
-            q: encoder.encodeQueueSize
+            q: encoder.encodeQueueSize,
+            outputs: outputCount,
+            dequeues: dequeueCount
           });
-          await new Promise<void>((resolve) => {
-            let timer: any = null;
-            let settled = false;
-            const done = (reason: string) => {
-              if (settled) return;
-              settled = true;
-              if (timer !== null) {
-                clearTimeout(timer);
-                timer = null;
-              }
-              renderDebug('queue:resume', {
-                chunk: chunk.index,
-                localFrame,
-                waitedMs: Date.now() - waitStart,
-                reason,
-                q: encoder.encodeQueueSize
-              });
-              resolve();
-            };
-            drainWaiters.push(() => done('wake'));
-            // Output / dequeue events normally wake this within milliseconds.
-            // If the encoder produces nothing for 15s (wedged hardware encoder
-            // or starved GPU process), fail this attempt so the caller retries
-            // with a fresh encoder — and software H.264 as fallback — instead
-            // of waiting forever. A hidden tab may throttle this timer to ~1/min,
-            // which still bounds the stall.
-            timer = setTimeout(() => {
-              if (encoderFailure) {
-                done('error');
-                return;
-              }
-              encoderFailure = new Error('Encoder queue stalled (no output for 15s)');
+          // The predicate is RE-CHECKED after every wake: a spurious 'dequeue'
+          // or a single output must not let the loop keep pushing frames, or
+          // the queue snowballs (100+ queued 1080p frames = ~1 GB of GPU
+          // memory and ever-growing latency).
+          while (!encoderFailure && encoder.encodeQueueSize >= ENCODE_QUEUE_HIGH_WATER) {
+            const reason = await new Promise<string>((resolve) => {
+              let timer: any = null;
+              let settled = false;
+              const done = (why: string) => {
+                if (settled) return;
+                settled = true;
+                if (timer !== null) {
+                  clearTimeout(timer);
+                  timer = null;
+                }
+                resolve(why);
+              };
+              drainWaiters.push(() => done('wake'));
+              // Output / dequeue events normally wake this within milliseconds.
+              // If the queue has not drained at all for 15s (wedged hardware
+              // encoder or starved GPU process), fail this attempt so the
+              // caller retries with a fresh encoder — and software H.264 as
+              // fallback — instead of waiting forever. A hidden tab may
+              // throttle this timer to ~1/min, which still bounds the stall.
+              timer = setTimeout(() => {
+                if (encoderFailure) return done('error');
+                if (encoder.encodeQueueSize >= ENCODE_QUEUE_HIGH_WATER) {
+                  encoderFailure = new Error('Encoder queue stalled (no output for 15s)');
+                  return done('watchdog');
+                }
+                done('timeout');
+              }, 15_000);
+            });
+            if (reason === 'watchdog') {
               renderDebug('queue:watchdog', {
                 chunk: chunk.index,
                 localFrame,
                 q: encoder.encodeQueueSize
               });
-              done('watchdog');
-            }, 15_000);
+            }
+          }
+          accWait += performance.now() - waitStart;
+          renderDebug('queue:resume', {
+            chunk: chunk.index,
+            localFrame,
+            waitedMs: Date.now() - waitStart,
+            q: encoder.encodeQueueSize,
+            outputs: outputCount,
+            dequeues: dequeueCount
           });
         }
         if (encoderFailure) throw encoderFailure;
 
         // Periodic breadcrumb (~every 2s) so a stall can be diagnosed from
         // scratch/render_debug.log: how fast frames advance, queue depth,
-        // elapsed time, and whether the tab was hidden.
+        // elapsed time, where the main thread spent it, and tab visibility.
         if (Date.now() - lastDebugAt >= 2000) {
-          lastDebugAt = Date.now();
+          const n = Math.max(1, accFrames);
           renderDebug('frame', {
             chunk: chunk.index,
             localFrame,
             chunkFrames: chunk.frames,
             q: encoder.encodeQueueSize,
-            frameAgeMs: Date.now() - worker.lastFrameAt,
+            outputs: outputCount,
+            dequeues: dequeueCount,
             elapsedMs: Date.now() - encodeStartedAt,
-            globalScene: sp.globalIndex
+            globalScene: sp.globalIndex,
+            avgMs: {
+              img: +(accImage / n).toFixed(1),
+              draw: +(accDraw / n).toFixed(1),
+              enc: +(accEncode / n).toFixed(1),
+              wait: +(accWait / n).toFixed(1),
+              yield: +(accYield / n).toFixed(1)
+            },
+            framesSinceLog: accFrames
           });
+          lastDebugAt = Date.now();
+          accImage = accDraw = accEncode = accWait = accYield = 0;
+          accFrames = 0;
+          checkTooSlow();
         }
 
         const isSecond = localFrame % fps === 0;
         if (isSecond) hooks?.onSecond?.(sp.globalIndex);
-        if (isSecond || localFrame % yieldEvery === 0) await yieldNow();
+        if (isSecond || localFrame % yieldEvery === 0) {
+          const yStart = performance.now();
+          await yieldNow();
+          accYield += performance.now() - yStart;
+        }
       }
     }
+    checkTooSlow();
 
     renderDebug('chunk:flush-start', {
       chunk: chunk.index,
@@ -1725,7 +1818,14 @@ async function fetchRenderStatus(plan: RenderPlan, keys: string[]): Promise<Serv
   };
 }
 
-function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
+/** Mutable encoder choice so a hardware→software fallback sticks across chunks. */
+interface EncoderConfigHolder {
+  current: EncoderConfigChoice;
+}
+
+function createRenderSession(plan: RenderPlan, cfgOrHolder: EncoderConfigChoice | EncoderConfigHolder) {
+  const holder: EncoderConfigHolder | null =
+    'current' in cfgOrHolder ? cfgOrHolder : { current: cfgOrHolder };
   const { projectId, renderId, fps, width, height } = plan;
   const inlineAudioByScene = new Map<string, { url: string; value: string | undefined }>();
   const manifestAudioUrl = async (scene: RecapScene): Promise<string | undefined> => {
@@ -1821,14 +1921,15 @@ function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
     }
     const uploadUrl = String(prepared.data?.uploadUrl || '');
     if (!uploadUrl) throw new Error(`Server did not return an upload URL for render chunk ${chunk.index + 1}.`);
-    renderDebug('chunk:prepared', { chunk: chunk.index, key: chunk.key, enc: cfg.label || cfg.codec });
+    let activeCfg = holder.current;
+    renderDebug('chunk:prepared', { chunk: chunk.index, key: chunk.key, enc: activeCfg.label || activeCfg.codec });
 
     hooks?.onEncoding?.();
 
     // Encode with one retry: a transient encoder hiccup restarts only this
-    // chunk. If the hardware encoder was the one stalling, the retry switches
-    // to the software H.264 config (slower but reliable).
-    let activeCfg = cfg;
+    // chunk. If the hardware encoder was the one stalling (or crawling), the
+    // retry switches to the software H.264 config (slower but reliable) and
+    // that choice sticks for the following chunks via the holder.
     let blob: Blob | null = null;
     let lastEncodeError: any = null;
     for (let attempt = 0; attempt < 2 && !blob; attempt++) {
@@ -1846,8 +1947,9 @@ function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
         if (attempt === 0) {
           console.warn(`[Render] Chunk ${chunk.index + 1} encode retry:`, err?.message || err);
           if (activeCfg.preferHardware && activeCfg.fallback) {
-            console.warn('[Render] Switching to software H.264 encoder for retry.');
+            console.warn('[Render] Switching to software H.264 encoder for retry and later chunks.');
             activeCfg = activeCfg.fallback;
+            holder.current = activeCfg;
           }
           worker.onFrame(0);
           await sleep(600);
@@ -2173,6 +2275,8 @@ export async function renderReadyChunks(
     hw: cfg.preferHardware,
     fallback: cfg.fallback ? cfg.fallback.label || cfg.fallback.codec : null
   });
+  // Held across chunks so a hardware→software fallback sticks.
+  const encoderHolder: EncoderConfigHolder = { current: cfg };
 
   const onVisibility = () => renderDebug('visibility', { state: document.visibilityState });
   document.addEventListener('visibilitychange', onVisibility);
@@ -2272,7 +2376,7 @@ export async function renderReadyChunks(
       worker.imageCache.clear();
       liveStatus = `encoding ${chunkLabel} — scenes ${next.startScene + 1}-${next.startScene + next.scenes.length}`;
       emit(plan, true);
-      const session = createRenderSession(plan, cfg);
+      const session = createRenderSession(plan, encoderHolder);
       const rendered = await session.saveChunk(next, worker, {
         onEncoding: () => {
           liveStatus = `encoding ${chunkLabel} — scenes ${next.startScene + 1}-${next.startScene + next.scenes.length}`;
