@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 3,
+  "stats": {
+    "scenes": 74,
+    "kept": 65,
+    "dropped": 9,
+    "narrated": 65,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 823,
+    "estSeconds": 309,
+    "estMinutes": 5.2
+  },
+  "warnings": [
+    {
+      "code": "quality_repetition",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S12"
+      ],
+      "items": [
+        {
+          "sceneId": "S12",
+          "detail": "Repeats the same information as a nearby line."
+        }
+      ]
+    },
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 2,
+      "sceneIds": [
+        "S17",
+        "S44"
+      ],
+      "items": [
+        {
+          "sceneId": "S17",
+          "detail": "Line opens on \"kai\" for the 5th time."
+        },
+        {
+          "sceneId": "S44",
+          "detail": "Line opens on \"kai\" for the 6th time."
+        }
+      ]
+    }
+  ],
+  "estSeconds": 309,
+  "kept": 65,
+  "narrated": 65,
+  "silent": 0
+}

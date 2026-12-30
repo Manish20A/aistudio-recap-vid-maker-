@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "updatedAt": 1798553846528,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "abstract golden ribbon motion fragment duplicating S01"
+    },
+    {
+      "sceneId": "S06",
+      "reason": "bubble-only command; folded into S07"
+    },
+    {
+      "sceneId": "S07",
+      "reason": "extreme cropped open mouth yelling; folded cleanly into S08"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "cropped speech bubble and robe fragment; folded into S10 and S12"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "cropped tail of speech bubble duplicating S17"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "extreme eye close-up filler duplicating S27"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "bubble-only challenge line; folded into S30"
+    },
+    {
+      "sceneId": "S31",
+      "reason": "cropped shin/boot ribbon fragment duplicating S30"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "SFX-only BANG card"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "bubble-only spell fragment; folded into S47 and S48"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "bubble-only explanation line; folded into S53 and S55"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

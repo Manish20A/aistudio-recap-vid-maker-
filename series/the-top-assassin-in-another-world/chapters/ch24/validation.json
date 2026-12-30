@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 1,
+  "stats": {
+    "scenes": 86,
+    "kept": 75,
+    "dropped": 11,
+    "narrated": 75,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 1025,
+    "estSeconds": 384,
+    "estMinutes": 6.4
+  },
+  "warnings": [
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S82"
+      ],
+      "items": [
+        {
+          "sceneId": "S82",
+          "detail": "Opens with the same word as the previous line (\"elsewhere\")."
+        }
+      ]
+    }
+  ],
+  "estSeconds": 384,
+  "kept": 75,
+  "narrated": 75,
+  "silent": 0
+}

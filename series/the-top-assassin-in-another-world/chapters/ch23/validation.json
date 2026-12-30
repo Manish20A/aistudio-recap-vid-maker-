@@ -1,0 +1,51 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 2,
+  "stats": {
+    "scenes": 89,
+    "kept": 76,
+    "dropped": 13,
+    "narrated": 76,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 878,
+    "estSeconds": 329,
+    "estMinutes": 5.5
+  },
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S15"
+      ],
+      "items": [
+        {
+          "sceneId": "S15",
+          "detail": "Possible identity swap: names \"Leonora Degares\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    },
+    {
+      "code": "quality_repetition",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S61"
+      ],
+      "items": [
+        {
+          "sceneId": "S61",
+          "detail": "Repeats the same information as a nearby line."
+        }
+      ]
+    }
+  ],
+  "estSeconds": 329,
+  "kept": 76,
+  "narrated": 76,
+  "silent": 0
+}

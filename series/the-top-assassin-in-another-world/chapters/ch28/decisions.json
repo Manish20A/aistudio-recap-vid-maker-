@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updatedAt": 1798630067808,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S06",
+      "reason": "cropped grabbing hand with clipped bubble; folded into S07"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "empty tiled floor motion fragment"
+    },
+    {
+      "sceneId": "S20",
+      "reason": "cropped walking feet holding flyer duplicating S19 and S21"
+    },
+    {
+      "sceneId": "S23",
+      "reason": "blank sky and treetops transition panel"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "narrow eye close-up filler duplicating S25 and S27"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "SFX-only LOOM card"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "speech-bubble close-up only; folded into S62"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "blank crescent moon sky transition card"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "floating coin bag toss fragment duplicating S66"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

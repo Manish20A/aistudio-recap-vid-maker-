@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "updatedAt": 1798630068418,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S02",
+      "reason": "cropped knuckle-crack close-up duplicating S01"
+    },
+    {
+      "sceneId": "S04",
+      "reason": "bubble-only shout; folded into S05"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "blurred boot motion fragment duplicating S12 and S14"
+    },
+    {
+      "sceneId": "S23",
+      "reason": "bubble-only curse; folded into S22 and S24"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "bubble-only question; folded into S25"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "night sky transition bubble; folded into S27"
+    },
+    {
+      "sceneId": "S43",
+      "reason": "bubble-only EXACTLY confirmation; folded into S44"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "bubble-only line; folded into S45 and S47"
+    },
+    {
+      "sceneId": "S47",
+      "reason": "cropped wooden mug and forearms filler duplicating S45 and S48"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "cropped eye-level pause filler duplicating S64 and S66"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "empty sky and guild rooftop establishing shot"
+    },
+    {
+      "sceneId": "S78",
+      "reason": "thought-bubble close-up only; folded into S77 and S79"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

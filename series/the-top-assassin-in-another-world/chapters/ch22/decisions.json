@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "updatedAt": 1798553760119,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "Confronted by Leonora, the rebels hesitate until she agrees to fight without Subjugation—revealing strong Law Energy can resist it. She swiftly crushes Shunsuke, the Iron Body bruiser, and the water-trapped swordsman using earth, wind, fire, and water sorcery. When Shuji arrives, Ryoya, Reina, and finally Shuji himself unite alongside Shunsuke against Leonora while Kai and Rin wait silently in the trees.",
+    "characters": [
+      {
+        "name": "Leonora Degares",
+        "role": "Saintess who reveals strong Law Energy can resist Subjugation, then wipes out th",
+        "facts": ""
+      },
+      {
+        "name": "Gaius",
+        "role": "exhausted veteran knight shielded behind Leonora",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "refuses to yield and rallies Shuji to fight Leonora together",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "arrives with Reina and classmates, chooses to unite against Leonora after she bl",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "sides with Ryoya and Shunsuke against Leonora, readies fire magic",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "refuses to trust Degaraste and catches Shunsuke mid-fall",
+        "facts": ""
+      },
+      {
+        "name": "Mirei Hashimoto",
+        "role": "steps beside Ryoya and Reina to confront Leonora",
+        "facts": ""
+      },
+      {
+        "name": "Kai Shinjo",
+        "role": "watches from the dark treeline with Rin waiting for the right opening",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "waits quietly beside Kai behind the trees",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Omni-Element Law Sorcery",
+      "Subjugation",
+      "Law Energy"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S03",
+      "reason": "Dress hem SFX shot merged into S02"
+    },
+    {
+      "sceneId": "S04",
+      "reason": "Bubble fragment merged into S05"
+    },
+    {
+      "sceneId": "S08",
+      "reason": "Bubble-only fragment merged into S07"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "Nose sliver close-up"
+    },
+    {
+      "sceneId": "S16",
+      "reason": "Bubble-only question merged into S17"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "Sparkle bubble fragment merged into S19"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "Bubble-only reaction merged into S23"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "Motion blur leg shot merged into S23"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "Rock blur close-up merged into S28"
+    },
+    {
+      "sceneId": "S38",
+      "reason": "Torso fire insert merged into S37"
+    },
+    {
+      "sceneId": "S43",
+      "reason": "Empty sky sliver merged into S42/S44"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "Arm crop fragment merged into S45"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "Bubble-only taunt merged into S55"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "SFX wind streak card merged into S70"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "Boot skid fragment merged into S75"
+    },
+    {
+      "sceneId": "S90",
+      "reason": "Empty night sky transition"
+    },
+    {
+      "sceneId": "S95",
+      "reason": "Chin sliver cut-off frame"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

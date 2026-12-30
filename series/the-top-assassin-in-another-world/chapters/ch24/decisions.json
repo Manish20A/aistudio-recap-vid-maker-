@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "updatedAt": 1798553845909,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S06",
+      "reason": "thought-bubble close-up only; folded into S05"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "bubble-only command; folded into S17"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "cropped legs filler fragment between S28 and S30"
+    },
+    {
+      "sceneId": "S34",
+      "reason": "abstract blood-splatter motion fragment duplicating S33 and S35"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "blank white background with ink splatter dots"
+    },
+    {
+      "sceneId": "S53",
+      "reason": "SFX-only black banner"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "tiny cropped glowing motion fragment between S62 and S64"
+    },
+    {
+      "sceneId": "S75",
+      "reason": "cropped thought bubble only; folded into S74 and S76"
+    },
+    {
+      "sceneId": "S80",
+      "reason": "SFX-only banner with yellow streaks"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "trees and speech bubbles only; folded into S85"
+    },
+    {
+      "sceneId": "S86",
+      "reason": "chapter credits bar"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

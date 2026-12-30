@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "stats": {
+    "scenes": 74,
+    "kept": 64,
+    "dropped": 10,
+    "narrated": 64,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 768,
+    "estSeconds": 288,
+    "estMinutes": 4.8
+  },
+  "estSeconds": 288,
+  "kept": 64,
+  "narrated": 64,
+  "silent": 0
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "updatedAt": 1798630069017,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S18",
+      "reason": "empty arched hallway SFX transition panel"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "silent side-profile reaction filler duplicating S22 and S23"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "cropped crossed arms with clipped bubble; folded into S28 and S30"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "extreme eye close-up filler duplicating S34 and S37"
+    },
+    {
+      "sceneId": "S38",
+      "reason": "blurred motion fragment between S37 and S39"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "empty window archway with speech bubbles; folded into S47"
+    },
+    {
+      "sceneId": "S50",
+      "reason": "empty gradient transition with thought bubble; folded into S49"
+    },
+    {
+      "sceneId": "S59",
+      "reason": "cropped fluttering blue cape hem filler"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "cropped waist/legs crowd filler duplicating S60 and S62"
+    },
+    {
+      "sceneId": "S73",
+      "reason": "empty stained-glass ceiling transition frame"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

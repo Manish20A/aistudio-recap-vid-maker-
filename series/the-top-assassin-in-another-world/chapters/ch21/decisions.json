@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "updatedAt": 1798553759380,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "When soldiers race toward Gaius's rescue flare, Kai cuts them down silently while Rin immobilizes the remaining camp guards. Meanwhile Shunsuke's rebels push Gaius to the brink using Wind Lance, Support Enchant, and Iron Body—until Leonora suddenly appears from the shadows. Shocked by Kai switching sides, Shuji sprints into the woods to stop the fight.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist, intercepts and eliminates the soldiers rushing to Gaius's flare, ad",
+        "facts": ""
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "follows Kai's orders to immobilize camp soldiers with Mind Control",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "horrified by Kai's ruthlessness, rushes into the woods to stop Shunsuke",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "presses Gaius alongside rebels before Leonora appears",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "uses Wind Lance buffed by Support Enchant against Gaius",
+        "facts": ""
+      },
+      {
+        "name": "Gaius",
+        "role": "nearly defeated by the rebels' combined Blessings until Leonora arrives",
+        "facts": ""
+      },
+      {
+        "name": "Leonora Degares",
+        "role": "appears suddenly out of the dark woods behind the rebels",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Wind Lance",
+      "Support Enchant",
+      "Blessing: Iron Body"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S07",
+      "reason": "Tunic blood-streak insert merged into S06"
+    },
+    {
+      "sceneId": "S11",
+      "reason": "Blade streak fragment merged into S10"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "SFX-only card (SWOOSH)"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "SFX-only card (SLASH)"
+    },
+    {
+      "sceneId": "S27",
+      "reason": "Slash splatter card merged into S29"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "Duplicate SFX card (SLASH)"
+    },
+    {
+      "sceneId": "S30",
+      "reason": "Smoke sky transition merged into S31"
+    },
+    {
+      "sceneId": "S34",
+      "reason": "Green energy swirl merged into S35"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "Green lance close-up merged into S37"
+    },
+    {
+      "sceneId": "S40",
+      "reason": "Red blast impact merged into S39"
+    },
+    {
+      "sceneId": "S45",
+      "reason": "SFX-only card (SWISH)"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "Trembling boot insert merged into S55"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "Empty sky transition above tied guard"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

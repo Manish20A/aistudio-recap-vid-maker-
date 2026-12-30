@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 1,
+  "stats": {
+    "scenes": 95,
+    "kept": 78,
+    "dropped": 17,
+    "narrated": 78,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 896,
+    "estSeconds": 336,
+    "estMinutes": 5.6
+  },
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S52"
+      ],
+      "items": [
+        {
+          "sceneId": "S52",
+          "detail": "Possible identity swap: names \"Shuji Mido\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    }
+  ],
+  "estSeconds": 336,
+  "kept": 78,
+  "narrated": 78,
+  "silent": 0
+}

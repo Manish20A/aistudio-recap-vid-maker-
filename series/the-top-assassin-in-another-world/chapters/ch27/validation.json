@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 1,
+  "stats": {
+    "scenes": 75,
+    "kept": 64,
+    "dropped": 11,
+    "narrated": 64,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 838,
+    "estSeconds": 314,
+    "estMinutes": 5.2
+  },
+  "warnings": [
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S40"
+      ],
+      "items": [
+        {
+          "sceneId": "S40",
+          "detail": "Opens with the same word as the previous line (\"kai\")."
+        }
+      ]
+    }
+  ],
+  "estSeconds": 314,
+  "kept": 64,
+  "narrated": 64,
+  "silent": 0
+}

@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 1,
+  "stats": {
+    "scenes": 81,
+    "kept": 70,
+    "dropped": 11,
+    "narrated": 70,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 963,
+    "estSeconds": 361,
+    "estMinutes": 6
+  },
+  "warnings": [
+    {
+      "code": "quality_repetition",
+      "severity": "warning",
+      "count": 1,
+      "sceneIds": [
+        "S48"
+      ],
+      "items": [
+        {
+          "sceneId": "S48",
+          "detail": "Repeats the same information as a nearby line."
+        }
+      ]
+    }
+  ],
+  "estSeconds": 361,
+  "kept": 70,
+  "narrated": 70,
+  "silent": 0
+}

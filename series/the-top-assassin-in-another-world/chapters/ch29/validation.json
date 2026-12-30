@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 3,
+  "stats": {
+    "scenes": 80,
+    "kept": 68,
+    "dropped": 12,
+    "narrated": 68,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 861,
+    "estSeconds": 323,
+    "estMinutes": 5.4
+  },
+  "warnings": [
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 3,
+      "sceneIds": [
+        "S50",
+        "S55",
+        "S66"
+      ],
+      "items": [
+        {
+          "sceneId": "S50",
+          "detail": "Line opens on \"lyle\" for the 5th time."
+        },
+        {
+          "sceneId": "S55",
+          "detail": "Line opens on \"lyle\" for the 6th time."
+        },
+        {
+          "sceneId": "S66",
+          "detail": "Line opens on \"lyle\" for the 7th time."
+        }
+      ]
+    }
+  ],
+  "estSeconds": 323,
+  "kept": 68,
+  "narrated": 68,
+  "silent": 0
+}

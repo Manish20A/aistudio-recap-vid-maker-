@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 3,
+  "stats": {
+    "scenes": 89,
+    "kept": 76,
+    "dropped": 13,
+    "narrated": 76,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 868,
+    "estSeconds": 326,
+    "estMinutes": 5.4
+  },
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 3,
+      "sceneIds": [
+        "S61",
+        "S77",
+        "S78"
+      ],
+      "items": [
+        {
+          "sceneId": "S61",
+          "detail": "Possible identity swap: names \"Leonora Degares\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S77",
+          "detail": "Possible identity swap: names \"Rin Kanzaki\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S78",
+          "detail": "Possible identity swap: names \"Shuji Mido\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    }
+  ],
+  "estSeconds": 326,
+  "kept": 76,
+  "narrated": 76,
+  "silent": 0
+}

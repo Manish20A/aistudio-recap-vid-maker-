@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "updatedAt": 1798630067180,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "empty treetop canopy with SFX only"
+    },
+    {
+      "sceneId": "S03",
+      "reason": "cropped jacket torso filler fragment"
+    },
+    {
+      "sceneId": "S12",
+      "reason": "sky and thought bubble only; folded into S11"
+    },
+    {
+      "sceneId": "S20",
+      "reason": "SFX-only CREAK card"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "bubble-only explanation line; folded into S35"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "thought-bubble close-up only; folded into S45"
+    },
+    {
+      "sceneId": "S49",
+      "reason": "clipped speech bubble only; folded into S48 and S50"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "speech-bubble explanation only; folded into S63"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "speech-bubble explanation only; folded into S66"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "mostly blank wall with clipped thanks bubble; folded into S67 and S69"
+    },
+    {
+      "sceneId": "S75",
+      "reason": "clipped corner reaction fragment ending chapter mid-cut"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

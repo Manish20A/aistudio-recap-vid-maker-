@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "updatedAt": 1798630066448,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "",
+    "characters": [],
+    "terms": [],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S05",
+      "reason": "narrow cropped eye close-up filler duplicating S04"
+    },
+    {
+      "sceneId": "S18",
+      "reason": "cropped eye close-up filler duplicating S16 and S17"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "cropped closed eye with partial bubble; folded into S20"
+    },
+    {
+      "sceneId": "S20",
+      "reason": "sky gradient SFX and bubble fragment; folded into S21"
+    },
+    {
+      "sceneId": "S30",
+      "reason": "thought-bubble close-up only; folded into S29"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "speech-bubble close-up only; folded into S31"
+    },
+    {
+      "sceneId": "S40",
+      "reason": "SFX-only RAISE banner on black background"
+    },
+    {
+      "sceneId": "S41",
+      "reason": "SFX-only BANG splatter card duplicating S42 and S44"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "unreadable cropped fabric fragment between S64 and S66"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "empty night-foliage panel with half speech bubble; folded into S67 and S69"
+    },
+    {
+      "sceneId": "S75",
+      "reason": "dark foliage edge and clipped bubble; folded into S74 and S76"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "bubble-only text strip; folded into S78"
+    },
+    {
+      "sceneId": "S80",
+      "reason": "chapter credits bar"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}

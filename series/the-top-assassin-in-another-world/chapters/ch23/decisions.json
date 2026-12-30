@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "updatedAt": 1798553760735,
+  "storyBible": {
+    "genreTone": "",
+    "synopsis": "Leonora heals Gaius's wounds completely and blocks Shuji, Reina, Mirei's Telekinesis, and Ryoya's Wind Cutter using Holy Blessing Lv. 5, which nullifies all Blessings and Law Sorcery. Watching from the trees, Kai deduces physical attacks still work—explaining her D-rank Defense. Shunsuke boxes Gaius bare-handed to exhaust his stamina while Shuji grabs an ordinary steel sword and charges Leonora solo.",
+    "characters": [
+      {
+        "name": "Leonora Degares",
+        "role": "Saintess healing Gaius and neutralizing all magic/Blessings via Holy Blessing Lv",
+        "facts": ""
+      },
+      {
+        "name": "Gaius",
+        "role": "healed back up yet still drained of stamina against Shunsuke's martial arts",
+        "facts": ""
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "switches to an ordinary steel sword after magic fails against Leonora",
+        "facts": ""
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "fights Gaius bare-handed without his Blessing, exposing stamina drain",
+        "facts": ""
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "melts incoming ice shards with fire magic to cover Shuji",
+        "facts": ""
+      },
+      {
+        "name": "Mirei Hashimoto",
+        "role": "attacks with Telekinesis boulders alongside Ryoya's Wind Cutter",
+        "facts": ""
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "combines Wind Cutter with Mirei's Telekinesis",
+        "facts": ""
+      },
+      {
+        "name": "Kai Shinjo",
+        "role": "deduces Holy Blessing Lv. 5 only stops magic, leaving Leonora vulnerable to pure",
+        "facts": ""
+      }
+    ],
+    "terms": [
+      "Holy Blessing Lv. 5",
+      "Telekinesis",
+      "Wind Cutter",
+      "physical attacks"
+    ],
+    "continuity": ""
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Empty rumble transition frame"
+    },
+    {
+      "sceneId": "S08",
+      "reason": "Hair flash sliver merged into S06/S07"
+    },
+    {
+      "sceneId": "S16",
+      "reason": "Bubble-only taunt merged into S15"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "SFX sword slash card (SWISH)"
+    },
+    {
+      "sceneId": "S30",
+      "reason": "Flame blur insert merged into S31"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "Empty burst-line cutout"
+    },
+    {
+      "sceneId": "S43",
+      "reason": "Wind-rock blur fragment merged into S42"
+    },
+    {
+      "sceneId": "S52",
+      "reason": "Bubble-only thought merged into S51"
+    },
+    {
+      "sceneId": "S65",
+      "reason": "Chest crop filler merged into S64"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "Motion-streak leap card merged into S67"
+    },
+    {
+      "sceneId": "S71",
+      "reason": "SFX-only card (CLANG)"
+    },
+    {
+      "sceneId": "S82",
+      "reason": "Bubble-only dialogue merged into S83"
+    },
+    {
+      "sceneId": "S89",
+      "reason": "Bubble-only continuation merged into S88"
+    }
+  ],
+  "beats": [],
+  "notes": ""
+}
