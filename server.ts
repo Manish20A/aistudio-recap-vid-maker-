@@ -53,6 +53,29 @@ async function startServer() {
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`Manga Video Recap Studio server running on http://localhost:${PORT}`);
   });
+
+  // Google only accepts the exact redirect URI registered on the OAuth client
+  // (for this app: http://localhost:5174/oauth2callback), and sends the browser
+  // back to that origin after consent. The Studio itself runs on PORT (3000),
+  // so also serve the app/callback on the redirect URI's localhost port when
+  // it differs — otherwise Google's redirect lands on a dead port.
+  try {
+    const redirect = new URL(getYouTubeConfig().redirectUri);
+    const isLoopback =
+      redirect.hostname === 'localhost' || redirect.hostname === '127.0.0.1' || redirect.hostname === '[::1]';
+    const cbPort = Number(redirect.port || (redirect.protocol === 'https:' ? 443 : 80));
+    if (isLoopback && redirect.protocol === 'http:' && cbPort && cbPort !== PORT) {
+      app
+        .listen(cbPort, () => {
+          console.log(`Google OAuth callback also listening on ${getYouTubeConfig().redirectUri}`);
+        })
+        .on('error', (err: any) => {
+          console.warn(`Could not listen on OAuth callback port ${cbPort}: ${err?.message || err}`);
+        });
+    }
+  } catch {
+    // Missing/malformed redirect URI: the main server still runs.
+  }
 }
 
 startServer();
