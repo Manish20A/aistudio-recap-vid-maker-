@@ -1,5 +1,4 @@
 import { RecapProject, RecapScene } from '../types/recap';
-import { loadImage } from './panelSlicer';
 import { bestVerticalWindow } from './panelQuality';
 import { detectSmartCameraMotion } from './cameraMotionDetector';
 import { resolveSceneTransition, type ConcreteTransition } from './transitionDirector';
@@ -1011,9 +1010,68 @@ function createUnthrottledYield(): () => Promise<void> {
   };
   return () =>
     new Promise<void>((resolve) => {
-      waiting.push(resolve);
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        resolve();
+      };
+      waiting.push(finish);
       channel.port2.postMessage(0);
+      // Safety net: a lost channel message must never freeze the encode loop.
+      setTimeout(finish, 300);
     });
+}
+
+/** Reject if a promise does not settle in time (used around native codec calls). */
+function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      reject(new Error(message));
+    }, ms);
+    promise.then(
+      (value) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        reject(err);
+      }
+    );
+  });
+}
+
+/**
+ * fetch() with an abort timeout. A hung request (saturated connection pool,
+ * stalled server, dropped socket) used to freeze the background render loop
+ * forever with no progress and no error — every render call must be bounded.
+ */
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+  label: string
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (err: any) {
+    if (err?.name === 'AbortError') {
+      throw new Error(`${label} timed out after ${Math.round(timeoutMs / 1000)}s`);
+    }
+    throw new Error(`${label} failed: ${err?.message || err}`);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 interface SceneFramePlan {
@@ -1269,6 +1327,8 @@ interface EncodeWorker {
   ensureImage: (url: string) => Promise<HTMLImageElement>;
   yieldNow: () => Promise<void>;
   onFrame: (localFrame: number) => void;
+  /** Timestamp (ms) of the last encoded frame; used to detect a stalled encoder. */
+  lastFrameAt: number;
   readonly abortError: any;
 }
 
@@ -1294,7 +1354,30 @@ function createEncodeWorker(
       cache.set(url, hit);
       return hit;
     }
-    const img = await loadImage(url);
+    // Bounded fetch + decode: an image request that never completes used to
+    // hang the whole chunk render silently. Fetch with a timeout, decode with
+    // a timeout, retry once, then fail loudly so the caller retries the chunk.
+    let lastErr: any = null;
+    let img: HTMLImageElement | null = null;
+    for (let attempt = 0; attempt < 2 && !img; attempt++) {
+      try {
+        const res = await fetchWithTimeout(url, {}, 25_000, 'Panel image load');
+        if (!res.ok) throw new Error(`Panel image HTTP ${res.status}`);
+        const blob = await res.blob();
+        const bitmap = await withTimeout(
+          createImageBitmap(blob),
+          20_000,
+          'Panel image decode timed out'
+        );
+        // ImageBitmap is a valid CanvasImageSource with width/height; the
+        // renderer only ever calls drawImage + (naturalWidth || width).
+        img = bitmap as unknown as HTMLImageElement;
+      } catch (err: any) {
+        lastErr = err;
+        if (attempt === 0) await sleep(400);
+      }
+    }
+    if (!img) throw lastErr || new Error('Could not load panel image.');
     while (cache.size >= MAX_CACHED_IMAGES) {
       const oldest = cache.keys().next().value;
       if (oldest === undefined) break;
@@ -1303,18 +1386,25 @@ function createEncodeWorker(
     cache.set(url, img);
     return img;
   };
-  return {
+  let self: EncodeWorker;
+  const worker: EncodeWorker = {
     id,
     canvas: c,
     ctx: context,
     imageCache: cache,
     ensureImage: ensure,
     yieldNow: createUnthrottledYield(),
-    onFrame,
+    onFrame: (n: number) => {
+      if (self) self.lastFrameAt = Date.now();
+      onFrame(n);
+    },
+    lastFrameAt: Date.now(),
     get abortError() {
       return getAbortError();
     }
   };
+  self = worker;
+  return worker;
 }
 
 const rise = (v: number) => Math.min(1, Math.max(0, v));
@@ -1381,8 +1471,10 @@ async function encodeChunkVideo(
   const keyEvery = Math.max(1, fps * 2);
   // Cooperative scheduling: yield every few frames so UI events, blanking
   // panels and TTS commits keep running while a chunk encodes in the background.
-  const yieldEvery = Math.max(1, Math.min(6, fps));
+  const yieldEvery = Math.max(1, Math.min(3, fps));
   let localFrame = 0;
+  const encodeStartedAt = Date.now();
+  worker.lastFrameAt = encodeStartedAt;
 
   try {
     for (const sp of chunk.scenes) {
@@ -1400,6 +1492,15 @@ async function encodeChunkVideo(
 
       for (let k = 0; k < frames; k++) {
         if (worker.abortError) throw worker.abortError;
+        // Stall guard: a healthy chunk renders a frame every few milliseconds
+        // even while prep is busy. No frame for 90s means the encoder/GPU is
+        // wedged — fail this attempt so the caller restarts the chunk instead
+        // of sitting at "rendering" forever.
+        if (Date.now() - worker.lastFrameAt > 90_000) {
+          throw new Error(
+            `Encoder stalled (no frame for ${Math.round((Date.now() - worker.lastFrameAt) / 1000)}s)`
+          );
+        }
         const sceneTime = k / fps;
         const timeLeft = sceneDur - sceneTime;
         const transitionProgress =
@@ -1452,7 +1553,7 @@ async function encodeChunkVideo(
       }
     }
 
-    await encoder.flush();
+    await withTimeout(encoder.flush(), 60_000, 'Encoder flush timed out');
     if (encoderFailure) throw encoderFailure;
   } finally {
     try {
@@ -1482,11 +1583,16 @@ interface ServerRenderStatus {
 }
 
 async function fetchRenderStatus(plan: RenderPlan, keys: string[]): Promise<ServerRenderStatus> {
-  const res = await fetch('/api/render/status', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ projectId: plan.projectId, renderId: plan.renderId, keys })
-  });
+  const res = await fetchWithTimeout(
+    '/api/render/status',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ projectId: plan.projectId, renderId: plan.renderId, keys })
+    },
+    20_000,
+    'Render status check'
+  );
   const data = await res.json().catch(() => ({} as any));
   if (!res.ok) {
     throw new Error(data?.error || `Could not read render status (HTTP ${res.status}).`);
@@ -1509,7 +1615,7 @@ function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
     if (url.startsWith('blob:')) {
       // Server-side ffmpeg cannot read a tab-local blob URL: send those bytes
       // inline (usually only older projects that have not persisted clips).
-      const res = await fetch(url);
+      const res = await fetchWithTimeout(url, {}, 30_000, 'Narration audio read');
       if (!res.ok) throw new Error(`Could not read narration audio for scene "${scene.id}".`);
       const blob = await res.blob();
       value = await new Promise<string>((resolve, reject) => {
@@ -1523,22 +1629,34 @@ function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
     return value;
   };
 
-  const postJson = async (url: string, body: unknown) => {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    });
+  // Every server call is time-bounded: a request that hangs must surface as an
+  // error the loop can retry, never freeze the render silently.
+  const postJson = async (url: string, body: unknown, timeoutMs = 30_000, label = 'Render request') => {
+    const res = await fetchWithTimeout(
+      url,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      },
+      timeoutMs,
+      label
+    );
     const data = await res.json().catch(() => ({} as any));
     return { ok: res.ok, status: res.status, data };
   };
 
   const uploadChunk = async (uploadUrl: string, blob: Blob): Promise<void> => {
-    const res = await fetch(uploadUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'video/mp4' },
-      body: blob
-    });
+    const res = await fetchWithTimeout(
+      uploadUrl,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'video/mp4' },
+        body: blob
+      },
+      300_000,
+      'Chunk upload'
+    );
     const data = await res.json().catch(() => ({} as any));
     if (!res.ok) throw new Error(data?.error || `Could not save render chunk (HTTP ${res.status}).`);
   };
@@ -1638,11 +1756,19 @@ function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
   };
 
   const finalize = async (): Promise<ExportRenderRef> => {
-    const res = await postJson('/api/render/finalize', {
-      projectId,
-      renderId,
-      keys: plan.chunks.map((c) => c.key)
-    });
+    // Concatenating a 7h+ final can take many minutes on the server: no short
+    // client timeout here (45 min ceiling only so a dead connection can't hang
+    // the export UI forever).
+    const res = await postJson(
+      '/api/render/finalize',
+      {
+        projectId,
+        renderId,
+        keys: plan.chunks.map((c) => c.key)
+      },
+      45 * 60_000,
+      'Final video join'
+    );
     if (!res.ok) {
       throw new Error(res.data?.error || `Could not join the render chunks (HTTP ${res.status}).`);
     }
@@ -1831,6 +1957,8 @@ export interface BackgroundRenderProgress {
   totalFrames: number;
   /** True while a chunk is being encoded/uploaded right now. */
   rendering: boolean;
+  /** Human-readable live activity / last retry reason (shown in the banner). */
+  status?: string;
 }
 
 export interface BackgroundRenderOptions {
@@ -1898,7 +2026,8 @@ export async function renderReadyChunks(
   let worker: EncodeWorker | null = null;
   let lastSig = '';
   let lastReadySig = '';
-  let lastFailAt = 0;
+  let failCount = 0;
+  let liveStatus = '';
 
   const emit = (plan: RenderPlan, rendering: boolean) => {
     let done = 0;
@@ -1909,7 +2038,7 @@ export async function renderReadyChunks(
         frames += c.frames;
       }
     }
-    const sig = `${done}/${plan.chunks.length}/${frames}/${rendering}`;
+    const sig = `${done}/${plan.chunks.length}/${frames}/${rendering}/${liveStatus}`;
     if (sig === lastSig) return;
     lastSig = sig;
     options.onProgress?.({
@@ -1917,7 +2046,8 @@ export async function renderReadyChunks(
       totalChunks: plan.chunks.length,
       framesDone: frames,
       totalFrames: plan.totalFrames,
-      rendering
+      rendering,
+      status: liveStatus || undefined
     });
   };
 
@@ -1939,6 +2069,7 @@ export async function renderReadyChunks(
       if (isChunkReady(plan, chunk)) ready.push(chunk);
     }
     if (ready.length === 0) {
+      liveStatus = '';
       emit(plan, false);
       await sleep(pollMs);
       continue;
@@ -1953,7 +2084,8 @@ export async function renderReadyChunks(
         const status = await fetchRenderStatus(plan, ready.map((c) => c.key));
         for (const key of Object.keys(status.chunks)) confirmed.add(key);
         lastReadySig = readySig;
-      } catch {
+      } catch (err: any) {
+        liveStatus = `status check failed, retrying: ${err?.message || err}`;
         emit(plan, false);
         await sleep(Math.max(pollMs, 4000));
         continue;
@@ -1961,40 +2093,62 @@ export async function renderReadyChunks(
     }
 
     const next = ready.find((c) => !confirmed.has(c.key));
-    emit(plan, !!next);
     if (!next) {
+      liveStatus = '';
+      emit(plan, false);
       await sleep(pollMs);
-      continue;
-    }
-    if (Date.now() - lastFailAt < 4000) {
-      await sleep(2000);
       continue;
     }
     if (cancelled()) break;
 
-    if (!worker) {
-      const abortToken = { aborted: true };
-      worker = createEncodeWorker(plan.width, plan.height, 0, () => (cancelled() ? abortToken : null), () => {});
-    }
-    worker.imageCache.clear();
-    const session = createRenderSession(plan, cfg);
+    const totalChunks = plan.chunks.length;
+    const chunkLabel = `chunk ${next.index + 1}/${totalChunks}`;
     try {
-      const rendered = await session.saveChunk(next, worker);
+      if (!worker) {
+        const abortToken = { aborted: true };
+        worker = createEncodeWorker(plan.width, plan.height, 0, () => (cancelled() ? abortToken : null), () => {});
+      }
+      worker.imageCache.clear();
+      liveStatus = `encoding ${chunkLabel} — scenes ${next.startScene + 1}-${next.startScene + next.scenes.length}`;
+      emit(plan, true);
+      const session = createRenderSession(plan, cfg);
+      const rendered = await session.saveChunk(next, worker, {
+        onEncoding: () => {
+          liveStatus = `encoding ${chunkLabel} — scenes ${next.startScene + 1}-${next.startScene + next.scenes.length}`;
+          emit(plan, true);
+        },
+        onSecond: (globalSceneIndex) => {
+          liveStatus = `encoding ${chunkLabel} — scene ${globalSceneIndex + 1}/${plan.scenePlans.length}`;
+          emit(plan, true);
+        },
+        onUploading: () => {
+          liveStatus = `saving ${chunkLabel} to the server (audio mux + H.264 copy)`;
+          emit(plan, true);
+        }
+      });
       worker.imageCache.clear();
       if (rendered) {
         confirmed.add(next.key);
-        lastFailAt = 0;
       }
+      failCount = 0;
+      liveStatus = '';
       emit(plan, false);
     } catch (err: any) {
-      worker.imageCache.clear();
+      if (worker) worker.imageCache.clear();
       if (cancelled()) break;
+      // Drop the canvas/encoder state and start the next attempt fresh: a
+      // wedged hardware encoder or stalled image load should not poison every
+      // following chunk.
+      worker = null;
+      failCount = Math.min(failCount + 1, 5);
+      const detail = err?.message || String(err);
       console.warn(
-        `[Render] Background chunk ${next.index + 1}/${plan.chunks.length} failed (will retry):`,
-        err?.message || err
+        `[Render] Background ${chunkLabel} failed (attempt ${failCount}, will retry):`,
+        detail
       );
-      lastFailAt = Date.now();
-      await sleep(4000);
+      liveStatus = `${chunkLabel} failed (${detail}) — retrying`;
+      emit(plan, false);
+      await sleep(Math.min(60_000, 4000 * Math.pow(2, failCount - 1)));
     }
   }
 }

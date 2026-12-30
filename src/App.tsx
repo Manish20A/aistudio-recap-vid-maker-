@@ -1028,18 +1028,31 @@ export default function App() {
     const live = projectRef.current;
     if (!live || !Array.isArray(live.scenes) || live.scenes.length === 0) return;
     let cancelled = false;
+    let restartTimer: ReturnType<typeof setTimeout> | null = null;
     setBgRenderInfo(null);
-    renderReadyChunks(() => projectRef.current, 30, {
-      isCancelled: () => cancelled,
-      onProgress: (info) => {
-        if (!cancelled) setBgRenderInfo(info);
-      }
-    }).catch(() => {
-      // Background rendering is best-effort: the export at the render stage
-      // renders anything that is still missing.
-    });
+    // The loop is supposed to run until cancelled; if it ever settles early
+    // (unexpected error), restart it instead of silently leaving rendering off.
+    const start = () => {
+      if (cancelled) return;
+      renderReadyChunks(() => projectRef.current, 30, {
+        isCancelled: () => cancelled,
+        onProgress: (info) => {
+          if (!cancelled) setBgRenderInfo(info);
+        }
+      })
+        .catch(() => {
+          // Background rendering is best-effort: the export at the render stage
+          // renders anything that is still missing.
+        })
+        .finally(() => {
+          if (cancelled) return;
+          restartTimer = setTimeout(start, 5000);
+        });
+    };
+    start();
     return () => {
       cancelled = true;
+      if (restartTimer) clearTimeout(restartTimer);
       setBgRenderInfo(null);
     };
   }, [projectHydrated, bgRenderStage, bgRenderProjectId]);
@@ -3779,12 +3792,16 @@ export default function App() {
   const bgRenderSummary =
     bgRenderInfo && bgRenderInfo.totalChunks > 0
       ? `Background render: ${bgRenderInfo.chunksDone}/${bgRenderInfo.totalChunks} chunks ready${
-          bgRenderInfo.rendering ? ' — encoding next chunk' : ''
+          bgRenderInfo.rendering
+            ? ` — ${bgRenderInfo.status || 'encoding next chunk'}`
+            : bgRenderInfo.status
+              ? ` — ${bgRenderInfo.status}`
+              : ''
         }`
       : '';
-  const bgRenderBusy = !!bgRenderInfo && bgRenderInfo.rendering;
+  const bgRenderBusy = !!bgRenderInfo && (bgRenderInfo.rendering || !!bgRenderInfo.status);
   const showBgChip =
-    !!bgRenderSummary && (bgRenderInfo!.chunksDone > 0 || bgRenderInfo!.rendering) && !!statusMessage;
+    !!bgRenderSummary && (bgRenderInfo!.chunksDone > 0 || bgRenderBusy) && !!statusMessage;
 
   return (
     <div className="min-h-screen bg-[#0b0c10] text-gray-100 flex flex-col font-sans selection:bg-amber-500 selection:text-black">

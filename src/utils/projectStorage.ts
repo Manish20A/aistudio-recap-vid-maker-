@@ -146,17 +146,37 @@ async function flushProjectSnapshot(): Promise<void> {
   snapshotPending = null;
   if ((project.scenes?.length || 0) === 0) return;
   snapshotInFlight = true;
+  // Bounded request: a hung POST used to leave snapshotInFlight=true forever,
+  // silently freezing the disk snapshot (the browser copy kept advancing while
+  // the server/IDB fallback stayed minutes behind). Abort and retry instead.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30_000);
+  let delivered = false;
   try {
-    await fetch('/api/project-autosave', {
+    const res = await fetch('/api/project-autosave', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ project })
+      body: JSON.stringify({ project }),
+      signal: controller.signal
     });
+    delivered = res.ok;
   } catch {
-    // Offline or a dev-server restart: the next save tries again.
+    // Offline, aborted or a dev-server restart: the next save tries again.
   } finally {
+    clearTimeout(timer);
     snapshotInFlight = false;
-    if (snapshotPending) queueProjectSnapshot(snapshotPending);
+    if (!delivered && !snapshotPending) snapshotPending = project;
+    if (snapshotPending) {
+      // Retry soon (not instantly) after a failed/flaky delivery.
+      if (snapshotTimer) {
+        clearTimeout(snapshotTimer);
+        snapshotTimer = null;
+      }
+      snapshotTimer = setTimeout(() => {
+        snapshotTimer = null;
+        void flushProjectSnapshot();
+      }, delivered ? 100 : 3000);
+    }
   }
 }
 
