@@ -49,6 +49,15 @@ interface Step5ExportProps {
   packaging: YouTubePackaging | null;
   /** Generates grounded titles/description/tags from the script and returns them. */
   onGeneratePackaging: () => Promise<YouTubePackaging | null>;
+  /**
+   * Persist the user's own title/description/tags onto the project so the
+   * automatic upload (and any upload after refresh) uses them.
+   */
+  onSaveMetadata?: (patch: {
+    customTitle?: string;
+    customDescription?: string;
+    customTags?: string[];
+  }) => void;
   onBack: () => void;
   onNewProject: () => void;
   isGeneratingPackaging: boolean;
@@ -71,6 +80,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
   onPipelineChange,
   packaging,
   onGeneratePackaging,
+  onSaveMetadata,
   onBack,
   onNewProject,
   isGeneratingPackaging,
@@ -81,17 +91,75 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
 }) => {
   const [activeSubTab, setActiveSubTab] = useState<'packaging' | 'thumbnail'>('packaging');
   
-  // Nothing hardcoded: these start from the AI packaging (if one already
-  // exists) and are filled by the sync effect below as soon as it arrives.
+  // Nothing hardcoded: these start from the user's saved overrides (if any)
+  // and otherwise from the AI packaging, and are filled by the sync effect
+  // below as soon as it arrives.
+  const hasCustomTitle = typeof packaging?.customTitle === 'string';
+  const hasCustomDescription = typeof packaging?.customDescription === 'string';
+  const hasCustomTags = Array.isArray(packaging?.customTags);
   const [selectedTitle, setSelectedTitle] = useState(
-    () => pickBestTitle(packaging?.titles)?.title || ''
+    () => (hasCustomTitle ? packaging!.customTitle! : pickBestTitle(packaging?.titles)?.title || '')
   );
-  const [description, setDescription] = useState(() => packaging?.description || '');
-  const [tags, setTags] = useState(() => (packaging?.tags || []).join(', '));
+  const [description, setDescription] = useState(() =>
+    hasCustomDescription ? packaging!.customDescription! : packaging?.description || ''
+  );
+  const [tags, setTags] = useState(() =>
+    hasCustomTags ? (packaging!.customTags || []).join(', ') : (packaging?.tags || []).join(', ')
+  );
   const [privacyStatus, setPrivacyStatus] = useState<UploadPrivacy>('unlisted'); // Default Unlisted per user preference!
   const packagingSyncRef = useRef<string>('');
   const packagingRef = useRef<YouTubePackaging | null>(packaging);
   const autoPackagingTriedRef = useRef(false);
+
+  // Custom metadata persistence: which fields the user edited (so an arriving
+  // AI packaging never clobbers what they typed), the latest values, and a
+  // debounced save onto the project.
+  const userEditedRef = useRef({ title: false, description: false, tags: false });
+  const latestMetadataRef = useRef({ selectedTitle, description, tags });
+  latestMetadataRef.current = { selectedTitle, description, tags };
+  const metadataSaveTimerRef = useRef<number | null>(null);
+  const metadataDirtyRef = useRef(false);
+  const onSaveMetadataRef = useRef(onSaveMetadata);
+  onSaveMetadataRef.current = onSaveMetadata;
+
+  const flushMetadataSave = useCallback(() => {
+    if (metadataSaveTimerRef.current !== null) {
+      window.clearTimeout(metadataSaveTimerRef.current);
+      metadataSaveTimerRef.current = null;
+    }
+    if (!metadataDirtyRef.current) return;
+    metadataDirtyRef.current = false;
+    const latest = latestMetadataRef.current;
+    onSaveMetadataRef.current?.({
+      customTitle: latest.selectedTitle.trim(),
+      customDescription: latest.description,
+      customTags: latest.tags
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean)
+    });
+  }, []);
+
+  const scheduleMetadataSave = useCallback(() => {
+    metadataDirtyRef.current = true;
+    if (metadataSaveTimerRef.current !== null) {
+      window.clearTimeout(metadataSaveTimerRef.current);
+    }
+    metadataSaveTimerRef.current = window.setTimeout(() => {
+      metadataSaveTimerRef.current = null;
+      flushMetadataSave();
+    }, 700);
+  }, [flushMetadataSave]);
+
+  // Don't lose a pending edit when leaving Step 5 or unmounting.
+  useEffect(() => {
+    return () => flushMetadataSave();
+  }, [flushMetadataSave]);
+
+  // Custom thumbnail upload state.
+  const thumbnailInputRef = useRef<HTMLInputElement | null>(null);
+  const [thumbnailUploading, setThumbnailUploading] = useState(false);
+  const [thumbnailUploadError, setThumbnailUploadError] = useState<string | null>(null);
 
   const [copiedTitle, setCopiedTitle] = useState(false);
   const [copiedDesc, setCopiedDesc] = useState(false);
@@ -177,11 +245,44 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
     const sig = JSON.stringify([packaging.titles, packaging.description, packaging.tags]);
     if (sig === packagingSyncRef.current) return;
     packagingSyncRef.current = sig;
-    const best = pickBestTitle(packaging.titles)?.title || '';
-    if (best) setSelectedTitle(best);
-    setDescription(packaging.description || '');
-    setTags((packaging.tags || []).join(', '));
+    // Saved custom overrides win over the AI values; fields the user has
+    // already edited here are never overwritten by an arriving AI packaging.
+    if (!userEditedRef.current.title) {
+      if (typeof packaging.customTitle === 'string') {
+        setSelectedTitle(packaging.customTitle);
+      } else {
+        const best = pickBestTitle(packaging.titles)?.title || '';
+        if (best) setSelectedTitle(best);
+      }
+    }
+    if (!userEditedRef.current.description) {
+      setDescription(
+        typeof packaging.customDescription === 'string'
+          ? packaging.customDescription
+          : packaging.description || ''
+      );
+    }
+    if (!userEditedRef.current.tags) {
+      setTags(
+        Array.isArray(packaging.customTags)
+          ? packaging.customTags.join(', ')
+          : (packaging.tags || []).join(', ')
+      );
+    }
   }, [packaging]);
+
+  // Regenerate: drop the local "edited" locks so the fresh AI packaging wins
+  // (the server data carries no custom overrides, clearing the old ones).
+  const handleRegeneratePackaging = () => {
+    userEditedRef.current = { title: false, description: false, tags: false };
+    metadataDirtyRef.current = false;
+    if (metadataSaveTimerRef.current !== null) {
+      window.clearTimeout(metadataSaveTimerRef.current);
+      metadataSaveTimerRef.current = null;
+    }
+    packagingSyncRef.current = '';
+    void onGeneratePackaging();
+  };
 
   // Entering Step 5 without packaging (e.g. reloading an older project):
   // generate grounded titles + description once, automatically.
@@ -210,18 +311,29 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
         packagingRef.current = generated;
         packagingSyncRef.current = JSON.stringify([generated.titles, generated.description, generated.tags]);
         const generatedBest = pickBestTitle(generated.titles)?.title || '';
-        if (generatedBest) setSelectedTitle(generatedBest);
-        setDescription(generated.description || '');
-        setTags((generated.tags || []).join(', '));
+        if (!userEditedRef.current.title && generatedBest) setSelectedTitle(generatedBest);
+        if (!userEditedRef.current.description) setDescription(generated.description || '');
+        if (!userEditedRef.current.tags) setTags((generated.tags || []).join(', '));
       }
     }
+    // Make sure a pending debounced edit is part of the upload metadata too.
+    flushMetadataSave();
     const best = pickBestTitle(pkg?.titles)?.title || '';
-    let titleOut = selectedTitle.trim() || best;
+    let titleOut =
+      selectedTitle.trim() ||
+      (typeof pkg?.customTitle === 'string' ? pkg.customTitle.trim() : '') ||
+      best;
     if (!titleOut) {
       titleOut = [project.seriesTitle, project.chapterTitle].filter(Boolean).join(' — ') || 'Manga Recap';
     }
-    const descriptionOut = description.trim() || (pkg?.description || '').trim();
+    const descriptionOut =
+      description.trim() ||
+      (typeof pkg?.customDescription === 'string' ? pkg.customDescription.trim() : '') ||
+      (pkg?.description || '').trim();
     let tagList = tags.split(',').map(t => t.trim()).filter(Boolean);
+    if (tagList.length === 0 && Array.isArray(pkg?.customTags) && pkg.customTags.length) {
+      tagList = pkg.customTags;
+    }
     if (tagList.length === 0 && pkg?.tags?.length) tagList = pkg.tags;
     return { title: titleOut, description: descriptionOut, tags: tagList };
   };
@@ -285,9 +397,67 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
 
   const handleCopyTitle = (t: string) => {
     navigator.clipboard.writeText(t);
+    userEditedRef.current.title = true;
     setSelectedTitle(t);
+    scheduleMetadataSave();
     setCopiedTitle(true);
     setTimeout(() => setCopiedTitle(false), 2000);
+  };
+
+  // User's own thumbnail: center-crop to 16:9 and resize to YouTube's 1280x720
+  // JPEG, then save it on the project (prepareYouTubeThumbnail attaches it to
+  // every upload, including the automatic Run Everything upload).
+  const handleThumbnailFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    setThumbnailUploadError(null);
+    setThumbnailUploading(true);
+    try {
+      if (!file.type.startsWith('image/')) {
+        throw new Error('Please choose a PNG, JPG or WebP image file.');
+      }
+      if (file.size > 25 * 1024 * 1024) {
+        throw new Error('That image is too large (max 25 MB). Please choose a smaller file.');
+      }
+      const objectUrl = URL.createObjectURL(file);
+      let img: HTMLImageElement;
+      try {
+        img = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error('Could not read that image file.'));
+          image.src = objectUrl;
+        });
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      if (!iw || !ih) throw new Error('That image has no readable dimensions.');
+      const canvas = document.createElement('canvas');
+      canvas.width = 1280;
+      canvas.height = 720;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('Canvas is not available in this browser.');
+      // Cover-fit: scale so the image fills 1280x720, center-cropping overflow.
+      const scale = Math.max(1280 / iw, 720 / ih);
+      const cropW = 1280 / scale;
+      const cropH = 720 / scale;
+      const cropX = (iw - cropW) / 2;
+      const cropY = (ih - cropH) / 2;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, 1280, 720);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, cropX, cropY, cropW, cropH, 0, 0, 1280, 720);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      onUpdateProject({ ...project, thumbnailUrl: dataUrl });
+    } catch (err: any) {
+      setThumbnailUploadError(err?.message || 'Could not use that image.');
+    } finally {
+      setThumbnailUploading(false);
+    }
   };
 
   const handleCopyDesc = () => {
@@ -862,7 +1032,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
                 </div>
 
                 <button
-                  onClick={onGeneratePackaging}
+                  onClick={handleRegeneratePackaging}
                   disabled={isGeneratingPackaging}
                   className="px-2.5 py-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                 >
@@ -893,6 +1063,31 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
                   </button>
                 </div>
               )}
+
+              {/* User's own video title (auto-saved, auto-uploaded) */}
+              <div className="flex flex-col gap-1">
+                <label className="text-[11px] font-bold text-gray-400 flex items-center justify-between gap-2">
+                  <span>Your Own Video Title (optional — overrides the AI titles)</span>
+                  <span className={`text-[10px] font-medium ${selectedTitle.length > 100 ? 'text-red-400' : 'text-gray-500'}`}>
+                    {selectedTitle.length}/100
+                  </span>
+                </label>
+                <input
+                  type="text"
+                  value={selectedTitle}
+                  maxLength={100}
+                  onChange={(e) => {
+                    userEditedRef.current.title = true;
+                    setSelectedTitle(e.target.value);
+                    scheduleMetadataSave();
+                  }}
+                  placeholder="Type your own YouTube title here, or pick one of the AI titles below..."
+                  className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-200 font-bold focus:outline-none focus:border-amber-500"
+                />
+                <span className="text-[10px] text-gray-500">
+                  Saved automatically with the project. Run Everything's automatic upload sends this exact title, description, tags and thumbnail.
+                </span>
+              </div>
 
               <div className="flex flex-col gap-2">
                 {(packaging?.titles || []).map((tObj, idx) => {
@@ -956,7 +1151,11 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
 
               <textarea
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                onChange={(e) => {
+                  userEditedRef.current.description = true;
+                  setDescription(e.target.value);
+                  scheduleMetadataSave();
+                }}
                 placeholder={
                   isGeneratingPackaging
                     ? 'Writing the description from your script...'
@@ -980,7 +1179,11 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
                 <input
                   type="text"
                   value={tags}
-                  onChange={(e) => setTags(e.target.value)}
+                  onChange={(e) => {
+                    userEditedRef.current.tags = true;
+                    setTags(e.target.value);
+                    scheduleMetadataSave();
+                  }}
                   placeholder="AI tags will appear here..."
                   className="bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-xs text-gray-200 focus:outline-none focus:border-amber-500"
                 />
@@ -1285,10 +1488,60 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
 
       {/* View 2: High-CTR Thumbnail Studio */}
       {activeSubTab === 'thumbnail' && (
-        <ThumbnailStudio
-          project={project}
-          onUpdateThumbnailUrl={(url) => onUpdateProject({ ...project, thumbnailUrl: url })}
-        />
+        <div className="flex flex-col gap-4">
+          {/* Upload your own thumbnail */}
+          <div className="bg-[#0f1117] rounded-xl border border-gray-800/80 p-4 shadow-xl flex flex-col gap-3">
+            <div className="flex items-center gap-2 border-b border-gray-800 pb-2.5">
+              <ImageIcon className="w-4 h-4 text-amber-500" />
+              <span className="font-extrabold text-sm text-white">Upload Your Own Thumbnail</span>
+            </div>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Pick any image from your PC — it is automatically center-cropped and resized to YouTube's 1280x720
+              (16:9) JPEG and saved to the project. Run Everything's automatic upload attaches it to the video, and
+              you can also use it in the manual upload. It replaces any thumbnail generated below.
+            </p>
+            <div className="flex items-center gap-3 flex-wrap">
+              <input
+                ref={thumbnailInputRef}
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                className="hidden"
+                onChange={(e) => void handleThumbnailFile(e)}
+              />
+              <button
+                type="button"
+                onClick={() => thumbnailInputRef.current?.click()}
+                disabled={thumbnailUploading}
+                className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-extrabold text-xs flex items-center gap-2 cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <ImageIcon className="w-4 h-4" />
+                {thumbnailUploading ? 'Processing image...' : project.thumbnailUrl ? 'Replace With My Thumbnail...' : 'Upload Thumbnail Image...'}
+              </button>
+              {project.thumbnailUrl && (
+                <img
+                  src={project.thumbnailUrl}
+                  alt="Current thumbnail that will be uploaded"
+                  className="h-16 w-auto rounded-lg border border-gray-700 object-cover"
+                />
+              )}
+            </div>
+            {thumbnailUploadError && (
+              <div className="p-2.5 rounded-lg bg-red-950/40 border border-red-500/40 text-red-200 text-xs flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                <span>{thumbnailUploadError}</span>
+              </div>
+            )}
+            {project.thumbnailUrl && !thumbnailUploadError && (
+              <span className="text-[10px] text-emerald-400 font-semibold">
+                Thumbnail saved — this is the image attached to your YouTube upload.
+              </span>
+            )}
+          </div>
+          <ThumbnailStudio
+            project={project}
+            onUpdateThumbnailUrl={(url) => onUpdateProject({ ...project, thumbnailUrl: url })}
+          />
+        </div>
       )}
 
     </div>

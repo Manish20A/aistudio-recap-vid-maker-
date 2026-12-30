@@ -320,6 +320,16 @@ export interface YouTubePackaging {
   description: string;
   tags: string[];
   thumbnailBanners?: string[];
+  /**
+   * User-authored upload overrides, persisted with the project. When present
+   * they take priority over the AI-generated title/description/tags for every
+   * upload (manual or the automatic Run Everything upload), including after a
+   * refresh. Regenerating the AI packaging clears them.
+   */
+  customTitle?: string;
+  customDescription?: string;
+  customTags?: string[];
+  customUpdatedAt?: number;
 }
 
 

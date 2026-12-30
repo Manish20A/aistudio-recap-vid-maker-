@@ -3491,6 +3491,33 @@ export default function App() {
    * from the chapter's real script + timeline, persists it on the project and
    * returns it so an upload that is waiting can send it immediately.
    */
+  /**
+   * Persist the user's own upload metadata (title / description / tags) onto
+   * the project's youtubePackaging so the automatic render+upload (and any
+   * upload after a refresh/resume) sends exactly what they typed.
+   */
+  const handleSaveYouTubeMetadata = (patch: {
+    customTitle?: string;
+    customDescription?: string;
+    customTags?: string[];
+  }) => {
+    const now = Date.now();
+    let merged: YouTubePackaging | null = null;
+    commitProject((prev) => {
+      const base: YouTubePackaging = prev.youtubePackaging ?? {
+        titles: [],
+        description: '',
+        tags: []
+      };
+      merged = { ...base, ...patch, customUpdatedAt: now };
+      return { ...prev, youtubePackaging: merged, updatedAt: now };
+    });
+    if (merged) {
+      packagingRef.current = merged;
+      setPackaging(merged);
+    }
+  };
+
   const triggerPackagingGeneration = async (currentProj = project): Promise<YouTubePackaging | null> => {
     setIsGeneratingPackaging(true);
     try {
@@ -3520,9 +3547,16 @@ export default function App() {
       const data = (await res.json()) as YouTubePackaging;
       if (!data || !Array.isArray(data.titles) || data.titles.length === 0) return null;
       setPackaging(data);
+      packagingRef.current = data;
       // Persist alongside the project so a reload keeps the same titles and
       // description (the uploader reads these, never hardcoded defaults).
-      setProject(prev => (prev.id === currentProj.id ? { ...prev, youtubePackaging: data } : prev));
+      // Uses commitProject so projectRef stays in sync with the running
+      // pipeline/background renderer (a later commit must not drop this).
+      // Fresh AI packaging carries no custom overrides, so regenerating
+      // naturally clears the user's previous custom title/description/tags.
+      commitProject(prev =>
+        prev.id === currentProj.id ? { ...prev, youtubePackaging: data, updatedAt: Date.now() } : prev
+      );
       return data;
     } catch (e) {
       console.warn('Packaging generation error:', e);
@@ -3990,6 +4024,7 @@ export default function App() {
             onEnsureAudio={handleEnsureAudio}
             isGeneratingVoice={isGeneratingTTS}
             onPipelineChange={patchAutoPipeline}
+            onSaveMetadata={handleSaveYouTubeMetadata}
           />
         )}
         </Suspense>
