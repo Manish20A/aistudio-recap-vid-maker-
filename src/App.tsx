@@ -50,7 +50,8 @@ import { buildPackagingTimeline } from './utils/packaging';
 import { discoverAndTrackCharacters } from './server/aiCharacterLearner.js';
 import { renderReadyChunks } from './utils/videoRenderer';
 import type { BackgroundRenderProgress } from './utils/videoRenderer';
-import { CheckCircle2, Clock, Bell, Sparkles } from 'lucide-react';
+import { CheckCircle2, Bell, Sparkles } from 'lucide-react';
+import { ProgressTimerBadge } from './components/ProgressTimerBadge';
 
 // Keys come from localStorage (user-entered in settings) or from environment variables.
 // No credentials are embedded in source — set RECAP_OPENROUTER_KEY / RECAP_GEMINI_KEY / RECAP_NVIDIA_KEY in your shell.
@@ -497,16 +498,13 @@ export default function App() {
   });
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
-  // Ticking effect to update elapsed time & recalculate ETA
+  // Clear the progress timer when nothing is running. The visible elapsed/ETA
+  // tick lives in <ProgressTimerBadge> itself: re-rendering the whole Studio
+  // every 500 ms just to tick a clock starved the background render encoder.
   useEffect(() => {
     if (!isProcessing && !isGeneratingTTS && !isGeneratingPackaging) {
       setProcessingTimer(null);
-      return;
     }
-    const interval = setInterval(() => {
-      setProcessingTimer(prev => prev ? { ...prev } : null);
-    }, 500);
-    return () => clearInterval(interval);
   }, [isProcessing, isGeneratingTTS, isGeneratingPackaging]);
 
   // Completion alert trigger (Audio Chime + Toast + Browser Notification)
@@ -593,29 +591,6 @@ export default function App() {
     return next;
   };
 
-  // Helper to format progress counter and ETA text
-  const getFormattedProgressTimer = () => {
-    if (!processingTimer) return null;
-    const elapsedSec = Math.max(1, Math.round((Date.now() - processingTimer.startTime) / 1000));
-    const { current, total } = processingTimer;
-    
-    let estRemainingText = '';
-    if (total > 0 && current > 0) {
-      const rate = current / elapsedSec; // items per sec
-      const remainingItems = Math.max(0, total - current);
-      const estSec = Math.round(remainingItems / rate);
-      estRemainingText = estSec > 0 ? ` • Est. remaining: ~${estSec}s` : ' • Finalizing...';
-    }
-
-    const mm = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
-    const ss = String(elapsedSec % 60).padStart(2, '0');
-
-    return {
-      elapsed: `${mm}:${ss}`,
-      estRemaining: estRemainingText,
-      counter: total > 0 ? `(${current}/${total})` : ''
-    };
-  };
 
   /**
    * Synthesize narration audio for scenes using the cloned voice.
@@ -3835,14 +3810,7 @@ export default function App() {
                 </span>
               )}
             </div>
-            {getFormattedProgressTimer() && (
-              <div className="flex items-center gap-2 text-[11px] font-mono bg-black/60 px-2.5 py-1 rounded-lg border border-amber-500/20 text-amber-300">
-                <Clock className="w-3.5 h-3.5 text-amber-400" />
-                {getFormattedProgressTimer()?.counter && <span>{getFormattedProgressTimer()?.counter}</span>}
-                <span className="text-gray-400">⏱️ {getFormattedProgressTimer()?.elapsed} elapsed</span>
-                <span className="font-bold text-emerald-400">{getFormattedProgressTimer()?.estRemaining}</span>
-              </div>
-            )}
+            <ProgressTimerBadge timer={processingTimer} />
           </div>
         )}
 

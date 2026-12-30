@@ -1705,7 +1705,7 @@ async function encodeChunkVideo(
               });
             }
           }
-          accWait += performance.now() - waitStart;
+          accWait += Date.now() - waitStart;
           renderDebug('queue:resume', {
             chunk: chunk.index,
             localFrame,
@@ -2225,6 +2225,60 @@ function isScenePreparedForRender(scene: RecapScene | null | undefined): boolean
 }
 
 /**
+ * Measures main-thread responsiveness from a tiny Web Worker (whose own timer
+ * is not throttled by a hidden tab): it pings the page every 200 ms and reports
+ * the round-trip latency, i.e. how long any task (encoder output callback,
+ * React render, blanking step) has to wait behind long synchronous work.
+ * Reported as 'main-lag' breadcrumbs in scratch/render_debug.log.
+ */
+function startMainLagProbe(): () => void {
+  if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') {
+    return () => {};
+  }
+  try {
+    const src = `
+      let pending = null, maxRtt = 0, sumRtt = 0, n = 0, lastReport = Date.now();
+      self.onmessage = (e) => {
+        const d = e.data || {};
+        if (d.type === 'pong' && pending !== null) {
+          const rtt = Date.now() - pending;
+          pending = null;
+          if (rtt > maxRtt) maxRtt = rtt;
+          sumRtt += rtt; n++;
+        }
+      };
+      setInterval(() => {
+        const now = Date.now();
+        if (pending === null) { pending = now; self.postMessage({ type: 'ping' }); }
+        if (now - lastReport >= 2000) {
+          self.postMessage({
+            type: 'report',
+            maxRtt,
+            avgRtt: n ? Math.round(sumRtt / n) : 0,
+            n,
+            stuckMs: pending === null ? 0 : now - pending
+          });
+          maxRtt = 0; sumRtt = 0; n = 0; lastReport = now;
+        }
+      }, 200);
+    `;
+    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    const w = new Worker(url);
+    w.onmessage = (e) => {
+      const d = e.data || {};
+      if (d.type === 'ping') w.postMessage({ type: 'pong' });
+      else if (d.type === 'report') renderDebug('main-lag', d);
+    };
+    return () => {
+      try { w.terminate(); } catch {}
+      try { URL.revokeObjectURL(url); } catch {}
+    };
+  } catch {
+    return () => {};
+  }
+}
+
+/**
  * A chunk is ready when every scene inside it is prepared AND the first scene
  * of the next chunk is prepared too (its panel/camera motion is drawn in this
  * chunk's last transition tail, and its final fields are part of this chunk's
@@ -2280,10 +2334,13 @@ export async function renderReadyChunks(
 
   const onVisibility = () => renderDebug('visibility', { state: document.visibilityState });
   document.addEventListener('visibilitychange', onVisibility);
+  const stopLagProbe = startMainLagProbe();
 
   const confirmed = new Set<string>();
   let worker: EncodeWorker | null = null;
   let lastSig = '';
+  let lastCoreSig = '';
+  let lastEmitAt = 0;
   let lastReadySig = '';
   let failCount = 0;
   let liveStatus = '';
@@ -2299,7 +2356,17 @@ export async function renderReadyChunks(
     }
     const sig = `${done}/${plan.chunks.length}/${frames}/${rendering}/${liveStatus}`;
     if (sig === lastSig) return;
+    // React state updates in the Studio are expensive (4881-scene timeline),
+    // so status-only changes (the per-second "encoding … scene N" text) are
+    // throttled to once every 5 s; real progress / start / stop events go out
+    // immediately.
+    const coreSig = `${done}/${plan.chunks.length}/${frames}/${rendering}`;
+    const now = Date.now();
+    const coreChanged = coreSig !== lastCoreSig;
+    if (!coreChanged && now - lastEmitAt < 5000) return;
     lastSig = sig;
+    lastCoreSig = coreSig;
+    lastEmitAt = now;
     options.onProgress?.({
       chunksDone: done,
       totalChunks: plan.chunks.length,
@@ -2419,5 +2486,6 @@ export async function renderReadyChunks(
     }
   }
   document.removeEventListener('visibilitychange', onVisibility);
+  stopLagProbe();
   renderDebug('bg:loop-end', {});
 }
