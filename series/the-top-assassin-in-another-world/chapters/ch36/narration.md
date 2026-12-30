@@ -1,0 +1,87 @@
+# The Top Assassin in Another World — Chapter 36
+
+- **Session ID:** `ag-mya61aaw-07a1`
+- **Kept Scenes:** 78 | **Dropped Scenes:** 11
+- **Words:** 1242 | **Est. Duration:** 466s (~7.8 min)
+- **Validation:** ok=true, errors=0, warnings=28
+
+## Narration
+
+- **S01:** One bad swing from Hector could end Kai right here, yet he refuses to back down with his dagger raised.
+- **S03:** Blood leaks from Kai's side as he weighs the odds against a demon captain who outclasses every foe before him.
+- **S04:** Appraisal confirms Hector Ainsworth is a High-Rank Demon with A-rank agility and level five swordsmanship.
+- **S06:** Every number screams suicide, so Kai realizes he cannot win this duel on raw muscle alone.
+- **S07:** Kai bets everything on Foresight so he can survive Hector's explosive opening strike.
+- **S08:** Seconds earlier he only wanted information, yet protecting Maia locked him into a death match.
+- **S09:** Hector launches forward without mercy, closing the gap across the rocky summit in a blur.
+- **S10:** Kai sees a red phantom flash one second early, revealing Hector's horizontal slash before it lands.
+- **S12:** Kai twists backward just in time as steel whistles past his ribs and kicks up dust.
+- **S13:** Hector follows through smoothly, barely annoyed that his target slipped out of the first lethal arc.
+- **S14:** Before Kai can reset his stance, Hector whips the blade back on a tighter upward angle.
+- **S15:** Foresight warns Kai early, yet his battered body moves a fraction too slowly to clear the edge.
+- **S16:** Steel tears across Kai's upper arm, spraying blood while forcing him to stagger back for room.
+- **S17:** Kai learns a brutal lesson because predicting attacks fails when his injured legs move too slowly.
+- **S18:** Since close-range swordplay favors Hector, Kai shifts straight back to his hidden Earth hardware.
+- **S19:** Hector sneers at the strange metal object, convinced Kai just ran out of real weapons.
+- **S20:** Kai steadies his breathing, plants both feet, and squeezes the trigger before Hector can rush him.
+- **S21:** Kai fires straight toward Hector's chest as the gunshot cracks across the rocky summit.
+- **S23:** Hector snaps up his armored bracer, deflecting the shot with sparks while shock flashes across his face.
+- **S24:** Anger replaces smugness as Hector spits a curse and realizes this human carries no ordinary magic.
+- **S26:** Kai keeps firing on rhythm to pressure him, forcing Hector onto defense while he calculates his next move.
+- **S27:** Hector whips sideways past the incoming rounds, wondering whether Kai unleashed some brand-new Law Sorcery weapon.
+- **S28:** Bullets carve grooves through stone around Hector, yet every lethal angle gets deflected or dodged.
+- **S29:** One final shot streaks wide past Hector's cheek as he pivots cleanly out of Kai's line of fire.
+- **S30:** The empty slide clicks dry, robbing Kai of his cleanest equalizer with Hector still standing strong.
+- **S31:** Without hesitating, Kai whips throwing knives across the gap to deny Hector any breathing room.
+- **S32:** Hector bats the steel aside effortlessly with one clean flick of his sword, still closing fast.
+- **S33:** Knowing Hector expects another cheap trick, Kai reaches quietly beneath his cloak for his last surprise.
+- **S34:** Maia notices Kai's sudden stillness and braces herself because she cannot predict what he plans next.
+- **S35:** Kai tugs a compact round canister from his belt, leaving himself zero spare gear if this gamble misses.
+- **S36:** Hector surges ahead for the kill, assuming his prey finally ran completely out of options.
+- **S37:** Kai pulls the pin straight between his teeth, committing to the blast even at dangerously close range.
+- **S39:** He drops the armed grenade right at Hector's feet and throws himself backward off the blast line.
+- **S40:** Hector glances down in confusion just a heartbeat before the metallic casing turns lethal.
+- **S41:** Kai dives clear because the grenade erupts behind him and hides Hector inside thick smoke.
+- **S42:** Kai shields his eyes through the shockwave, hoping Earth explosives can crack a High-Rank Demon's guard.
+- **S43:** Smoke billows high into the mountain wind, turning the battlefield completely blind for several tense seconds.
+- **S44:** Maia trembles behind her staff, stunned that one human weapon packed enough punch to match battlefield magic.
+- **S45:** She tries calling out to Kai, worried the shockwave knocked him out too.
+- **S46:** Then Hector's heavy shadow shifts inside the haze, proving the blast hurt him without ending the fight.
+- **S47:** He steps out scorched and furious, bleeding through ruined armor because that grenade caught him completely off guard.
+- **S48:** Smoke clings to Hector's shoulders as he lowers his blade and vows to butcher Kai without playing around.
+- **S49:** Kai wipes sweat away, annoyed that his final explosive only shaved off part of Hector's margin.
+- **S50:** Empty-handed on ammo and knives, Kai falls back on pure assassin focus and one desperate combo.
+- **S52:** He forces his Law Energy inward instead of retreating, willing both Blessings to fire at once.
+- **S53:** Maia panics on the sideline because Kai lowers his guard and invites Hector straight forward.
+- **S54:** Hector raises his sword for a crushing finisher, convinced fear finally paralyzed the boy.
+- **S55:** Inside Kai's vision, time slows sharply as his pupils ignite with layered silver and crimson light.
+- **S56:** Maintaining two Blessings together drains energy like an open wound, so Kai gets only one shot.
+- **S57:** Kai fuses Foresight with Expose Weakness, tracing a razor-thin crimson seam onto Hector's future.
+- **S58:** That crimson thread skips past armor and muscle, locking straight onto the vulnerable spot at Hector's throat.
+- **S59:** Kai crouches low while Hector brings his heavy sword crashing down onto empty dirt.
+- **S60:** Exploding forward from the shadow of the blade, Kai slips directly inside Hector's guard.
+- **S61:** Hector's eyes widen far too late as he realizes the human vanished from his strike path.
+- **S62:** Kai channels every shred of remaining Law Energy straight down the spine of his battered dagger.
+- **S63:** He aims calmly along the glowing line, turning a desperate gamble into one surgical execution.
+- **S64:** Maia loses her breath completely as assassin and demon captain cross paths in a blink.
+- **S65:** Steel glides cleanly through the exact seam Hector left open during his overcommitted swing.
+- **S66:** Hector's blade freezes midair while dark blood splashes sideways across the quiet summit.
+- **S67:** Hector drops lifeless onto the stone, shocked down to his final instant that a boy pierced his guard.
+- **S69:** Kai crashes to one knee beside the corpse, gasping hard because the double Blessing drained him dry.
+- **S70:** His vision blurs at the edges while his chest heaves, leaving him too weak to dodge even a grunt.
+- **S71:** Even so, Kai grips his stained blade and refuses to let himself black out before the clearing empties.
+- **S72:** Fusing Foresight with Expose Weakness won him the duel, yet it emptied nearly every drop of Law Energy.
+- **S73:** Hector's troops break from shock because they suddenly realize their captain lies dead.
+- **S74:** Screaming for revenge, the horned squad charges forward together to finish off the exhausted killer.
+- **S75:** Maia drags herself upward beside Kai, admitting weakly that her wind spirits already hit their limit.
+- **S77:** Kai drains his final stamina reserve, so he raises his dagger for one desperate stand.
+- **S78:** Kai shields his eyes because blistering orange heat pours down over the cliffside.
+- **S79:** Even the charging demons skid to a halt, horrified by the wave of raw flame gathering above them.
+- **S80:** Before anyone can scatter, a towering pillar of roaring fire drops straight onto the demon formation.
+- **S81:** Explosive flame engulfs the entire squad at once, erasing every survivor in a single terrifying cast.
+- **S83:** Kai recognizes that destructive scale instantly because it dwarfs even Reina's strongest Blaze back in the fort.
+- **S84:** As the embers thin, a poised blonde elf woman descends smoothly into the clearing ahead of them.
+- **S85:** She radiates calm royal authority with sharp blue eyes and a gleaming circlet before speaking.
+- **S86:** Maia lights up with relief the moment she spots her master stepping safely through the drifting ash.
+- **S87:** Sage Elbana Kellet apologizes softly for arriving late after burning away the entire ambush squad.
+- **S89:** She turns a gentle smile toward Kai and thanks him sincerely for keeping her disciple alive.

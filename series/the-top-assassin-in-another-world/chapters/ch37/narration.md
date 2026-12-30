@@ -1,0 +1,71 @@
+# The Top Assassin in Another World — Chapter 37
+
+- **Session ID:** `ag-mya61aiw-5f08`
+- **Kept Scenes:** 62 | **Dropped Scenes:** 12
+- **Words:** 954 | **Est. Duration:** 358s (~6.0 min)
+- **Validation:** ok=true, errors=0, warnings=26
+
+## Narration
+
+- **S01:** Elbana inspects Hector's fatal throat wound and recognizes surgical assassin skill immediately.
+- **S02:** She bows slightly toward Kai in sincere gratitude for protecting her half-elf disciple against a High-Rank Demon.
+- **S04:** Maia rushes closer beaming with pride, eager to praise Kai after he saved her life twice.
+- **S05:** Kai keeps his expression flat because he only wants straight answers, not hero worship.
+- **S06:** Running dry on Law Energy leaves him unable to cast Appraisal, so he cannot even read her stats.
+- **S07:** Even without numbers, Kai's instincts warn him this quiet elf operates on a completely different tier.
+- **S08:** Games would get him killed here, so Kai decides honesty beats playing coy with the Sage.
+- **S09:** Kai skips politeness and asks Elbana directly if she truly holds the title of Sage.
+- **S10:** Elbana confirms her identity easily because this bloodstained traveler amuses her with blunt honesty.
+- **S11:** Seeing he came specifically looking for her, she offers to talk somewhere safer than a corpse-strewn peak.
+- **S12:** Maia invites him eagerly, promising real tea and bandages once they step away from the ash.
+- **S13:** Kai sweeps Hector's silent camp one last time so no stray soldier ambushes them from behind.
+- **S14:** Elbana guides them along a narrow ridge toward her secluded cliffside cottage above the clouds.
+- **S16:** Inside the sunlit timber home, bookshelves climb every wall and show decades of quiet research.
+- **S18:** Kai notes Elbana hid this refuge deliberately far away from Degaraste's church and politics.
+- **S19:** Covered in soot and sweat, Maia dashes straight off to wash up before sitting down.
+- **S20:** Elbana clears the wooden table and prepares hot drinks while studying Kai's guarded posture carefully.
+- **S21:** Once they sit face to face, Kai skips pleasantries and tests what she already knows about Earth.
+- **S22:** Elbana nods calmly as she reads the familiar signs of someone torn out of another world.
+- **S23:** Steam rises between their cups while Kai realizes this single meeting could determine his whole future.
+- **S24:** He admits plainly that he wants nothing from this kingdom except a real ticket back home.
+- **S25:** Instead of mocking him, Elbana lowers her cup because she recognizes that exact desperation.
+- **S26:** She asks which group brought him over, catching Kai completely off guard with that question.
+- **S27:** Kai frowns immediately, discovering for the first time that his class was not the first summoning.
+- **S28:** Elbana reveals the truth carefully: Kai's classmates make up the third batch pulled into Degaraste.
+- **S29:** Nearly five years ago, the kingdom ran its second summoning and tossed another group into war.
+- **S30:** Most of those previous candidates perished fighting the demon army, leaving only slim rumors of survivors.
+- **S32:** Outraged by that disaster, the realm formally banned summoning rituals to stop trading lives away.
+- **S33:** Kai grows colder toward the dead Saintess once he learns she defied the summoning ban anyway.
+- **S34:** Elbana pauses mid-sentence when she hears Kai mention Leonora without a shred of respect.
+- **S36:** Sipping his coffee casually, Kai drops the bombshell that Leonora is dead by his own hand.
+- **S37:** Elbana blinks in quiet shock, absorbing the news that this teenager assassinated Degaraste's untouchable leader.
+- **S38:** She checks his eyes for bragging or panic, yet finds only flat, matter-of-fact calm.
+- **S39:** Rather than scolding him, Elbana sighs softly because Leonora's forbidden ritual invited her own ruin.
+- **S40:** Kai asks his core question directly: can Elbana actually send him back to Earth?
+- **S42:** Elbana folds her hands tightly as silence stretches across the room before she gives her verdict.
+- **S43:** Her elven Wizardry borrows spirit power from this world, so it cannot pierce boundaries between realms.
+- **S44:** Worse still, Law Sorcery operates as a one-way gate that summons outsiders without ever returning them.
+- **S45:** Elbana's verdict kills the very lead Kai climbed mountain peaks to chase.
+- **S46:** Kai absorbs the setback without flinching, already scanning every crack left in her explanation.
+- **S47:** Elbana taps her chin thoughtfully, floating Demonism as one long-shot power nobody fully understands.
+- **S49:** If any magic could reverse the summoning, it might hide deep inside the Demon Kingdom itself.
+- **S50:** Kai catches the hint immediately because that puts the answer right inside enemy territory.
+- **S51:** Trying to lighten the mood, Elbana jokes he could always kill the Demon Lord along the way.
+- **S52:** Kai sets his coffee cup silently down because he sees nothing funny about her joke.
+- **S54:** His tone drops icy cold as he decides there is no point wasting time on polite jokes.
+- **S55:** Kai swears he will hunt down and execute the Demon Lord if that opens his exit home.
+- **S56:** A violent chill snaps down Elbana's spine the instant she hears that promise spoken plainly.
+- **S58:** Unlike every terrified hero candidate before him, Kai carries nothing behind his eyes except bottomless darkness.
+- **S60:** Elbana swallows uneasily because she actually believes this boy would slit a god's throat to leave.
+- **S61:** She breaks the tense pause slowly, realizing ordinary warnings will never slow someone this driven.
+- **S62:** Kai rises from the table ready to plan his next step west into demon lands.
+- **S63:** Just then, Maia strolls out from the bath wearing fresh clothes and a pink towel over her hair.
+- **S64:** Relieved to wash away the battle ash, she flops happily right across the green living-room couch.
+- **S65:** Kai grabs his pack and heads toward the washroom to scrub Hector's blood off his skin.
+- **S66:** Elbana watches him turn away, quietly making up her mind before he disappears down the hall.
+- **S69:** Calling out softly, Elbana stops Kai in his tracks with an unexpected proposal about his trip.
+- **S70:** She asks Kai straight out to bring Maia along as his companion into the Demon Kingdom.
+- **S71:** Maia jerks upright off the cushions in shock, caught completely blindsided by her master's sudden idea.
+- **S72:** Elbana waits patiently for an answer, trusting her own instincts about the road ahead.
+- **S73:** Kai does not spare even one second debating the offer before shutting it down completely.
+- **S74:** Kai refuses outright because he wants no noisy companion slowing down his mission.

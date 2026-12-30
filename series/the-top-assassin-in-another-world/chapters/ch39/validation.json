@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 13,
+  "stats": {
+    "scenes": 87,
+    "kept": 72,
+    "dropped": 15,
+    "narrated": 72,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 1071,
+    "estSeconds": 402,
+    "estMinutes": 6.7
+  },
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 4,
+      "sceneIds": [
+        "S16",
+        "S31",
+        "S34",
+        "S53"
+      ],
+      "items": [
+        {
+          "sceneId": "S16",
+          "detail": "Possible identity swap: names \"Amelia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S31",
+          "detail": "Possible identity swap: names \"Reina Nagase\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S34",
+          "detail": "Possible identity swap: names \"Shuji Mido\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S53",
+          "detail": "Possible identity swap: names \"Shuji Mido\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    },
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 9,
+      "sceneIds": [
+        "S39",
+        "S53",
+        "S56",
+        "S60",
+        "S61",
+        "S69",
+        "S71",
+        "S81",
+        "S84"
+      ],
+      "items": [
+        {
+          "sceneId": "S39",
+          "detail": "Line opens on \"heinrich\" for the 5th time."
+        },
+        {
+          "sceneId": "S53",
+          "detail": "Line opens on \"shuji\" for the 5th time."
+        },
+        {
+          "sceneId": "S56",
+          "detail": "Line opens on \"heinrich\" for the 6th time."
+        },
+        {
+          "sceneId": "S60",
+          "detail": "Line opens on \"heinrich\" for the 7th time."
+        },
+        {
+          "sceneId": "S61",
+          "detail": "Line opens on \"shuji\" for the 6th time."
+        },
+        {
+          "sceneId": "S69",
+          "detail": "Line opens on \"shuji\" for the 7th time."
+        }
+      ],
+      "moreItems": 3
+    }
+  ]
+}

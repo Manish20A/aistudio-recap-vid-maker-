@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 26,
+  "stats": {
+    "scenes": 74,
+    "kept": 62,
+    "dropped": 12,
+    "narrated": 62,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 954,
+    "estSeconds": 358,
+    "estMinutes": 6
+  },
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 5,
+      "sceneIds": [
+        "S01",
+        "S37",
+        "S42",
+        "S52",
+        "S60"
+      ],
+      "items": [
+        {
+          "sceneId": "S01",
+          "detail": "Possible identity swap: names \"Elbana Kellet\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S37",
+          "detail": "Possible identity swap: names \"Elbana Kellet\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S42",
+          "detail": "Possible identity swap: names \"Elbana Kellet\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S52",
+          "detail": "Possible identity swap: names \"Kai Shinjo\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S60",
+          "detail": "Possible identity swap: names \"Elbana Kellet\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    },
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 21,
+      "sceneIds": [
+        "S22",
+        "S27",
+        "S28",
+        "S33",
+        "S34",
+        "S37",
+        "S40",
+        "S42",
+        "S46",
+        "S47",
+        "S50",
+        "S52",
+        "S55",
+        "S60",
+        "S62",
+        "S65",
+        "S66",
+        "S70",
+        "S72",
+        "S73",
+        "S74"
+      ],
+      "items": [
+        {
+          "sceneId": "S22",
+          "detail": "Line opens on \"elbana\" for the 5th time."
+        },
+        {
+          "sceneId": "S27",
+          "detail": "Line opens on \"kai\" for the 5th time."
+        },
+        {
+          "sceneId": "S28",
+          "detail": "Line opens on \"elbana\" for the 6th time."
+        },
+        {
+          "sceneId": "S33",
+          "detail": "Line opens on \"kai\" for the 6th time."
+        },
+        {
+          "sceneId": "S34",
+          "detail": "Line opens on \"elbana\" for the 7th time."
+        },
+        {
+          "sceneId": "S37",
+          "detail": "Line opens on \"elbana\" for the 8th time."
+        }
+      ],
+      "moreItems": 15
+    }
+  ]
+}

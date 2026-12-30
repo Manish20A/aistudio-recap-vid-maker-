@@ -1,0 +1,86 @@
+# The Top Assassin in Another World — Chapter 38
+
+- **Session ID:** `ag-mya61at7-84a7`
+- **Kept Scenes:** 77 | **Dropped Scenes:** 14
+- **Words:** 1170 | **Est. Duration:** 439s (~7.3 min)
+- **Validation:** ok=true, errors=0, warnings=32
+
+## Narration
+
+- **S01:** Valdra forms the eastern border of the Demon Kingdom where rival armies collide repeatedly.
+- **S02:** Right near that contested zone, a red spark marks the battleground bordering the Holy Nation of Degaraste.
+- **S03:** Kai leads Maia down the green valley on foot because enemy territory lies straight ahead.
+- **S05:** Shading his eyes from sunlight, Kai remarks that clear skies feel strange inside demon lands.
+- **S06:** Maia perks up happily behind him because he actually bothered answering a casual remark.
+- **S07:** Kai hardens his gaze toward the horizon because he hates how far the demons pushed.
+- **S08:** Maia explains that demons captured Neutrat west of the Urugano Mountains and turned it into a base.
+- **S10:** She points along their path toward Neutrat, estimating two steady days of marching before arrival.
+- **S12:** Both travelers lug heavy packs over open grass with no safe highway anywhere nearby.
+- **S13:** Maia's face darkens as she reports half of Neutrat's citizens died while demons enslaved the rest.
+- **S14:** Kai glances sideways at her quietly, finally seeing how valuable her knowledge really is.
+- **S16:** Noticeably lighter on her feet, Maia marches on unaware she just earned Kai's silent approval.
+- **S17:** Back at Elbana's cottage earlier, Kai had shut down the traveling-partner idea in half a second.
+- **S19:** Maia snaps angrily in her bath towel because Kai rejected her without even pretending to think.
+- **S20:** Elbana chuckled lightly to calm her down and pointed out how useful a guide would be for a newcomer.
+- **S21:** Still skeptical, Kai asked plainly what Maia herself stood to gain by risking her neck.
+- **S23:** Resting a gentle hand over Maia's head, Elbana admitted her bright disciple lacks real-world experience.
+- **S25:** Elbana confesses she waited years for a safe moment to send her disciple beyond these walls.
+- **S26:** Kai narrowed his eyes, connecting every polite hint straight back to one heavy request.
+- **S27:** Elbana shrugged serenely and admitted her own strength is failing because her lifespan nears its end.
+- **S28:** In her eyes, Kai rescuing Maia delivered one final chance before her time ran out.
+- **S30:** Maia shifted awkwardly, grateful for the praise yet overwhelmed by how serious the choice turned.
+- **S31:** Kai refused to sugarcoat the mission, laying out his plan to infiltrate straight into demon lands.
+- **S32:** Kai warns Maia bluntly that he leaves liabilities behind on lethal missions.
+- **S33:** Elbana leaned down warmly toward her apprentice and placed the entire choice directly in Maia's hands.
+- **S34:** She reminded Maia firmly that nobody else owns her future now.
+- **S35:** Maia froze for a heartbeat, struck by the sudden weight of choosing her own path.
+- **S36:** She took one steady breath and lifted her eyes straight toward her master with quiet resolve.
+- **S37:** Nodding once, Maia declared she would travel alongside Kai into the Demon Kingdom.
+- **S38:** Returning to the sunset road, Maia sways exhausted over her wooden staff after a single day's hike.
+- **S39:** Kai sighs under his breath because they barely logged one full day before she ran dry.
+- **S40:** Whining softly, Maia reminds him that trained wizards rely on spirits instead of marathon stamina.
+- **S42:** Kai drops his heavy pack onto the dry grass and calls camp early so she can recover.
+- **S43:** Maia blinks upward anxiously, afraid her weak stamina already pushed him to dump her.
+- **S44:** Kai digs through his pack and tells her plainly he never planned to ditch her here.
+- **S46:** Relieved instantly, Maia scrambles forward to help set up camp before night settles over the plains.
+- **S48:** Once darkness falls, a warm campfire cracks between them as both rest beside a pitched canvas tent.
+- **S49:** Maia chews happily on dried bread, soaking in the rare quiet warmth away from danger.
+- **S50:** Kai sits calmly across the flames, letting her eat before broaching the question bothering him.
+- **S51:** Kai calls Maia out firmly and warns that every league ahead turns deadlier.
+- **S52:** Kai admits he accepts risking everything because he wants to claw his way back to Earth.
+- **S54:** Yet Maia holds zero reason to gamble her life chasing another man's impossible goal.
+- **S55:** He adds that he trusts Elbana's honesty, which leaves one unanswered piece in the puzzle.
+- **S56:** Maia stops mid-bite when Kai demands the real motive hiding behind her cheerful smile.
+- **S57:** Awkwardly scratching her cheek, Maia finally reveals the truth about the elf village she lost.
+- **S58:** Her bright eyes narrow sharply as buried grief rushes straight back to the surface.
+- **S59:** Across the crackling fire, she clarifies bitterly that demons spare nobody regardless of innocence.
+- **S60:** Flames flood her memory of raiders slaughtering her mother, father, and baby brother in cold blood.
+- **S61:** Her father lured those killers away as bait so young Maia could hide alive amidst the ashes.
+- **S62:** She wandered alone near starvation once the demon army finally abandoned the burned ruins.
+- **S63:** Elbana discovered her just in time, took her in, and raised the orphan girl as her disciple.
+- **S64:** Kai keeps his voice flat and insists he never cared to pry into painful history.
+- **S65:** Maia clenches her bread tight against her lap, confessing she became a wizard strictly to kill demons.
+- **S66:** She soaked up every scrap of Elbana's rare knowledge for one sole purpose burning in her chest.
+- **S67:** Ten solid years of relentless training all pointed toward hunting down the demon who broke her family.
+- **S69:** Fire reflects inside Maia's glaring pupil as she swears revenge with her own two hands.
+- **S70:** Kai studies her quiet rage closely, recognizing the same lethal obsession he knows from mirrors.
+- **S71:** In Maia's memory looms a pale-haired armored killer cloaked in teal, radiating ruthless demonic menace.
+- **S72:** Kai connects the dots cleanly: she tagged along hoping his hunt leads close to that demon.
+- **S73:** Maia nods sheepishly, explaining Elbana finally let her travel because she believed Kai keeps her safe.
+- **S74:** Kai wonders silently why the ancient Sage placed that much blind faith in an assassin.
+- **S75:** Smiling warmly by firelight, Maia promises she will follow Kai's lead for the time being.
+- **S76:** Kai catches himself thinking he finally understands the real weight Elbana handed him.
+- **S77:** Earlier by the tall cottage window, Elbana had quietly asked Kai to guide Maia down the right path.
+- **S78:** Even alone beneath the stars, that parting trust weighs unexpectedly heavy on Kai.
+- **S79:** Maia apologizes hastily across the fire for dumping such a heavy story on their first night.
+- **S80:** She flashes a cheerful smile and promises never to drag Kai into her private vengeance.
+- **S81:** Kai reads between the lines that she intends to finish it alone, then tells her to sleep.
+- **S82:** Yawning loudly, Maia sends her invisible spirits out to scout the dark perimeter before turning in.
+- **S83:** Hours later, Kai bolts upright silently inside the dim blue moonlight without waking his partner.
+- **S84:** His thoughts snap straight to the Demon Army's Elite Four looming somewhere deeper ahead.
+- **S85:** Letting out a quiet grunt, Kai accepts that resting calmly feels impossible under that shadow.
+- **S86:** Beside him, Maia sleeps completely curled up inside her blanket after exhausting herself marching.
+- **S88:** Kai walks beneath bright stars because the Elite Four stand a full tier above Hector.
+- **S89:** His gaze hardens sharply because surviving another ambush demands far more strength than he holds today.
+- **S90:** Kai weighs every threat waiting down the dark road toward Neutrat.
+- **S91:** Still, Kai shelves those worries for now because worrying about monsters tomorrow solves nothing tonight.

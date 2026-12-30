@@ -1,0 +1,48 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Elbana Kellet"
+    ],
+    "terms": [
+      "Elite Four",
+      "High-Rank Demon",
+      "Wizardry"
+    ],
+    "locations": [
+      "Valdra",
+      "Neutrat",
+      "Urugano Mountains",
+      "Holy Nation of Degaraste"
+    ],
+    "summary": "Traveling through Valdra toward the demon-occupied city of Neutrat, Kai Shinjo flashes back to how Elbana Kellet convinced him to let Maia choose her own path. Around the campfire that night, Maia reveals demons slaughtered her elf village and family ten years ago, driving her to train solely for revenge—while Kai silently gauges how much stronger he must grow to challenge the Demon Army's Elite Four."
+  },
+  "drops": [
+    { "sceneId": "S04", "reason": "Empty sky bubble transition card; weather remark rides on S05." },
+    { "sceneId": "S09", "reason": "Text-only speech bubble; Neutrat capture info folded into S08." },
+    { "sceneId": "S11", "reason": "Plain STEP sound-effect card duplicating S10." },
+    { "sceneId": "S15", "reason": "Text-only thought bubble; Kai's realization folded into S14." },
+    { "sceneId": "S18", "reason": "Cropped dark HAA sliver with no distinct visual beat." },
+    { "sceneId": "S22", "reason": "Cropped TAP hand transition duplicating S23." },
+    { "sceneId": "S24", "reason": "Cropped feet bubble card; dialogue folded into S23." },
+    { "sceneId": "S29", "reason": "Tiny cropped skin transition sliver with no story content." },
+    { "sceneId": "S41", "reason": "Silent wide grass repeat duplicating S40." },
+    { "sceneId": "S45", "reason": "Tiny chibi face sticker duplicating S44." },
+    { "sceneId": "S47", "reason": "Plain CRACKLE night-sky card; camp scene starts at S48." },
+    { "sceneId": "S53", "reason": "Duplicate flame text card; dialogue folded into S52 and S54." },
+    { "sceneId": "S68", "reason": "Flame FLARE text card; Maia's vow rides on S67 and S69." },
+    { "sceneId": "S87", "reason": "Empty starry sky transition sliver duplicating S86 and S88." }
+  ],
+  "keyBeats": [
+    "S05",
+    "S08",
+    "S27",
+    "S37",
+    "S38",
+    "S60",
+    "S67",
+    "S71",
+    "S88"
+  ]
+}

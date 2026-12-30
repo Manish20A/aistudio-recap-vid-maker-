@@ -1,0 +1,48 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Hector Ainsworth",
+      "Maia",
+      "Elbana Kellet"
+    ],
+    "terms": [
+      "Foresight",
+      "Expose Weakness",
+      "Law Energy",
+      "High-Rank Demon",
+      "Demonic Subjugation",
+      "Wizardry",
+      "Blaze"
+    ],
+    "locations": [
+      "Reaper Wolf Peak",
+      "Urugano Mountains"
+    ],
+    "summary": "Fighting exhausted at the summit of Reaper Wolf Peak, Kai Shinjo tests his pistol, knives, and last grenade against High-Rank Demon Hector Ainsworth, then fuses Foresight with Expose Weakness to strike Hector's lethal weak point before Sage Elbana Kellet arrives in a massive inferno to wipe out the remaining squad."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "Cropped boot and ground transition sliver duplicating S01." },
+    { "sceneId": "S05", "reason": "Text-only thought bubble repeating Hector's stats from S04." },
+    { "sceneId": "S11", "reason": "Blank diagonal motion stripe sliver with no story content." },
+    { "sceneId": "S22", "reason": "Plain BANG sound-effect text card; gunshot rides on S21 and S23." },
+    { "sceneId": "S25", "reason": "Text-only speech bubble; Hector's angry shout rides on S24." },
+    { "sceneId": "S38", "reason": "Plain CLICK sound-effect text card; grenade pin rides on S37." },
+    { "sceneId": "S51", "reason": "Cropped empty thought-bubble sliver with no usable artwork." },
+    { "sceneId": "S68", "reason": "Plain THUD sound-effect text card; Hector falling rides on S67 and S69." },
+    { "sceneId": "S76", "reason": "Text-only rally bubble; demon soldiers' charge rides on S75 and S77." },
+    { "sceneId": "S82", "reason": "Plain FWOOSH text card; inferno burst rides on S81 and S83." },
+    { "sceneId": "S88", "reason": "Cropped skirt sliver with DA DUN text duplicating S87 and S89." }
+  ],
+  "keyBeats": [
+    "S04",
+    "S16",
+    "S23",
+    "S41",
+    "S57",
+    "S67",
+    "S72",
+    "S81",
+    "S87"
+  ]
+}

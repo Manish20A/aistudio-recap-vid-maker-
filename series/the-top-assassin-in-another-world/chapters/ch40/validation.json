@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 23,
+  "stats": {
+    "scenes": 88,
+    "kept": 74,
+    "dropped": 14,
+    "narrated": 74,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 1049,
+    "estSeconds": 393,
+    "estMinutes": 6.6
+  },
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 6,
+      "sceneIds": [
+        "S02",
+        "S04",
+        "S18",
+        "S54",
+        "S60",
+        "S64"
+      ],
+      "items": [
+        {
+          "sceneId": "S02",
+          "detail": "Possible identity swap: names \"Stone Gaia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S04",
+          "detail": "Possible identity swap: names \"Shuji Mido\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S18",
+          "detail": "Possible identity swap: names \"Shunsuke Arashi\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S54",
+          "detail": "Possible identity swap: names \"Shunsuke Arashi\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S60",
+          "detail": "Possible identity swap: names \"Shuji Mido\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S64",
+          "detail": "Possible identity swap: names \"Stone Gaia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    },
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 17,
+      "sceneIds": [
+        "S26",
+        "S55",
+        "S57",
+        "S60",
+        "S61",
+        "S63",
+        "S64",
+        "S66",
+        "S68",
+        "S69",
+        "S70",
+        "S72",
+        "S77",
+        "S81",
+        "S86",
+        "S87",
+        "S88"
+      ],
+      "items": [
+        {
+          "sceneId": "S26",
+          "detail": "Opening phrase used 3 times (\"stone gaia\")."
+        },
+        {
+          "sceneId": "S55",
+          "detail": "Line opens on \"he\" for the 5th time."
+        },
+        {
+          "sceneId": "S57",
+          "detail": "Opens with the same word as the previous line (\"ryoya\")."
+        },
+        {
+          "sceneId": "S60",
+          "detail": "Opens with the same word as the previous line (\"shuji\")."
+        },
+        {
+          "sceneId": "S61",
+          "detail": "Line opens on \"he\" for the 6th time."
+        },
+        {
+          "sceneId": "S63",
+          "detail": "Opening phrase used 4 times (\"stone gaia\")."
+        }
+      ],
+      "moreItems": 11
+    }
+  ]
+}

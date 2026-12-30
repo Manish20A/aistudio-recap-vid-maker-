@@ -1,0 +1,56 @@
+{
+  "storyBible": {
+    "characters": [
+      "Stone Gaia",
+      "Shuji Mido",
+      "Shunsuke Arashi",
+      "Ryoya Narumi",
+      "Rin Kanzaki",
+      "Mirei Hashimoto",
+      "Reina Nagase"
+    ],
+    "terms": [
+      "Elite Four",
+      "Golem",
+      "Wind Cutter",
+      "Telekinesis",
+      "Mind Control",
+      "Explosion"
+    ],
+    "locations": [
+      "Fort Aris"
+    ],
+    "summary": "Inside Fort Aris, Stone Gaia summons an army of regenerating stone golems that overwhelm the hero candidates' coordinated attacks. Shuji Mido draws Stone Gaia's devastating boulder barrage so Shunsuke Arashi can land a point-blank Explosion from above—only for Stone Gaia's earthen armor to tank it completely and flatten Shunsuke with one brutal counter."
+  },
+  "drops": [
+    { "sceneId": "S10", "reason": "Cropped gold-teeth smirk sliver duplicating S11." },
+    { "sceneId": "S13", "reason": "Blurred DASH leg sliver duplicating S12 and S14." },
+    { "sceneId": "S19", "reason": "Tiny cropped arm sliver with cut-off scream duplicating S18." },
+    { "sceneId": "S22", "reason": "Cropped stone crumble fragment duplicating S21." },
+    { "sceneId": "S30", "reason": "Silent golem fist close-up duplicating S31." },
+    { "sceneId": "S38", "reason": "Plain VOOM text card; Rin's command rides on S39." },
+    { "sceneId": "S40", "reason": "Cropped skirt leg frame duplicating S39." },
+    { "sceneId": "S41", "reason": "Plain FREEZE text card; frozen golem rides on S42." },
+    { "sceneId": "S58", "reason": "Tiny leg SWISH sliver duplicating S57." },
+    { "sceneId": "S65", "reason": "Duplicate magic circle VOOM card riding on S64 and S66." },
+    { "sceneId": "S71", "reason": "Blurred orange streak sliver duplicating S70 and S72." },
+    { "sceneId": "S74", "reason": "Dark WHOOSH scream text card; impact rides on S75." },
+    { "sceneId": "S82", "reason": "Duplicate explosion glow frame riding on S81." },
+    { "sceneId": "S84", "reason": "Blank BILLOW smoke card; reveal rides on S85." }
+  ],
+  "keyBeats": [
+    "S03",
+    "S08",
+    "S14",
+    "S20",
+    "S28",
+    "S39",
+    "S50",
+    "S59",
+    "S68",
+    "S75",
+    "S81",
+    "S86",
+    "S88"
+  ]
+}

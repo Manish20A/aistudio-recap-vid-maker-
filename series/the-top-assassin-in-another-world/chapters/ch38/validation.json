@@ -1,0 +1,117 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 32,
+  "stats": {
+    "scenes": 91,
+    "kept": 77,
+    "dropped": 14,
+    "narrated": 77,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 1170,
+    "estSeconds": 439,
+    "estMinutes": 7.3
+  },
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 6,
+      "sceneIds": [
+        "S08",
+        "S33",
+        "S35",
+        "S65",
+        "S79",
+        "S88"
+      ],
+      "items": [
+        {
+          "sceneId": "S08",
+          "detail": "Possible identity swap: names \"Maia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S33",
+          "detail": "Possible identity swap: names \"Elbana Kellet\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S35",
+          "detail": "Possible identity swap: names \"Maia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S65",
+          "detail": "Possible identity swap: names \"Maia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S79",
+          "detail": "Possible identity swap: names \"Maia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S88",
+          "detail": "Possible identity swap: names \"Kai Shinjo\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    },
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 26,
+      "sceneIds": [
+        "S31",
+        "S32",
+        "S35",
+        "S39",
+        "S42",
+        "S43",
+        "S44",
+        "S49",
+        "S50",
+        "S51",
+        "S52",
+        "S56",
+        "S63",
+        "S64",
+        "S65",
+        "S66",
+        "S70",
+        "S72",
+        "S73",
+        "S74",
+        "S76",
+        "S79",
+        "S80",
+        "S81"
+      ],
+      "items": [
+        {
+          "sceneId": "S31",
+          "detail": "Line opens on \"kai\" for the 5th time."
+        },
+        {
+          "sceneId": "S32",
+          "detail": "Opens with the same word as the previous line (\"kai\")."
+        },
+        {
+          "sceneId": "S35",
+          "detail": "Line opens on \"maia\" for the 5th time."
+        },
+        {
+          "sceneId": "S39",
+          "detail": "Line opens on \"kai\" for the 7th time."
+        },
+        {
+          "sceneId": "S42",
+          "detail": "Line opens on \"kai\" for the 8th time."
+        },
+        {
+          "sceneId": "S43",
+          "detail": "Line opens on \"maia\" for the 6th time."
+        }
+      ],
+      "moreScenes": 2,
+      "moreItems": 20
+    }
+  ]
+}

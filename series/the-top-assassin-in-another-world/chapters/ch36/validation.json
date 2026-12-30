@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 28,
+  "stats": {
+    "scenes": 89,
+    "kept": 78,
+    "dropped": 11,
+    "narrated": 78,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 1242,
+    "estSeconds": 466,
+    "estMinutes": 7.8
+  },
+  "warnings": [
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 24,
+      "sceneIds": [
+        "S12",
+        "S20",
+        "S21",
+        "S26",
+        "S27",
+        "S32",
+        "S35",
+        "S36",
+        "S37",
+        "S40",
+        "S41",
+        "S42",
+        "S49",
+        "S54",
+        "S57",
+        "S59",
+        "S62",
+        "S67",
+        "S69",
+        "S75",
+        "S77",
+        "S78",
+        "S83",
+        "S86"
+      ],
+      "items": [
+        {
+          "sceneId": "S12",
+          "detail": "Opens with the same word as the previous line (\"kai\")."
+        },
+        {
+          "sceneId": "S20",
+          "detail": "Line opens on \"kai\" for the 5th time."
+        },
+        {
+          "sceneId": "S21",
+          "detail": "Opens with the same word as the previous line (\"kai\")."
+        },
+        {
+          "sceneId": "S26",
+          "detail": "Line opens on \"kai\" for the 7th time."
+        },
+        {
+          "sceneId": "S27",
+          "detail": "Line opens on \"hector\" for the 5th time."
+        },
+        {
+          "sceneId": "S32",
+          "detail": "Line opens on \"hector\" for the 6th time."
+        }
+      ],
+      "moreItems": 18
+    },
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 4,
+      "sceneIds": [
+        "S37",
+        "S44",
+        "S62",
+        "S69"
+      ],
+      "items": [
+        {
+          "sceneId": "S37",
+          "detail": "Possible identity swap: names \"Kai Shinjo\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S44",
+          "detail": "Possible identity swap: names \"Maia\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S62",
+          "detail": "Possible identity swap: names \"Kai Shinjo\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S69",
+          "detail": "Possible identity swap: names \"Kai Shinjo\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+# The Top Assassin in Another World — Chapter 40
+
+- **Session ID:** `ag-mya61bmd-014b`
+- **Kept Scenes:** 74 | **Dropped Scenes:** 14
+- **Words:** 1049 | **Est. Duration:** 393s (~6.5 min)
+- **Validation:** ok=true, errors=0, warnings=23
+
+## Narration
+
+- **S01:** Inside Fort Aris's grand hall, ten exhausted hero candidates face off against one towering Elite Four general.
+- **S02:** Stone Gaia snaps one crimson hand downward onto the stone floor without flinching.
+- **S03:** He summons blazing gold runes under his boots while driving shield and blade upright.
+- **S04:** Shuji and Reina jerk backward startled by the sudden rush of earthen magic flooding the chamber.
+- **S05:** He cracks the tiles hard enough to blast dirt skyward around his planted shield.
+- **S06:** Thick lumps of living clay heave upward out of the floor, twisting rapidly into humanoid shapes.
+- **S07:** Two classmates gape in disbelief as the rising shapes harden straight into stone golems.
+- **S08:** Thick rock giants form a silent ring around their commander, blocking direct attacks.
+- **S09:** Those clay monsters ignite bright yellow eyes and march directly toward the squad.
+- **S11:** Pointing ahead, the general commands his heavy clay squad to trample the students.
+- **S12:** Shuji warns everyone to hold the line, so Ryoya sprints ahead to intercept.
+- **S14:** Ryoya whips emerald crescents forward, unleashing a volley of slicing Wind Cutters.
+- **S15:** Those emerald crescents tear across the front golem's broad chest with sharp force.
+- **S16:** Clean slashes shear straight through solid rock, detaching a massive forearm in midair.
+- **S17:** Another wind crescent splits the golem's torso diagonally, dropping its head down in chunks.
+- **S18:** Shunsuke charges right past the falling rock screaming eagerly to try his own explosive punch.
+- **S20:** He drives a fist straight into a golem's gut, triggering a blazing blast that scatters rubble.
+- **S21:** Broken boulders rain across the chamber while Shunsuke drops smoothly back onto his feet.
+- **S23:** Laughing smugly, Shunsuke taunts Stone Gaia for sending slow, fragile rock puppets.
+- **S24:** Stone Gaia stays completely silent behind narrowed crimson eyes, clearly waiting for their mistake.
+- **S25:** Down on the dusty tiles, shattered rock fragments start glowing warm orange and lifting back up.
+- **S26:** Stone Gaia pulls broken rubble together midair so the destroyed arm reforms whole.
+- **S27:** Shuji and Reina freeze in disbelief as the destroyed monsters refuse to stay broken.
+- **S28:** Every smashed golem climbs right back upright in seconds, wholly intact and ready to smash.
+- **S29:** Shunsuke clicks his tongue annoyed as he finally realizes these monsters regenerate endlessly.
+- **S31:** A massive rock fist sweeps low across the floor, barely missing Shunsuke as he vaults away.
+- **S32:** Two classmates sprint into the gap, one wrapped in boxing bandages and the other carrying twin blades.
+- **S33:** Twin swords distract high while the bruiser pounds the golem's shin, staggering it briefly.
+- **S34:** Beside them, a green-cloaked swordsman and spear-wielding ally rush another flank together.
+- **S35:** Steel slices cleanly through one golem's swinging wrist, buying the team a split second.
+- **S36:** Its intact other fist rockets backward toward the stunned boy before he can guard.
+- **S37:** Terror locks his face as he realizes he has zero time left to jump out of range.
+- **S39:** Rin steps forward instantly with blazing magenta light over her palm, ordering the monster to stop.
+- **S42:** Pink energy cages the giant golem frozen mid-swing, saving the swordsman by pure inches.
+- **S43:** Grabbing the opening immediately, the spear ally lunges forward shouting his strike call.
+- **S44:** His steel spear point drills straight into the frozen golem's chest with a heavy crack.
+- **S45:** Grinning in relief, the spear fighter celebrates landing what looks like a clean takedown.
+- **S46:** Before his smile fades, dark rock shifts violently as the golem shatters free of Rin's bind.
+- **S47:** Its counter-blow snaps the weapon cleanly in half and launches the boy sideways.
+- **S48:** He crashes hard down the tiles while his alarmed teammate scrambles over to catch him.
+- **S49:** Mirei lifts heavy boulders with golden telekinesis, furiously answering her teammate's fall.
+- **S50:** Hurling rock missiles straight down, she batters a golem completely off balance under relentless hits.
+- **S51:** Her volley crushes the giant straight into a splatter of mud across the stone floor.
+- **S52:** Mirei gasps in exhaustion as she realizes even flattening them fails to finish the job.
+- **S53:** Thick sludge bubbles upward instantly, stretching right back toward yellow eyes and rocky shoulders.
+- **S54:** Shunsuke rubs his neck impatiently, joking that any comic fan knows how to beat summoners.
+- **S55:** He locks eyes straight with Shuji across the chaos, silently proposing a bold split plan.
+- **S56:** Ryoya winks brightly right behind them, confident he can keep the rock army distracted.
+- **S57:** Ryoya whips green wind blades around himself so he can hold back the entire wave alone.
+- **S59:** Shuji agrees instantly and sprints straight past the golems with Shunsuke right on his heel.
+- **S60:** Shuji pushes hard off the floor tiles and streaks straight through the gap.
+- **S61:** He slips past heavy rock fists before the monster wall can trap him.
+- **S62:** Breaking past the frontline wall, he dives straight down toward Stone Gaia himself.
+- **S63:** Stone Gaia inhales deeply and snarls angrily, insulted that mere kids think they caught him.
+- **S64:** Stone Gaia widens his glowing orange magic circle until it floods the stone floor.
+- **S66:** He rips jagged dark boulders straight up from the tiles into eerie silence.
+- **S67:** Six jagged lances spin above the burning circle before locking directly onto Shuji.
+- **S68:** Stone Gaia launches every flaming boulder forward in a crushing high-speed volley.
+- **S69:** Shuji twists hard midair so the blazing stones miss his flanks by inches.
+- **S70:** Shuji refuses to retreat and accelerates straight toward the incoming rock storm.
+- **S72:** Stone Gaia bends the homing shards sharply around Shuji to seal off close range.
+- **S73:** Shunsuke realizes stunned that Stone Gaia just shut down Shuji's blitz completely.
+- **S75:** Heavy rocks slam squarely across Shuji's arms and chest, battering him backward through dust.
+- **S76:** Ryoya and Mirei call out for Shuji because the monsters still block their path.
+- **S77:** Shuji skids down onto one knee driving his cyan blade into stone to halt his slide.
+- **S78:** Wiping bruised skin, he forces out a tight breath insisting he can still fight on.
+- **S79:** Out of the blind spot directly above, Shunsuke drops straight toward Stone Gaia's unprotected neck.
+- **S80:** Grinning fiercely, Shunsuke thanks Shuji for serving as the perfect bait to draw attention.
+- **S81:** He unleashes a colossal point-blank Explosion that engulfs Stone Gaia in blinding golden fire.
+- **S83:** Battered students stare eagerly upward through the smoke, praying that ambush finally ended the boss.
+- **S85:** Inside the clearing dust, a jagged rock barrier wraps cleanly behind Stone Gaia—blocking every flame.
+- **S86:** Stone Gaia drives a giant spike of earth straight into Shunsuke's chest midair.
+- **S87:** Shunsuke drops lifelessly toward stone as dark blood stains his lip from the brutal counter.
+- **S88:** Stone Gaia looms unscathed out of the smoke, taunting the crushed hero candidates with golden fangs.

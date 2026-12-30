@@ -1,0 +1,58 @@
+{
+  "storyBible": {
+    "characters": [
+      "Amelia",
+      "Heinrich",
+      "Shuji Mido",
+      "Reina Nagase",
+      "Shunsuke Arashi",
+      "Ryoya Narumi",
+      "Mirei Hashimoto",
+      "Rin Kanzaki",
+      "Stone Gaia"
+    ],
+    "terms": [
+      "Elite Four",
+      "High-Rank Demon",
+      "Hero Candidate",
+      "4th Order",
+      "8th Order"
+    ],
+    "locations": [
+      "Fort Truss",
+      "Fort Aris",
+      "Holy Nation of Degaraste"
+    ],
+    "summary": "At Fort Truss, Amelia pushes through a risky daytime raid on demon-held Fort Aris over Heinrich's warning. While the main army charges the front gate as a distraction, Shuji Mido leads the summoned class inside, carves through demon guards alongside Reina Nagase, and slams open the inner chamber—only to confront Stone Gaia of the Demon Army's Elite Four."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "Tiny cropped wall transition sliver duplicating S01." },
+    { "sceneId": "S04", "reason": "Window RATTLE sound-effect card duplicating S03." },
+    { "sceneId": "S06", "reason": "Text-only speech bubble; dialogue folded into S05 and S07." },
+    { "sceneId": "S09", "reason": "Plain TAP sound-effect card; map tap rides on S10." },
+    { "sceneId": "S15", "reason": "Tiny eye reaction sliver repeating Heinrich's silence from S13." },
+    { "sceneId": "S27", "reason": "Text-only thought bubble; Shuji's dread folded into S26." },
+    { "sceneId": "S29", "reason": "Text-only location label card; location rides on S28 and S30." },
+    { "sceneId": "S36", "reason": "Cropped bush sliver with partial bubble; order rides on S35." },
+    { "sceneId": "S40", "reason": "Plain LET'S BEGIN bubble card; charge starts on S41." },
+    { "sceneId": "S42", "reason": "Cropped running torso sliver duplicating S41." },
+    { "sceneId": "S48", "reason": "Tiny cropped battle sliver duplicating S46." },
+    { "sceneId": "S54", "reason": "Duplicate glowing blade leg sliver riding on S53." },
+    { "sceneId": "S64", "reason": "Cropped fire effect sliver duplicating S63." },
+    { "sceneId": "S80", "reason": "Thought-bubble text card; Shuji's panic folded into S79." },
+    { "sceneId": "S87", "reason": "Blurred sword-grip sliver duplicating S84 and S86." }
+  ],
+  "keyBeats": [
+    "S05",
+    "S12",
+    "S25",
+    "S35",
+    "S41",
+    "S46",
+    "S53",
+    "S63",
+    "S72",
+    "S77",
+    "S84"
+  ]
+}

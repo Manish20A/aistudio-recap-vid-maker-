@@ -1,0 +1,49 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Elbana Kellet",
+      "Maia",
+      "Leonora Degares",
+      "Demon Lord"
+    ],
+    "terms": [
+      "Law Sorcery",
+      "Wizardry",
+      "Demonism",
+      "Law Energy",
+      "Hero Candidate"
+    ],
+    "locations": [
+      "Reaper Wolf Peak",
+      "Urugano Mountains"
+    ],
+    "summary": "Sage Elbana Kellet brings Kai Shinjo and Maia to her mountain cottage, reveals Kai's class is the third summoned batch after a ban five years ago, admits neither Law Sorcery nor Wizardry can send him home, and reacts in cold dread when Kai calmly vows to kill the Demon Lord—before Kai flatly refuses her offer to bring Maia along."
+  },
+  "drops": [
+    { "sceneId": "S03", "reason": "Cropped cloak and hair sliver duplicating S02." },
+    { "sceneId": "S15", "reason": "Silent close-up duplicating S14 cottage approach." },
+    { "sceneId": "S17", "reason": "Empty sky bubble card; dialogue folded into S18." },
+    { "sceneId": "S31", "reason": "Dark gradient speech-bubble card; dialogue folded into S30 and S32." },
+    { "sceneId": "S35", "reason": "Text-only speech bubble; dialogue folded into S34 and S36." },
+    { "sceneId": "S41", "reason": "Cropped table bubble card; dialogue folded into S40." },
+    { "sceneId": "S48", "reason": "Text-only bubble card; dialogue folded into S47." },
+    { "sceneId": "S53", "reason": "Text-only speech bubble; dialogue folded into S54 and S55." },
+    { "sceneId": "S57", "reason": "Dark gradient bubble card duplicating S56 and S58." },
+    { "sceneId": "S59", "reason": "Thought-bubble text card; sentiment folded into S58." },
+    { "sceneId": "S67", "reason": "Plain YOUNG MAN bubble card; dialogue folded into S68." },
+    { "sceneId": "S68", "reason": "Cropped torso mouth shot duplicating S69." }
+  ],
+  "keyBeats": [
+    "S02",
+    "S14",
+    "S25",
+    "S29",
+    "S36",
+    "S45",
+    "S55",
+    "S58",
+    "S72",
+    "S74"
+  ]
+}
