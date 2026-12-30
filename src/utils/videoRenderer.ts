@@ -1080,7 +1080,7 @@ async function fetchWithTimeout(
  * background/hidden tab can be diagnosed after the fact (queue size, frame
  * age, visibility, timings). It never throws, never blocks, and never retries.
  */
-function renderDebug(event: string, data: Record<string, unknown> = {}): void {
+export function renderDebug(event: string, data: Record<string, unknown> = {}): void {
   if (typeof window === 'undefined') return;
   try {
     const body = JSON.stringify({
@@ -2231,9 +2231,78 @@ function isScenePreparedForRender(scene: RecapScene | null | undefined): boolean
  * React render, blanking step) has to wait behind long synchronous work.
  * Reported as 'main-lag' breadcrumbs in scratch/render_debug.log.
  */
+interface StudioActivityMark {
+  label: string;
+  start: number;
+  end: number | null;
+}
+
+const studioActivityLog: StudioActivityMark[] = [];
+const activeStudioMarks = new Map<string, number>();
+
+/**
+ * Diagnostics: bracket a potentially heavy synchronous section so the
+ * 'longtask' breadcrumbs can say what the main thread was doing while it was
+ * blocked (blanking a panel, persisting, a React render, ...).
+ */
+export function markStudioActivity(label: string, active: boolean): void {
+  if (typeof performance === 'undefined') return;
+  const now = performance.now();
+  if (active) {
+    if (!activeStudioMarks.has(label)) activeStudioMarks.set(label, now);
+    return;
+  }
+  const start = activeStudioMarks.get(label);
+  if (start === undefined) return;
+  activeStudioMarks.delete(label);
+  studioActivityLog.push({ label, start, end: now });
+  if (studioActivityLog.length > 400) studioActivityLog.shift();
+}
+
+function activityOverlapping(start: number, end: number, now: number): string | null {
+  let best: string | null = null;
+  let bestOverlap = 0;
+  const consider = (label: string, s: number, e: number) => {
+    const overlap = Math.min(end, e) - Math.max(start, s);
+    if (overlap > bestOverlap) {
+      bestOverlap = overlap;
+      best = label;
+    }
+  };
+  for (const mark of studioActivityLog) consider(mark.label, mark.start, mark.end ?? now);
+  for (const [label, s] of activeStudioMarks) consider(label + '*', s, now);
+  return best && bestOverlap >= (end - start) * 0.25 ? best : null;
+}
+
 function startMainLagProbe(): () => void {
+  let ltObserver: PerformanceObserver | null = null;
+  try {
+    if (typeof PerformanceObserver !== 'undefined') {
+      ltObserver = new PerformanceObserver((list) => {
+        const now = performance.now();
+        for (const entry of list.getEntries()) {
+          const dur = (entry as any).duration || 0;
+          if (dur < 200) continue;
+          const start = entry.startTime;
+          renderDebug('longtask', {
+            ms: Math.round(dur),
+            activity: activityOverlapping(start, start + dur, now),
+            name: entry.name
+          });
+        }
+      });
+      ltObserver.observe({ entryTypes: ['longtask'] });
+    }
+  } catch {
+    ltObserver = null;
+  }
+  const stopLongTasks = () => {
+    try {
+      ltObserver?.disconnect();
+    } catch {}
+  };
   if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || typeof URL === 'undefined') {
-    return () => {};
+    return stopLongTasks;
   }
   try {
     const src = `
@@ -2270,11 +2339,12 @@ function startMainLagProbe(): () => void {
       else if (d.type === 'report') renderDebug('main-lag', d);
     };
     return () => {
+      stopLongTasks();
       try { w.terminate(); } catch {}
       try { URL.revokeObjectURL(url); } catch {}
     };
   } catch {
-    return () => {};
+    return stopLongTasks;
   }
 }
 

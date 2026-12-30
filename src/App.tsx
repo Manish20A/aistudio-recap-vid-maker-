@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy, Profiler } from 'react';
 import { NavigationStepper, AppStep } from './components/NavigationStepper';
 const Step1Upload = lazy(() => import('./components/steps/Step1Upload').then(m => ({ default: m.Step1Upload })));
 const Step2ChapterSelect = lazy(() => import('./components/steps/Step2ChapterSelect').then(m => ({ default: m.Step2ChapterSelect })));
@@ -48,7 +48,7 @@ import { seedPronunciations } from './utils/pronunciation';
 import { resilientFetch } from './utils/resilientFetch';
 import { buildPackagingTimeline } from './utils/packaging';
 import { discoverAndTrackCharacters } from './server/aiCharacterLearner.js';
-import { renderReadyChunks } from './utils/videoRenderer';
+import { renderReadyChunks, renderDebug, markStudioActivity } from './utils/videoRenderer';
 import type { BackgroundRenderProgress } from './utils/videoRenderer';
 import { CheckCircle2, Bell, Sparkles } from 'lucide-react';
 import { ProgressTimerBadge } from './components/ProgressTimerBadge';
@@ -1009,7 +1009,12 @@ export default function App() {
   // full copy and every panel image is lost.
   useEffect(() => {
     if (!projectHydrated) return;
-    saveProjectToStorage(project);
+    markStudioActivity('persist', true);
+    try {
+      saveProjectToStorage(project);
+    } finally {
+      markStudioActivity('persist', false);
+    }
   }, [project, projectHydrated]);
 
   // Background incremental rendering. While Run Everything is in its prep
@@ -2956,12 +2961,18 @@ export default function App() {
     // Strip a thin scanlation watermark band first (preserves frame size),
     // then blank enclosed bubbles, crop risky edge-bubble bands and trim
     // non-artwork bands so the artwork fills the frame.
-    const debanded = await removeWatermarkBand(originalUrl).catch(() => originalUrl);
-    const result = await withTimeout(
-      cleanAndCropScenePanel(debanded || originalUrl, { trim: true, bubbleCropFallback: true }),
-      CLEAN_TIMEOUT_MS,
-      null
-    );
+    markStudioActivity(`blank:${sc.id}`, true);
+    let result: Awaited<ReturnType<typeof cleanAndCropScenePanel>> | null = null;
+    try {
+      const debanded = await removeWatermarkBand(originalUrl).catch(() => originalUrl);
+      result = await withTimeout(
+        cleanAndCropScenePanel(debanded || originalUrl, { trim: true, bubbleCropFallback: true }),
+        CLEAN_TIMEOUT_MS,
+        null
+      );
+    } finally {
+      markStudioActivity(`blank:${sc.id}`, false);
+    }
     if (!result) throw new Error(`Speech bubble blanking timed out for scene ${sc.id}`);
 
     // Upload whenever the cleaner produced inline image data — even when
@@ -2971,7 +2982,12 @@ export default function App() {
     // stripped from the localStorage mirror, blanking the panel on reload.
     let imageUrl = result.imageUrl;
     if (imageUrl.startsWith('data:')) {
-      imageUrl = await persistBatchAsset(projectId || 'project', 'panel', sc.id, imageUrl);
+      markStudioActivity('blank:upload', true);
+      try {
+        imageUrl = await persistBatchAsset(projectId || 'project', 'panel', sc.id, imageUrl);
+      } finally {
+        markStudioActivity('blank:upload', false);
+      }
     }
     return {
       imageUrl,
@@ -3908,6 +3924,19 @@ export default function App() {
 
         {/* Step 4: AI Scripting & Narration Studio */}
         {currentStep === 4 && (
+          <Profiler
+            id="Step4"
+            onRender={(_id, phase, actualDuration, baseDuration) => {
+              if (actualDuration >= 120) {
+                renderDebug('react-render', {
+                  id: 'Step4',
+                  phase,
+                  ms: Math.round(actualDuration),
+                  baseMs: Math.round(baseDuration)
+                });
+              }
+            }}
+          >
           <Step4Scripting
             project={project}
             onUpdateProject={setProject}
@@ -3933,6 +3962,7 @@ export default function App() {
             statusMessage={statusMessage}
             aiProviderStatus={aiProviderStatus}
           />
+          </Profiler>
         )}
 
         {/* Step 5: Export, Thumbnail Studio & YouTube Direct Upload */}
