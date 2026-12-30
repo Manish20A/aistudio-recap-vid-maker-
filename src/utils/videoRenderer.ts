@@ -4,6 +4,7 @@ import { bestVerticalWindow } from './panelQuality';
 import { detectSmartCameraMotion } from './cameraMotionDetector';
 import { resolveSceneTransition, type ConcreteTransition } from './transitionDirector';
 import { Muxer, ArrayBufferTarget } from 'mp4-muxer';
+import { isBubbleBatchDone } from './batchAssets';
 
 export interface RenderFrameOptions {
   scene: RecapScene;
@@ -953,7 +954,7 @@ export function transitionDurationFor(transition: string | undefined | null, sce
   return Math.min(base, Math.max(0, sceneDur) * 0.4);
 }
 
-// --- Segmented low-memory exporter helpers ---------------------------------
+// --- Content-keyed chunked low-memory exporter -----------------------------
 
 function createStringHasher() {
   let h1 = 0x811c9dc5;
@@ -984,32 +985,13 @@ function audioKeyForHash(url: string | undefined): string {
   return u;
 }
 
-interface SceneFramePlan {
-  scene: RecapScene;
-  frames: number;
-  durationSec: number;
-  startFrame: number;
+function safeFileStem(raw: string): string {
+  const cleaned = String(raw || '')
+    .replace(/[^a-z0-9]+/gi, '_')
+    .replace(/^_+|_+$/g, '')
+    .slice(0, 70);
+  return cleaned || 'manga_recap';
 }
-
-interface RenderPartPlan {
-  index: number;
-  scenes: SceneFramePlan[];
-  startFrame: number;
-  frames: number;
-  durationSec: number;
-}
-
-const RENDER_PART_TARGET_SEC = 140;
-const RENDER_PART_MAX_SCENES = 48;
-const RENDER_WIDTH = 1920;
-const RENDER_HEIGHT = 1080;
-const RENDER_VIDEO_BITRATE = 12_000_000;
-/** How many render parts are encoded at the same time. */
-const RENDER_CONCURRENCY = 2;
-/** Frames allowed to sit in the encoder queue before the draw loop waits. */
-const ENCODE_QUEUE_HIGH_WATER = 8;
-
-const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
  * Yield to the event loop WITHOUT a timer. A hidden/background tab throttles
@@ -1034,108 +1016,145 @@ function createUnthrottledYield(): () => Promise<void> {
     });
 }
 
-function safeFileStem(raw: string): string {
-  const cleaned = String(raw || '')
-    .replace(/[^a-z0-9]+/gi, '_')
-    .replace(/^_+|_+$/g, '')
-    .slice(0, 70);
-  return cleaned || 'manga_recap';
+interface SceneFramePlan {
+  scene: RecapScene;
+  frames: number;
+  durationSec: number;
+  startFrame: number;
+  /** Index of this scene in the project timeline. */
+  globalIndex: number;
 }
 
 /**
- * Low-memory 1080p exporter.
+ * A content-keyed chunk: a fixed-size group of consecutive scenes.
  *
- * Encodes VIDEO ONLY in short scene-aligned parts with WebCodecs + mp4-muxer
- * (releasing every part as soon as it is uploaded), uploads each part to the
- * Studio server, where ffmpeg muxes that part's narration audio and finally
- * joins all parts losslessly. Peak tab memory is one ~2 minute part (~200 MB)
- * instead of the whole multi-hour MP4 plus a multi-GB audio buffer.
- *
- * Progress is resumable: the render id is derived from the project timeline,
- * and the server reports which parts are already finished. Refreshing the tab
- * (or restarting the Studio server) continues at the first missing part.
+ * The key covers only what affects THIS chunk's pixels and audio — the scenes
+ * inside it, the first scene of the next chunk (its panel/camera motion is
+ * drawn in this chunk's last transition tail), the render settings, fps and
+ * bitrate. It deliberately does not depend on the rest of the timeline or the
+ * total chunk count, so adding/changing a scene elsewhere never invalidates
+ * this chunk on the server.
  */
-export async function export1080pVideo(
-  project: RecapProject,
-  fps = 30,
-  onProgress?: (progress: ExportProgress) => void
-): Promise<ExportRenderRef> {
+interface RenderChunkPlan {
+  index: number;
+  scenes: SceneFramePlan[];
+  startScene: number;
+  startFrame: number;
+  frames: number;
+  durationSec: number;
+  key: string;
+}
+
+interface RenderPlan {
+  projectId: string;
+  fps: number;
+  width: number;
+  height: number;
+  settings: RecapProject['settings'];
+  scenePlans: SceneFramePlan[];
+  chunks: RenderChunkPlan[];
+  totalFrames: number;
+  timelineHash: string;
+  renderId: string;
+  fileNameBase: string;
+}
+
+/** Scenes per content-keyed chunk (~2 minutes of video on a long recap). */
+const RENDER_CHUNK_SCENES = 16;
+/** How many chunks are encoded at the same time during a full export. */
+const RENDER_CONCURRENCY = 2;
+const RENDER_WIDTH = 1920;
+const RENDER_HEIGHT = 1080;
+const RENDER_VIDEO_BITRATE = 12_000_000;
+/** Frames allowed to sit in the encoder queue before the draw loop waits. */
+const ENCODE_QUEUE_HIGH_WATER = 8;
+const RENDER_CHUNK_FORMAT = 'recap-chunk-v1';
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+function feedSceneToChunkHash(
+  h: ReturnType<typeof createStringHasher>,
+  plan: SceneFramePlan
+): void {
+  const s = plan.scene;
+  h.feed('\u0001');
+  h.feed(String(s.id || ''));
+  h.feed(String(s.imageUrl || ''));
+  h.feedNumber(plan.frames);
+  h.feed(audioKeyForHash(s.audioUrl));
+  h.feed(String(s.transition || ''));
+  h.feed(String(s.cameraMotion || ''));
+  h.feed(String(s.narration || ''));
+  const wt = s.wordTimings || [];
+  h.feedNumber(wt.length);
+  for (const w of wt) {
+    h.feed('\u0002');
+    h.feed(String(w.word || ''));
+    h.feedNumber(Number(w.start) || 0);
+    h.feedNumber(Number(w.end) || 0);
+  }
+}
+
+function chunkKeyFor(args: {
+  fps: number;
+  width: number;
+  height: number;
+  settings: RecapProject['settings'];
+  scenes: SceneFramePlan[];
+  nextScene?: SceneFramePlan;
+}): string {
+  const h = createStringHasher();
+  h.feed(RENDER_CHUNK_FORMAT);
+  h.feedNumber(args.fps);
+  h.feedNumber(args.width);
+  h.feedNumber(args.height);
+  h.feedNumber(RENDER_VIDEO_BITRATE);
+  const st = args.settings || ({} as RecapProject['settings']);
+  h.feed(String(st.framingMode || ''));
+  h.feed(String(st.backgroundBlur ?? ''));
+  h.feed(String(st.darkOverlayOpacity ?? ''));
+  h.feed(String(st.kenBurnsIntensity ?? ''));
+  h.feed(String(!!st.subtitlesEnabled));
+  h.feed(String(st.watermarkEnabled ? st.watermarkText || '' : ''));
+  h.feed(String(st.watermarkOpacity ?? ''));
+  for (const sp of args.scenes) feedSceneToChunkHash(h, sp);
+  if (args.nextScene) {
+    h.feed('\u0003');
+    feedSceneToChunkHash(h, args.nextScene);
+  }
+  return h.hex();
+}
+
+function buildRenderPlan(project: RecapProject, fpsRaw = 30): RenderPlan {
+  const fps = Math.max(1, Math.round(Number(fpsRaw) || 30));
   const width = RENDER_WIDTH;
   const height = RENDER_HEIGHT;
-  const safeFps = Math.max(1, Math.round(Number(fps) || 30));
-
-  if (!project.scenes || project.scenes.length === 0) {
-    throw new Error('Project has no scenes to export.');
-  }
-
-  const VideoEncoderCtor = (window as any).VideoEncoder;
-  const VideoFrameCtor = (window as any).VideoFrame;
-  if (typeof VideoEncoderCtor === 'undefined' || typeof VideoFrameCtor === 'undefined') {
-    throw new Error(
-      'This browser is missing WebCodecs, which the low-memory 1080p renderer needs. Open the Studio in Chrome or Edge and try again.'
-    );
-  }
-  const codecCandidates = ['avc1.640028', 'avc1.4d0028', 'avc1.42e028'];
-  let chosenCodec: string | null = null;
-  let preferHardware = false;
-  // Prefer the GPU's hardware H.264 encoder when the browser exposes one (it is
-  // markedly faster than the software encoder for 1080p). Fall back silently to
-  // whatever the browser picks by default. Output is the same 1080p H.264 at
-  // 12 Mbps either way, so existing render parts stay valid.
-  for (const hw of [true, false]) {
-    for (const codec of codecCandidates) {
-      try {
-        const probe: any = {
-          codec,
-          width,
-          height,
-          bitrate: RENDER_VIDEO_BITRATE,
-          framerate: safeFps
-        };
-        if (hw) probe.hardwareAcceleration = 'prefer-hardware';
-        const support = await VideoEncoderCtor.isConfigSupported(probe);
-        if (support?.supported) {
-          chosenCodec = codec;
-          preferHardware = hw;
-          break;
-        }
-      } catch {
-        // try the next profile
-      }
-    }
-    if (chosenCodec) break;
-  }
-  if (!chosenCodec) {
-    throw new Error(
-      'This browser cannot encode H.264 1080p with WebCodecs. Update Chrome/Edge (or enable hardware acceleration) and try again.'
-    );
-  }
-
-  const exportScenes = project.scenes;
+  const exportScenes = project.scenes || [];
+  if (exportScenes.length === 0) throw new Error('Project has no scenes to export.');
   const projectId = String(project.id || 'project');
   const settings = project.settings || ({} as RecapProject['settings']);
-  const fileNameBase = safeFileStem(
-    [project.seriesTitle, project.chapterTitle].filter(Boolean).join('_') || projectId
-  );
 
   // 1. Frame-accurate plan (scene boundaries snap to whole frames).
   const scenePlans: SceneFramePlan[] = [];
   let totalFrames = 0;
-  for (const scene of exportScenes) {
-    const frames = Math.max(1, Math.round(Math.max(0.5, Number(scene.duration) || 0.5) * safeFps));
+  for (let i = 0; i < exportScenes.length; i++) {
+    const scene = exportScenes[i];
+    const frames = Math.max(1, Math.round(Math.max(0.5, Number(scene.duration) || 0.5) * fps));
     scenePlans.push({
       scene,
       frames,
-      durationSec: frames / safeFps,
-      startFrame: totalFrames
+      durationSec: frames / fps,
+      startFrame: totalFrames,
+      globalIndex: i
     });
     totalFrames += frames;
   }
 
-  // 2. Deterministic render id from everything that affects the pixels/audio.
+  // 2. Timeline id (unchanged formula): identical timelines reuse an existing
+  //    finished final.mp4; any change maps to a fresh final location.
   const timeline = createStringHasher();
   timeline.feed('recap-segmented-v2');
-  timeline.feedNumber(safeFps);
+  timeline.feedNumber(fps);
   timeline.feedNumber(width);
   timeline.feedNumber(height);
   timeline.feedNumber(RENDER_VIDEO_BITRATE);
@@ -1160,50 +1179,509 @@ export async function export1080pVideo(
   const timelineHash = timeline.hex();
   const renderId = `seg-${timelineHash}`;
 
-  // 3. Group scenes into ~140s parts (capped at 48 scenes so the audio mux
-  //    command line stays comfortably small).
-  const parts: RenderPartPlan[] = [];
-  {
-    let current: RenderPartPlan | null = null;
-    for (const plan of scenePlans) {
-      if (
-        !current ||
-        (current.scenes.length >= RENDER_PART_MAX_SCENES) ||
-        (current.scenes.length > 0 && current.durationSec + plan.durationSec > RENDER_PART_TARGET_SEC)
-      ) {
-        current = {
-          index: parts.length,
-          scenes: [],
-          startFrame: plan.startFrame,
-          frames: 0,
-          durationSec: 0
+  // 3. Fixed-size groups of consecutive scenes, each with its own content key.
+  const chunks: RenderChunkPlan[] = [];
+  for (let start = 0; start < scenePlans.length; start += RENDER_CHUNK_SCENES) {
+    const slice = scenePlans.slice(start, start + RENDER_CHUNK_SCENES);
+    const nextScene = scenePlans[start + slice.length];
+    let frames = 0;
+    let durationSec = 0;
+    for (const sp of slice) {
+      frames += sp.frames;
+      durationSec += sp.durationSec;
+    }
+    chunks.push({
+      index: chunks.length,
+      scenes: slice,
+      startScene: start,
+      startFrame: slice[0].startFrame,
+      frames,
+      durationSec,
+      key: chunkKeyFor({ fps, width, height, settings, scenes: slice, nextScene })
+    });
+  }
+
+  return {
+    projectId,
+    fps,
+    width,
+    height,
+    settings,
+    scenePlans,
+    chunks,
+    totalFrames,
+    timelineHash,
+    renderId,
+    fileNameBase: safeFileStem(
+      [project.seriesTitle, project.chapterTitle].filter(Boolean).join('_') || projectId
+    )
+  };
+}
+
+interface EncoderConfigChoice {
+  codec: string;
+  preferHardware: boolean;
+}
+
+async function chooseEncoderConfig(plan: RenderPlan): Promise<EncoderConfigChoice> {
+  const VideoEncoderCtor = (window as any).VideoEncoder;
+  const VideoFrameCtor = (window as any).VideoFrame;
+  if (typeof VideoEncoderCtor === 'undefined' || typeof VideoFrameCtor === 'undefined') {
+    throw new Error(
+      'This browser is missing WebCodecs, which the low-memory 1080p renderer needs. Open the Studio in Chrome or Edge and try again.'
+    );
+  }
+  const codecCandidates = ['avc1.640028', 'avc1.4d0028', 'avc1.42e028'];
+  // Prefer the GPU's hardware H.264 encoder when the browser exposes one (it is
+  // markedly faster than the software encoder for 1080p). Fall back silently to
+  // whatever the browser picks by default. Output is the same 1080p H.264 at
+  // 12 Mbps either way.
+  for (const hw of [true, false]) {
+    for (const codec of codecCandidates) {
+      try {
+        const probe: any = {
+          codec,
+          width: plan.width,
+          height: plan.height,
+          bitrate: RENDER_VIDEO_BITRATE,
+          framerate: plan.fps
         };
-        parts.push(current);
+        if (hw) probe.hardwareAcceleration = 'prefer-hardware';
+        const support = await VideoEncoderCtor.isConfigSupported(probe);
+        if (support?.supported) {
+          return { codec, preferHardware: hw };
+        }
+      } catch {
+        // try the next profile
       }
-      current.scenes.push(plan);
-      current.frames += plan.frames;
-      current.durationSec += plan.durationSec;
     }
   }
-  const totalParts = parts.length;
+  throw new Error(
+    'This browser cannot encode H.264 1080p with WebCodecs. Update Chrome/Edge (or enable hardware acceleration) and try again.'
+  );
+}
 
-  const partFingerprint = (part: RenderPartPlan): string => {
-    const h = createStringHasher();
-    h.feed(timelineHash);
-    h.feedNumber(part.index);
-    h.feedNumber(totalParts);
-    h.feedNumber(safeFps);
-    for (const plan of part.scenes) {
-      h.feed('\u0001');
-      h.feed(String(plan.scene.id || ''));
-      h.feedNumber(plan.frames);
-      h.feed(audioKeyForHash(plan.scene.audioUrl));
+interface EncodeWorker {
+  id: number;
+  canvas: HTMLCanvasElement;
+  ctx: CanvasRenderingContext2D;
+  imageCache: Map<string, HTMLImageElement>;
+  ensureImage: (url: string) => Promise<HTMLImageElement>;
+  yieldNow: () => Promise<void>;
+  onFrame: (localFrame: number) => void;
+  readonly abortError: any;
+}
+
+function createEncodeWorker(
+  width: number,
+  height: number,
+  id: number,
+  getAbortError: () => any,
+  onFrame: (localFrame: number) => void
+): EncodeWorker {
+  const c = document.createElement('canvas');
+  c.width = width;
+  c.height = height;
+  const context = c.getContext('2d', { alpha: false });
+  if (!context) throw new Error('Could not create Canvas rendering context');
+  const MAX_CACHED_IMAGES = 8; // ~8 decoded panels at most (~40–80 MB per worker)
+  const cache = new Map<string, HTMLImageElement>();
+  const ensure = async (url: string): Promise<HTMLImageElement> => {
+    if (!url) throw new Error('A scene is missing its panel artwork.');
+    const hit = cache.get(url);
+    if (hit) {
+      cache.delete(url);
+      cache.set(url, hit);
+      return hit;
     }
-    return h.hex();
+    const img = await loadImage(url);
+    while (cache.size >= MAX_CACHED_IMAGES) {
+      const oldest = cache.keys().next().value;
+      if (oldest === undefined) break;
+      cache.delete(oldest);
+    }
+    cache.set(url, img);
+    return img;
+  };
+  return {
+    id,
+    canvas: c,
+    ctx: context,
+    imageCache: cache,
+    ensureImage: ensure,
+    yieldNow: createUnthrottledYield(),
+    onFrame,
+    get abortError() {
+      return getAbortError();
+    }
+  };
+}
+
+const rise = (v: number) => Math.min(1, Math.max(0, v));
+
+interface EncodeHooks {
+  /** Called roughly once per second of encoded video. */
+  onSecond?: (globalSceneIndex: number) => void;
+}
+
+/** Encode ONE content-keyed chunk (video only) and return its MP4 bytes. */
+async function encodeChunkVideo(
+  plan: RenderPlan,
+  chunk: RenderChunkPlan,
+  cfg: EncoderConfigChoice,
+  worker: EncodeWorker,
+  hooks?: EncodeHooks
+): Promise<Blob> {
+  const { canvas, ctx, ensureImage, yieldNow } = worker;
+  const VideoEncoderCtor = (window as any).VideoEncoder;
+  const VideoFrameCtor = (window as any).VideoFrame;
+  const fps = plan.fps;
+  const muxer: any = new Muxer({
+    target: new ArrayBufferTarget(),
+    video: { codec: 'avc', width: plan.width, height: plan.height, frameRate: fps },
+    fastStart: 'in-memory',
+    firstTimestampBehavior: 'strict'
+  });
+
+  let encoderFailure: any = null;
+  // Event-driven backpressure: the draw loop waits for the encoder's own
+  // output callback instead of polling with setTimeout.
+  let drainWaiters: Array<() => void> = [];
+  const wakeEncoder = () => {
+    if (drainWaiters.length === 0) return;
+    const waiters = drainWaiters;
+    drainWaiters = [];
+    for (const wake of waiters) wake();
+  };
+  const encoder = new VideoEncoderCtor({
+    output: (encodedChunk: any, meta: any) => {
+      try {
+        muxer.addVideoChunk(encodedChunk, meta);
+      } catch (err) {
+        encoderFailure = err;
+      }
+      wakeEncoder();
+    },
+    error: (err: any) => {
+      encoderFailure = err;
+      wakeEncoder();
+    }
+  });
+  const encoderConfig: any = {
+    codec: cfg.codec,
+    width: plan.width,
+    height: plan.height,
+    bitrate: RENDER_VIDEO_BITRATE,
+    framerate: fps
+  };
+  if (cfg.preferHardware) encoderConfig.hardwareAcceleration = 'prefer-hardware';
+  encoder.configure(encoderConfig);
+
+  const frameDurationMicros = Math.round(1_000_000 / fps);
+  const keyEvery = Math.max(1, fps * 2);
+  // Cooperative scheduling: yield every few frames so UI events, blanking
+  // panels and TTS commits keep running while a chunk encodes in the background.
+  const yieldEvery = Math.max(1, Math.min(6, fps));
+  let localFrame = 0;
+
+  try {
+    for (const sp of chunk.scenes) {
+      const scene = sp.scene;
+      const nextScene = plan.scenePlans[sp.globalIndex + 1]?.scene;
+
+      await ensureImage(scene.imageUrl);
+      if (nextScene) await ensureImage(nextScene.imageUrl);
+
+      const sceneDur = sp.durationSec;
+      // `auto` resolves to a beat-appropriate transition at draw time, so the
+      // window length follows the resolved move (e.g. 0.4s whip, 0.8s dip).
+      const transitionWindow = transitionDurationFor(resolveSceneTransition(scene, 0), sceneDur);
+      const frames = sp.frames;
+
+      for (let k = 0; k < frames; k++) {
+        if (worker.abortError) throw worker.abortError;
+        const sceneTime = k / fps;
+        const timeLeft = sceneDur - sceneTime;
+        const transitionProgress =
+          transitionWindow > 0 && nextScene && timeLeft <= transitionWindow
+            ? rise((transitionWindow - timeLeft) / transitionWindow)
+            : 0;
+
+        drawRecapFrame(ctx, {
+          scene,
+          nextScene,
+          sceneTime,
+          transitionProgress,
+          projectSettings: plan.settings,
+          canvasWidth: plan.width,
+          canvasHeight: plan.height,
+          imagesCache: worker.imageCache
+        });
+
+        const videoFrame = new VideoFrameCtor(canvas, {
+          timestamp: Math.round(localFrame * frameDurationMicros),
+          duration: frameDurationMicros,
+          alpha: 'discard'
+        });
+        encoder.encode(videoFrame, { keyFrame: localFrame % keyEvery === 0 });
+        videoFrame.close();
+        localFrame++;
+        worker.onFrame(localFrame);
+
+        if (!encoderFailure && encoder.encodeQueueSize >= ENCODE_QUEUE_HIGH_WATER) {
+          await new Promise<void>((resolve) => {
+            let timer: any = null;
+            const done = () => {
+              if (timer !== null) {
+                clearTimeout(timer);
+                timer = null;
+              }
+              resolve();
+            };
+            drainWaiters.push(done);
+            // Safety net only; the output callback normally wakes this within
+            // milliseconds. Kept long because hidden tabs throttle timers.
+            timer = setTimeout(done, 1000);
+          });
+        }
+        if (encoderFailure) throw encoderFailure;
+
+        const isSecond = localFrame % fps === 0;
+        if (isSecond) hooks?.onSecond?.(sp.globalIndex);
+        if (isSecond || localFrame % yieldEvery === 0) await yieldNow();
+      }
+    }
+
+    await encoder.flush();
+    if (encoderFailure) throw encoderFailure;
+  } finally {
+    try {
+      if (encoder.state !== 'closed') encoder.close();
+    } catch {
+      // already closed
+    }
+  }
+  if (encoderFailure) throw encoderFailure;
+
+  muxer.finalize();
+  const buffer: ArrayBuffer = muxer.target.buffer;
+  if (!buffer || buffer.byteLength === 0) throw new Error('Render chunk produced no video data.');
+  return new Blob([buffer], { type: 'video/mp4' });
+}
+
+interface ServerChunkInfo {
+  key?: string;
+  bytes?: number;
+  durationSec?: number;
+  scenes?: number;
+}
+
+interface ServerRenderStatus {
+  final: { url: string; bytes: number; durationSec: number; parts: number } | null;
+  chunks: Record<string, ServerChunkInfo>;
+}
+
+async function fetchRenderStatus(plan: RenderPlan, keys: string[]): Promise<ServerRenderStatus> {
+  const res = await fetch('/api/render/status', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ projectId: plan.projectId, renderId: plan.renderId, keys })
+  });
+  const data = await res.json().catch(() => ({} as any));
+  if (!res.ok) {
+    throw new Error(data?.error || `Could not read render status (HTTP ${res.status}).`);
+  }
+  return {
+    final: data.final && typeof data.final === 'object' ? data.final : null,
+    chunks: data.chunks && typeof data.chunks === 'object' ? data.chunks : {}
+  };
+}
+
+function createRenderSession(plan: RenderPlan, cfg: EncoderConfigChoice) {
+  const { projectId, renderId, fps, width, height } = plan;
+  const inlineAudioByScene = new Map<string, { url: string; value: string | undefined }>();
+  const manifestAudioUrl = async (scene: RecapScene): Promise<string | undefined> => {
+    const key = String(scene.id || '');
+    const url = String(scene.audioUrl || '').trim();
+    const cached = inlineAudioByScene.get(key);
+    if (cached && cached.url === url) return cached.value;
+    let value: string | undefined = url || undefined;
+    if (url.startsWith('blob:')) {
+      // Server-side ffmpeg cannot read a tab-local blob URL: send those bytes
+      // inline (usually only older projects that have not persisted clips).
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`Could not read narration audio for scene "${scene.id}".`);
+      const blob = await res.blob();
+      value = await new Promise<string>((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(String(fr.result || ''));
+        fr.onerror = () => reject(fr.error || new Error('Could not read narration blob.'));
+        fr.readAsDataURL(blob);
+      });
+    }
+    inlineAudioByScene.set(key, { url, value });
+    return value;
   };
 
-  const finalUrl = (rid: string) =>
-    `/api/render/final?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(rid)}`;
+  const postJson = async (url: string, body: unknown) => {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => ({} as any));
+    return { ok: res.ok, status: res.status, data };
+  };
+
+  const uploadChunk = async (uploadUrl: string, blob: Blob): Promise<void> => {
+    const res = await fetch(uploadUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'video/mp4' },
+      body: blob
+    });
+    const data = await res.json().catch(() => ({} as any));
+    if (!res.ok) throw new Error(data?.error || `Could not save render chunk (HTTP ${res.status}).`);
+  };
+
+  /**
+   * Prepare, encode and upload ONE content-keyed chunk.
+   * Returns false when the server already had this exact chunk (skipped).
+   */
+  const saveChunk = async (
+    chunk: RenderChunkPlan,
+    worker: EncodeWorker,
+    hooks?: EncodeHooks & { onEncoding?: () => void; onUploading?: () => void }
+  ): Promise<boolean> => {
+    if (worker.abortError) throw worker.abortError;
+    const manifestScenes: Array<{ audioUrl?: string; durationSec: number }> = [];
+    for (const sp of chunk.scenes) {
+      manifestScenes.push({
+        audioUrl: await manifestAudioUrl(sp.scene),
+        durationSec: sp.durationSec
+      });
+    }
+    const manifest = {
+      fps,
+      width,
+      height,
+      durationSec: chunk.durationSec,
+      scenes: manifestScenes
+    };
+    const prepareBody = { projectId, key: chunk.key, manifest };
+    const prepareOnce = () => postJson('/api/render/chunk/prepare', prepareBody);
+
+    if (worker.abortError) throw worker.abortError;
+    const prepared = await prepareOnce();
+    if (!prepared.ok) {
+      throw new Error(prepared.data?.error || `Could not prepare render chunk ${chunk.index + 1} (HTTP ${prepared.status}).`);
+    }
+    if (prepared.data?.skip) return false;
+    const uploadUrl = String(prepared.data?.uploadUrl || '');
+    if (!uploadUrl) throw new Error(`Server did not return an upload URL for render chunk ${chunk.index + 1}.`);
+
+    hooks?.onEncoding?.();
+
+    // Encode with one retry: a transient encoder hiccup restarts only this chunk.
+    let blob: Blob | null = null;
+    let lastEncodeError: any = null;
+    for (let attempt = 0; attempt < 2 && !blob; attempt++) {
+      try {
+        blob = await encodeChunkVideo(plan, chunk, cfg, worker, hooks);
+      } catch (err: any) {
+        lastEncodeError = err;
+        if (worker.abortError) throw err;
+        if (attempt === 0) {
+          console.warn(`[Render] Chunk ${chunk.index + 1} encode retry:`, err?.message || err);
+          worker.onFrame(0);
+          await sleep(600);
+        }
+      }
+    }
+    if (!blob) {
+      throw new Error(`Chunk ${chunk.index + 1} could not be encoded: ${lastEncodeError?.message || lastEncodeError}`);
+    }
+    if (worker.abortError) throw worker.abortError;
+
+    hooks?.onUploading?.();
+
+    let uploaded = false;
+    let lastUploadError: any = null;
+    for (let attempt = 0; attempt < 2 && !uploaded; attempt++) {
+      try {
+        if (attempt === 0) {
+          await uploadChunk(uploadUrl, blob);
+        } else {
+          // Re-prepare: the first upload may have left a partial raw file.
+          const retryPrepare = await prepareOnce();
+          if (retryPrepare.ok && retryPrepare.data?.skip) {
+            uploaded = true;
+          } else if (retryPrepare.ok && retryPrepare.data?.uploadUrl) {
+            await uploadChunk(String(retryPrepare.data.uploadUrl), blob);
+            uploaded = true;
+          } else {
+            throw new Error(retryPrepare.data?.error || `HTTP ${retryPrepare.status}`);
+          }
+        }
+        uploaded = true;
+      } catch (err: any) {
+        lastUploadError = err;
+        if (attempt === 0) {
+          console.warn(`[Render] Chunk ${chunk.index + 1} upload retry:`, err?.message || err);
+          await sleep(1500);
+        }
+      }
+    }
+    if (!uploaded) {
+      throw new Error(`Chunk ${chunk.index + 1} could not be saved: ${lastUploadError?.message || lastUploadError}`);
+    }
+    return true;
+  };
+
+  const finalize = async (): Promise<ExportRenderRef> => {
+    const res = await postJson('/api/render/finalize', {
+      projectId,
+      renderId,
+      keys: plan.chunks.map((c) => c.key)
+    });
+    if (!res.ok) {
+      throw new Error(res.data?.error || `Could not join the render chunks (HTTP ${res.status}).`);
+    }
+    return {
+      url: String(res.data.url || `/api/render/final?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(renderId)}`),
+      renderId,
+      bytes: Number(res.data.bytes) || 0,
+      durationSec: Number(res.data.durationSec) || plan.totalFrames / fps,
+      parts: Number(res.data.parts) || plan.chunks.length,
+      fileName: `${plan.fileNameBase}_1080p_recap.mp4`
+    };
+  };
+
+  return { plan, saveChunk, finalize };
+}
+
+/**
+ * Low-memory 1080p exporter (content-keyed chunks).
+ *
+ * Encodes VIDEO ONLY in short scene-aligned chunks with WebCodecs + mp4-muxer
+ * (freeing every chunk as soon as it is uploaded), uploads each chunk to the
+ * Studio server, where ffmpeg muxes that chunk's narration audio and finally
+ * joins all chunks losslessly. Peak tab memory is one ~2 minute chunk (~200 MB).
+ *
+ * Progress is resumable at chunk granularity: chunks are stored on the server
+ * under content hashes of their own scenes/settings, so refreshing the tab,
+ * restarting the server, or continuing after an interruption skips every chunk
+ * that is already rendered — including chunks rendered in the background while
+ * blanking / TTS were still running (see renderReadyChunks).
+ */
+export async function export1080pVideo(
+  project: RecapProject,
+  fps = 30,
+  onProgress?: (progress: ExportProgress) => void
+): Promise<ExportRenderRef> {
+  const plan = buildRenderPlan(project, fps);
+  const { chunks, scenePlans, totalFrames, fps: safeFps, renderId } = plan;
+  const totalChunks = chunks.length;
+  const fileName = `${plan.fileNameBase}_1080p_recap.mp4`;
 
   const report = (
     framesDone: number,
@@ -1224,499 +1702,299 @@ export async function export1080pVideo(
     });
   };
 
-  const getServerStatus = async (): Promise<{
-    parts: Array<{ index: number; fingerprint: string }>;
-    final: { url: string; bytes: number; parts: number; durationSec: number } | null;
-  }> => {
-    const res = await fetch(
-      `/api/render/status?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(renderId)}`,
-      { cache: 'no-store' }
-    );
-    const data = await res.json().catch(() => ({} as any));
-    if (!res.ok) {
-      throw new Error(data?.error || `Could not read render status (HTTP ${res.status}).`);
-    }
-    return { parts: Array.isArray(data.parts) ? data.parts : [], final: data.final || null };
-  };
+  const cfg = await chooseEncoderConfig(plan);
 
-  // 4. Resume: reuse finished parts / a finished final from an earlier attempt.
+  // Resume: reuse finished chunks / a finished final from an earlier attempt.
   report(0, 0, 'Checking for an unfinished render to resume...');
-  const serverStatus = await getServerStatus();
+  const serverStatus = await fetchRenderStatus(plan, chunks.map((c) => c.key));
   if (serverStatus.final) {
-    report(totalFrames, exportScenes.length - 1, '1080p MP4 is ready (resumed finished render).', 100);
+    report(totalFrames, scenePlans.length - 1, '1080p MP4 is ready (resumed finished render).', 100);
     return {
-      url: serverStatus.final.url || finalUrl(renderId),
+      url: serverStatus.final.url,
       renderId,
       bytes: Number(serverStatus.final.bytes) || 0,
       durationSec: Number(serverStatus.final.durationSec) || totalFrames / safeFps,
-      parts: Number(serverStatus.final.parts) || totalParts,
-      fileName: `${fileNameBase}_1080p_recap.mp4`
+      parts: Number(serverStatus.final.parts) || totalChunks,
+      fileName
     };
   }
-  const finishedParts = new Map<number, string>();
-  for (const p of serverStatus.parts) {
-    if (p && typeof p.index === 'number' && p.fingerprint) finishedParts.set(p.index, p.fingerprint);
-  }
-  const resumedPartCount = parts.filter((p) => finishedParts.get(p.index) === partFingerprint(p)).length;
 
-  // 5. Per-worker canvas and bounded image LRU (each encoder worker gets its own
-  //    so two parts can be drawn/encoded concurrently).
-  const makeWorkerSurface = () => {
-    const c = document.createElement('canvas');
-    c.width = width;
-    c.height = height;
-    const context = c.getContext('2d', { alpha: false });
-    if (!context) throw new Error('Could not create Canvas rendering context');
-    const MAX_CACHED_IMAGES = 8; // ~8 decoded panels at most (~40–80 MB per worker)
-    const cache = new Map<string, HTMLImageElement>();
-    const ensure = async (url: string): Promise<HTMLImageElement> => {
-      if (!url) throw new Error('A scene is missing its panel artwork.');
-      const hit = cache.get(url);
-      if (hit) {
-        cache.delete(url);
-        cache.set(url, hit);
-        return hit;
-      }
-      const img = await loadImage(url);
-      while (cache.size >= MAX_CACHED_IMAGES) {
-        const oldest = cache.keys().next().value;
-        if (oldest === undefined) break;
-        cache.delete(oldest);
-      }
-      cache.set(url, img);
-      return img;
-    };
-    return { canvas: c, ctx: context, imageCache: cache, ensureImage: ensure };
-  };
-
-  interface EncodeWorker {
-    id: number;
-    canvas: HTMLCanvasElement;
-    ctx: CanvasRenderingContext2D;
-    imageCache: Map<string, HTMLImageElement>;
-    ensureImage: (url: string) => Promise<HTMLImageElement>;
-    yieldNow: () => Promise<void>;
-    onFrame: (localFrame: number) => void;
-    readonly abortError: any;
-  }
-  let abortError: any = null;
-  let finalResult: ExportRenderRef | null = null;
-
-  const inlineAudioByScene = new Map<string, string | undefined>();
-  const manifestAudioUrl = async (scene: RecapScene): Promise<string | undefined> => {
-    const key = String(scene.id || '');
-    if (inlineAudioByScene.has(key)) return inlineAudioByScene.get(key);
-    const url = String(scene.audioUrl || '').trim();
-    let value: string | undefined = url || undefined;
-    if (url.startsWith('blob:')) {
-      // Server-side ffmpeg cannot read a tab-local blob URL: send those bytes
-      // inline (usually only older projects that have not persisted clips).
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`Could not read narration audio for scene "${scene.id}".`);
-      const blob = await res.blob();
-      value = await new Promise<string>((resolve, reject) => {
-        const fr = new FileReader();
-        fr.onload = () => resolve(String(fr.result || ''));
-        fr.onerror = () => reject(fr.error || new Error('Could not read narration blob.'));
-        fr.readAsDataURL(blob);
-      });
-    }
-    inlineAudioByScene.set(key, value);
-    return value;
-  };
-
-  const rise = (v: number) => Math.min(1, Math.max(0, v));
-
-  /** Encode ONE part (video only) and return its MP4 bytes. */
-  const encodePart = async (
-    part: RenderPartPlan,
-    partIndex: number,
-    worker: EncodeWorker
-  ): Promise<Blob> => {
-    const { canvas, ctx, imageCache, ensureImage, yieldNow } = worker;
-    const muxer: any = new Muxer({
-      target: new ArrayBufferTarget(),
-      video: { codec: 'avc', width, height, frameRate: safeFps },
-      fastStart: 'in-memory',
-      firstTimestampBehavior: 'strict'
-    });
-
-    let encoderFailure: any = null;
-    // Event-driven backpressure: the draw loop waits for the encoder's own
-    // output callback instead of polling with setTimeout. Timer polling added
-    // dead time on every queued frame and collapsed to ~1 wake/second whenever
-    // the tab was in the background.
-    let drainWaiters: Array<() => void> = [];
-    const wakeEncoder = () => {
-      if (drainWaiters.length === 0) return;
-      const waiters = drainWaiters;
-      drainWaiters = [];
-      for (const wake of waiters) wake();
-    };
-    const encoder = new VideoEncoderCtor({
-      output: (chunk: any, meta: any) => {
-        try {
-          muxer.addVideoChunk(chunk, meta);
-        } catch (err) {
-          encoderFailure = err;
-        }
-        wakeEncoder();
-      },
-      error: (err: any) => {
-        encoderFailure = err;
-        wakeEncoder();
-      }
-    });
-    const encoderConfig: any = {
-      codec: chosenCodec,
-      width,
-      height,
-      bitrate: RENDER_VIDEO_BITRATE,
-      framerate: safeFps
-    };
-    if (preferHardware) encoderConfig.hardwareAcceleration = 'prefer-hardware';
-    encoder.configure(encoderConfig);
-
-    const frameDurationMicros = Math.round(1_000_000 / safeFps);
-    const keyEvery = Math.max(1, safeFps * 2);
-    let localFrame = 0;
-
-    try {
-      for (let si = 0; si < part.scenes.length; si++) {
-        const plan = part.scenes[si];
-        const scene = plan.scene;
-        const globalSceneIndex = scenePlans.indexOf(plan);
-        const nextScene = exportScenes[globalSceneIndex + 1];
-
-        await ensureImage(scene.imageUrl);
-        if (nextScene) await ensureImage(nextScene.imageUrl);
-
-        const sceneDur = plan.durationSec;
-        // `auto` resolves to a beat-appropriate transition at draw time, so the
-        // window length follows the resolved move (e.g. 0.4s whip, 0.8s dip).
-        const transitionWindow = transitionDurationFor(resolveSceneTransition(scene, 0), sceneDur);
-        const frames = plan.frames;
-
-        for (let k = 0; k < frames; k++) {
-          if (worker.abortError) throw worker.abortError;
-          const sceneTime = k / safeFps;
-          const timeLeft = sceneDur - sceneTime;
-          const transitionProgress =
-            transitionWindow > 0 && nextScene && timeLeft <= transitionWindow
-              ? rise((transitionWindow - timeLeft) / transitionWindow)
-              : 0;
-
-          drawRecapFrame(ctx, {
-            scene,
-            nextScene,
-            sceneTime,
-            transitionProgress,
-            projectSettings: project.settings,
-            canvasWidth: width,
-            canvasHeight: height,
-            imagesCache: imageCache
-          });
-
-          const videoFrame = new VideoFrameCtor(canvas, {
-            timestamp: Math.round(localFrame * frameDurationMicros),
-            duration: frameDurationMicros,
-            alpha: 'discard'
-          });
-          encoder.encode(videoFrame, { keyFrame: localFrame % keyEvery === 0 });
-          videoFrame.close();
-          localFrame++;
-          worker.onFrame(localFrame);
-
-          if (!encoderFailure && encoder.encodeQueueSize >= ENCODE_QUEUE_HIGH_WATER) {
-            await new Promise<void>((resolve) => {
-              let timer: any = null;
-              const done = () => {
-                if (timer !== null) {
-                  clearTimeout(timer);
-                  timer = null;
-                }
-                resolve();
-              };
-              drainWaiters.push(done);
-              // Safety net only: the output callback normally wakes this within
-              // milliseconds. Keep it long because hidden tabs throttle timers.
-              timer = setTimeout(done, 1000);
-            });
-          }
-          if (encoderFailure) throw encoderFailure;
-
-          // Report ~once per second of video and let the UI / network breathe.
-          if (localFrame % Math.max(1, safeFps) === 0) {
-            report(
-              framesCommitted + inflightFrames(),
-              globalSceneIndex,
-              `Rendering part ${partIndex + 1}/${totalParts} — scene ${globalSceneIndex + 1}/${exportScenes.length} (1080p, low-memory)`
-            );
-            await yieldNow();
-          }
-        }
-      }
-
-      await encoder.flush();
-      if (encoderFailure) throw encoderFailure;
-    } finally {
-      try {
-        if (encoder.state !== 'closed') encoder.close();
-      } catch {
-        // already closed
-      }
-    }
-    if (encoderFailure) throw encoderFailure;
-
-    muxer.finalize();
-    const buffer: ArrayBuffer = muxer.target.buffer;
-    if (!buffer || buffer.byteLength === 0) throw new Error(`Part ${partIndex + 1} produced no video data.`);
-    return new Blob([buffer], { type: 'video/mp4' });
-  };
-
-  const uploadPart = async (uploadUrl: string, blob: Blob): Promise<void> => {
-    const res = await fetch(uploadUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'video/mp4' },
-      body: blob
-    });
-    const data = await res.json().catch(() => ({} as any));
-    if (!res.ok) throw new Error(data?.error || `Could not save render part (HTTP ${res.status}).`);
-  };
-
-  // 6. Render the unfinished parts. Up to RENDER_CONCURRENCY parts are encoded
-  // at the same time: a single encoder session does not saturate the GPU's
-  // H.264 encoder, and while one part is uploading/muxing on the server the
-  // other keeps encoding. Parts are claimed in ascending order and each one is
-  // committed on the server the moment its upload completes, so a refresh or
-  // crash still resumes from the first unfinished part without losing any
-  // part that already finished (the part plan and fingerprints are unchanged).
-  const fingerprintByIndex = new Map<number, string>();
-  for (const part of parts) fingerprintByIndex.set(part.index, partFingerprint(part));
-  const pendingParts = parts.filter(
-    (part) => finishedParts.get(part.index) !== fingerprintByIndex.get(part.index)
-  );
+  const finishedKeys = new Set<string>();
+  for (const key of Object.keys(serverStatus.chunks)) finishedKeys.add(key);
+  const pendingChunks = chunks.filter((c) => !finishedKeys.has(c.key));
+  const resumedChunkCount = totalChunks - pendingChunks.length;
   let framesCommitted = 0;
-  for (const part of parts) {
-    if (finishedParts.get(part.index) === fingerprintByIndex.get(part.index)) {
-      framesCommitted += part.frames;
-    }
+  for (const chunk of chunks) {
+    if (finishedKeys.has(chunk.key)) framesCommitted += chunk.frames;
   }
-  const inFlightByWorker = new Map<number, number>();
-  const inflightFrames = () => {
-    let sum = 0;
-    for (const n of inFlightByWorker.values()) sum += n;
-    return sum;
-  };
-  if (resumedPartCount > 0) {
-    const lastResumed = [...parts]
-      .reverse()
-      .find((p) => finishedParts.get(p.index) === fingerprintByIndex.get(p.index));
+
+  if (resumedChunkCount > 0) {
+    const lastResumed = [...chunks].reverse().find((c) => finishedKeys.has(c.key));
     report(
       framesCommitted,
-      lastResumed ? scenePlans.indexOf(lastResumed.scenes[lastResumed.scenes.length - 1]) : 0,
-      `Resumed: ${resumedPartCount}/${totalParts} parts already rendered (${Math.round((framesCommitted / totalFrames) * 100)}%)`
+      lastResumed ? lastResumed.startScene + lastResumed.scenes.length - 1 : 0,
+      `Resumed: ${resumedChunkCount}/${totalChunks} chunks already rendered (${Math.round((framesCommitted / totalFrames) * 100)}%)`
     );
   }
 
-  /** Prepare, encode and upload ONE part. Returns a finished-render ref if the server already finalized it. */
-  const savePart = async (
-    part: RenderPartPlan,
-    fingerprint: string,
-    worker: EncodeWorker
-  ): Promise<ExportRenderRef | null> => {
-    // Build the audio manifest for this part (scene clips are muxed server-side).
-    const manifestScenes: Array<{ audioUrl?: string; durationSec: number }> = [];
-    for (const plan of part.scenes) {
-      manifestScenes.push({
-        audioUrl: await manifestAudioUrl(plan.scene),
-        durationSec: plan.durationSec
-      });
-    }
-    const manifest = {
-      fps: safeFps,
-      width,
-      height,
-      durationSec: part.durationSec,
-      scenes: manifestScenes
+  if (pendingChunks.length > 0) {
+    const session = createRenderSession(plan, cfg);
+    let abortError: any = null;
+    let nextPending = 0;
+    const inFlightByWorker = new Map<number, number>();
+    const inflightFrames = () => {
+      let sum = 0;
+      for (const n of inFlightByWorker.values()) sum += n;
+      return sum;
     };
-    const prepareBody = JSON.stringify({
-      projectId,
-      renderId,
-      index: part.index,
-      totalParts,
-      fingerprint,
-      manifest
-    });
 
-    const prepareRes = await fetch('/api/render/part/prepare', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: prepareBody
-    });
-    const prepareData = await prepareRes.json().catch(() => ({} as any));
-    if (!prepareRes.ok) {
-      throw new Error(prepareData?.error || `Could not prepare render part ${part.index + 1} (HTTP ${prepareRes.status}).`);
-    }
-    if (prepareData?.final?.url) {
-      // A previous attempt already finalized this exact timeline.
-      report(totalFrames, exportScenes.length - 1, '1080p MP4 is ready (resumed finished render).', 100);
-      return {
-        url: prepareData.final.url,
-        renderId,
-        bytes: Number(prepareData.final.bytes) || 0,
-        durationSec: Number(prepareData.final.durationSec) || totalFrames / safeFps,
-        parts: Number(prepareData.final.parts) || totalParts,
-        fileName: `${fileNameBase}_1080p_recap.mp4`
-      };
-    }
-    if (prepareData?.skip) return null;
-    const uploadUrl = String(prepareData?.uploadUrl || '');
-    if (!uploadUrl) throw new Error(`Server did not return an upload URL for part ${part.index + 1}.`);
-
-    report(
-      framesCommitted + inflightFrames(),
-      scenePlans.indexOf(part.scenes[0]),
-      `Rendering part ${part.index + 1}/${totalParts} — starting at scene ${scenePlans.indexOf(part.scenes[0]) + 1}/${exportScenes.length}...`
-    );
-
-    // Encode with one retry: a transient encoder hiccup restarts only this part.
-    let blob: Blob | null = null;
-    let lastEncodeError: any = null;
-    for (let attempt = 0; attempt < 2 && !blob; attempt++) {
+    // Up to RENDER_CONCURRENCY chunks encode at the same time (a single WebCodecs
+    // session does not saturate the GPU's H.264 encoder, and while one chunk is
+    // uploading/muxing the other keeps encoding). Chunks are claimed in
+    // ascending order and each is committed on the server the moment its upload
+    // completes, so a refresh/crash only loses the chunk that was in flight.
+    const runWorker = async (workerId: number): Promise<void> => {
+      const worker = createEncodeWorker(plan.width, plan.height, workerId, () => abortError, (n) =>
+        inFlightByWorker.set(workerId, n)
+      );
       try {
-        blob = await encodePart(part, part.index, worker);
-      } catch (err: any) {
-        lastEncodeError = err;
-        if (abortError) throw abortError;
-        if (attempt === 0) {
-          console.warn(`[Render] Part ${part.index + 1} encode retry:`, err?.message || err);
-          inFlightByWorker.set(worker.id, 0);
-          await sleep(600);
-        }
-      }
-    }
-    if (!blob) throw new Error(`Part ${part.index + 1} could not be encoded: ${lastEncodeError?.message || lastEncodeError}`);
-
-    report(
-      framesCommitted + inflightFrames(),
-      scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
-      `Saving part ${part.index + 1}/${totalParts} to the Studio server (audio mux + H.264 copy)...`
-    );
-
-    let uploaded = false;
-    let lastUploadError: any = null;
-    for (let attempt = 0; attempt < 2 && !uploaded; attempt++) {
-      try {
-        if (attempt === 0) {
-          await uploadPart(uploadUrl, blob);
-        } else {
-          // Re-prepare: the first upload may have left a partial file.
-          const retryPrepare = await fetch('/api/render/part/prepare', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: prepareBody
-          });
-          const retryData = await retryPrepare.json().catch(() => ({} as any));
-          if (retryPrepare.ok && retryData?.skip) {
-            uploaded = true;
-          } else if (retryPrepare.ok && retryData?.uploadUrl) {
-            await uploadPart(String(retryData.uploadUrl), blob);
-            uploaded = true;
-          } else {
-            throw new Error(retryData?.error || `HTTP ${retryPrepare.status}`);
+        while (!abortError) {
+          const pendingIdx = nextPending++;
+          if (pendingIdx >= pendingChunks.length) break;
+          const chunk = pendingChunks[pendingIdx];
+          try {
+            await session.saveChunk(chunk, worker, {
+              onEncoding: () =>
+                report(
+                  framesCommitted + inflightFrames(),
+                  chunk.startScene,
+                  `Rendering chunk ${chunk.index + 1}/${totalChunks} — starting at scene ${chunk.startScene + 1}/${scenePlans.length}...`
+                ),
+              onSecond: (globalSceneIndex) =>
+                report(
+                  framesCommitted + inflightFrames(),
+                  globalSceneIndex,
+                  `Rendering chunk ${chunk.index + 1}/${totalChunks} — scene ${globalSceneIndex + 1}/${scenePlans.length} (1080p, low-memory)`
+                ),
+              onUploading: () =>
+                report(
+                  framesCommitted + inflightFrames(),
+                  chunk.startScene + chunk.scenes.length - 1,
+                  `Saving chunk ${chunk.index + 1}/${totalChunks} to the Studio server (audio mux + H.264 copy)...`
+                )
+            });
+            inFlightByWorker.delete(workerId);
+            framesCommitted += chunk.frames;
+            finishedKeys.add(chunk.key);
+            // Free this chunk's decoded panels; the next chunk loads its own on demand.
+            worker.imageCache.clear();
+            report(
+              framesCommitted + inflightFrames(),
+              chunk.startScene + chunk.scenes.length - 1,
+              `Saved chunk ${chunk.index + 1}/${totalChunks} on the server (${Math.round((framesCommitted / totalFrames) * 100)}%)`
+            );
+          } catch (err: any) {
+            if (!abortError) abortError = err;
+            throw err;
           }
         }
-        uploaded = true;
-      } catch (err: any) {
-        lastUploadError = err;
-        if (attempt === 0) {
-          console.warn(`[Render] Part ${part.index + 1} upload retry:`, err?.message || err);
-          await sleep(1500);
-        }
-      }
-    }
-    if (!uploaded) {
-      throw new Error(`Part ${part.index + 1} could not be saved: ${lastUploadError?.message || lastUploadError}`);
-    }
-    return null;
-  };
-
-  let nextPending = 0;
-  const runWorker = async (workerId: number): Promise<void> => {
-    const surface = makeWorkerSurface();
-    const worker: EncodeWorker = {
-      id: workerId,
-      canvas: surface.canvas,
-      ctx: surface.ctx,
-      imageCache: surface.imageCache,
-      ensureImage: surface.ensureImage,
-      yieldNow: createUnthrottledYield(),
-      onFrame: (localFrame: number) => inFlightByWorker.set(workerId, localFrame),
-      get abortError() {
-        return abortError;
+      } finally {
+        inFlightByWorker.delete(workerId);
       }
     };
-    while (!abortError && !finalResult) {
-      // Claim the next unfinished part (synchronous, so two workers never take
-      // the same part).
-      const pendingIdx = nextPending++;
-      if (pendingIdx >= pendingParts.length) break;
-      const part = pendingParts[pendingIdx];
-      const fingerprint = fingerprintByIndex.get(part.index) as string;
-      try {
-        const final = await savePart(part, fingerprint, worker);
-        inFlightByWorker.delete(workerId);
-        framesCommitted += part.frames;
-        finishedParts.set(part.index, fingerprint);
-        if (final) {
-          finalResult = final;
-          break;
-        }
-        // Free this part's decoded panels; the next part loads its own on demand.
-        worker.imageCache.clear();
-        report(
-          framesCommitted + inflightFrames(),
-          scenePlans.indexOf(part.scenes[part.scenes.length - 1]),
-          `Saved part ${part.index + 1}/${totalParts} on the server (${Math.round((framesCommitted / totalFrames) * 100)}%)`
-        );
-      } catch (err: any) {
-        if (!abortError) abortError = err;
-        throw err;
-      }
-    }
-    inFlightByWorker.delete(workerId);
-  };
 
-  const workerCount = Math.max(1, Math.min(RENDER_CONCURRENCY, pendingParts.length));
-  const workerOutcomes = await Promise.allSettled(
-    Array.from({ length: workerCount }, (_, i) => runWorker(i))
-  );
-  const failedWorker = workerOutcomes.find(
-    (outcome): outcome is PromiseRejectedResult => outcome.status === 'rejected'
-  );
-  if (failedWorker) throw failedWorker.reason;
-  if (finalResult) return finalResult;
-
-  // 7. Join all parts losslessly on the server.
-  report(totalFrames, exportScenes.length - 1, 'Joining rendered parts into the final 1080p MP4 (lossless concat)...', 99);
-  const finalizeRes = await fetch('/api/render/finalize', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ projectId, renderId, expectedParts: totalParts })
-  });
-  const finalizeData = await finalizeRes.json().catch(() => ({} as any));
-  if (!finalizeRes.ok) {
-    throw new Error(finalizeData?.error || `Could not join the render parts (HTTP ${finalizeRes.status}).`);
+    const workerCount = Math.max(1, Math.min(RENDER_CONCURRENCY, pendingChunks.length));
+    const outcomes = await Promise.allSettled(
+      Array.from({ length: workerCount }, (_, i) => runWorker(i))
+    );
+    const failed = outcomes.find(
+      (outcome): outcome is PromiseRejectedResult => outcome.status === 'rejected'
+    );
+    if (failed) throw failed.reason;
   }
 
-  report(totalFrames, exportScenes.length - 1, '1080p MP4 ready — stored on the Studio server.', 100);
-  return {
-    url: String(finalizeData.url || finalUrl(renderId)),
-    renderId,
-    bytes: Number(finalizeData.bytes) || 0,
-    durationSec: Number(finalizeData.durationSec) || totalFrames / safeFps,
-    parts: Number(finalizeData.parts) || totalParts,
-    fileName: `${fileNameBase}_1080p_recap.mp4`
+  // Join all chunks losslessly on the server.
+  report(totalFrames, scenePlans.length - 1, 'Joining rendered chunks into the final 1080p MP4 (lossless concat)...', 99);
+  const sessionForFinalize = createRenderSession(plan, cfg);
+  const ref = await sessionForFinalize.finalize();
+  report(totalFrames, scenePlans.length - 1, '1080p MP4 ready — stored on the Studio server.', 100);
+  return ref;
+}
+
+// --- Background incremental rendering during prep ---------------------------
+
+export interface BackgroundRenderProgress {
+  /** Chunks already rendered on the server for the current timeline. */
+  chunksDone: number;
+  totalChunks: number;
+  framesDone: number;
+  totalFrames: number;
+  /** True while a chunk is being encoded/uploaded right now. */
+  rendering: boolean;
+}
+
+export interface BackgroundRenderOptions {
+  /** Return true to stop (the caller's pipeline stage changed or the tab unmounted). */
+  isCancelled?: () => boolean;
+  onProgress?: (progress: BackgroundRenderProgress) => void;
+  /** How long to idle when no chunk is ready yet. */
+  pollMs?: number;
+}
+
+/** A scene is final for rendering once its blanked panel and (if narrated) final audio are committed. */
+function isScenePreparedForRender(scene: RecapScene | null | undefined): boolean {
+  if (!scene || !scene.imageUrl) return false;
+  if (!isBubbleBatchDone(scene)) return false;
+  if ((scene.narration || '').trim() && !scene.audioUrl) return false;
+  return true;
+}
+
+/**
+ * A chunk is ready when every scene inside it is prepared AND the first scene
+ * of the next chunk is prepared too (its panel/camera motion is drawn in this
+ * chunk's last transition tail, and its final fields are part of this chunk's
+ * content key). The very last chunk has no next scene.
+ */
+function isChunkReady(plan: RenderPlan, chunk: RenderChunkPlan): boolean {
+  for (const sp of chunk.scenes) {
+    if (!isScenePreparedForRender(sp.scene)) return false;
+  }
+  const nextIndex = chunk.startScene + chunk.scenes.length;
+  if (nextIndex < plan.scenePlans.length && !isScenePreparedForRender(plan.scenePlans[nextIndex].scene)) {
+    return false;
+  }
+  return true;
+}
+
+/**
+ * Render content-keyed chunks in the background as soon as their scenes are
+ * blanked and voiced, while blanking/TTS are still working through the rest of
+ * the timeline. Runs one chunk at a time and cooperatively yields the main
+ * thread every few frames, so prep keeps making progress alongside it.
+ *
+ * Every finished chunk is stored on the server under its content key right
+ * away: a refresh (or a cancelled loop) only loses the single chunk that was in
+ * flight, and calling this again resumes with the next missing ready chunk.
+ * Never finalizes — the normal export does that once all chunks exist.
+ */
+export async function renderReadyChunks(
+  getProject: () => RecapProject,
+  fps = 30,
+  options: BackgroundRenderOptions = {}
+): Promise<void> {
+  if (typeof window === 'undefined') return;
+  const cancelled = () => !!options.isCancelled?.();
+  const pollMs = Math.max(500, Number(options.pollMs) || 2500);
+
+  let cfg: EncoderConfigChoice | null = null;
+  try {
+    cfg = await chooseEncoderConfig(buildRenderPlan(getProject(), fps));
+  } catch (err: any) {
+    console.warn('[Render] Background chunk rendering unavailable:', err?.message || err);
+    return;
+  }
+
+  const confirmed = new Set<string>();
+  let worker: EncodeWorker | null = null;
+  let lastSig = '';
+  let lastReadySig = '';
+  let lastFailAt = 0;
+
+  const emit = (plan: RenderPlan, rendering: boolean) => {
+    let done = 0;
+    let frames = 0;
+    for (const c of plan.chunks) {
+      if (confirmed.has(c.key)) {
+        done++;
+        frames += c.frames;
+      }
+    }
+    const sig = `${done}/${plan.chunks.length}/${frames}/${rendering}`;
+    if (sig === lastSig) return;
+    lastSig = sig;
+    options.onProgress?.({
+      chunksDone: done,
+      totalChunks: plan.chunks.length,
+      framesDone: frames,
+      totalFrames: plan.totalFrames,
+      rendering
+    });
   };
+
+  while (!cancelled()) {
+    let plan: RenderPlan;
+    try {
+      plan = buildRenderPlan(getProject(), fps);
+    } catch {
+      await sleep(pollMs);
+      continue;
+    }
+
+    // Keep only confirmations that still belong to the live timeline.
+    const planKeys = new Set(plan.chunks.map((c) => c.key));
+    for (const k of [...confirmed]) if (!planKeys.has(k)) confirmed.delete(k);
+
+    const ready: RenderChunkPlan[] = [];
+    for (const chunk of plan.chunks) {
+      if (isChunkReady(plan, chunk)) ready.push(chunk);
+    }
+    if (ready.length === 0) {
+      emit(plan, false);
+      await sleep(pollMs);
+      continue;
+    }
+
+    // Ask the server which ready chunks already exist only when the set of
+    // ready chunks changed (new scenes finished prep, or a refresh reset our
+    // in-memory confirmations). While idle this makes zero network requests.
+    const readySig = ready.map((c) => c.key).join(',');
+    if (readySig !== lastReadySig) {
+      try {
+        const status = await fetchRenderStatus(plan, ready.map((c) => c.key));
+        for (const key of Object.keys(status.chunks)) confirmed.add(key);
+        lastReadySig = readySig;
+      } catch {
+        emit(plan, false);
+        await sleep(Math.max(pollMs, 4000));
+        continue;
+      }
+    }
+
+    const next = ready.find((c) => !confirmed.has(c.key));
+    emit(plan, !!next);
+    if (!next) {
+      await sleep(pollMs);
+      continue;
+    }
+    if (Date.now() - lastFailAt < 4000) {
+      await sleep(2000);
+      continue;
+    }
+    if (cancelled()) break;
+
+    if (!worker) {
+      const abortToken = { aborted: true };
+      worker = createEncodeWorker(plan.width, plan.height, 0, () => (cancelled() ? abortToken : null), () => {});
+    }
+    worker.imageCache.clear();
+    const session = createRenderSession(plan, cfg);
+    try {
+      const rendered = await session.saveChunk(next, worker);
+      worker.imageCache.clear();
+      if (rendered) {
+        confirmed.add(next.key);
+        lastFailAt = 0;
+      }
+      emit(plan, false);
+    } catch (err: any) {
+      worker.imageCache.clear();
+      if (cancelled()) break;
+      console.warn(
+        `[Render] Background chunk ${next.index + 1}/${plan.chunks.length} failed (will retry):`,
+        err?.message || err
+      );
+      lastFailAt = Date.now();
+      await sleep(4000);
+    }
+  }
 }

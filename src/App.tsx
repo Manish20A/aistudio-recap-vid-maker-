@@ -48,6 +48,8 @@ import { seedPronunciations } from './utils/pronunciation';
 import { resilientFetch } from './utils/resilientFetch';
 import { buildPackagingTimeline } from './utils/packaging';
 import { discoverAndTrackCharacters } from './server/aiCharacterLearner.js';
+import { renderReadyChunks } from './utils/videoRenderer';
+import type { BackgroundRenderProgress } from './utils/videoRenderer';
 import { CheckCircle2, Clock, Bell, Sparkles } from 'lucide-react';
 
 // Keys come from localStorage (user-entered in settings) or from environment variables.
@@ -455,6 +457,10 @@ export default function App() {
   const [isCleaningBubbles, setIsCleaningBubbles] = useState(false);
   /** True while the one-click "Run Everything" prep (blank + voice in parallel) is running. */
   const [isAutoPipelineRunning, setIsAutoPipelineRunning] = useState(false);
+  /** Live progress of the background chunk renderer that overlaps prep. */
+  const [bgRenderInfo, setBgRenderInfo] = useState<BackgroundRenderProgress | null>(null);
+  const bgRenderInfoRef = useRef<BackgroundRenderProgress | null>(null);
+  bgRenderInfoRef.current = bgRenderInfo;
 
   // Dynamic Progress Timer & Estimated Time Remaining
   const [processingTimer, setProcessingTimer] = useState<{
@@ -1005,6 +1011,38 @@ export default function App() {
     if (!projectHydrated) return;
     saveProjectToStorage(project);
   }, [project, projectHydrated]);
+
+  // Background incremental rendering. While Run Everything is in its prep
+  // stage (blanking bubbles + voicing panels), every content-keyed chunk whose
+  // scenes are already prepared (blanked panel + final voice clip, plus the
+  // next chunk's first scene for the transition tail) is rendered on the GPU
+  // and stored on the Studio server as soon as it becomes ready — so the long
+  // render overlaps prep instead of starting only after it. Chunks are keyed
+  // by their own content, so a refresh keeps every finished chunk and this
+  // loop simply continues with the next missing ready one. It never finalizes;
+  // the normal export joins the chunks once the whole timeline is ready.
+  const bgRenderStage = project.autoPipeline?.stage;
+  const bgRenderProjectId = project.id;
+  useEffect(() => {
+    if (!projectHydrated || bgRenderStage !== 'prep') return;
+    const live = projectRef.current;
+    if (!live || !Array.isArray(live.scenes) || live.scenes.length === 0) return;
+    let cancelled = false;
+    setBgRenderInfo(null);
+    renderReadyChunks(() => projectRef.current, 30, {
+      isCancelled: () => cancelled,
+      onProgress: (info) => {
+        if (!cancelled) setBgRenderInfo(info);
+      }
+    }).catch(() => {
+      // Background rendering is best-effort: the export at the render stage
+      // renders anything that is still missing.
+    });
+    return () => {
+      cancelled = true;
+      setBgRenderInfo(null);
+    };
+  }, [projectHydrated, bgRenderStage, bgRenderProjectId]);
 
   const handleUpdateOpenRouterKey = (key: string) => {
     setOpenRouterKey(key);
@@ -3737,6 +3775,17 @@ export default function App() {
     }
   };
 
+  // Banner info for the background chunk renderer that overlaps prep.
+  const bgRenderSummary =
+    bgRenderInfo && bgRenderInfo.totalChunks > 0
+      ? `Background render: ${bgRenderInfo.chunksDone}/${bgRenderInfo.totalChunks} chunks ready${
+          bgRenderInfo.rendering ? ' — encoding next chunk' : ''
+        }`
+      : '';
+  const bgRenderBusy = !!bgRenderInfo && bgRenderInfo.rendering;
+  const showBgChip =
+    !!bgRenderSummary && (bgRenderInfo!.chunksDone > 0 || bgRenderInfo!.rendering) && !!statusMessage;
+
   return (
     <div className="min-h-screen bg-[#0b0c10] text-gray-100 flex flex-col font-sans selection:bg-amber-500 selection:text-black">
       
@@ -3756,11 +3805,18 @@ export default function App() {
       {/* Main Multi-Step Workspace */}
       <main className="flex-1 w-full px-3 sm:px-4 flex flex-col">
         {/* Global Live Progress & Estimated Time Banner */}
-        {(isProcessing || isGeneratingTTS || isGeneratingPackaging) && (
+        {(isProcessing || isGeneratingTTS || isGeneratingPackaging || bgRenderBusy) && (
           <div className="max-w-7xl mx-auto w-full my-2.5 p-3 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-500/15 to-blue-500/15 border border-amber-500/30 text-amber-200 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 shadow-xl backdrop-blur-md">
-            <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-2.5">
               <div className="w-4 h-4 border-2 border-amber-400 border-t-transparent rounded-full animate-spin shrink-0" />
-              <span className="font-semibold text-white">{statusMessage || 'Processing in background...'}</span>
+              <span className="font-semibold text-white">
+                {statusMessage || (bgRenderBusy ? bgRenderSummary : 'Processing in background...')}
+              </span>
+              {showBgChip && (
+                <span className="text-[11px] font-mono bg-black/50 px-2 py-0.5 rounded-md border border-emerald-500/25 text-emerald-300">
+                  {bgRenderSummary}
+                </span>
+              )}
             </div>
             {getFormattedProgressTimer() && (
               <div className="flex items-center gap-2 text-[11px] font-mono bg-black/60 px-2.5 py-1 rounded-lg border border-amber-500/20 text-amber-300">

@@ -155,12 +155,12 @@ export const Step4Scripting: React.FC<Step4ScriptingProps> = ({
       return 'All panels are blanked and voiced, and the video is uploaded to YouTube as Unlisted.';
     }
     if (autoPipelineInProgress) {
-      return 'Blanking speech bubbles and voicing panels in parallel. Every finished panel is saved, so a refresh continues from where it stopped.';
+      return 'Blanking speech bubbles and voicing panels in parallel while the 1080p video chunks render in the background as soon as their scenes are ready. Every finished panel and rendered chunk is saved, so a refresh continues from where it stopped.';
     }
     if (autoPipelineResumable) {
-      return 'Resumes from the last finished step: only panels still missing blanking or voice are processed, then the 1080p video renders and uploads to YouTube as Unlisted. Finished panels are never redone.';
+      return 'Resumes from the last finished step: only panels still missing blanking or voice are processed (chunks already rendered in the background are kept), then the remaining chunks render and the video uploads to YouTube as Unlisted. Finished panels and chunks are never redone.';
     }
-    return 'One click: blank all speech bubbles AND voice all panels in parallel, then render the 1080p video and upload it to YouTube as Unlisted. Progress is saved per panel, so you can refresh or stop and continue later.';
+    return 'One click: blank all speech bubbles AND voice all panels in parallel while the 1080p video renders in the background chunk by chunk (chunks already rendered are reused), then finish the final video and upload it to YouTube as Unlisted. Progress is saved per panel and per chunk, so you can refresh or stop and continue later.';
   })();
 
   const pipelineNote = autoPipeline?.error || autoPipeline?.message || '';

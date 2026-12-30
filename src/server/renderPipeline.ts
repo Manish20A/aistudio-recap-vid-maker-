@@ -1,23 +1,32 @@
 /**
- * Segmented 1080p render pipeline.
+ * Segmented 1080p render pipeline with content-keyed chunks.
  *
- * The browser used to hold the entire video (frames, audio buffer and MP4) in
- * one tab's memory, which is impossible for multi-hour recaps (7+ hours needs
- * tens of GB). The render is now split into short, scene-aligned parts:
+ * The browser renders VIDEO ONLY in short, scene-aligned chunks (~16 scenes,
+ * ~2 minutes, ~200 MB) with WebCodecs + mp4-muxer, uploads each raw chunk, and
+ * frees the memory. The server muxes that chunk's narration audio (video
+ * stream copied, never re-encoded) and stores it under a content hash:
  *
- *   1. Browser encodes one part of VIDEO ONLY (~2 minutes, ~200 MB) with
- *      WebCodecs + mp4-muxer, uploads the raw MP4 here, and frees the memory.
- *   2. This server builds that part's audio track from the per-scene clips with
- *      ffmpeg, muxes it into the part (video stream copied, never re-encoded)
- *      and stores `parts/part-NNNN.mp4`.
- *   3. After the last part, `/render/finalize` joins the parts losslessly with
- *      ffmpeg's concat demuxer (`-c copy`) into `final.mp4` (faststart).
+ *   scratch/render_parts/<projectId>/chunks/<chunkKey>.mp4
  *
- * Every part has a content fingerprint. Refreshing the tab (or a server
- * restart) resumes at the first unfinished part because the render id is
- * derived from the project timeline: finished parts are verified and skipped.
+ * A chunk's key covers only the scenes inside it (plus the first scene of the
+ * next chunk for the transition tail), the render settings, fps and bitrate. It
+ * does NOT depend on the rest of the timeline, so:
+ *   - rendering can start as soon as the first chunks' scenes are blanked and
+ *     voiced, while the rest of the project is still being prepared;
+ *   - refreshing the tab / restarting the server / editing one scene only ever
+ *     re-renders the chunks whose own content changed;
+ *   - an unchanged timeline still maps to the same render id
+ *     (`seg-<timelineHash>`), so a finished final.mp4 is reused immediately.
+ *
+ * After the last chunk, `/render/finalize` joins the ordered chunk list
+ * losslessly with ffmpeg's concat demuxer (`-c copy`) into
+ * `<projectId>/<renderId>/final.mp4` (faststart), removes older finals of the
+ * same project to free disk, and prunes chunks that are no longer part of the
+ * timeline. Chunks that ARE part of the timeline are kept, so a later edit only
+ * needs the touched chunks re-rendered.
  */
 import { Router } from 'express';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
@@ -28,6 +37,7 @@ import { Transform } from 'node:stream';
 const RENDER_ROOT = path.resolve(process.cwd(), 'scratch', 'render_parts');
 const BATCH_ASSETS_DIR = path.resolve(process.cwd(), 'scratch', 'batch_assets');
 const MAX_PART_BYTES = 900 * 1024 * 1024;
+const MAX_CHUNKS_PER_REQUEST = 20000;
 
 export interface RenderPartScene {
   audioUrl?: string;
@@ -42,9 +52,8 @@ export interface RenderPartManifest {
   scenes: RenderPartScene[];
 }
 
-interface RenderPartMeta {
-  index: number;
-  fingerprint: string;
+interface RenderChunkMeta {
+  key: string;
   file: string;
   bytes: number;
   durationSec: number;
@@ -55,15 +64,17 @@ interface RenderPartMeta {
 interface RenderFinalMeta {
   file: string;
   bytes: number;
+  /** Number of chunks joined into the final file. */
   parts: number;
   durationSec: number;
   completedAt: number;
+  /** Digest of the ordered chunk key list this final.mp4 was built from. */
+  chunksHash?: string;
 }
 
 interface RenderState {
   projectId: string;
   renderId: string;
-  parts: Record<string, RenderPartMeta>;
   final?: RenderFinalMeta;
 }
 
@@ -82,28 +93,46 @@ function renderIdOf(raw: unknown): string | null {
   return /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) ? id : null;
 }
 
+function chunkKeyOf(raw: unknown): string | null {
+  const key = String(raw ?? '').trim();
+  if (!key || key.length > 96) return null;
+  return /^[A-Za-z0-9_-]{8,96}$/.test(key) ? key : null;
+}
+
+function projectDir(projectId: unknown): string {
+  return path.join(RENDER_ROOT, safeRenderSegment(projectId, 'project'));
+}
+
 function renderDir(projectId: unknown, renderId: string): string {
-  return path.join(RENDER_ROOT, safeRenderSegment(projectId, 'project'), renderId);
+  return path.join(projectDir(projectId), renderId);
+}
+
+function chunksDir(projectId: unknown): string {
+  return path.join(projectDir(projectId), 'chunks');
+}
+
+function chunkFile(projectId: unknown, key: string): string {
+  return path.join(chunksDir(projectId), `${key}.mp4`);
+}
+
+function chunkMetaFile(projectId: unknown, key: string): string {
+  return path.join(chunksDir(projectId), `${key}.json`);
+}
+
+function workDir(projectId: unknown): string {
+  return path.join(projectDir(projectId), 'work');
 }
 
 function stateFile(dir: string): string {
   return path.join(dir, 'state.json');
 }
 
-function partsDir(dir: string): string {
-  return path.join(dir, 'parts');
-}
-
-function partFile(dir: string, index: number): string {
-  return path.join(partsDir(dir), `part-${String(index).padStart(5, '0')}.mp4`);
-}
-
-function manifestFile(dir: string, index: number): string {
-  return path.join(partsDir(dir), `manifest-${String(index).padStart(5, '0')}.json`);
+function finalPath(dir: string): string {
+  return path.join(dir, 'final.mp4');
 }
 
 function emptyState(projectId: string, renderId: string): RenderState {
-  return { projectId, renderId, parts: {} };
+  return { projectId, renderId };
 }
 
 function readState(dir: string, projectId: string, renderId: string): RenderState {
@@ -113,12 +142,11 @@ function readState(dir: string, projectId: string, renderId: string): RenderStat
       return {
         projectId,
         renderId,
-        parts: raw.parts && typeof raw.parts === 'object' ? raw.parts : {},
-        final: raw.final && typeof raw.final === 'object' ? raw.final : undefined
+        final: raw.final && typeof raw.final === 'object' ? (raw.final as RenderFinalMeta) : undefined
       };
     }
   } catch {
-    // Missing or unreadable state starts clean; parts are re-verified by file.
+    // Missing or unreadable state starts clean; the final file is the truth.
   }
   return emptyState(projectId, renderId);
 }
@@ -130,16 +158,32 @@ function writeState(dir: string, state: RenderState): void {
   fs.renameSync(tmp, stateFile(dir));
 }
 
-function finalPath(dir: string): string {
-  return path.join(dir, 'final.mp4');
+function readChunkMeta(projectId: unknown, key: string): RenderChunkMeta | null {
+  try {
+    const file = chunkFile(projectId, key);
+    const st = fs.statSync(file);
+    if (!st.isFile() || st.size <= 0) return null;
+    const raw = JSON.parse(fs.readFileSync(chunkMetaFile(projectId, key), 'utf-8'));
+    return {
+      key,
+      file: path.basename(file),
+      bytes: st.size,
+      durationSec: Math.max(0, Number(raw?.durationSec) || 0),
+      scenes: Math.max(0, Number(raw?.scenes) || 0),
+      completedAt: Number(raw?.completedAt) || 0
+    };
+  } catch {
+    return null;
+  }
 }
 
-function partExists(dir: string, index: number): boolean {
-  try {
-    return fs.statSync(partFile(dir, index)).size > 0;
-  } catch {
-    return false;
-  }
+function writeChunkMeta(projectId: unknown, meta: RenderChunkMeta): void {
+  const dir = chunksDir(projectId);
+  fs.mkdirSync(dir, { recursive: true });
+  const target = chunkMetaFile(projectId, meta.key);
+  const tmp = `${target}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(meta), 'utf-8');
+  fs.renameSync(tmp, target);
 }
 
 /** Absolute path of a finished render (used by the YouTube from-render upload). */
@@ -273,19 +317,23 @@ async function resolveAudioInput(
 const fmtSec = (n: number) => Math.max(0, Number(n) || 0).toFixed(6);
 
 /**
- * Mux one uploaded video-only part with its audio track.
+ * Mux one uploaded video-only chunk with its audio track.
  * The video stream is stream-copied (zero quality loss, near instant).
  */
 async function muxPartAudio(
-  dir: string,
-  index: number,
+  workRoot: string,
+  label: string,
   manifest: RenderPartManifest,
   videoPath: string,
   outPath: string
 ): Promise<{ durationSec: number }> {
   const scenes = Array.isArray(manifest.scenes) ? manifest.scenes : [];
-  if (scenes.length === 0) throw new Error('Part manifest has no scenes.');
-  const tmpDir = path.join(dir, 'audio-tmp', String(index));
+  if (scenes.length === 0) throw new Error('Chunk manifest has no scenes.');
+  const tmpDir = path.join(
+    workRoot,
+    'audio-tmp',
+    `${label}-${process.pid}-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`
+  );
   await fsp.mkdir(tmpDir, { recursive: true });
   try {
     const audioPaths: (string | null)[] = [];
@@ -296,7 +344,7 @@ async function muxPartAudio(
         try {
           audioPaths.push(await resolveAudioInput(url, tmpDir, i, cache));
         } catch (err: any) {
-          throw new Error(`Audio for scene ${i + 1} in part ${index + 1} is unavailable: ${err?.message || err}`);
+          throw new Error(`Audio for scene ${i + 1} in chunk ${label} is unavailable: ${err?.message || err}`);
         }
       } else {
         audioPaths.push(null);
@@ -319,19 +367,19 @@ async function muxPartAudio(
     const labels: string[] = [];
     for (let i = 0; i < scenes.length; i++) {
       const dur = fmtSec(scenes[i].durationSec);
-      const label = `a${i}`;
+      const filterLabel = `a${i}`;
       if (audioInputIndex[i] >= 0) {
         filters.push(
           `[${audioInputIndex[i]}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,` +
-            `apad,atrim=0:${dur},asetpts=PTS-STARTPTS[${label}]`
+            `apad,atrim=0:${dur},asetpts=PTS-STARTPTS[${filterLabel}]`
         );
       } else {
         filters.push(
           `anullsrc=r=44100:cl=stereo,aformat=sample_fmts=fltp:channel_layouts=stereo,` +
-            `atrim=0:${dur},asetpts=PTS-STARTPTS[${label}]`
+            `atrim=0:${dur},asetpts=PTS-STARTPTS[${filterLabel}]`
         );
       }
-      labels.push(`[${label}]`);
+      labels.push(`[${filterLabel}]`);
     }
     filters.push(`${labels.join('')}concat=n=${scenes.length}:v=0:a=1[aout]`);
 
@@ -369,77 +417,110 @@ async function muxPartAudio(
   }
 }
 
-async function cleanupOtherRenders(projectId: string, keepRenderId: string): Promise<void> {
-  const projectDir = path.join(RENDER_ROOT, safeRenderSegment(projectId, 'project'));
+/**
+ * Remove finals of older timelines for this project (only `seg-*` directories;
+ * `chunks/` and `work/` hold reusable content-keyed data and are never touched).
+ */
+async function cleanupOtherRenders(projectId: unknown, keepRenderId: string): Promise<void> {
+  const dir = projectDir(projectId);
   let entries: fs.Dirent[] = [];
   try {
-    entries = await fsp.readdir(projectDir, { withFileTypes: true });
+    entries = await fsp.readdir(dir, { withFileTypes: true });
   } catch {
     return;
   }
   for (const entry of entries) {
-    if (!entry.isDirectory() || entry.name === keepRenderId) continue;
-    await fsp.rm(path.join(projectDir, entry.name), { recursive: true, force: true }).catch(() => undefined);
+    if (!entry.isDirectory()) continue;
+    if (entry.name === keepRenderId) continue;
+    if (!entry.name.startsWith('seg-')) continue;
+    await fsp.rm(path.join(dir, entry.name), { recursive: true, force: true }).catch(() => undefined);
   }
+}
+
+/** Delete chunks (and their meta) that are not part of the current timeline. */
+async function pruneChunks(projectId: unknown, keepKeys: Set<string>): Promise<void> {
+  const dir = chunksDir(projectId);
+  let entries: string[] = [];
+  try {
+    entries = await fsp.readdir(dir);
+  } catch {
+    return;
+  }
+  for (const name of entries) {
+    const m = /^([A-Za-z0-9_-]+)\.(mp4|json)$/.exec(name);
+    if (!m) continue;
+    if (keepKeys.has(m[1])) continue;
+    await fsp.rm(path.join(dir, name), { force: true }).catch(() => undefined);
+  }
+  // Any leftover per-chunk work files (manifests, raw uploads, temp muxes) are
+  // stale once the whole timeline has been finalized.
+  await fsp.rm(workDir(projectId), { recursive: true, force: true }).catch(() => undefined);
+}
+
+function chunksHashOf(keys: string[]): string {
+  return crypto.createHash('sha1').update(keys.join(',')).digest('hex');
+}
+
+function finalUrlFor(projectId: string, renderId: string): string {
+  return `/api/render/final?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(renderId)}`;
 }
 
 export const renderRouter = Router();
 
-/** GET /api/render/status?projectId&renderId — parts + final available for resume. */
-renderRouter.get('/status', (req, res) => {
-  const renderId = renderIdOf(req.query.renderId);
+/**
+ * POST /api/render/status
+ * Body: { projectId, renderId, keys: string[] }
+ * Returns which of the given content-keyed chunks already exist on the server
+ * plus the finished final for this exact timeline (if any).
+ */
+renderRouter.post('/status', (req, res) => {
+  const body = req.body || {};
+  const projectId = String(body.projectId || '');
+  const renderId = renderIdOf(body.renderId);
   if (!renderId) return res.status(400).json({ error: 'renderId is required' });
-  const projectId = String(req.query.projectId || '');
+  const keysIn: unknown[] = Array.isArray(body.keys) ? body.keys : [];
+
+  const chunks: Record<string, RenderChunkMeta> = {};
+  for (const raw of keysIn.slice(0, MAX_CHUNKS_PER_REQUEST)) {
+    const key = chunkKeyOf(raw);
+    if (!key || chunks[key]) continue;
+    const meta = readChunkMeta(projectId, key);
+    if (meta) chunks[key] = meta;
+  }
+
   const dir = renderDir(projectId, renderId);
   const state = readState(dir, projectId, renderId);
-
-  const parts: RenderPartMeta[] = [];
-  for (const meta of Object.values(state.parts)) {
-    if (meta && typeof meta.index === 'number' && partExists(dir, meta.index)) {
-      parts.push(meta);
-    }
-  }
-  parts.sort((a, b) => a.index - b.index);
-
   let final: (RenderFinalMeta & { url: string }) | null = null;
   if (state.final) {
     try {
       const st = fs.statSync(finalPath(dir));
       if (st.size > 0) {
-        final = {
-          ...state.final,
-          bytes: st.size,
-          url: `/api/render/final?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(renderId)}`
-        };
+        final = { ...state.final, bytes: st.size, url: finalUrlFor(projectId, renderId) };
       }
     } catch {
       final = null;
     }
   }
 
-  return res.json({ ok: true, projectId, renderId, parts, final });
+  return res.json({ ok: true, projectId, renderId, chunks, final });
 });
 
 /**
- * POST /api/render/part/prepare
- * Body: { projectId, renderId, index, fingerprint, totalParts, manifest }
- * Returns { skip: true } when an identical part is already complete, otherwise
- * the upload URL for the raw video-only MP4.
+ * POST /api/render/chunk/prepare
+ * Body: { projectId, key, manifest }
+ * Returns { skip: true } when this exact chunk is already stored, otherwise the
+ * upload URL for the raw video-only MP4. The manifest (scene audio URLs and
+ * truncated durations) is written next to the chunk so the upload handler can
+ * mux it without holding state in memory.
  */
-renderRouter.post('/part/prepare', async (req, res) => {
+renderRouter.post('/chunk/prepare', async (req, res) => {
   try {
     const body = req.body || {};
     const projectId = String(body.projectId || '');
-    const renderId = renderIdOf(body.renderId);
-    const index = Number(body.index);
-    const totalParts = Number(body.totalParts);
-    const fingerprint = String(body.fingerprint || '');
+    const key = chunkKeyOf(body.key);
     const manifest = body.manifest as RenderPartManifest | undefined;
 
-    if (!renderId) return res.status(400).json({ error: 'renderId is required' });
-    if (!Number.isInteger(index) || index < 0) return res.status(400).json({ error: 'index is invalid' });
-    if (!Number.isInteger(totalParts) || totalParts < 1) return res.status(400).json({ error: 'totalParts is invalid' });
-    if (!fingerprint) return res.status(400).json({ error: 'fingerprint is required' });
+    if (!key) return res.status(400).json({ error: 'key is invalid' });
     if (!manifest || !Array.isArray(manifest.scenes) || manifest.scenes.length === 0) {
       return res.status(400).json({ error: 'manifest.scenes is required' });
     }
@@ -447,91 +528,63 @@ renderRouter.post('/part/prepare', async (req, res) => {
       return res.status(400).json({ error: 'manifest.fps and manifest.durationSec are required' });
     }
 
-    const dir = renderDir(projectId, renderId);
-    const pdir = partsDir(dir);
-    await fsp.mkdir(pdir, { recursive: true });
-    if (index === 0) await cleanupOtherRenders(projectId, renderId);
+    const existing = readChunkMeta(projectId, key);
+    if (existing) return res.json({ ok: true, skip: true, chunk: existing });
 
-    const state = readState(dir, projectId, renderId);
-    if (state.final && fs.existsSync(finalPath(dir))) {
-      return res.json({
-        ok: true,
-        skip: true,
-        final: {
-          ...state.final,
-          url: `/api/render/final?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(renderId)}`
-        }
-      });
-    }
+    const wdir = workDir(projectId);
+    await fsp.mkdir(wdir, { recursive: true });
+    await fsp.mkdir(chunksDir(projectId), { recursive: true });
+    await fsp.writeFile(path.join(wdir, `manifest-${key}.json`), JSON.stringify(manifest), 'utf-8');
 
-    // A fresh render for this id: forget parts beyond the new part count.
-    let changed = false;
-    for (const key of Object.keys(state.parts)) {
-      if (Number(key) >= totalParts) {
-        delete state.parts[key];
-        changed = true;
-      }
-    }
-    if (changed) writeState(dir, state);
-
-    const existing = state.parts[String(index)];
-    if (existing && existing.fingerprint === fingerprint && partExists(dir, index)) {
-      return res.json({ ok: true, skip: true, part: existing });
-    }
-
-    // Stale or mismatched part: drop it before accepting new bytes.
-    if (existing) {
-      delete state.parts[String(index)];
-      writeState(dir, state);
-    }
-    await fsp.rm(partFile(dir, index), { force: true }).catch(() => undefined);
-    await fsp.writeFile(manifestFile(dir, index), JSON.stringify(manifest), 'utf-8');
-
-    const query = new URLSearchParams({
-      projectId,
-      renderId,
-      index: String(index),
-      fingerprint
-    });
-    return res.json({ ok: true, skip: false, uploadUrl: `/api/render/part-video?${query.toString()}` });
+    const query = new URLSearchParams({ projectId, key });
+    return res.json({ ok: true, skip: false, uploadUrl: `/api/render/chunk-video?${query.toString()}` });
   } catch (error: any) {
-    console.warn('[Render] prepare failed:', error?.message || error);
+    console.warn('[Render] chunk prepare failed:', error?.message || error);
     return res.status(500).json({ error: String(error?.message || error) });
   }
 });
 
 /**
- * POST /api/render/part-video?projectId&renderId&index&fingerprint
- * Raw body: video-only MP4 (H.264). Streams to disk, muxes audio, responds
- * with the completed part metadata. Memory use is a few MB regardless of size.
+ * POST /api/render/chunk-video?projectId&key
+ * Raw body: video-only MP4 (H.264). Streams to disk, muxes audio, stores the
+ * chunk under its content key. Memory use is a few MB regardless of size.
  */
-renderRouter.post('/part-video', async (req, res) => {
+renderRouter.post('/chunk-video', async (req, res) => {
   const projectId = String(req.query.projectId || '');
-  const renderId = renderIdOf(req.query.renderId);
-  const index = Number(req.query.index);
-  const fingerprint = String(req.query.fingerprint || '');
-  if (!renderId || !Number.isInteger(index) || index < 0 || !fingerprint) {
+  const key = chunkKeyOf(req.query.key);
+  if (!key) {
     req.resume();
-    return res.status(400).json({ error: 'projectId, renderId, index and fingerprint are required' });
+    return res.status(400).json({ error: 'projectId and key are required' });
   }
 
-  const dir = renderDir(projectId, renderId);
-  const pdir = partsDir(dir);
-  const rawVideo = path.join(pdir, `raw-${String(index).padStart(5, '0')}.mp4`);
-  const finalOut = partFile(dir, index);
+  const wdir = workDir(projectId);
+  // Unique raw path per request: the background renderer and a resumed export
+  // may briefly race to upload the same content key; they must never write
+  // into the same file at once.
+  const rawVideo = path.join(
+    wdir,
+    `raw-${key}-${process.pid}-${Date.now()}-${crypto.randomBytes(4).toString('hex')}.mp4`
+  );
+  const mfPath = path.join(wdir, `manifest-${key}.json`);
+  const finalOut = chunkFile(projectId, key);
+  const tmpOut = path.join(wdir, `out-${key}-${process.pid}-${Date.now()}.tmp.mp4`);
 
   try {
-    const mfPath = manifestFile(dir, index);
+    const already = readChunkMeta(projectId, key);
+    if (already) {
+      req.resume();
+      return res.json({ ok: true, skip: true, chunk: already });
+    }
     if (!fs.existsSync(mfPath)) {
       req.resume();
-      return res.status(409).json({ error: 'Prepare this part before uploading it.' });
+      return res.status(409).json({ error: 'Prepare this chunk before uploading it.' });
     }
     const manifest = JSON.parse(await fsp.readFile(mfPath, 'utf-8')) as RenderPartManifest;
 
     const declared = Number(req.headers['content-length'] || 0);
     if (declared > MAX_PART_BYTES) {
       req.resume();
-      return res.status(413).json({ error: 'Part is too large.' });
+      return res.status(413).json({ error: 'Chunk is too large.' });
     }
 
     // Count bytes inside the pipeline (attaching a 'data' listener directly to
@@ -541,7 +594,7 @@ renderRouter.post('/part-video', async (req, res) => {
       transform(chunk: Buffer, _enc, cb) {
         bytes += chunk.length;
         if (bytes > MAX_PART_BYTES) {
-          cb(new Error('Part upload exceeded the size limit.'));
+          cb(new Error('Chunk upload exceeded the size limit.'));
           return;
         }
         cb(null, chunk);
@@ -552,7 +605,7 @@ renderRouter.post('/part-video', async (req, res) => {
     } catch (streamErr: any) {
       await fsp.rm(rawVideo, { force: true }).catch(() => undefined);
       if (!res.headersSent) {
-        return res.status(400).json({ error: `Video part upload failed: ${streamErr?.message || streamErr}` });
+        return res.status(400).json({ error: `Video chunk upload failed: ${streamErr?.message || streamErr}` });
       }
       return undefined;
     }
@@ -561,130 +614,159 @@ renderRouter.post('/part-video', async (req, res) => {
       return res.status(400).json({ error: 'No video data was received.' });
     }
 
-    const tmpOut = `${finalOut}.tmp.mp4`;
+    await fsp.mkdir(chunksDir(projectId), { recursive: true });
     await fsp.rm(tmpOut, { force: true }).catch(() => undefined);
-    const { durationSec } = await muxPartAudio(dir, index, manifest, rawVideo, tmpOut);
-    await fsp.rename(tmpOut, finalOut);
+    const { durationSec } = await muxPartAudio(wdir, key, manifest, rawVideo, tmpOut);
+    // Another request for the same content may have finished while this one
+    // was encoding/uploading: keep whichever landed first.
+    const raced = readChunkMeta(projectId, key);
+    if (raced) {
+      await fsp.rm(tmpOut, { force: true }).catch(() => undefined);
+    } else {
+      try {
+        await fsp.rename(tmpOut, finalOut);
+      } catch {
+        await fsp.rm(finalOut, { force: true }).catch(() => undefined);
+        await fsp.rename(tmpOut, finalOut);
+      }
+      const stat = await fsp.stat(finalOut);
+      const meta: RenderChunkMeta = {
+        key,
+        file: path.basename(finalOut),
+        bytes: stat.size,
+        durationSec,
+        scenes: manifest.scenes.length,
+        completedAt: Date.now()
+      };
+      writeChunkMeta(projectId, meta);
+    }
     await fsp.rm(rawVideo, { force: true }).catch(() => undefined);
     await fsp.rm(mfPath, { force: true }).catch(() => undefined);
+    await fsp.rm(tmpOut, { force: true }).catch(() => undefined);
 
-    const stat = await fsp.stat(finalOut);
-    const part: RenderPartMeta = {
-      index,
-      fingerprint,
-      file: path.basename(finalOut),
-      bytes: stat.size,
-      durationSec,
-      scenes: manifest.scenes.length,
-      completedAt: Date.now()
-    };
-    const state = readState(dir, projectId, renderId);
-    // A finalize may have raced an upload retry; never resurrect parts of a
-    // finished render.
-    if (!state.final) {
-      state.parts[String(index)] = part;
-      writeState(dir, state);
-    }
-    return res.json({ ok: true, part });
+    const stored = readChunkMeta(projectId, key);
+    if (!stored) throw new Error('Chunk was muxed but could not be verified on disk.');
+    return res.json({ ok: true, chunk: stored });
   } catch (error: any) {
-    console.warn(`[Render] part ${index + 1} failed:`, error?.message || error);
+    console.warn(`[Render] chunk ${key} failed:`, error?.message || error);
     await fsp.rm(rawVideo, { force: true }).catch(() => undefined);
-    await fsp.rm(`${finalOut}.tmp.mp4`, { force: true }).catch(() => undefined);
+    await fsp.rm(tmpOut, { force: true }).catch(() => undefined);
     if (!res.headersSent) {
-      return res.status(500).json({ error: `Could not finish render part ${index + 1}: ${error?.message || error}` });
+      return res.status(500).json({ error: `Could not finish render chunk: ${error?.message || error}` });
     }
     return undefined;
   }
 });
 
 /**
- * POST /api/render/finalize  Body: { projectId, renderId, expectedParts }
- * Losslessly joins all completed parts into final.mp4, then deletes the
- * intermediate parts to reclaim disk space.
+ * POST /api/render/finalize  Body: { projectId, renderId, keys: string[] }
+ * Losslessly joins the ordered content-keyed chunks into final.mp4. Older
+ * finals of the project are removed first to free disk; chunks that are part
+ * of this timeline are kept (content-keyed) so a later small edit only has to
+ * re-render the chunks whose content changed. Chunks no longer referenced are
+ * pruned.
  */
 renderRouter.post('/finalize', async (req, res) => {
   const projectId = String(req.body?.projectId || '');
   const renderId = renderIdOf(req.body?.renderId);
-  const expectedParts = Number(req.body?.expectedParts);
-  if (!renderId || !Number.isInteger(expectedParts) || expectedParts < 1) {
-    return res.status(400).json({ error: 'projectId, renderId and expectedParts are required' });
+  const rawKeys: unknown[] = Array.isArray(req.body?.keys) ? req.body.keys : [];
+  const keys: string[] = [];
+  for (const raw of rawKeys.slice(0, MAX_CHUNKS_PER_REQUEST)) {
+    const key = chunkKeyOf(raw);
+    if (!key) {
+      return res.status(400).json({ error: 'keys contains an invalid chunk key' });
+    }
+    keys.push(key);
+  }
+  if (!renderId || keys.length === 0) {
+    return res.status(400).json({ error: 'projectId, renderId and keys are required' });
   }
   const dir = renderDir(projectId, renderId);
-  const url = `/api/render/final?projectId=${encodeURIComponent(projectId)}&renderId=${encodeURIComponent(renderId)}`;
+  const url = finalUrlFor(projectId, renderId);
+  const listHash = chunksHashOf(keys);
   try {
     const state = readState(dir, projectId, renderId);
-    if (state.final && state.final.parts === expectedParts && fs.existsSync(finalPath(dir))) {
+    if (state.final && state.final.chunksHash === listHash && fs.existsSync(finalPath(dir))) {
       return res.json({ ok: true, url, bytes: state.final.bytes, parts: state.final.parts, durationSec: state.final.durationSec });
     }
-    if (state.final) {
-      // Timeline changed within the same render id (should not happen): redo.
-      state.final = undefined;
-      writeState(dir, state);
-    }
 
-    const missing: number[] = [];
-    const parts: RenderPartMeta[] = [];
-    for (let i = 0; i < expectedParts; i++) {
-      const meta = state.parts[String(i)];
-      if (!meta || !partExists(dir, i)) missing.push(i);
-      else parts.push(meta);
+    const missing: string[] = [];
+    const metas: RenderChunkMeta[] = [];
+    for (const key of keys) {
+      const meta = readChunkMeta(projectId, key);
+      if (!meta) missing.push(key);
+      else metas.push(meta);
     }
     if (missing.length > 0) {
       return res.status(409).json({
-        error: `Render is not complete yet (${missing.length} part${missing.length === 1 ? '' : 's'} missing).`,
-        missing
+        error: `Render is not complete yet (${missing.length} chunk${missing.length === 1 ? '' : 's'} missing).`,
+        missing: missing.slice(0, 50)
       });
     }
 
-    const listPath = path.join(partsDir(dir), 'concat.txt');
-    const lines = parts.map((p) => `file '${partFile(dir, p.index).replace(/\\/g, '/').replace(/'/g, "'\\''")}'`);
+    // Free disk before writing the new final: older finals (other render ids)
+    // and any stale final in this dir are no longer the current timeline.
+    await cleanupOtherRenders(projectId, renderId);
+    await fsp.mkdir(dir, { recursive: true });
+    await fsp.rm(finalPath(dir), { force: true }).catch(() => undefined);
+
+    const wdir = workDir(projectId);
+    await fsp.mkdir(wdir, { recursive: true });
+    const listPath = path.join(wdir, `concat-${renderId}.txt`);
+    const lines = keys.map((key) => `file '${chunkFile(projectId, key).replace(/\\/g, '/').replace(/'/g, "'\\''")}'`);
     await fsp.writeFile(listPath, lines.join('\n') + '\n', 'utf-8');
 
     const tmpFinal = path.join(dir, 'final.tmp.mp4');
     await fsp.rm(tmpFinal, { force: true }).catch(() => undefined);
-    await runProcess('ffmpeg', [
-      '-hide_banner',
-      '-loglevel',
-      'error',
-      '-y',
-      '-f',
-      'concat',
-      '-safe',
-      '0',
-      '-i',
-      listPath,
-      '-c',
-      'copy',
-      '-movflags',
-      '+faststart',
-      '-f',
-      'mp4',
-      tmpFinal
-    ]);
-    const stat = await fsp.stat(tmpFinal);
-    if (!stat.isFile() || stat.size === 0) throw new Error('ffmpeg produced no final file.');
-    await fsp.rm(finalPath(dir), { force: true }).catch(() => undefined);
-    await fsp.rename(tmpFinal, finalPath(dir));
+    try {
+      await runProcess('ffmpeg', [
+        '-hide_banner',
+        '-loglevel',
+        'error',
+        '-y',
+        '-f',
+        'concat',
+        '-safe',
+        '0',
+        '-i',
+        listPath,
+        '-c',
+        'copy',
+        '-movflags',
+        '+faststart',
+        '-f',
+        'mp4',
+        tmpFinal
+      ]);
+      const stat = await fsp.stat(tmpFinal);
+      if (!stat.isFile() || stat.size === 0) throw new Error('ffmpeg produced no final file.');
+      await fsp.rm(finalPath(dir), { force: true }).catch(() => undefined);
+      await fsp.rename(tmpFinal, finalPath(dir));
 
-    const final: RenderFinalMeta = {
-      file: 'final.mp4',
-      bytes: stat.size,
-      parts: expectedParts,
-      durationSec: parts.reduce((acc, p) => acc + (Number(p.durationSec) || 0), 0),
-      completedAt: Date.now()
-    };
-    state.final = final;
-    writeState(dir, state);
+      const final: RenderFinalMeta = {
+        file: 'final.mp4',
+        bytes: stat.size,
+        parts: keys.length,
+        durationSec: metas.reduce((acc, m) => acc + (Number(m.durationSec) || 0), 0),
+        completedAt: Date.now(),
+        chunksHash: listHash
+      };
+      state.final = final;
+      writeState(dir, state);
+      await fsp.rm(listPath, { force: true }).catch(() => undefined);
 
-    // Final file is complete: intermediate parts are no longer needed for
-    // resume (a finished render is returned from state alone).
-    await fsp.rm(partsDir(dir), { recursive: true, force: true }).catch(() => undefined);
-    await fsp.rm(path.join(dir, 'audio-tmp'), { recursive: true, force: true }).catch(() => undefined);
+      // Keep only chunks that belong to the current timeline.
+      await pruneChunks(projectId, new Set(keys));
 
-    return res.json({ ok: true, url, bytes: final.bytes, parts: final.parts, durationSec: final.durationSec });
+      return res.json({ ok: true, url, bytes: final.bytes, parts: final.parts, durationSec: final.durationSec });
+    } catch (err) {
+      await fsp.rm(tmpFinal, { force: true }).catch(() => undefined);
+      await fsp.rm(listPath, { force: true }).catch(() => undefined);
+      throw err;
+    }
   } catch (error: any) {
     console.warn('[Render] finalize failed:', error?.message || error);
-    return res.status(500).json({ error: `Could not join the render parts: ${error?.message || error}` });
+    return res.status(500).json({ error: `Could not join the render chunks: ${error?.message || error}` });
   }
 });
 
