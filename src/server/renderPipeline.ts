@@ -866,8 +866,19 @@ renderRouter.post('/save-copy', async (req, res) => {
     }
     const folder = path.resolve(requested);
     try {
-      await fsp.mkdir(folder, { recursive: true });
-      const fst = await fsp.stat(folder);
+      let fst: fs.Stats | null = null;
+      try {
+        fst = await fsp.stat(folder);
+      } catch {
+        fst = null;
+      }
+      if (!fst) {
+        // Only create the folder when it does not exist yet. Node's recursive
+        // mkdir rejects existing drive roots like "D:\\" with EPERM on Windows,
+        // so stat first and never call mkdir on an existing folder.
+        await fsp.mkdir(folder, { recursive: true });
+        fst = await fsp.stat(folder);
+      }
       if (!fst.isDirectory()) {
         return res.status(400).json({ error: `${folder} is not a folder.` });
       }
