@@ -1,0 +1,37 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 57",
+    "characters": [
+      "Kai",
+      "Maia",
+      "Shunsuke",
+      "Akira",
+      "Kou",
+      "Kaori",
+      "Tomoko",
+      "Atsushi",
+      "Kenta",
+      "Shiori"
+    ],
+    "setting": "Southern border road between the Demon Kingdom and Grandanas Beastfolk Alliance, dark forest ambush",
+    "tone": "Brisk travel pacing shifting into crisp teamwork and playful banter",
+    "premise": "Kai leads the breakaway squad into demon territory, where Tomoko hides their carriage and the team crushes a wolf pack ambush before spotting the prison convoy."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "Horse hooves sliver transition" },
+    { "sceneId": "S21", "reason": "Walking feet crop transition" },
+    { "sceneId": "S25", "reason": "Wolf paw close-up sliver" },
+    { "sceneId": "S36", "reason": "Skill card graphic redundant with S35" },
+    { "sceneId": "S44", "reason": "Smoke silhouette duplicate of S43 blast" },
+    { "sceneId": "S60", "reason": "Bubble-only wide strip carried onto S59 and S61" },
+    { "sceneId": "S67", "reason": "Quiet night transition sliver carried onto S68" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S10", "beat": "Tomoko reveals her Subspace Blessing to stow the carriage" },
+    { "sceneId": "S27", "beat": "Kou shields a classmate with golden Steel Body against wolves" },
+    { "sceneId": "S42", "beat": "Shunsuke wipes out a lunging wolf with Explosion" },
+    { "sceneId": "S51", "beat": "Maia rescues Shunsuke's blind spot with Salamander" },
+    { "sceneId": "S71", "beat": "Kai's radar eye spots the demon prison carriage ahead" }
+  ]
+}

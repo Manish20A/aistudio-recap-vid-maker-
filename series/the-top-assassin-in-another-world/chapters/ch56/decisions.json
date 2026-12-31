@@ -1,0 +1,39 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 56",
+    "characters": [
+      "Kai",
+      "Maia",
+      "Shunsuke",
+      "Akira",
+      "Kou",
+      "Kaori",
+      "Atsushi",
+      "Kenta",
+      "Shuji",
+      "Isabelle"
+    ],
+    "setting": "Castle courtyard at night, palace balcony flashback, and breakaway camp around a forest campfire",
+    "tone": "Strategic, tense, sharp cause-and-effect momentum",
+    "premise": "After the class fractures, Kai recruits Shunsuke's breakaway faction to intercept a demon prison convoy carrying the captured cat beastfolk princess."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "Boot sliver transition without new visual information" },
+    { "sceneId": "S28", "reason": "Campfire sparks transition carried onto S30" },
+    { "sceneId": "S29", "reason": "Firewood transition strip without characters" },
+    { "sceneId": "S32", "reason": "Bubble-only panel carried onto S31 and S33" },
+    { "sceneId": "S52", "reason": "Bubble-only panel carried onto S51 and S53" },
+    { "sceneId": "S63", "reason": "Overhead murmur panel redundant with surrounding beats" },
+    { "sceneId": "S66", "reason": "Leg sliver crop as Shunsuke jumps up" },
+    { "sceneId": "S72", "reason": "Blank credits strip" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S01", "beat": "Hook: Kai confronts Shunsuke's breakaway group at night" },
+    { "sceneId": "S16", "beat": "Kai lays out three possible paths after the class splits" },
+    { "sceneId": "S25", "beat": "Kai chooses to bring a neutral third faction into the war" },
+    { "sceneId": "S33", "beat": "Kai reveals the demons captured a cat beastfolk princess" },
+    { "sceneId": "S51", "beat": "Kai recruits Shunsuke's Explosion as bait for the convoy ambush" },
+    { "sceneId": "S71", "beat": "Shunsuke reluctantly agrees after Kou reminds him of his goal" }
+  ]
+}

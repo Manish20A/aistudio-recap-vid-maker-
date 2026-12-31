@@ -1,0 +1,37 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 60",
+    "characters": [
+      "Shina",
+      "Kai",
+      "Shunsuke",
+      "Kaori",
+      "Atsushi",
+      "Kenta",
+      "Tomoko",
+      "Maia",
+      "Shiori"
+    ],
+    "setting": "Demon prison carriage, forest trail clearing outside, and nighttime campfire",
+    "tone": "Tense close-quarters duel easing into grounded negotiation and a sharp betrayal cliffhanger",
+    "premise": "Kai frees Shina, subdues her claw attack with Thunder Shock, and earns her cooperation at camp—only for Shina to warn of a traitor inside the Beastfolk Alliance leadership."
+  },
+  "drops": [
+    { "sceneId": "S18", "reason": "Bubble-only panel carried onto S21" },
+    { "sceneId": "S19", "reason": "Mouth sliver crop transition" },
+    { "sceneId": "S20", "reason": "Jaw sliver crop transition" },
+    { "sceneId": "S24", "reason": "SFX-only FWIP strip carried onto S25" },
+    { "sceneId": "S60", "reason": "Bubble-only panel carried onto S59 and S61" },
+    { "sceneId": "S72", "reason": "Small chibi gag strip carried onto S73" },
+    { "sceneId": "S74", "reason": "Mouth sliver teaser carried onto full reveal in S75" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S04", "beat": "Kai cuts Shina's rope and bluntly admits he plans to use her" },
+    { "sceneId": "S13", "beat": "Shina sprouts beast claws and bursts out of the carriage" },
+    { "sceneId": "S21", "beat": "Kai halts Shina with Thunder Shock Law Sorcery and pins her" },
+    { "sceneId": "S43", "beat": "Shunsuke sends a surviving demon running with a threat for the Demon Lord" },
+    { "sceneId": "S65", "beat": "Kai pitches Shina on serving as diplomatic leverage with Grandanas" },
+    { "sceneId": "S75", "beat": "Cliffhanger: Shina warns a traitor hides among the Beastfolk Alliance leaders" }
+  ]
+}

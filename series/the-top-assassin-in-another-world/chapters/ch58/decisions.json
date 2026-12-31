@@ -1,0 +1,37 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 58",
+    "characters": [
+      "Kai",
+      "Maia",
+      "Shunsuke",
+      "Akira",
+      "Kou",
+      "Kaori",
+      "Tomoko",
+      "Atsushi",
+      "Kenta",
+      "Jaganda",
+      "Shina"
+    ],
+    "setting": "Forest road beside the demon prison convoy at night",
+    "tone": "Tactical buildup exploding into urgent ambush action",
+    "premise": "Kai scans commander Jaganda and sets a multi-team ambush, interrupting Jaganda inside the carriage right as Shunsuke blasts the convoy."
+  },
+  "drops": [
+    { "sceneId": "S10", "reason": "Bubble-only panel carried onto S09 and S11" },
+    { "sceneId": "S14", "reason": "Waist back-view sliver transition" },
+    { "sceneId": "S15", "reason": "Bubble-only panel carried onto S16" },
+    { "sceneId": "S20", "reason": "Bubble-only panel carried onto S19 and S21" },
+    { "sceneId": "S31", "reason": "Bubble-only panel carried onto S30 and S32" },
+    { "sceneId": "S39", "reason": "Curtain pull transition carried straight onto Shina reveal in S40" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S07", "beat": "Appraisal exposes High-Rank Demon commander Jaganda's full stats" },
+    { "sceneId": "S16", "beat": "Kai assigns Shunsuke to lead the frontal distraction while teams free Shina" },
+    { "sceneId": "S41", "beat": "Bound cat beastfolk princess Shina is introduced inside the carriage" },
+    { "sceneId": "S57", "beat": "Shunsuke's explosion interrupts Jaganda threatening Shina" },
+    { "sceneId": "S75", "beat": "Jaganda charges Shunsuke straight into a roaring blast" }
+  ]
+}

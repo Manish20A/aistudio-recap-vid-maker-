@@ -1,0 +1,40 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 59",
+    "characters": [
+      "Shunsuke",
+      "Jaganda",
+      "Shina",
+      "Kou",
+      "Kaori",
+      "Maia",
+      "Akira",
+      "Atsushi",
+      "Kenta",
+      "Kai"
+    ],
+    "setting": "Forest ambush road around the demon prison carriage at night",
+    "tone": "High-octane duel choreography with clever tactical reversals",
+    "premise": "Shunsuke trades blows with Jaganda, baits his spear barrage, and blasts him down with Blast Cannon while Kai slips inside the carriage to reach Shina."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "Smoke billow tail carried onto S03" },
+    { "sceneId": "S07", "reason": "Spear slash blur sliver transition" },
+    { "sceneId": "S11", "reason": "Bubble-only panel carried onto S10 and S13" },
+    { "sceneId": "S12", "reason": "Bubble-only panel carried onto S10 and S13" },
+    { "sceneId": "S21", "reason": "Bubble-only panel carried onto S20 and S22" },
+    { "sceneId": "S37", "reason": "Bubble-only panel carried onto S38" },
+    { "sceneId": "S39", "reason": "Narrow reaction sliver carried onto S40" },
+    { "sceneId": "S57", "reason": "SFX-only SWISH strip carried onto S56 and S58" },
+    { "sceneId": "S82", "reason": "Blank credits strip" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S03", "beat": "Shunsuke leaps through the blast smoke to tag Jaganda" },
+    { "sceneId": "S30", "beat": "Shunsuke detonates a planted Landmine beneath Jaganda's mount" },
+    { "sceneId": "S41", "beat": "Jaganda's Thrust Barrage grazes Shunsuke's guarded chest" },
+    { "sceneId": "S61", "beat": "Shunsuke unveils Blast Cannon at maximum firepower to beat Jaganda" },
+    { "sceneId": "S70", "beat": "Shunsuke's Appraisal card shows Attack S and his updated Blessings" },
+    { "sceneId": "S79", "beat": "Kai slips inside the prison carriage to confront Shina" }
+  ]
+}
