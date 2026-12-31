@@ -1,0 +1,55 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 61",
+    "characters": [
+      "Shunsuke",
+      "Shina",
+      "Shuji",
+      "Reina",
+      "Rin",
+      "Ryoya",
+      "Kaori",
+      "Kou",
+      "Heinrich",
+      "Amelia",
+      "Mirei",
+      "Kai",
+      "Maia"
+    ],
+    "setting": "Neutrat city gates, royal meeting hall, and tavern briefing one week later",
+    "tone": "Brisk political turn with sharp comedy and quiet scheming",
+    "premise": "Shunsuke marches back into Neutrat with rescued princess Shina to negotiate a Grandanas alliance, prompting Heinrich and Amelia to assemble an envoy team that Kai secretly plans to shadow."
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S07", "reason": "Sword slash motion blur sliver" },
+    { "sceneId": "S20", "reason": "Bubble-only panel carried onto S19 and S21" },
+    { "sceneId": "S23", "reason": "Third-party scanlation promo with bubble text carried onto S22" },
+    { "sceneId": "S28", "reason": "Bubble-only panel carried onto S27 and S29" },
+    { "sceneId": "S32", "reason": "Bubble-only panel carried onto S31" },
+    { "sceneId": "S36", "reason": "Empty table sliver crop" },
+    { "sceneId": "S43", "reason": "Third-party scanlation promo with bubble text carried onto S44" },
+    { "sceneId": "S54", "reason": "Bubble-only panel carried onto S53" },
+    { "sceneId": "S58", "reason": "Bubble-only panel carried onto S57" },
+    { "sceneId": "S59", "reason": "Bubble-only panel carried onto S60" },
+    { "sceneId": "S62", "reason": "Bubble-only panel carried onto S61" },
+    { "sceneId": "S66", "reason": "Blank shoulder crop sliver" },
+    { "sceneId": "S69", "reason": "Bubble-only panel carried onto S68" },
+    { "sceneId": "S78", "reason": "Sky transition panel" },
+    { "sceneId": "S80", "reason": "Collar crop transition sliver" },
+    { "sceneId": "S82", "reason": "Bubble-only panel carried onto S83" },
+    { "sceneId": "S87", "reason": "Bubble-only panel carried onto S88" },
+    { "sceneId": "S90", "reason": "Bubble-only panel carried onto S91" },
+    { "sceneId": "S92", "reason": "Third-party scanlation end banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S04", "beat": "Shunsuke's breakaway squad marches back to Neutrat with Shina" },
+    { "sceneId": "S25", "beat": "Rin stops the guards with Mind Control chains while Ryoya calms them" },
+    { "sceneId": "S49", "beat": "Shunsuke reveals rescued princess Shina inside the council chamber" },
+    { "sceneId": "S65", "beat": "Amelia proposes a formal alliance campaign against the Demon Lord" },
+    { "sceneId": "S77", "beat": "One week later, Heinrich selects the diplomatic envoy team" },
+    { "sceneId": "S91", "beat": "Kai reveals he will shadow the envoy team to Grandanas separately" }
+  ]
+}

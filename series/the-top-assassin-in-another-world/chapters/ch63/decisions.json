@@ -1,0 +1,40 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 63",
+    "characters": [
+      "Kai",
+      "Maia",
+      "Reina",
+      "Shuji",
+      "Ryoya",
+      "Rin",
+      "Heinrich",
+      "Shina"
+    ],
+    "setting": "Forest highway ambush clearing, nighttime campfire, and border road into Grandanas",
+    "tone": "Controlled power flex shifting into candid campfire honesty and a sharp ambush cliffhanger",
+    "premise": "Kai casually neutralizes Reina's enraged fireball attack with Thunder Shock, discusses Leonora openly around Heinrich's campfire, and leads the envoy straight into a beastfolk patrol ambush."
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S26", "reason": "Blank white line spacer" },
+    { "sceneId": "S27", "reason": "Speech bubble tail sliver" },
+    { "sceneId": "S31", "reason": "Smoke tail blur panel" },
+    { "sceneId": "S34", "reason": "Bubble-only panel carried onto S35" },
+    { "sceneId": "S44", "reason": "Third-party scanlation promo fog banner" },
+    { "sceneId": "S49", "reason": "Bubble-only panel carried onto S48" },
+    { "sceneId": "S69", "reason": "Bubble-only panel carried onto S68" },
+    { "sceneId": "S82", "reason": "Third-party scanlation promo over tail crop" },
+    { "sceneId": "S83", "reason": "Third-party comic credits card" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S12", "beat": "Reina hurls a massive fireball straight at Kai calling him a traitor" },
+    { "sceneId": "S22", "beat": "Kai pulls Reina off her horse unscathed and zaps her with Thunder Shock" },
+    { "sceneId": "S43", "beat": "Rin restrains stubborn Reina inside glowing pink chains" },
+    { "sceneId": "S52", "beat": "Around the campfire, Kai bluntly admits he killed Leonora because she was trouble" },
+    { "sceneId": "S76", "beat": "A warning arrow drops right before Shuji's horse inside beastfolk borders" },
+    { "sceneId": "S80", "beat": "A blonde beastfolk commander confronts the envoy surrounded in the forest" }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 62",
+    "characters": [
+      "Heinrich",
+      "Shuji",
+      "Reina",
+      "Ryoya",
+      "Rin",
+      "Kai",
+      "Maia",
+      "Shina"
+    ],
+    "setting": "Forest highway leading from Neutrat toward the Grandanas Beastfolk Alliance",
+    "tone": "Wry banter sharpening into political deduction and an explosive cliffhanger",
+    "premise": "As Heinrich leads the envoy toward Grandanas, he deduces Kai is the Saint Killer working secretly with the students—prompting Kai and Maia to step onto the road into Reina's fury."
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S18", "reason": "Bubble-only panel carried onto S19" },
+    { "sceneId": "S30", "reason": "Bubble-only panel carried onto S29" },
+    { "sceneId": "S33", "reason": "Bubble-only panel carried onto S32" },
+    { "sceneId": "S35", "reason": "Bubble-only panel carried onto S34" },
+    { "sceneId": "S37", "reason": "Tree canopy transition sliver" },
+    { "sceneId": "S41", "reason": "Bubble-only panel carried onto S40" },
+    { "sceneId": "S46", "reason": "Bubble-only panel carried onto S45" },
+    { "sceneId": "S54", "reason": "Bubble-only panel carried onto S53" },
+    { "sceneId": "S58", "reason": "Blurry leg sliver transition" },
+    { "sceneId": "S62", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S63", "reason": "Bubble-only panel carried onto S64" },
+    { "sceneId": "S73", "reason": "Feet crop sliver transition" },
+    { "sceneId": "S76", "reason": "Blank black spacer strip" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S03", "beat": "Heinrich departs Neutrat with the diplomatic convoy" },
+    { "sceneId": "S19", "beat": "Kai and Maia shadow the convoy silently through the tall grass" },
+    { "sceneId": "S38", "beat": "Heinrich deduces someone works from the shadows with the hero class" },
+    { "sceneId": "S47", "beat": "Heinrich names the secret ally as the Saint Killer" },
+    { "sceneId": "S64", "beat": "Kai and Maia step straight onto the road to greet the convoy" },
+    { "sceneId": "S75", "beat": "Reina snaps furiously demanding how Kai dares show himself" }
+  ]
+}

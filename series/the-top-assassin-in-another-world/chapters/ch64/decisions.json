@@ -1,0 +1,44 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 64",
+    "characters": [
+      "Rune",
+      "Shuji",
+      "Reina",
+      "Ryoya",
+      "Shina",
+      "Heinrich",
+      "Kai",
+      "Rin",
+      "Maia"
+    ],
+    "setting": "Border forest trail inside Grandanas and approach to capital city Mainsleia",
+    "tone": "Crisp non-lethal skirmish turning into heartfelt truce and grand arrival",
+    "premise": "Shuji, Rin, and Maia subdue Rune's furious beastfolk patrol without bloodshed until Shina clears up the misunderstanding, prompting Rune to escort the envoy to the federation capital Mainsleia."
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S12", "reason": "Bubble-only panel carried onto S11 and S13" },
+    { "sceneId": "S25", "reason": "SFX-only UWAAAA panel carried onto S26" },
+    { "sceneId": "S27", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S30", "reason": "Blank motion streak sliver" },
+    { "sceneId": "S34", "reason": "Blank blue slash sliver" },
+    { "sceneId": "S42", "reason": "Third-party scanlation promo with bubble text carried onto S41" },
+    { "sceneId": "S43", "reason": "Bubble-only shout carried onto S44" },
+    { "sceneId": "S49", "reason": "Bubble-only line carried onto S50" },
+    { "sceneId": "S51", "reason": "Bubble-only callout carried onto S52" },
+    { "sceneId": "S65", "reason": "Bubble-only line carried onto S64" },
+    { "sceneId": "S66", "reason": "Third-party scanlation sky promo" },
+    { "sceneId": "S77", "reason": "Blank white spacer" },
+    { "sceneId": "S80", "reason": "Third-party scanlation sky promo" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S10", "beat": "Shina steps out of the carriage claiming the humans rescued her" },
+    { "sceneId": "S29", "beat": "Shuji dismantles Rune's warriors non-lethally using Superspeed" },
+    { "sceneId": "S41", "beat": "Rin pins the archers in pink chains while Maia pushes back warriors with Sylph" },
+    { "sceneId": "S60", "beat": "Shuji catches Rune's charging blade barehanded and halts the fight" },
+    { "sceneId": "S70", "beat": "Rune bows in tears begging forgiveness once Shina confirms her rescue" },
+    { "sceneId": "S85", "beat": "The envoy arrives overlooking Mainsleia, capital of the Grandanas Alliance" }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "storyBible": {
+    "title": "The Top Assassin in Another World",
+    "chapter": "Chapter 65",
+    "characters": [
+      "Shuji",
+      "Kai",
+      "Maia",
+      "Ryoya",
+      "Heinrich",
+      "Shina",
+      "Alto",
+      "Edgar",
+      "Camilla",
+      "Max",
+      "Niels"
+    ],
+    "setting": "Mainsleia city streets and Grandanas parliament council chamber",
+    "tone": "Tense political negotiation shifting into sharp intrigue and a traitor cliffhanger",
+    "premise": "Shina reunites with her father Alto, Chief of the Feline Tribe, who hosts parliament talks where Alto and Edgar back an alliance while Camilla, Max, and suspiciously changed Dogmen chief Niels oppose—drawing Kai's Appraisal eye straight onto Niels."
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S14", "reason": "Bubble-only panel carried onto S13" },
+    { "sceneId": "S16", "reason": "Bubble-only shout carried onto S18" },
+    { "sceneId": "S21", "reason": "Bubble-only panel carried onto S22" },
+    { "sceneId": "S31", "reason": "Boots crop transition sliver" },
+    { "sceneId": "S36", "reason": "Bubble-only transition carried onto S37" },
+    { "sceneId": "S42", "reason": "Bubble-only line carried onto S41" },
+    { "sceneId": "S54", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S58", "reason": "Blank bubble crop sliver" },
+    { "sceneId": "S62", "reason": "Bubble-only line carried onto S63" },
+    { "sceneId": "S67", "reason": "Bubble-only fragment carried onto S68" },
+    { "sceneId": "S68", "reason": "Bubble-only line carried onto S66" },
+    { "sceneId": "S71", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S72", "reason": "Bubble-only line carried onto S73" },
+    { "sceneId": "S83", "reason": "Bubble-only line carried onto S82" },
+    { "sceneId": "S90", "reason": "Third-party scanlation end promo banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S22", "beat": "Alto, Chief of the Feline Tribe, sweeps Shina into a tearful hug" },
+    { "sceneId": "S38", "beat": "The five tribal chiefs debate the human alliance inside parliament" },
+    { "sceneId": "S55", "beat": "Shuji boldly admits they aim to defeat the Demon Lord" },
+    { "sceneId": "S70", "beat": "Werewolf Chief Edgar joins Alto in backing the alliance" },
+    { "sceneId": "S79", "beat": "Shina confronts Niels for suddenly turning against humans" },
+    { "sceneId": "S87", "beat": "Cliffhanger: Kai's glowing crimson Appraisal eye locks onto Niels" }
+  ]
+}
