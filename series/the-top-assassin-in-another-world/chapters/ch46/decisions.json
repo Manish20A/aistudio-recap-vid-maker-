@@ -1,0 +1,44 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Isabelle Valdra",
+      "Winburg",
+      "Elbana Kellet",
+      "Shuji Mido",
+      "Shiori Honno",
+      "Reina Nagase",
+      "Shunsuke Arashi",
+      "Heinrich",
+      "Stone Gaia"
+    ],
+    "terms": [
+      "Elite Four",
+      "Demon Lord",
+      "Fort Truss",
+      "Neutrat"
+    ],
+    "setting": "Neutrat plaza, Sage Elbana's cottage, and Fort Truss infirmary."
+  },
+  "drops": [
+    { "sceneId": "S06", "reason": "Tiny eye/SFX transition slice already covered by S05 and S07." },
+    { "sceneId": "S12", "reason": "Bubble-only panel; line carried onto S11." },
+    { "sceneId": "S17", "reason": "Bubble-only panel; line carried onto S18." },
+    { "sceneId": "S27", "reason": "Footstep close-up filler between S26 and S28." },
+    { "sceneId": "S34", "reason": "Walking feet cut between S33 and S35." },
+    { "sceneId": "S38", "reason": "Bubble-only panel; line carried onto S37." },
+    { "sceneId": "S40", "reason": "Bubble-only panel; line carried onto S39." },
+    { "sceneId": "S62", "reason": "Bubble-only thought panel; line carried onto S61." },
+    { "sceneId": "S65", "reason": "Blank dark wall transition slice before Fort Truss." },
+    { "sceneId": "S72", "reason": "Blank black gradient bar." },
+    { "sceneId": "S74", "reason": "Bubble-only thought panel; line carried onto S73." }
+  ],
+  "keyBeats": [
+    { "sceneId": "S03", "beat": "Kai measures the gap to the remaining Elite Four and the Demon Lord." },
+    { "sceneId": "S18", "beat": "Maia thanks Kai for completing her ten-year revenge against Winburg." },
+    { "sceneId": "S39", "beat": "Isabelle inspects Winburg's corpse and smiles because his death helps her own agenda." },
+    { "sceneId": "S53", "beat": "Elbana warns Kai that Shuji's hero squad was defeated by Stone Gaia." },
+    { "sceneId": "S80", "beat": "Shuji blames himself inside Fort Truss infirmary after the retreat." }
+  ]
+}

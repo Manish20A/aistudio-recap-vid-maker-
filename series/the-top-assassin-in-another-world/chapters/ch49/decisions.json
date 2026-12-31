@@ -1,0 +1,53 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Yumi Kinoshita",
+      "Reina Nagase",
+      "Shuji Mido",
+      "Shunsuke Arashi",
+      "Mirei Hashimoto",
+      "Ryoya Narumi",
+      "Rin Kanzaki",
+      "Stone Gaia"
+    ],
+    "terms": [
+      "Water Manipulation",
+      "Create Water",
+      "Big Wave",
+      "Telekinesis",
+      "Wind Lance",
+      "Mind Control",
+      "Superspeed",
+      "Mud Wall",
+      "Stone Wall",
+      "Expose Weakness"
+    ],
+    "setting": "Fort Aris inner grand hall during the rematch against Stone Gaia."
+  },
+  "drops": [
+    { "sceneId": "S04", "reason": "Tiny partial golem chest strip redundant with S03." },
+    { "sceneId": "S14", "reason": "Beard zoom transition slice after S13." },
+    { "sceneId": "S27", "reason": "Dripping golem calf filler before S28/S29." },
+    { "sceneId": "S28", "reason": "Duplicate dripping mud slice covered by S29." },
+    { "sceneId": "S39", "reason": "Thin water spray slice between S38 and S40." },
+    { "sceneId": "S42", "reason": "Running boots in puddle filler after S40." },
+    { "sceneId": "S49", "reason": "Speedlines boulder drop slice duplicated by S50." },
+    { "sceneId": "S62", "reason": "Dust pillar settling slice covered by S63." },
+    { "sceneId": "S64", "reason": "Blank tiny eye sliver before S65." },
+    { "sceneId": "S73", "reason": "Duplicate flying rock slice after S72." },
+    { "sceneId": "S79", "reason": "Bubble-only slice; line carried onto S80." },
+    { "sceneId": "S80", "reason": "Bubble-only slice; line carried onto S81." },
+    { "sceneId": "S86", "reason": "Water splash tail slice duplicate of S85." },
+    { "sceneId": "S87", "reason": "Blank black gradient rumble strip." },
+    { "sceneId": "S99", "reason": "Red aura cracking transition slice before S100." }
+  ],
+  "keyBeats": [
+    { "sceneId": "S10", "beat": "Yumi unleashes Water Manipulation to soak Stone Gaia's clay golems." },
+    { "sceneId": "S29", "beat": "Soaked golems melt into mud and fail to regenerate, matching Maia's prediction." },
+    { "sceneId": "S54", "beat": "Rin pins Stone Gaia with Mind Control while Mirei, Ryoya, Shuji, and Shunsuke swarm him." },
+    { "sceneId": "S85", "beat": "Yumi softens Stone Gaia's Stone Wall with Big Wave so Shuji and Shunsuke shatter his armor." },
+    { "sceneId": "S102", "beat": "When Stone Gaia drops defense for offense, Kai's dagger pierces his skull through Expose Weakness." }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Elbana Kellet",
+      "Isabelle Valdra"
+    ],
+    "terms": [
+      "Appraisal",
+      "Space Demonism",
+      "Omni-Element Demonism",
+      "Blessing of the Calamity God",
+      "Detection Barrier"
+    ],
+    "locations": [
+      "Neutrat",
+      "Valdra"
+    ],
+    "summary": "Kai Shinjo and Maia sneak into demon-held Neutrat through the sewers and witness demons abusing human slaves. Before Maia can snap, Princess Isabelle Valdra—Fifth Princess of Valdra with S-rank Attack and Space Demonism Lv. 5—steps silently behind them, reveals her barrier caught them, and explains Space Demonism can send Kai home only if he knows Earth's exact coordinates."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "Water-drop sewer transition card with PLOP text." },
+    { "sceneId": "S03", "reason": "Torch FLARE close-up duplicating S04." },
+    { "sceneId": "S08", "reason": "Dark gradient speech-bubble card; city security detail folded into S07." },
+    { "sceneId": "S10", "reason": "Cropped sewer grate sliver duplicating S09." },
+    { "sceneId": "S14", "reason": "Barrel speech-bubble card; take-cover order rides on S13." },
+    { "sceneId": "S23", "reason": "Gradient text-bubble card; Elbana's quote folded into S22 and S24." },
+    { "sceneId": "S28", "reason": "Wide market BUSTLE card duplicating S29." },
+    { "sceneId": "S30", "reason": "CLAMOR crowd reaction duplicating S29 and S31." },
+    { "sceneId": "S45", "reason": "Tiny eyes reaction sliver duplicating S46." },
+    { "sceneId": "S49", "reason": "Blank radial shock lines card with no story content." },
+    { "sceneId": "S55", "reason": "Cropped ankle floor sliver duplicating S54." },
+    { "sceneId": "S70", "reason": "Thought-bubble text card; Isabelle's temperament folded into S69." }
+  ],
+  "keyBeats": [
+    "S01",
+    "S16",
+    "S24",
+    "S37",
+    "S46",
+    "S58",
+    "S60",
+    "S67",
+    "S71",
+    "S73"
+  ]
+}

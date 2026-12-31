@@ -1,0 +1,47 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Winburg"
+    ],
+    "terms": [
+      "Wind Demonism",
+      "Salamander",
+      "Undine",
+      "Sylph",
+      "Wizardry"
+    ],
+    "locations": [
+      "Neutrat"
+    ],
+    "summary": "Hunted through Neutrat by Winburg's wind sensors, Kai Shinjo makes Maia act as bait while she pins enemy squads with Salamander and Undine so Kai can silently slaughter every soldier from above. Furious at the losses, Winburg joins the chase himself—raining emerald wind needles before descending directly in front of them for Maia's ten-year reckoning."
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Cropped rooftop DASH sliver duplicating S02." },
+    { "sceneId": "S03", "reason": "Cropped torso jacket sliver duplicating S02." },
+    { "sceneId": "S15", "reason": "Text-only apology bubble; guilt rides on S14." },
+    { "sceneId": "S24", "reason": "Plain THEY SPLIT UP speech bubble; action rides on S25." },
+    { "sceneId": "S39", "reason": "Abstract white slash streak duplicating S38." },
+    { "sceneId": "S40", "reason": "Plain THUD text card duplicating S41." },
+    { "sceneId": "S48", "reason": "Empty alley sky HUFF card bridging S47 and S49." },
+    { "sceneId": "S61", "reason": "Text-only REAPER speech bubble; terror rides on S60 and S62." },
+    { "sceneId": "S72", "reason": "Cropped legs sliver with partial text duplicating S71." },
+    { "sceneId": "S77", "reason": "Duplicate SWISH green streaks riding on S78." },
+    { "sceneId": "S82", "reason": "Empty sky streak sliver duplicating S81." },
+    { "sceneId": "S90", "reason": "Lower torso staff sliver with publisher credit duplicating S89." }
+  ],
+  "keyBeats": [
+    "S08",
+    "S17",
+    "S28",
+    "S35",
+    "S45",
+    "S49",
+    "S60",
+    "S73",
+    "S79",
+    "S86",
+    "S89"
+  ]
+}

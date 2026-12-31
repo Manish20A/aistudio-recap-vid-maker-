@@ -1,0 +1,43 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Stone Gaia",
+      "Shuji Mido",
+      "Reina Nagase",
+      "Ryoya Narumi",
+      "Mirei Hashimoto",
+      "Shunsuke Arashi",
+      "Rin Kanzaki"
+    ],
+    "terms": [
+      "Advanced Appraisal",
+      "Defense Overdrive",
+      "Expose Weakness",
+      "Fort Aris",
+      "Fort Truss"
+    ],
+    "setting": "Treeline overlooking Fort Aris and the stone ramparts of Fort Truss."
+  },
+  "drops": [
+    { "sceneId": "S11", "reason": "Silent dot transition before Appraisal card." },
+    { "sceneId": "S19", "reason": "Bubble-only panel; line folded into S20." },
+    { "sceneId": "S27", "reason": "Tiny chin transition slice at Fort Truss." },
+    { "sceneId": "S39", "reason": "Tiny elbow nudge slice duplicated by S40." },
+    { "sceneId": "S41", "reason": "Bubble-only continuation; folded into S40." },
+    { "sceneId": "S52", "reason": "Bubble-only reaction strip; folded into S51 and S53." },
+    { "sceneId": "S57", "reason": "Tiny white slice with sleeve fragment." },
+    { "sceneId": "S62", "reason": "Boots on stairs filler between S61 and S63." },
+    { "sceneId": "S67", "reason": "Empty stone wall bubble slice." },
+    { "sceneId": "S76", "reason": "Mouth close-up ending strip after S75." },
+    { "sceneId": "S77", "reason": "Author/artist credits strip." }
+  ],
+  "keyBeats": [
+    { "sceneId": "S12", "beat": "Kai reads Stone Gaia's full S-rank Defense and HP status via Advanced Appraisal." },
+    { "sceneId": "S14", "beat": "Defense Overdrive boosts all of Stone Gaia's stats while on the defensive." },
+    { "sceneId": "S31", "beat": "The entire squad rallies behind Shuji, followed by Shunsuke demanding a rematch." },
+    { "sceneId": "S60", "beat": "Kai reunites secretly with Rin and learns Stone Gaia specializes in golem control." },
+    { "sceneId": "S75", "beat": "Kai decides to assist the uniting class from the shadows." }
+  ]
+}

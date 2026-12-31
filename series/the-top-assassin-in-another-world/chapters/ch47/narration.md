@@ -1,0 +1,75 @@
+# The Top Assassin in Another World — Chapter 47
+
+- **Session ID:** `ag-mybejam6-d728`
+- **Kept Scenes:** 66 | **Dropped Scenes:** 11
+- **Words:** 871 | **Est. Duration:** 327s (~5.5 min)
+- **Validation:** ok=true, errors=0, warnings=31
+
+## Narration
+
+- **S01:** Kai studies Stone Gaia inside Fort Aris from a sheltered mountain ridge.
+- **S02:** Heavy wind whips Stone Gaia's cape high atop the outer stone rampart above empty yards.
+- **S03:** Stone Gaia scans the horizon silently with glowing crimson eyes and thick curved horns.
+- **S04:** He rests one broad crimson hand steadily against his golden armored greatsword.
+- **S05:** Kai spots the general easily across vast forest distance and points him out to Maia.
+- **S06:** Scarlet light flares inside Kai's eyes as upgraded Appraisal locks onto the distant tower.
+- **S07:** Maia checks Kai curiously because crimson light suddenly fills his eyes.
+- **S08:** She asks how Kai reads fine details from so far beyond ordinary human range.
+- **S09:** Kai explains casually that rising skill levels unlock handy bonus perks along the way.
+- **S10:** Maia marvels softly because Kai's Blessing proves absurdly useful during reconnaissance.
+- **S12:** Appraisal maps Stone Gaia at age seventy-five with B-rank Attack and Agility beside S-rank Defense and HP.
+- **S13:** Kai pushes Advanced Appraisal deeper to uncover what hidden ability backs that S-rank Demonic Energy.
+- **S14:** Data reveals Defense Overdrive multiplies every stat several times whenever Stone Gaia defends.
+- **S15:** Kai notes silently that unlocking Advanced Appraisal at Level 4 delivers huge combat leverage.
+- **S16:** Scarlet crosshairs flare inside his pupil as Kai triggers Expose Weakness across the valley.
+- **S17:** High above the fortress, Stone Gaia stands totally motionless with wind whipping his cloak.
+- **S18:** Kai crouches thoughtfully on a pine branch while Maia waits for his verdict.
+- **S20:** Kai clicks his tongue softly because Expose Weakness detects zero openings while Gaia waits.
+- **S21:** He deduces Stone Gaia's hidden skill wakes solely after the general switches onto defense.
+- **S22:** Maia tilts her head curiously and suggests water generally punishes heavy earth magic.
+- **S23:** Kai reminds Maia realistically that elemental counters depend on what exact spell Gaia favors.
+- **S24:** Maia agrees quickly and says pinpointing his Earth specialty reveals the flaw—she holds a guess.
+- **S25:** Kai turns toward Fort Truss immediately to visit his classmates and verify Maia's suspicion.
+- **S26:** Over at Fort Truss, Shuji leans alone against the breezy battlements wrapped in bandages.
+- **S28:** Shuji thinks back to a hooded Kai walking ahead right before their world changed.
+- **S29:** Shuji shakes his head sharply to banish doubt before fear paralyzes him.
+- **S30:** He tells himself fiercely he cannot run away now while teammates depend on him.
+- **S31:** Behind Shuji, Reina, Ryoya, Mirei, and the wounded squad step out silently together.
+- **S32:** Reina scolds Shuji dramatically for always trying to shoulder every burden solo.
+- **S33:** Shuji spins around startled trying to protest that everyone still needs bed rest.
+- **S34:** Ryoya winks brightly under his head wrap reminding Shuji this fight stays wide open.
+- **S35:** Mirei backs Ryoya warmly so Shuji finally grasps he never fights alone.
+- **S36:** Shuji blinks wide-eyed asking softly whether the squad truly trusts him after losing.
+- **S37:** Reina challenges Shuji to trust the squad back instead of carrying everything alone.
+- **S38:** She marches proudly past him pretending she never cared while Shuji stares stunned.
+- **S40:** Ryoya slings one arm warmly around Shuji's neck, translating Reina's proud speech.
+- **S42:** Shuji watches Reina turn away while silent gratitude warms his aching chest.
+- **S43:** He breaks into a relieved chuckle admitting he never imagined leaning on everyone.
+- **S44:** Ryoya grins confidently reminding Shuji every classmate grew far tougher since summoning day.
+- **S45:** Shunsuke stops right behind Shuji before anyone finishes celebrating.
+- **S46:** Shuji turns shocked when bandaged Shunsuke steps up beside his loyal crew.
+- **S47:** Shunsuke strides forward unwrapped ribs aching beneath his open mustard jacket.
+- **S48:** He roars impatiently asking when they march back to smash that boulder monster.
+- **S49:** Shuji stares amazed because Shunsuke normally avoids cooperating with anyone.
+- **S50:** Shunsuke grits his teeth annoyed because asking for backup hurts his stubborn pride.
+- **S51:** He jabs a finger straight at Shuji demanding a real strategy to crack Stone Gaia.
+- **S53:** Ryoya bursts laughing asking Mirei whether hell just froze solid right behind them.
+- **S54:** Shunsuke barks sharp warnings upward, so Shuji accepts the truce with a firm nod.
+- **S55:** Shuji tells the squad they win only if they attack Stone Gaia together.
+- **S56:** Shunsuke smirks cockily with two raised fingers because real fire finally returned.
+- **S58:** Rin keeps watch over the reunited class from the walkway because danger remains close.
+- **S59:** She acknowledges teamwork helps, yet admits they still lack a real way through Gaia.
+- **S60:** A familiar quiet voice greets Rin from the shadows right behind her shoulder.
+- **S61:** Kai orders her softly to keep quiet because nobody else knows he entered Fort Truss.
+- **S63:** Rin clamps both hands across her mouth nodding furiously with startled green eyes.
+- **S64:** Kai checks the corridor calmly before stepping closer beside the stone stairwell.
+- **S65:** Heart racing wildly, Rin confirms silence while Kai asks what Demonism Gaia used.
+- **S66:** Rin shares every tactical detail she survived during the Fort Aris retreat.
+- **S68:** Kai narrows his eyes immediately confirming Stone Gaia's core trick centers on golems.
+- **S69:** Rin nods firmly telling Kai shaping and commanding clay monsters defines Gaia's style.
+- **S70:** Kai's violet eye gleams brightly because Maia's hunch landed dead on the mark.
+- **S71:** Rin whips around flustered demanding who Maia is and why Kai says another girl's name.
+- **S72:** Kai brushes her question off casually and thanks Rin calmly for the vital intel.
+- **S73:** Rin asks anxiously whether Kai plans to join them openly during the rematch.
+- **S74:** Kai glances toward the laughing class warning revealing himself now would wreck their unity.
+- **S75:** He promises sharply to support them silently from the shadows like always.

@@ -1,0 +1,70 @@
+# The Top Assassin in Another World — Chapter 41
+
+- **Session ID:** `ag-mya850s5-26c8`
+- **Kept Scenes:** 61 | **Dropped Scenes:** 12
+- **Words:** 886 | **Est. Duration:** 332s (~5.5 min)
+- **Validation:** ok=true, errors=0, warnings=42
+
+## Narration
+
+- **S01:** Kai reaches Neutrat while Shuji and the class fight Stone Gaia elsewhere.
+- **S04:** Kai leads Maia down the dim stone sewer beneath Neutrat with her glowing staff lighting their path.
+- **S05:** Maia praises Kai for sneaking underground because walking straight through the gates would fail.
+- **S06:** Kai urges Maia to stay focused so they reach the city center safely before patrols notice.
+- **S07:** He explains that open plains and sharp demon night vision turn surface sneaking into suicide.
+- **S09:** Kai climbs the rusted ladder toward street level so Maia can follow behind him.
+- **S11:** Kai steps out into a quiet stone alley so he can scout the wooden houses.
+- **S12:** Maia gulps fresh air with relief after spending too long trapped inside damp sewer tunnels.
+- **S13:** Kai jolts alert instantly and pulls Maia behind wooden barrels before footsteps reach the corner.
+- **S15:** Two masked horned guards march down the alley steps while one complains bitterly about duty.
+- **S16:** His partner scolds him because serving the demoness's royal guard already brings rare status.
+- **S17:** He complains that guarding royalty denies him any chance to earn fame on the battlefield.
+- **S18:** His companion warns him to stay quiet because disturbing rumors surround the demoness's real strength.
+- **S19:** Both patrols stomp right past Kai's hiding barrel without spotting either intruder in the shadows.
+- **S20:** Maia exhales softly against the wood once their heavy footsteps finally fade down the lane.
+- **S21:** Kai folds his arms thoughtfully because those guards clearly mentioned Elbana's exact target.
+- **S22:** Maia realizes immediately that the rumored demoness must be the space user Elbana described.
+- **S24:** Elbana had told Kai that Neutrat's space-manipulating demoness might hold the key to returning home.
+- **S25:** Kai narrows his eyes quietly while planning how to confirm her identity without alerting the garrison.
+- **S26:** He orders Maia to keep a low profile and follow every signal while they gather local intel.
+- **S27:** Maia nods frantically in agreement because she knows one mistake inside this stronghold kills them.
+- **S29:** Kai spots bustling demon crowds roaming Neutrat's cobbled plazas like ordinary citizens.
+- **S31:** Demons raise mugs and trade jokes across open courtyards until the plaza buzzes.
+- **S32:** Kai observes the street from an abandoned upper window so neither intruder exposes their face.
+- **S33:** Maia blinks surprised because demon daily life looks far calmer than war stories ever claimed.
+- **S34:** Kai reminds her that demons share human language and culture, making towns feel strangely familiar.
+- **S35:** He points sharply toward the supply carts below so Maia stops romanticizing enemy territory.
+- **S36:** Guards drive chained humans forward so every wooden crate crosses the yard.
+- **S37:** One burly purple guard lashes a fallen blonde slave across the back until he cries out.
+- **S38:** Maia flinches backward from the glass in horror because cruelty hits far harder up close.
+- **S39:** Kai asks coolly why she feels shocked when Neutrat's enslavement was already common knowledge.
+- **S40:** He keeps whipping the helpless slave repeatedly while another captive cowers beside the cart.
+- **S41:** Maia admits quietly that hearing rumors never prepared her to watch torture with her own eyes.
+- **S42:** Another armored demon stomps the weeping captive's skull down while his partner roars with laughter.
+- **S43:** Maia clenches her teeth with rage because those monsters treat human suffering like cheap sport.
+- **S44:** Kai calls Maia's name fast to stop her temper before a spell exposes them both.
+- **S46:** Isabelle steps silently behind both intruders while red star pupils burn beneath her horns.
+- **S47:** Both intruders whip around stunned as this royal visitor looms calmly in gold-trimmed dark robes.
+- **S48:** Kai snaps his dagger free in shock because he failed to sense her arrival entirely.
+- **S50:** She raises neither hand nor weapon and assures them calmly that she wants no fight.
+- **S51:** Kai presses her right back and demands why she approached and how she tracked them.
+- **S52:** She yawns calmly because Kai cannot understand how anyone slipped past his watch.
+- **S53:** She explains lazily that they tripped her invisible detection barrier the moment they entered town.
+- **S54:** Maia shudders in alarm because neither wizard nor assassin felt even a whisper of Demonism.
+- **S56:** Her crimson star-shaped pupil flashes calmly, proving she reads the room effortlessly without tension.
+- **S57:** Kai activates Appraisal immediately to measure whether this girl actually controls Space Demonism.
+- **S58:** Appraisal reveals Isabelle Valdra, fifteen years old, packing S-rank Attack and SS-rank Demonic Energy.
+- **S59:** Isabelle introduces herself casually, stunning Kai with mastered Omni-Element and Space Demonism.
+- **S60:** She declares she holds the rank of Fifth Princess across the entire Demon Kingdom of Valdra.
+- **S61:** Kai tenses sharply because picking a duel against Valdra's princess guarantees instant death.
+- **S62:** Isabelle decides they look nothing like spies and demands their business before she calls guards.
+- **S63:** Kai calculates his zero escape odds and chooses to tell her part of the truth.
+- **S64:** Isabelle hops casually onto a wooden crate because boredom outweighs her royal duties today.
+- **S65:** She sums up Kai's request immediately, realizing he simply wants a ticket back to Earth.
+- **S66:** Kai asks straight out whether her power can actually cross worlds and send him home.
+- **S67:** Isabelle nods casually and confirms sending a traveler to another world is genuinely possible.
+- **S68:** Kai reacts stunned because he finally hears real proof after chasing rumors across kingdoms.
+- **S69:** He marvels privately at how relaxed this princess acts compared to every hateful demon soldier.
+- **S71:** Isabelle adds one crucial catch because her portal works only with Earth's exact coordinates.
+- **S72:** Kai narrows his eyes immediately since nobody kidnapped from Tokyo carries dimensional coordinates.
+- **S73:** She warns plainly that guessing coordinates blindly would drop Kai into a completely random world.

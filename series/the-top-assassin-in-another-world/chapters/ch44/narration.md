@@ -1,0 +1,95 @@
+# The Top Assassin in Another World — Chapter 44
+
+- **Session ID:** `ag-mya851nd-13a6`
+- **Kept Scenes:** 86 | **Dropped Scenes:** 18
+- **Words:** 1126 | **Est. Duration:** 422s (~7.0 min)
+- **Validation:** ok=true, errors=0, warnings=71
+
+## Narration
+
+- **S01:** Winburg descends down a ribbon of emerald wind toward the narrow Neutrat avenue below.
+- **S03:** Winburg hovers smugly above them because he expects an easy capture.
+- **S04:** Kai steps shoulder to shoulder beside Maia with his dagger raised and eyes locked skyward.
+- **S05:** Kai warns Maia to attack at full strength right from the opening move.
+- **S06:** Maia grips her wooden staff tightly and agrees without flinching for a heartbeat.
+- **S07:** She sweeps green wind gusts around her cloak and fires a roaring volley upward.
+- **S09:** Maia fires curved gusts straight toward Winburg atop the stone watchtower.
+- **S11:** Winburg ignores the incoming gusts completely because wind magic rarely threatens him.
+- **S12:** He summons a towering green magic circle and mocks Maia for throwing wind at its master.
+- **S13:** Winburg wonders coolly whether these fighters act fearless or simply brainless right now.
+- **S14:** He erupts inside a swirling tornado wall that tears skyward from the tower roof.
+- **S15:** Winburg vanishes calmly behind the roaring emerald funnel shielding every side.
+- **S16:** Every green blade Maia fired bounces harmlessly off that cyclone in violent metallic clangs.
+- **S19:** His cyclone blocks direct sightlines cleanly, handing Kai a sudden opening.
+- **S20:** Kai exploits that blind spot immediately and bolts straight forward across the roof tiles.
+- **S21:** Three emerald spears whip sharply out of the storm directly toward Kai's hidden flank.
+- **S22:** Kai snaps backward mid-stride so those sharp needles barely shear past his cloak.
+- **S23:** He stares upward alarmed because Winburg tracked him accurately despite zero direct vision.
+- **S25:** Winburg drops his cyclone smirked, revealing Wind Search reads every single step they take.
+- **S26:** Kai curses silently because an enemy sensing blind spots counters assassination skills hard.
+- **S28:** Maia raises her glowing curved staff overhead and calls out reassuringly to Kai.
+- **S29:** Emerald energy spirals upward across her boots as she vows to handle this trick.
+- **S30:** She triggers a wide roaring gale straight across the plaza to scramble every breeze.
+- **S31:** Maia's braided hair whips wild while her wind field jams the entire surrounding street.
+- **S32:** Winburg snaps his cloak straight against sudden turbulence hammering his face midair.
+- **S33:** He blinks caught off guard when his crisp aerial readings turn completely noisy.
+- **S35:** Maia reveals that scrambled airflow blinds Winburg's dreaded Wind Search completely.
+- **S36:** Winburg narrows his eyes sharply, shocked an elf wizard counters his signature ability cleanly.
+- **S37:** Kai trusts Maia's opening immediately and vaults high up the nearby stone watchtower.
+- **S38:** He kicks lightly between window arches until he rises cleanly above Winburg's guard.
+- **S39:** Winburg spots Kai climbing and wonders coldly if close range actually helps the human.
+- **S40:** Kai dives swiftly from above and drives his iron dagger straight toward Winburg.
+- **S41:** He swings wide in midair while Winburg flips effortlessly sideways out of steel range.
+- **S43:** Kai jolts shocked when emerald light suddenly ignites beneath the general's boots.
+- **S44:** Winburg hovers calmly in open sky, mocking Kai because ordinary humans cannot fly.
+- **S45:** Kai clicks his tongue bitterly, comparing Winburg's wind gliding straight to Ryoya's trick.
+- **S46:** Maia calls out frantically from below telling Kai to leap at her exact mark.
+- **S47:** Kai obeys instantaneously and kicks upward off the brick parapet right toward empty air.
+- **S48:** Maia rockets him straight into the sky atop a roaring emerald wind booster.
+- **S50:** Winburg jolts shocked when Kai closes straight behind his floating back.
+- **S51:** Kai triggers Foresight alongside Expose Weakness together to end this duel mid-flight.
+- **S52:** He drives his blade swiftly along a sudden glowing trajectory straight toward Winburg's shoulder.
+- **S53:** Kai spots a crimson phantom flickering beside Winburg with one weak seam.
+- **S55:** Kai halts mid-swing because that glowing weak spot vanishes right before contact.
+- **S56:** Winburg locks gloved fingers smoothly onto his ornate emerald hilt with zero panic.
+- **S58:** He extends a razor-sharp glowing green energy blade straight out of his fist.
+- **S59:** Wind swirls fiercely along the blazing blade while Winburg grins behind cold scorn.
+- **S60:** He snarls amazed that an intruder actually forced him to draw his real sword.
+- **S61:** Winburg sweeps midair at blinding speed, aiming directly toward Kai's exposed throat.
+- **S63:** Kai twists desperately through emerald trails while parrying blindingly quick overhead strikes.
+- **S64:** Sparks erupt nonstop as Kai catches blow after blow on his shorter iron dagger.
+- **S65:** He strains hard because Winburg moves so fast even Foresight barely tracks him.
+- **S66:** Winburg boasts mid-clash that he personally trained Hector in swordsmanship.
+- **S67:** His eyes snap sideways when shattering rubble bursts upward directly below them.
+- **S68:** A colossal boulder rockets skyward and clips Winburg solidly off his midair path.
+- **S70:** Winburg catches himself high against the sky as the huge rock hurtles beside Kai.
+- **S71:** Kai lands lightly back beside Maia while stone chips crumble around both boots.
+- **S72:** Kai and Maia regroup down on solid pavement before Winburg strikes again.
+- **S74:** Winburg scowls coldly down at the shattered wall section glowing faintly below.
+- **S75:** He notes uncomfortably that boulders that massive punish Wind Demonism directly.
+- **S76:** He narrows his eyes sharply down at Maia, realizing she commands rare Earth Wizardry too.
+- **S77:** Winburg pauses shocked while wondering how an elf survived the village slaughter years ago.
+- **S78:** Realization hits his face hard: these two actually murdered his student Hector Ainsworth.
+- **S79:** Kai admits that kill calmly without flinching, locking eyes dead on Winburg above.
+- **S80:** Maia yells furiously asking whether Winburg finally feels the pain of losing someone.
+- **S81:** Winburg chuckles softly behind lowered lashes because human grief never touches his heart.
+- **S82:** Flames echo through Maia's memory while Winburg confirms he remembers that raid clearly.
+- **S83:** She declares fiercely she spent ten brutal years honing Wizardry solely to kill him.
+- **S84:** Winburg smirks cruelly because he still relishes every detail of that village raid.
+- **S86:** Maia freezes pale in disbelief at how casually this monster relishes old slaughter.
+- **S87:** Winburg smirks recalling how devotedly those elves protected one another before dying.
+- **S88:** He mocks their noble bonds viciously, claiming despair turned their faces into art.
+- **S89:** Purple malice wraps Winburg's grin as he relives watching elven families break apart.
+- **S90:** Maia charges furiously screaming curses before reason catches up with her anger.
+- **S91:** Kai snaps his arm sharply across her path and orders her not to bite his bait.
+- **S92:** Kai locks eyes sternly with Maia and insists they need her cool head right now.
+- **S93:** Maia clenches her staff hard, swallows her rage, and forces herself back under control.
+- **S94:** Kai assesses Winburg coolly: zero openings, lethal range, and ruthless battle awareness.
+- **S96:** Winburg sighs aloft annoyed because Maia refused to rush blindly into his trap.
+- **S97:** He marvels uneasily how one ordinary human still holds upright under his full pressure.
+- **S98:** Winburg narrows his eyes sharply and guesses Kai must be a summoned hero candidate.
+- **S99:** Kai smirks thinly admitting that guess lands dead on target without hiding anything.
+- **S100:** Winburg grins confidently saying he tracks every heavy hitter across the war front.
+- **S101:** He dismisses their teamwork calmly because every raw stat still favors the general.
+- **S103:** Kai notes his stamina dropping fast before Maia quietly asks him to lean in close.
+- **S104:** Maia leans close and tells Kai she just formed a plan to beat Winburg.

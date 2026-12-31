@@ -1,0 +1,78 @@
+# The Top Assassin in Another World — Chapter 46
+
+- **Session ID:** `ag-mybeja0h-7836`
+- **Kept Scenes:** 69 | **Dropped Scenes:** 11
+- **Words:** 970 | **Est. Duration:** 364s (~6.1 min)
+- **Validation:** ok=true, errors=0, warnings=41
+
+## Narration
+
+- **S01:** Kai drops onto a broken stone block right beside Winburg's corpse to catch his breath.
+- **S02:** He checks Winburg's bloodied face quietly because that brutal clash tested every instinct he owns.
+- **S03:** Kai realizes three more Elite Four generals still wait ahead beneath an even stronger Demon Lord.
+- **S04:** Memory flashes back to Isabelle's star-shaped eyes while Kai admits the royal children pose real threats.
+- **S05:** Kai exhales slowly before footsteps pull his focus across the quiet stone plaza.
+- **S07:** Maia walks carefully toward him cradling her curved wooden staff after the ten-year fight ends.
+- **S08:** Maia asks softly whether Winburg truly died, and Kai confirms the general will never rise again.
+- **S09:** Kai glances up toward Maia sharply because her tone sounds oddly stunned rather than triumphant.
+- **S10:** She stares sideways into clear air and admits finishing Winburg still feels strangely unreal.
+- **S11:** Maia looks into the bright sky and admits justice finally lets her leave the past behind.
+- **S13:** Maia turns back toward Kai with wide eyes because a quiet truth hits her right then.
+- **S14:** Kai waits silently beneath his bruised cheek so Maia can finish whatever sits on her mind.
+- **S15:** Maia remembers ten hard years she poured into defeating Winburg before Kai showed up.
+- **S16:** A massive boulder still clings wedged into Neutrat's brick wall, proving she never stood a chance alone.
+- **S18:** Maia breaks into a bright genuine smile and thanks Kai sincerely for completing her revenge.
+- **S19:** Kai raises both gloved hands awkwardly because gratitude always catches an assassin off guard.
+- **S20:** Maia admits she followed him south knowing fury would have consumed her sooner or later.
+- **S21:** She smiles wryly knowing Master Elbana foresaw her dying recklessly if she rushed out solo.
+- **S22:** Kai asks Maia plainly what path she plans to walk now that revenge ended.
+- **S23:** Maia tilts her chin skyward and admits nothing urgent remains on her personal list.
+- **S24:** Kai rises from the stone rubble and notes elves live far longer than ordinary humans.
+- **S25:** Maia laughs brightly beside one raised finger because half-elves share shorter lifespans.
+- **S26:** Maia leans close toward Kai's cloak and offers to tag along awhile longer.
+- **S28:** Kai warns Maia sternly that his road aims straight at killing the Demon Lord.
+- **S29:** She answers cheerfully that stopping that tyrant spares future villages from sharing her nightmare.
+- **S30:** Kai threatens half-joking to go alone, then admits extra allies improve his odds.
+- **S31:** He pulls his hood forward over his pack while accepting Maia's company on the march.
+- **S32:** Maia beams radiantly with sparkling eyes because Kai actually welcomed her onto the mission.
+- **S33:** She shouts joyfully toward open skies before catching up beside Kai's shoulder.
+- **S35:** Both partners walk side by side away from Neutrat's empty plaza after toppling one general.
+- **S36:** Seconds later, a dark purple spatial rift rips open high above the deserted cobblestones.
+- **S37:** Isabelle Valdra drops calmly out of the violet doorway right beside Winburg's fallen body.
+- **S39:** She stares shocked at the corpse because she expected them merely to escape alive.
+- **S41:** Isabelle smirks slyly because Winburg dying clears the path for her own agenda.
+- **S42:** Kai and Maia climb back through misty peaks toward Sage Elbana on the summit.
+- **S43:** Maia dashes straight into Elbana's arms outside the cottage while Kai lingers quietly behind.
+- **S44:** Elbana sets a steaming ceramic mug down inside and thanks heaven both returned unharmed.
+- **S45:** Elbana remarks on their quick victory across the table while Kai takes a quiet seat.
+- **S46:** Maia hesitates nervously trying to explain her choice to leave the cottage again.
+- **S47:** Elbana pats Maia's head gently because she already predicted her disciple's heart.
+- **S48:** Grinning mischievously, Elbana teases Maia and wishes them luck in more ways than one.
+- **S49:** Elbana leans low behind Maia's shoulder asking knowingly whether she understands the hint.
+- **S50:** Maia blushes hard beside Kai until Elbana cuts straight to bad frontline news.
+- **S51:** Elbana turns serious immediately and asks Kai about the frontline disaster.
+- **S52:** Kai sets his guard straight instantly because trouble must have hit while they infiltrated Neutrat.
+- **S53:** Elbana reports grimly that Stone Gaia defeated Shuji's hero candidate squad in battle.
+- **S54:** Kai narrows his eyes sideways in shock because Shuji should never drop cheaply.
+- **S55:** Elbana confirms the culprit was Stone Gaia, Earth master among the demon army's Elite Four.
+- **S56:** Maia swallows nervously hearing one of the top demon generals crushed the human vanguard.
+- **S57:** Kai asks straight out whether Shuji and every classmate died inside that clash.
+- **S58:** Elbana stays calm inside the room while explaining the battered squad pulled back alive.
+- **S59:** Kai grips his mug tight across the table because Stone Gaia just proved dangerous.
+- **S60:** He rises abruptly toward the doorway saying he needs to inspect the front personally.
+- **S61:** Kai calculates coldly that weakening the Demon Lord means whittling down his top generals first.
+- **S63:** Maia glances up curious wondering why Kai cares about helping those classmates now.
+- **S64:** Kai answers coolly that owning raw power means little without knowing how to spend it.
+- **S66:** Meanwhile inside Fort Truss, medics hurry between floor cots packed with battered soldiers.
+- **S67:** Dark blood soaks fresh bandages wrapped tight around Shuji's bruised forearm.
+- **S68:** Shiori kneels beside Shuji and pours warm golden healing light across his torn arm.
+- **S69:** Shuji forces a tired smile so Shiori avoids burning out her magic over him.
+- **S70:** Shiori refuses to stop glowing because healing remains her sole way to protect them.
+- **S71:** Warm golden sparks drift quietly over Shuji's arms while silence blankets the room.
+- **S73:** Shuji recalls how Heinrich and his knights cleared the rear guard so everyone escaped.
+- **S75:** Guilt crushes Shuji because wounded classmates fill every stone mat around him.
+- **S76:** Reina hugs her knees quietly beneath face bandages after watching their ambush fail.
+- **S77:** Shunsuke lies wrapped across his chest and arm so daylight stays out of his eyes.
+- **S78:** Shuji curls his bruised fingers slowly into a tight fist beside Shiori's glowing palms.
+- **S79:** Dark resolve grips his face as he blames every single injury solely on himself.
+- **S80:** Shuji clenches both bandaged arms hard, wishing he owned strength enough to break Stone Gaia.

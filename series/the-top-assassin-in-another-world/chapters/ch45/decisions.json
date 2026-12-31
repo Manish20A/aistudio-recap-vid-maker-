@@ -1,0 +1,55 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Winburg"
+    ],
+    "terms": [
+      "Gnome",
+      "Sylph",
+      "Foresight",
+      "Mimicry",
+      "Appraisal",
+      "Expose Weakness",
+      "Law Energy",
+      "Wind Demonism"
+    ],
+    "locations": [
+      "Neutrat"
+    ],
+    "summary": "Executing Maia's plan, Kai Shinjo dodges through her Gnome Earth-boulder barrage to disarm Winburg and snatch his glowing emerald sword. Unleashing his newly awakened Blessing: Mimicry Lv. 1 (gained by killing Hector), Kai copies Winburg's own swordsmanship right back at him—and when Maia drops Winburg with Sylph, Kai slays the Elite Four general with his own blade."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "Cropped torso whisper sliver duplicating S01." },
+    { "sceneId": "S13", "reason": "Blank diagonal speed-stripe sliver duplicating S12." },
+    { "sceneId": "S15", "reason": "Blank wind-stripe sliver duplicating S14." },
+    { "sceneId": "S24", "reason": "Plain WHOOSH wind text card duplicating S23." },
+    { "sceneId": "S25", "reason": "Cropped screaming mouth close-up duplicating S26." },
+    { "sceneId": "S33", "reason": "Plain CLANG arc card duplicating S32 and S34." },
+    { "sceneId": "S34", "reason": "Abstract white slash streak duplicating S35." },
+    { "sceneId": "S42", "reason": "Tiny blurred motion sliver duplicating S41." },
+    { "sceneId": "S50", "reason": "Plain WHISPER text card bridging S49 and S51." },
+    { "sceneId": "S62", "reason": "Text-only speech bubble; taunt rides on S63." },
+    { "sceneId": "S66", "reason": "Blurred shadow speed frame duplicating S65 and S67." },
+    { "sceneId": "S71", "reason": "Text-only thought bubble; shock folded into S70 and S72." },
+    { "sceneId": "S80", "reason": "Text-only speech bubble; shout rides on S79 and S81." },
+    { "sceneId": "S82", "reason": "Duplicate sky horn angle riding on S81 and S83." },
+    { "sceneId": "S83", "reason": "Abstract green starburst flash duplicating S84." },
+    { "sceneId": "S90", "reason": "Plain DA DUN text card before Mimicry reveal on S91." }
+  ],
+  "keyBeats": [
+    "S09",
+    "S20",
+    "S31",
+    "S38",
+    "S57",
+    "S67",
+    "S74",
+    "S79",
+    "S85",
+    "S91",
+    "S95",
+    "S96"
+  ]
+}

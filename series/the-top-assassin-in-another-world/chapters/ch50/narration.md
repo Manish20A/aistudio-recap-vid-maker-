@@ -1,0 +1,76 @@
+# The Top Assassin in Another World — Chapter 50
+
+- **Session ID:** `ag-mybejff6-b781`
+- **Kept Scenes:** 67 | **Dropped Scenes:** 9
+- **Words:** 853 | **Est. Duration:** 320s (~5.3 min)
+- **Validation:** ok=true, errors=0, warnings=24
+
+## Narration
+
+- **S02:** Stone Gaia roars silently as Kai's dagger pierces cleanly down through his forehead.
+- **S03:** His crimson eyes roll shut while violent spasms shudder across his golden fangs.
+- **S05:** Stone Gaia crashes flat before Shuji and Shunsuke inside the stunned hall.
+- **S06:** Reina and Yumi gape stunned across the dust wondering if the fight ended.
+- **S07:** Ryoya, Mirei, and half the squad erupt celebrating victory with raised fists.
+- **S08:** Beside the body, Shuji and Shunsuke stay grimly silent while cheers echo behind them.
+- **S09:** Shuji lowers his glowing blade because dark blood now stains the stone floor.
+- **S10:** He rejects the cheer silently because their own blows never struck that fatal spot.
+- **S11:** Shunsuke narrows his eyes fiercely realizing someone else dropped in right at the end.
+- **S12:** Stepping beside Gaia's horned skull, Shunsuke spots a plain steel dagger jutting free.
+- **S13:** He pulls the bloodstained throwing knife out slowly turning it under chamber light.
+- **S14:** Furious recognition crosses Shunsuke's scowl while gripping the borrowed blade tightly.
+- **S15:** Shuji snaps his gaze up toward dark rafters because he senses someone above.
+- **S16:** Shuji spots a fresh slash crack scarred high across the stone pillar.
+- **S17:** Shuji breathes Kai's name quietly realizing his vanished classmate saved everyone again.
+- **S18:** Shunsuke curses bitterly beneath his breath resenting Kai stealing the finishing blow.
+- **S19:** Ryoya bounces happily toward Shuji celebrating mission accomplished after brutal odds.
+- **S20:** Shuji forces a warm bright smile so his relieved friends keep celebrating undisturbed.
+- **S21:** Shuji watches Yumi laugh nearby and admits quietly that their plan worked.
+- **S22:** Reina, Yumi, and Kaori celebrate together because their counterplan flipped the rematch.
+- **S23:** Shuji recalls chilling dread spiking across the hall right during Gaia's final breath.
+- **S24:** Shuji remembers Stone Gaia roaring inside wild demonic energy ready to kill them.
+- **S26:** Admitting they grew sloppy near the end, Shuji accepts why Kai finally stepped in.
+- **S28:** Mirei leans happily toward Shuji teasing him to stop brooding and savor victory.
+- **S29:** Shuji tries weakly to explain the knife before Mirei cuts his confession short.
+- **S30:** Beside their boots, Stone Gaia's broken body proves one Elite Four truly fell.
+- **S31:** Mirei shoves Shuji playfully forward telling him to save lectures until later.
+- **S32:** Cheerful teammates swarm around Shuji praising his sharp leadership and united teamwork.
+- **S33:** Shuji takes in every tired face around him before saying a word.
+- **S34:** Warm relief softens his gaze finally grateful his friends survived intact.
+- **S35:** Shunsuke turns coldly away from every cheer while clutching Kai's bloody dagger.
+- **S36:** His loyal crew rallies beside him praising how awesome he fought inside combat.
+- **S37:** Shunsuke snaps harshly at his fans admitting honestly he never landed that kill.
+- **S38:** His stunned teammates blink apologetically asking why Shunsuke rejects their praise.
+- **S39:** One muscular ally crosses his arms calmly claiming he understands Shunsuke's anger.
+- **S40:** He confirms he saw that unseen attacker steal the last strike right beside them.
+- **S41:** Shunsuke holds the dagger quiet while tension slowly eases along his shoulders.
+- **S42:** His ally adds firmly that Shuji and Shunsuke still cornered an Elite Four general.
+- **S43:** Shunsuke goes quiet sideways swallowing pride while accepting their hard-earned truth.
+- **S46:** High atop Fort Aris tower, Shuji lifts Stone Gaia's severed head toward the sky.
+- **S47:** He roars cleanly across the battlefield ordering every surviving demon to drop arms.
+- **S48:** Demons abandon their axes and spears because nobody thought Stone Gaia could lose.
+- **S49:** Amelia thrusts her gleaming sword upward from horseback proclaiming clear human victory.
+- **S50:** Royal infantry raise spears across the courtyard roaring deafening cheers for triumph.
+- **S51:** Captain Heinrich smiles faintly through light scars relieved the young heroes survived.
+- **S53:** Inside an empty upper chamber, Kai gazes calmly outside confirming the siege ended.
+- **S54:** Maia peeks beside him confused since both armies still looked evenly matched outside.
+- **S55:** Kai explains coolly that demon armies collapse whenever charismatic commanders die.
+- **S56:** Maia realizes instantly their Neutrat victory over Winburg hit the exact same nerve.
+- **S57:** Kai pours steaming tea neatly inside two tin cups across the quiet wooden table.
+- **S58:** Sipping quietly, Kai asks what else Maia wonders about his quiet interference.
+- **S59:** Maia challenges him playfully since Kai swore earlier to leave this rematch strictly to them.
+- **S60:** Kai answers honestly that Stone Gaia flared lethal bloodlust right as his guard dropped.
+- **S61:** He reminds Maia deadpan that stepping from shadows defines his job as an assassin.
+- **S62:** Maia jokes that Kai acted unusually protective toward his old classmates.
+- **S63:** Kai sets his cup down sighing and asks why Maia still avoids calling his name.
+- **S64:** Maia turns bright red fidgeting nervously unsure if using Kai felt too forward.
+- **S65:** Maia glances shyly through parted bangs until she gathers courage to ask.
+- **S66:** Kai shrugs calmly behind his tin mug inviting her to say it freely.
+- **S67:** Maia panics comic-red waving both palms yelling wildly whenever Kai questions her blush.
+- **S68:** Turning back toward dusk skies, Kai counts only two Elite Four generals remaining.
+- **S69:** He weighs future threats noting Isabelle and shadowy royal siblings wait ahead.
+- **S71:** Kai knows firmly a long brutal road still stretches before reaching the Demon Lord.
+- **S73:** Far away inside dark stone corridors, a wounded beastkin girl collapses across cold floor.
+- **S74:** Pinned down bruised and snarling, she glares fiercely up with sharp blue eyes.
+- **S75:** A white-haired dark-skinned demon smirks cruelly praising her grit before she freezes.
+- **S76:** He turns casually ordering a nearby horned guard to summon standby demon units.

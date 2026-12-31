@@ -1,0 +1,97 @@
+# The Top Assassin in Another World — Chapter 49
+
+- **Session ID:** `ag-mybejd93-ec5e`
+- **Kept Scenes:** 88 | **Dropped Scenes:** 15
+- **Words:** 1106 | **Est. Duration:** 415s (~6.9 min)
+- **Validation:** ok=true, errors=0, warnings=42
+
+## Narration
+
+- **S01:** Shuji leads his united class straight across the grand hall floor toward Stone Gaia.
+- **S02:** Shunsuke cracks both gloved knuckles eagerly for payback against the earth general.
+- **S03:** Six armored clay golems rise silently forming a towering wall ahead of their master.
+- **S05:** Shuji channels blazing cyan Law Energy tightly along his drawn steel sword.
+- **S06:** Shuji plants his charge stance while bright cyan energy hums across the tiles.
+- **S07:** Shuji shouts the attack command so the entire squad sprints forward together.
+- **S08:** Reina asks Yumi straight out whether her water magic can handle the line.
+- **S09:** Yumi sets her jaw fiercely promising Reina she will nail this exact moment.
+- **S10:** She thrusts both palms ahead casting Create Water to unleash swirling liquid streams.
+- **S11:** Yumi activates Water Manipulation sending roaring sheets straight across the chamber.
+- **S12:** High-pressure jets tear straight downward toward every dry clay golem waiting below.
+- **S13:** Stone Gaia scoffs in disdain because he doubts water can slow his stone troops.
+- **S15:** Yumi crashes roaring torrents across every golem until water soaks their joints.
+- **S16:** Shunsuke vaults above the soaked line and winds his explosive punch wide.
+- **S17:** He detonates a fiery blast directly across two staggering golems in midair.
+- **S18:** Shunsuke drops clear through bright sparks while cracked stone torsos fly apart.
+- **S19:** Shuji darts low behind the smoke cleaving straight through a third soaked chest.
+- **S20:** His twin-blade classmate drives sharp steel straight down through another fallen shoulder.
+- **S21:** Two teammates hammer two more golems simultaneously from both flanks.
+- **S22:** Solid fists shatter soaked forearms cleanly into crumbling earthen chunks.
+- **S23:** Two classmates sprint past broken rubble until the front hall opens up.
+- **S24:** Broken clay blocks splash flat into widening puddles across the stone tiles.
+- **S25:** Orange light flickers dimly around one severed fist trying desperately to lift itself.
+- **S26:** Two ruined golems struggle halfway upright while heavy mud oozes down their shoulders.
+- **S29:** Yumi turns the fallen golems into mud so neither monster can rebuild itself.
+- **S30:** Reina and Yumi cheer excitedly realizing their wet counter actually stopped regeneration.
+- **S31:** Stone Gaia strokes his white beard intrigued recognizing a newcomer brought water magic.
+- **S32:** Two front puddles lie dead flat across the tiles while four monsters still guard him.
+- **S33:** Up in the ceiling rafters, Kai quietly credits Maia for predicting that flaw.
+- **S34:** Maia grins proudly whispering soaked joints ruin earth-based control and regeneration.
+- **S35:** Shuji shouts across the floor so everyone pushes harder while Gaia reels.
+- **S36:** Yumi gathers sparkling blue water tightly around both outstretched palms again.
+- **S37:** She leaps forward launching a towering Big Wave straight toward the remaining monsters.
+- **S38:** Yumi drives a crashing wall of water over all four remaining golems.
+- **S40:** Ryoya, Mirei, and their bruiser sprint cleanly over flooded stone racing toward Gaia.
+- **S41:** Shuji pushes the squad through shallow water to smash every soaked golem flat.
+- **S43:** Stone Gaia chuckles quietly admitting the heroes finally brought someone smart guiding tactics.
+- **S44:** He slams his crimson palm flat onto glowing red runes pulsing beneath his boots.
+- **S45:** Scarlet circles blaze across the hall floor while Stone Gaia crouches to unleash magic.
+- **S46:** Calling golems mere pawns, he rips jagged crimson boulders straight out of stone.
+- **S47:** Stone Gaia floats huge glowing rocks behind his cloak to crush the class.
+- **S48:** He roars proudly vowing to show the real fury behind Earth Demonism.
+- **S50:** He fires blazing boulders downward straight across the open student line.
+- **S51:** Mirei steps cleanly ahead spreading both trembling palms to answer the storm.
+- **S52:** Golden telekinesis freezes every falling boulder dead midair before a single hit lands.
+- **S53:** Stone Gaia jolts shocked realizing Mirei just severed his grip over his rocks.
+- **S54:** Rin fires Mind Control at Stone Gaia to lock him down before he strikes.
+- **S55:** Pink energy coils tightly around Stone Gaia locking his heavy arms mid-cast.
+- **S56:** He grits his golden teeth fiercely straining against bright rings binding his boots.
+- **S57:** Shock crosses Gaia's crimson face realizing he got caught inside a restraint spell.
+- **S58:** Shunsuke leaps eagerly downward howling as he charges a fresh blast straight ahead.
+- **S59:** Stone Gaia slams energy up yelling Mud Wall just before Shunsuke reaches him.
+- **S60:** Shunsuke hammers the barrier with a golden blast that shakes the whole fortress.
+- **S61:** Dust billows sideways while Shunsuke kicks off the uncracked earthen slab.
+- **S63:** Stone Gaia smirks smugly behind his slab mocking Shunsuke's weak blast force.
+- **S65:** Shuji activates Superspeed racing past dust clouds faster than ordinary eyes follow.
+- **S66:** Shuji streaks past crackling lightning until he arrives straight behind Gaia.
+- **S67:** He drives his glowing cyan sword straight downward aiming to sever Gaia's neck.
+- **S68:** Stone Gaia bursts free through Rin's weakening pink strands with sheer raw force.
+- **S69:** Steel rings sharply as Gaia parries Shuji's surprise cut right above his shoulder.
+- **S70:** He smirks mocking Rin's binding magic as far too feeble to trap him.
+- **S71:** Mirei snaps one hand forward channeling Telekinesis straight toward Gaia's suspended boulders.
+- **S72:** She hurls Stone Gaia's own jagged rocks straight back toward their creator.
+- **S74:** Ryoya locks fierce eyes forward gathering sharp emerald winds beside his sleeves.
+- **S75:** He sweeps both arms ahead firing razor-thin green streaks directly toward Gaia.
+- **S76:** Wind Lance spears whistle tightly down the hall boxing the general inside crossfire.
+- **S77:** Shuji and Shunsuke press relentlessly around Gaia's wall while green lances rain overhead.
+- **S78:** Stone Gaia growls tense finally admitting sheer numbers started boxing him inward.
+- **S81:** He raises a colossal thick Stone Wall straight up between himself and incoming strikes.
+- **S82:** Shuji's cyan blade bounces back off towering granite before the barrier finishes rising.
+- **S83:** Yumi darts forward calmly blasting fresh pressurized water high across Gaia's defensive stone.
+- **S84:** Yumi sends blue streams crashing over every seam across the thick rock shield.
+- **S85:** She drives crashing waves straight into the barrier until the stone weakens.
+- **S88:** Stone Gaia blinks horrified seeing dark wet cracks spread straight across his wall.
+- **S89:** Realizing water softened his stone core, Gaia braces desperately for their next strike.
+- **S90:** Shuji blasts forward shouting this combined assault ends the general right now.
+- **S91:** Shunsuke charges side by side loading crackling golden energy across his right fist.
+- **S92:** Cyan steel and explosive fire slam the weakened stone wall together cleanly.
+- **S93:** Massive shockwaves shatter the barrier straight onto Stone Gaia in blazing chaos.
+- **S94:** Blood sprays while Stone Gaia reels backward struck square across his golden breastplate.
+- **S95:** Deep cracks rip straight down the armor plate protecting Gaia's broad chest.
+- **S96:** Skidding hard across rubble, Gaia admits his famed defense cannot hold much longer.
+- **S97:** Red rage burns inside Gaia's eyes as he abandons every cautious tactic left.
+- **S98:** He roars pouring all demonic energy straight out of defense into reckless offense.
+- **S100:** Up inside dark rafters, a razor-thin crimson seam drops vertically through the silence.
+- **S101:** Kai's scarlet eye locks onto that fatal flaw the exact instant Defense Overdrive fades.
+- **S102:** His thrown steel dagger drives straight downward piercing deep through Stone Gaia's skull.
+- **S103:** Dark blood erupts across Gaia's shocked face as victory flips completely silent.

@@ -1,0 +1,54 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Winburg"
+    ],
+    "terms": [
+      "Wind Demonism",
+      "Wind Search",
+      "Foresight",
+      "Expose Weakness",
+      "Earth Wizardry"
+    ],
+    "locations": [
+      "Neutrat"
+    ],
+    "summary": "Teaming up against Winburg, Kai Shinjo discovers the Elite Four general's Wind Search counters stealth and his emerald blade matches Hector's master level. Maia disrupts the airflow with Wind Wizardry and rescues Kai with a giant boulder via Earth Wizardry; after Winburg gloats over slaughtering Maia's elf village and guesses Kai is a hero candidate, Maia whispers she has a winning plan."
+  },
+  "drops": [
+    { "sceneId": "S02", "reason": "Duplicate wind-glide sliver carrying over from S01." },
+    { "sceneId": "S08", "reason": "Plain SWOOSH wind streak card duplicating S07." },
+    { "sceneId": "S10", "reason": "Blurred green wind sliver duplicating S09." },
+    { "sceneId": "S17", "reason": "CLANG sky spark card duplicating S16." },
+    { "sceneId": "S18", "reason": "Duplicate green tornado tip riding on S19." },
+    { "sceneId": "S24", "reason": "Cropped chin smirk sliver duplicating S25." },
+    { "sceneId": "S27", "reason": "Text-only thought bubble; counter-note folded into S26." },
+    { "sceneId": "S34", "reason": "Tiny sky border sliver with no story content." },
+    { "sceneId": "S42", "reason": "Tiny ring motion sliver duplicating S41." },
+    { "sceneId": "S49", "reason": "Blurred back-of-head reaction duplicating S50." },
+    { "sceneId": "S54", "reason": "Duplicate FIZZLE red-outline sliver riding on S53 and S55." },
+    { "sceneId": "S57", "reason": "Plain SHING sword text card duplicating S58." },
+    { "sceneId": "S62", "reason": "Green motion SWISH sliver duplicating S63." },
+    { "sceneId": "S69", "reason": "Tiny cropped cloak sliver duplicating S68." },
+    { "sceneId": "S73", "reason": "Cropped boots cobblestone sliver duplicating S72." },
+    { "sceneId": "S85", "reason": "Text-only speech bubble; line folded into S84." },
+    { "sceneId": "S95", "reason": "Empty sky thought-bubble fragment duplicating S94 and S96." },
+    { "sceneId": "S102", "reason": "Thought-bubble text card; strength edge folded into S101." }
+  ],
+  "keyBeats": [
+    "S05",
+    "S14",
+    "S25",
+    "S35",
+    "S48",
+    "S53",
+    "S60",
+    "S66",
+    "S68",
+    "S78",
+    "S89",
+    "S104"
+  ]
+}

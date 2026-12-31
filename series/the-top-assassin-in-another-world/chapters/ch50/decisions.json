@@ -1,0 +1,43 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Stone Gaia",
+      "Shuji Mido",
+      "Shunsuke Arashi",
+      "Reina Nagase",
+      "Yumi Kinoshita",
+      "Ryoya Narumi",
+      "Mirei Hashimoto",
+      "Amelia",
+      "Heinrich",
+      "Isabelle Valdra"
+    ],
+    "terms": [
+      "Elite Four",
+      "Fort Aris",
+      "Demon Lord",
+      "Winburg"
+    ],
+    "setting": "Fort Aris inner hall, ramparts, quiet stone lookout room, and a dark enemy outpost."
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "STAB sound-effect slash frame duplicated by S02." },
+    { "sceneId": "S04", "reason": "THUD SFX fall slice already covered by S03 and S05." },
+    { "sceneId": "S25", "reason": "Blank black-white thought divider slice." },
+    { "sceneId": "S27", "reason": "Bubble-only thought panel; folded into S26." },
+    { "sceneId": "S44", "reason": "Inhale mouth close-up before S45/S46." },
+    { "sceneId": "S45", "reason": "Tiny partial scroll slice before S46 reveal." },
+    { "sceneId": "S52", "reason": "Empty castle cheer SFX sky frame after S50/S51." },
+    { "sceneId": "S70", "reason": "Bubble-only continuation; folded into S69." },
+    { "sceneId": "S72", "reason": "Chills chin reaction slice between S71 and S73." }
+  ],
+  "keyBeats": [
+    { "sceneId": "S02", "beat": "Stone Gaia dies instantly from Kai's surprise dagger strike through his skull." },
+    { "sceneId": "S16", "beat": "Shuji notices the ceiling slash mark and realizes Kai stepped in at the last second." },
+    { "sceneId": "S46", "beat": "Shuji raises Stone Gaia's head atop Fort Aris and forces the demon garrison to surrender." },
+    { "sceneId": "S60", "beat": "Kai tells Maia he intervened because Stone Gaia triggered sudden lethal bloodlust at the end." },
+    { "sceneId": "S75", "beat": "Post-battle cliffhanger shows a white-haired dark-skinned demon standing over a wounded beastkin girl." }
+  ]
+}

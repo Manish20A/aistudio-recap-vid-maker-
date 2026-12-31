@@ -1,0 +1,44 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Yumi Kinoshita",
+      "Reina Nagase",
+      "Kaori",
+      "Rin Kanzaki",
+      "Shuji Mido",
+      "Shunsuke Arashi",
+      "Amelia",
+      "Stone Gaia"
+    ],
+    "terms": [
+      "Water Manipulation",
+      "Fort Aris",
+      "Fort Truss"
+    ],
+    "setting": "Forest outside Fort Aris, Yumi's quarters five days earlier, and Fort Aris inner hall."
+  },
+  "drops": [
+    { "sceneId": "S03", "reason": "Tree canopy pan slice between S02 and S04." },
+    { "sceneId": "S09", "reason": "Bubble-only caption strip; folded into S08." },
+    { "sceneId": "S13", "reason": "Tiny bubble-only hair slice; folded into S14." },
+    { "sceneId": "S16", "reason": "Maid shoes filler strip after S15." },
+    { "sceneId": "S35", "reason": "Eye close-up duplicate transition before S36." },
+    { "sceneId": "S42", "reason": "Bubble-only wall slice; folded into S41." },
+    { "sceneId": "S43", "reason": "Blurred foliage fade between flashback and present." },
+    { "sceneId": "S52", "reason": "Tiny bubble-only OKAY reaction slice folded into S51." },
+    { "sceneId": "S58", "reason": "Far wide duplicate of S57." },
+    { "sceneId": "S66", "reason": "Empty green field transition slice before charge." },
+    { "sceneId": "S76", "reason": "Empty turret rumble slice covered by S77." },
+    { "sceneId": "S81", "reason": "Closed golden doors slice right before S82 blast." },
+    { "sceneId": "S88", "reason": "Silent cracked ceiling strip before S89 reveal." }
+  ],
+  "keyBeats": [
+    { "sceneId": "S08", "beat": "Yumi Kinoshita rejoins the hero combat team." },
+    { "sceneId": "S24", "beat": "Flashback reveals Kai secretly recruited Yumi five days earlier for her Water Manipulation." },
+    { "sceneId": "S48", "beat": "Kai sends Rin a single clue: trust Yumi and hit Stone Gaia's weak spot." },
+    { "sceneId": "S68", "beat": "Amelia leads the knight charge outside Fort Aris." },
+    { "sceneId": "S89", "beat": "Kai and Maia observe from the shadows as the rematch inside Fort Aris begins." }
+  ]
+}

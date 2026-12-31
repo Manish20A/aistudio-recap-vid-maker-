@@ -1,0 +1,44 @@
+{
+  "storyBible": {
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Isabelle Valdra",
+      "Winburg"
+    ],
+    "terms": [
+      "Appraisal",
+      "Discernment",
+      "Space Demonism",
+      "Wind Demonism",
+      "Hawk's Eye",
+      "Elite Four"
+    ],
+    "locations": [
+      "Neutrat"
+    ],
+    "summary": "Isabelle Valdra explains the Creator God's Blessing blocks her from using Kai's body as a portal medium, leaving the Demon Lord's death as his only exit home. Right after she departs through a spatial portal, Neutrat's garrison hunts Kai and Maia—bringing them face to face with Winburg, Master of the Wind and the Elite Four general who destroyed Maia's elf village."
+  },
+  "drops": [
+    { "sceneId": "S05", "reason": "Tiny blank radial shock lines sliver with no story content." },
+    { "sceneId": "S24", "reason": "Crate close-up speech-bubble card; suspicion rides on S23 and S25." },
+    { "sceneId": "S29", "reason": "Cropped chin bubble card; Kai's deduction folded into S28 and S30." },
+    { "sceneId": "S36", "reason": "Text-only thought bubble; enemy stats concern folded into S35." },
+    { "sceneId": "S55", "reason": "Empty blue sky STEP card duplicating S54 and S56." },
+    { "sceneId": "S62", "reason": "Plain SWISH wind text card duplicating S63." },
+    { "sceneId": "S67", "reason": "Tiny hand wind sliver duplicating S66 and S68." }
+  ],
+  "keyBeats": [
+    "S04",
+    "S06",
+    "S08",
+    "S16",
+    "S27",
+    "S41",
+    "S44",
+    "S49",
+    "S51",
+    "S65",
+    "S70"
+  ]
+}
