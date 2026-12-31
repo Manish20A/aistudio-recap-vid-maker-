@@ -3379,7 +3379,10 @@ export default function App() {
       error: undefined,
       message: 'Blanking bubbles and voicing panels in parallel...',
       uploadedUrl: undefined,
-      uploadedAt: undefined
+      uploadedAt: undefined,
+      // A brand-new run starts a fresh render + YouTube upload job.
+      uploadId: undefined,
+      renderId: undefined
     });
 
     const blankTotal = start.scenes.length;

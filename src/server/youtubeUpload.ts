@@ -258,7 +258,7 @@ export async function exchangeAuthorizationCode(
  */
 export async function getValidAccessToken(
   config: YouTubeConfig,
-  opts: { fetchImpl?: FetchLike; tokenFile?: string; now?: number } = {}
+  opts: { fetchImpl?: FetchLike; tokenFile?: string; now?: number; forceRefresh?: boolean } = {}
 ): Promise<{ accessToken: string; tokens: StoredYouTubeTokens }> {
   const fetchImpl = opts.fetchImpl || fetch;
   const tokenFile = opts.tokenFile || defaultTokenFile();
@@ -271,7 +271,7 @@ export async function getValidAccessToken(
       401
     );
   }
-  if (tokens.access_token && (tokens.expires_at || 0) - 60_000 > now) {
+  if (!opts.forceRefresh && tokens.access_token && (tokens.expires_at || 0) - 60_000 > now) {
     return { accessToken: tokens.access_token, tokens };
   }
   if (!tokens.refresh_token) {
@@ -680,6 +680,58 @@ export interface PendingUploadPayload {
 const pendingUploads = new Map<string, PendingUpload>();
 const PENDING_UPLOAD_TTL_MS = 30 * 60 * 1000;
 
+const UPLOAD_ID_RE = /^[a-f0-9]{32}$/;
+
+function isValidUploadId(id: string): boolean {
+  return UPLOAD_ID_RE.test(id);
+}
+
+/**
+ * Upload state lives on disk (scratch/youtube_uploads) so a browser refresh,
+ * a network drop or a Studio server restart never strands an in-flight upload:
+ * pending upload sessions survive a restart, and resumable upload jobs are
+ * picked up again by resumePersistedUploadJobs() when the server starts.
+ */
+function uploadStateDir(): string {
+  return (process.env.YOUTUBE_UPLOAD_DIR || '').trim() || path.join(process.cwd(), 'scratch', 'youtube_uploads');
+}
+
+function ensureUploadStateDir(): string {
+  const dir = uploadStateDir();
+  fs.mkdirSync(dir, { recursive: true });
+  return dir;
+}
+
+function pendingFile(id: string): string {
+  return path.join(uploadStateDir(), `pending-${id}.json`);
+}
+
+function pendingThumbFile(id: string): string {
+  return path.join(uploadStateDir(), `pending-${id}.thumb`);
+}
+
+function writeFileAtomic(file: string, data: string | Buffer): void {
+  ensureUploadStateDir();
+  const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmp, data);
+  fs.renameSync(tmp, file);
+}
+
+function removeFileQuietly(file: string): void {
+  try {
+    fs.rmSync(file, { force: true });
+  } catch {
+    // best-effort cleanup
+  }
+}
+
+interface PendingUploadDisk {
+  metadata: YouTubeUploadMetadata;
+  hasThumbnail: boolean;
+  thumbnailContentType?: string;
+  expiresAt: number;
+}
+
 export function createPendingUpload(
   metadata: YouTubeUploadMetadata,
   opts: { thumbnail?: UploadThumbnail | null; now?: number } = {}
@@ -689,15 +741,52 @@ export function createPendingUpload(
     if (value.expiresAt <= now) pendingUploads.delete(key);
   }
   const id = crypto.randomBytes(16).toString('hex');
-  pendingUploads.set(id, { metadata, thumbnail: opts.thumbnail || null, expiresAt: now + PENDING_UPLOAD_TTL_MS });
+  const thumbnail = opts.thumbnail || null;
+  pendingUploads.set(id, { metadata, thumbnail, expiresAt: now + PENDING_UPLOAD_TTL_MS });
+  try {
+    if (thumbnail) writeFileAtomic(pendingThumbFile(id), thumbnail.buffer);
+    const disk: PendingUploadDisk = {
+      metadata,
+      hasThumbnail: Boolean(thumbnail),
+      thumbnailContentType: thumbnail?.contentType,
+      expiresAt: now + PENDING_UPLOAD_TTL_MS
+    };
+    writeFileAtomic(pendingFile(id), JSON.stringify(disk));
+  } catch (err: any) {
+    // The in-memory entry still works for the common same-process case.
+    console.warn('[youtube] Could not persist pending upload session:', err?.message || err);
+  }
   return id;
 }
 
 export function takePendingUpload(id: string, now = Date.now()): PendingUploadPayload | null {
-  const entry = pendingUploads.get(id);
+  if (!isValidUploadId(id)) return null;
+  let entry: PendingUpload | undefined = pendingUploads.get(id);
   pendingUploads.delete(id);
-  if (!entry || entry.expiresAt <= now) return null;
-  return { metadata: entry.metadata, thumbnail: entry.thumbnail };
+  let disk: PendingUploadDisk | null = null;
+  try {
+    if (fs.existsSync(pendingFile(id))) {
+      disk = JSON.parse(fs.readFileSync(pendingFile(id), 'utf8'));
+    }
+  } catch {
+    disk = null;
+  }
+  let thumbnail: UploadThumbnail | null = entry?.thumbnail || null;
+  if (!thumbnail && disk?.hasThumbnail) {
+    try {
+      const buffer = fs.readFileSync(pendingThumbFile(id));
+      if (buffer.length > 0) {
+        thumbnail = { buffer, contentType: disk.thumbnailContentType || 'image/jpeg' };
+      }
+    } catch {
+      thumbnail = null;
+    }
+  }
+  removeFileQuietly(pendingFile(id));
+  removeFileQuietly(pendingThumbFile(id));
+  const resolved: PendingUpload | null = entry || (disk ? { metadata: disk.metadata, thumbnail, expiresAt: disk.expiresAt } : null);
+  if (!resolved || resolved.expiresAt <= now) return null;
+  return { metadata: resolved.metadata, thumbnail };
 }
 
 // ---------------------------------------------------------------------------
@@ -884,42 +973,679 @@ export async function youtubeUploadHandler(req: Request, res: Response) {
 }
 
 // ---------------------------------------------------------------------------
-// Server-side rendered video upload
+// Server-side rendered video upload (persistent + resumable)
 //
 // The segmented renderer leaves the finished MP4 on the Studio machine at
 // scratch/render_parts/<project>/<renderId>/final.mp4. Instead of asking the
-// browser to re-upload tens of GB, this handler streams that file from disk
-// straight into YouTube's resumable session with pull-based backpressure.
-// Progress is tracked so the browser can poll a percentage.
+// browser to re-upload tens of GB, the server streams that file from disk
+// straight into YouTube's resumable upload session.
+//
+// Resilience:
+//  - Each job is persisted to scratch/youtube_uploads/job-<uploadId>.json
+//    (metadata, YouTube session URI, committed byte offset, result/error).
+//  - The file is sent in 32 MiB Content-Range chunks. On a network drop,
+//    5xx/429 or a lost response the loop asks YouTube how many bytes are
+//    committed (PUT Content-Range: bytes */total), then continues from there;
+//    it keeps retrying with capped backoff until the network is back.
+//  - A browser refresh only stops polling: the upload keeps running server-side
+//    and the refreshed Studio re-attaches to the same job by uploadId.
+//  - A server restart resumes "uploading" jobs on startup from the persisted
+//    session URI + committed offset.
 // ---------------------------------------------------------------------------
 
-interface UploadProgress {
+const RESUMABLE_CHUNK_BYTES = 32 * 1024 * 1024;
+const UPLOAD_RETRY_BASE_MS = 2000;
+const UPLOAD_RETRY_MAX_MS = 60_000;
+const UPLOAD_JOB_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+
+function jobFile(id: string): string {
+  return path.join(uploadStateDir(), `job-${id}.json`);
+}
+
+function jobThumbFile(id: string): string {
+  return path.join(uploadStateDir(), `job-${id}.thumb`);
+}
+
+function isFatalTokenError(err: any): boolean {
+  if (!(err instanceof YouTubeError)) return false;
+  if (err.code === 'reauth_required' || err.code === 'not_connected' || err.code === 'not_configured') return true;
+  return err.code === 'oauth_failed' && err.status === 401;
+}
+
+function isTransientHttpStatus(status: number): boolean {
+  return status === 408 || status === 425 || status === 429 || status >= 500;
+}
+
+/** Parses a Google resumable `Range: bytes=0-N` header into "bytes committed". */
+function parseCommittedOffset(rangeHeader: string | null, total: number): number {
+  if (!rangeHeader) return 0;
+  const m = /bytes=(\d+)-(\d+)/i.exec(rangeHeader);
+  if (!m) return 0;
+  const last = Number(m[2]);
+  if (!Number.isFinite(last) || last < 0) return 0;
+  return Math.max(0, Math.min(total, last + 1));
+}
+
+async function readFileSlice(fh: fs.promises.FileHandle, offset: number, length: number): Promise<Buffer> {
+  const buf = Buffer.allocUnsafe(length);
+  let filled = 0;
+  while (filled < length) {
+    const { bytesRead } = await fh.read(buf, filled, length - filled, offset + filled);
+    if (bytesRead <= 0) {
+      throw new YouTubeError(
+        'The rendered video file ended before its expected length. Render it again, then upload.',
+        'invalid_request',
+        404
+      );
+    }
+    filled += bytesRead;
+  }
+  return buf;
+}
+
+async function initResumableSession(
+  fetchImpl: FetchLike,
+  accessToken: string,
+  metadata: YouTubeUploadMetadata,
+  total: number,
+  contentType: string
+): Promise<string> {
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${accessToken}`,
+    'Content-Type': 'application/json; charset=UTF-8',
+    'X-Upload-Content-Type': contentType,
+    'X-Upload-Content-Length': String(total)
+  };
+  let initRes: globalThis.Response;
+  try {
+    initRes = await fetchImpl(`${YOUTUBE_UPLOAD_ENDPOINT}?uploadType=resumable&part=snippet,status`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(buildVideoResource(metadata))
+    });
+  } catch (err: any) {
+    throw new YouTubeError(`Could not reach YouTube: ${err?.message || 'network error'}`, 'api_error', 502);
+  }
+  if (!initRes.ok) {
+    const body = await readErrorBody(initRes);
+    const message = errorMessageFromBody(body, `HTTP ${initRes.status}`);
+    if (initRes.status === 401) {
+      throw new YouTubeError(`YouTube rejected the saved authorization (${message}).`, 'reauth_required', 401);
+    }
+    throw new YouTubeError(`YouTube upload was rejected: ${message}`, 'api_error', initRes.status || 502);
+  }
+  const uploadUrl = initRes.headers.get('location') || initRes.headers.get('Location');
+  if (!uploadUrl) {
+    throw new YouTubeError('YouTube did not return a resumable upload URL.', 'api_error', 502);
+  }
+  return uploadUrl;
+}
+
+function buildUploadResult(body: any, metadata: YouTubeUploadMetadata): YouTubeUploadResult {
+  const videoId = typeof body?.id === 'string' ? body.id : '';
+  if (!videoId) {
+    throw new YouTubeError('YouTube finished the upload but returned no video id.', 'api_error', 502);
+  }
+  return {
+    videoId,
+    url: `https://youtu.be/${videoId}`,
+    watchUrl: `https://www.youtube.com/watch?v=${videoId}`,
+    privacyStatus: body?.status?.privacyStatus || metadata.privacyStatus,
+    title: body?.snippet?.title || metadata.title
+  };
+}
+
+export interface ResumableUploadProgress {
+  loaded: number;
+  total: number;
+}
+
+export interface ResumableUploadRetryInfo {
+  error: string;
+  attempt: number;
+  delayMs: number;
+}
+
+export interface ResumableFileUploadOptions {
+  filePath: string;
+  total?: number;
+  metadata: YouTubeUploadMetadata;
+  contentType?: string;
+  /** Existing Google resumable session URI to continue (persisted job). */
+  sessionUrl?: string | null;
+  /** Last known committed byte count (hint; YouTube is asked on resume). */
+  committedBytes?: number;
+  getAccessToken: (opts?: { forceRefresh?: boolean }) => Promise<string>;
+  fetchImpl?: FetchLike;
+  chunkSize?: number;
+  onSession?: (sessionUrl: string) => void | Promise<void>;
+  onProgress?: (progress: ResumableUploadProgress) => void | Promise<void>;
+  onRetrying?: (info: ResumableUploadRetryInfo) => void | Promise<void>;
+  sleepImpl?: (ms: number) => Promise<void>;
+}
+
+/**
+ * Uploads a file to YouTube with the resumable protocol, in Content-Range
+ * chunks. Transient failures (network loss, 408/429/5xx, lost responses,
+ * expired OAuth access token, expired upload session) are retried forever with
+ * capped backoff without restarting from zero bytes; only fatal problems
+ * (revoked authorization, invalid request) throw.
+ */
+export async function uploadFileResumable(opts: ResumableFileUploadOptions): Promise<YouTubeUploadResult> {
+  const fetchImpl = opts.fetchImpl || fetch;
+  const metadata = opts.metadata;
+  const contentType = opts.contentType || 'video/mp4';
+  const rawChunk = opts.chunkSize || Number(process.env.YOUTUBE_UPLOAD_CHUNK_BYTES) || RESUMABLE_CHUNK_BYTES;
+  // Google requires every non-final chunk to be a multiple of 256 KiB.
+  const chunkSize = Math.max(256 * 1024, Math.floor(rawChunk / (256 * 1024)) * 256 * 1024);
+  const sleep = opts.sleepImpl || ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+
+  const stat = await fs.promises.stat(opts.filePath).catch(() => null);
+  const total = opts.total && opts.total > 0 ? opts.total : stat?.size || 0;
+  if (!stat || total <= 0 || stat.size < total) {
+    throw new YouTubeError(
+      'The rendered 1080p video was not found or is incomplete on the Studio server. Render it again, then upload.',
+      'invalid_request',
+      404
+    );
+  }
+
+  const fh = await fs.promises.open(opts.filePath, 'r');
+  let sessionUrl: string | null = opts.sessionUrl || null;
+  let offset = Math.max(0, Math.min(total, opts.committedBytes || 0));
+  // A resumed session's committed offset is only a hint: ask YouTube first.
+  let needStatusCheck = Boolean(sessionUrl);
+  let attempt = 0;
+  let forceRefresh = false;
+
+  const waitRetry = async (message: string): Promise<void> => {
+    attempt += 1;
+    const delayMs = Math.min(UPLOAD_RETRY_MAX_MS, UPLOAD_RETRY_BASE_MS * 2 ** Math.min(6, attempt - 1));
+    try {
+      await opts.onRetrying?.({ error: message, attempt, delayMs });
+    } catch {
+      // progress callbacks must never break the upload
+    }
+    await sleep(delayMs);
+  };
+
+  const reportProgress = async (): Promise<void> => {
+    try {
+      await opts.onProgress?.({ loaded: offset, total });
+    } catch {
+      // cosmetic
+    }
+  };
+
+  const markSession = async (url: string | null): Promise<void> => {
+    sessionUrl = url;
+    try {
+      if (url) await opts.onSession?.(url);
+    } catch {
+      // persistence failures must never break the upload
+    }
+  };
+
+  const getToken = async (): Promise<string> => {
+    const force = forceRefresh;
+    forceRefresh = false;
+    return opts.getAccessToken(force ? { forceRefresh: true } : undefined);
+  };
+
+  try {
+    while (true) {
+      let accessToken: string;
+      try {
+        accessToken = await getToken();
+      } catch (err: any) {
+        if (isFatalTokenError(err)) throw err;
+        await waitRetry(err?.message || 'Could not refresh YouTube authorization.');
+        continue;
+      }
+
+      if (!sessionUrl) {
+        try {
+          const created = await initResumableSession(fetchImpl, accessToken, metadata, total, contentType);
+          offset = 0;
+          needStatusCheck = false;
+          await markSession(created);
+          await reportProgress();
+        } catch (err: any) {
+          if (err instanceof YouTubeError && err.status === 401) {
+            forceRefresh = true;
+            await waitRetry(err.message || 'YouTube authorization expired.');
+            continue;
+          }
+          if (err instanceof YouTubeError && !isTransientHttpStatus(err.status)) throw err;
+          await waitRetry(err?.message || 'Could not start the YouTube upload session.');
+          continue;
+        }
+      }
+
+      // Status query: asks YouTube for the first byte not yet received, or for
+      // the finished video resource when every byte was already committed.
+      if (needStatusCheck) {
+        let qRes: globalThis.Response;
+        try {
+          qRes = await fetchImpl(sessionUrl, {
+            method: 'PUT',
+            headers: {
+              Authorization: `Bearer ${accessToken}`,
+              'Content-Length': '0',
+              'Content-Range': `bytes */${total}`
+            }
+          });
+        } catch (err: any) {
+          await waitRetry(`Could not reach YouTube (${err?.message || 'network error'}).`);
+          continue;
+        }
+        if (qRes.status === 200 || qRes.status === 201) {
+          const body = await readErrorBody(qRes);
+          offset = total;
+          await reportProgress();
+          return buildUploadResult(body, metadata);
+        }
+        if (qRes.status === 308) {
+          await readErrorBody(qRes); // drain the body
+          offset = parseCommittedOffset(qRes.headers.get('range'), total);
+          needStatusCheck = false;
+          attempt = 0;
+          await reportProgress();
+          continue;
+        }
+        const body = await readErrorBody(qRes);
+        if (qRes.status === 401) {
+          forceRefresh = true;
+          await waitRetry('YouTube authorization expired; refreshing it.');
+          continue;
+        }
+        if (qRes.status === 404 || qRes.status === 410) {
+          await markSession(null);
+          offset = 0;
+          needStatusCheck = false;
+          await reportProgress();
+          await waitRetry('The YouTube upload session expired; starting a new session.');
+          continue;
+        }
+        if (isTransientHttpStatus(qRes.status)) {
+          await waitRetry(
+            `YouTube status check failed (HTTP ${qRes.status}): ${errorMessageFromBody(body, 'temporary error')}`
+          );
+          continue;
+        }
+        throw new YouTubeError(
+          `YouTube upload status check failed: ${errorMessageFromBody(body, `HTTP ${qRes.status}`)}`,
+          'api_error',
+          qRes.status || 502
+        );
+      }
+
+      if (offset >= total) {
+        needStatusCheck = true;
+        continue;
+      }
+
+      const end = Math.min(total, offset + chunkSize);
+      const length = end - offset;
+      let chunk: Buffer;
+      try {
+        chunk = await readFileSlice(fh, offset, length);
+      } catch (err: any) {
+        throw err instanceof YouTubeError
+          ? err
+          : new YouTubeError(`Could not read the rendered video: ${err?.message || err}`, 'invalid_request', 500);
+      }
+
+      let putRes: globalThis.Response;
+      try {
+        putRes = await fetchImpl(sessionUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Content-Type': contentType,
+            'Content-Length': String(length),
+            'Content-Range': `bytes ${offset}-${end - 1}/${total}`
+          },
+          body: chunk as unknown as BodyInit
+        });
+      } catch (err: any) {
+        // The chunk may or may not have reached Google: ask for the committed
+        // offset before sending anything again (no duplicated bytes).
+        needStatusCheck = true;
+        await waitRetry(
+          `Upload interrupted (${err?.message || 'network error'}); progress is saved and will continue automatically.`
+        );
+        continue;
+      }
+
+      if (putRes.status === 200 || putRes.status === 201) {
+        const body = await readErrorBody(putRes);
+        offset = total;
+        await reportProgress();
+        return buildUploadResult(body, metadata);
+      }
+
+      if (putRes.status === 308) {
+        await readErrorBody(putRes);
+        const committed = parseCommittedOffset(putRes.headers.get('range'), total);
+        if (committed > offset) {
+          offset = committed;
+          attempt = 0;
+          await reportProgress();
+        } else {
+          needStatusCheck = true;
+          await waitRetry('YouTube has not accepted the last chunk yet; checking the committed offset.');
+        }
+        continue;
+      }
+
+      const body = await readErrorBody(putRes);
+      const message = errorMessageFromBody(body, `HTTP ${putRes.status}`);
+      if (putRes.status === 401) {
+        forceRefresh = true;
+        await waitRetry('YouTube authorization expired; refreshing it.');
+        continue;
+      }
+      if (putRes.status === 404 || putRes.status === 410) {
+        await markSession(null);
+        offset = 0;
+        await reportProgress();
+        await waitRetry('The YouTube upload session expired; starting a new session.');
+        continue;
+      }
+      if (isTransientHttpStatus(putRes.status)) {
+        needStatusCheck = true;
+        await waitRetry(`YouTube upload failed (HTTP ${putRes.status}): ${message}`);
+        continue;
+      }
+      throw new YouTubeError(`YouTube upload failed: ${message}`, 'api_error', putRes.status || 502);
+    }
+  } finally {
+    await fh.close().catch(() => undefined);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Persistent upload jobs
+// ---------------------------------------------------------------------------
+
+export type UploadJobStatus = 'uploading' | 'done' | 'error';
+
+export interface UploadJob {
+  uploadId: string;
+  status: UploadJobStatus;
+  projectId: string;
+  renderId: string;
+  finalPath: string;
+  total: number;
+  loaded: number;
+  percent: number;
+  metadata: YouTubeUploadMetadata;
+  contentType: string;
+  hasThumbnail: boolean;
+  thumbnailContentType?: string;
+  uploadUrl: string | null;
+  createdAt: number;
+  updatedAt: number;
+  error?: string;
+  errorCode?: string;
+  retrying?: boolean;
+  lastError?: string;
+  attempts?: number;
+  result?: YouTubeUploadResult;
+  completedAt?: number;
+}
+
+export interface UploadJobSnapshot {
   loaded: number;
   total: number;
   percent: number;
   updatedAt: number;
-  done?: boolean;
+  status: UploadJobStatus;
+  done: boolean;
   error?: string;
+  errorCode?: string;
+  retrying: boolean;
+  lastError?: string;
+  attempts?: number;
+  result?: YouTubeUploadResult;
 }
 
-const renderUploadProgress = new Map<string, UploadProgress>();
+const uploadJobs = new Map<string, UploadJob>();
+const uploadJobLoops = new Map<string, Promise<void>>();
+
+function jobPercent(loaded: number, total: number): number {
+  if (total <= 0) return 0;
+  return Math.max(0, Math.min(99, Math.floor((loaded / total) * 100)));
+}
+
+function jobSnapshot(job: UploadJob): UploadJobSnapshot {
+  return {
+    loaded: job.loaded,
+    total: job.total,
+    percent: job.status === 'done' ? 100 : jobPercent(job.loaded, job.total),
+    updatedAt: job.updatedAt,
+    status: job.status,
+    done: job.status === 'done',
+    error: job.error,
+    errorCode: job.errorCode,
+    retrying: Boolean(job.retrying),
+    lastError: job.lastError,
+    attempts: job.attempts,
+    result: job.result
+  };
+}
+
+function persistUploadJob(job: UploadJob): void {
+  try {
+    writeFileAtomic(jobFile(job.uploadId), JSON.stringify(job));
+  } catch (err: any) {
+    console.warn('[youtube] Could not persist upload job:', err?.message || err);
+  }
+}
+
+function loadJobFromDisk(uploadId: string): UploadJob | null {
+  if (!isValidUploadId(uploadId)) return null;
+  const cached = uploadJobs.get(uploadId);
+  if (cached) return cached;
+  try {
+    const file = jobFile(uploadId);
+    if (!fs.existsSync(file)) return null;
+    const parsed = JSON.parse(fs.readFileSync(file, 'utf8')) as UploadJob;
+    if (!parsed || parsed.uploadId !== uploadId) return null;
+    uploadJobs.set(uploadId, parsed);
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+async function applyJobThumbnail(job: UploadJob, result: YouTubeUploadResult): Promise<void> {
+  if (!job.hasThumbnail) return;
+  let buffer: Buffer;
+  try {
+    buffer = fs.readFileSync(jobThumbFile(job.uploadId));
+  } catch {
+    return;
+  }
+  if (!buffer.length) return;
+  const thumbnail: UploadThumbnail = { buffer, contentType: job.thumbnailContentType || 'image/jpeg' };
+  const config = getYouTubeConfig();
+  let lastError: any = null;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const { accessToken } = await getValidAccessToken(config);
+      await setThumbnail(accessToken, result.videoId, thumbnail);
+      result.thumbnailSet = true;
+      return;
+    } catch (err: any) {
+      lastError = err;
+      if (err instanceof YouTubeError && !isTransientHttpStatus(err.status)) break;
+      await new Promise((resolve) => setTimeout(resolve, 1500 * (i + 1)));
+    }
+  }
+  // The video is already live on the channel: a thumbnail rejection must not
+  // fail the upload.
+  result.thumbnailSet = false;
+  result.thumbnailWarning = lastError?.message || 'YouTube rejected the thumbnail.';
+}
+
+async function runUploadJob(job: UploadJob): Promise<void> {
+  job.status = 'uploading';
+  job.error = undefined;
+  job.errorCode = undefined;
+  job.retrying = false;
+  job.lastError = undefined;
+  job.updatedAt = Date.now();
+  persistUploadJob(job);
+  try {
+    const config = getYouTubeConfig();
+    const result = await uploadFileResumable({
+      filePath: job.finalPath,
+      total: job.total,
+      metadata: job.metadata,
+      contentType: job.contentType,
+      sessionUrl: job.uploadUrl,
+      committedBytes: job.loaded,
+      getAccessToken: async (o) =>
+        (await getValidAccessToken(config, o?.forceRefresh ? { forceRefresh: true } : {})).accessToken,
+      onSession: (url) => {
+        job.uploadUrl = url;
+        job.updatedAt = Date.now();
+        persistUploadJob(job);
+      },
+      onProgress: ({ loaded, total }) => {
+        job.loaded = loaded;
+        job.total = total;
+        job.percent = jobPercent(loaded, total);
+        job.retrying = false;
+        job.lastError = undefined;
+        job.updatedAt = Date.now();
+        persistUploadJob(job);
+      },
+      onRetrying: ({ error, attempt }) => {
+        job.retrying = true;
+        job.lastError = error;
+        job.attempts = attempt;
+        job.updatedAt = Date.now();
+        persistUploadJob(job);
+      }
+    });
+
+    await applyJobThumbnail(job, result);
+
+    job.status = 'done';
+    job.loaded = job.total;
+    job.percent = 100;
+    job.result = result;
+    job.completedAt = Date.now();
+    job.updatedAt = Date.now();
+    job.retrying = false;
+    job.lastError = undefined;
+    job.error = undefined;
+    job.errorCode = undefined;
+    job.uploadUrl = null;
+    persistUploadJob(job);
+    console.log(`[youtube] Upload job ${job.uploadId} finished: ${result.url}`);
+  } catch (err: any) {
+    job.status = 'error';
+    job.error = err?.message || 'YouTube upload failed.';
+    job.errorCode = err instanceof YouTubeError ? err.code : 'api_error';
+    job.retrying = false;
+    job.updatedAt = Date.now();
+    persistUploadJob(job);
+    console.warn(`[youtube] Upload job ${job.uploadId} stopped: ${job.error}`);
+  }
+}
+
+function launchUploadJob(job: UploadJob): void {
+  if (uploadJobLoops.has(job.uploadId)) return;
+  const loop = runUploadJob(job)
+    .catch((err) => {
+      console.warn('[youtube] Unexpected upload loop failure:', err);
+    })
+    .finally(() => {
+      if (uploadJobLoops.get(job.uploadId) === loop) uploadJobLoops.delete(job.uploadId);
+    });
+  uploadJobLoops.set(job.uploadId, loop);
+}
+
+/**
+ * Called once when the Studio server starts: any upload job that was still
+ * "uploading" when the server stopped is continued from its persisted YouTube
+ * session URI + committed offset (or from 0 if YouTube expired the session).
+ */
+export function resumePersistedUploadJobs(): void {
+  try {
+    const dir = uploadStateDir();
+    if (!fs.existsSync(dir)) return;
+    const now = Date.now();
+    for (const name of fs.readdirSync(dir)) {
+      const full = path.join(dir, name);
+      if (name.startsWith('pending-') && name.endsWith('.json')) {
+        const id = name.slice('pending-'.length, -'.json'.length);
+        let expired = true;
+        try {
+          const data = JSON.parse(fs.readFileSync(full, 'utf8')) as PendingUploadDisk;
+          expired = !data || data.expiresAt <= now;
+        } catch {
+          expired = true;
+        }
+        if (expired) {
+          removeFileQuietly(full);
+          if (isValidUploadId(id)) removeFileQuietly(pendingThumbFile(id));
+        }
+        continue;
+      }
+      if (!name.startsWith('job-') || !name.endsWith('.json')) continue;
+      const id = name.slice('job-'.length, -'.json'.length);
+      if (!isValidUploadId(id)) continue;
+      let job: UploadJob | null = null;
+      try {
+        job = JSON.parse(fs.readFileSync(full, 'utf8')) as UploadJob;
+      } catch {
+        job = null;
+      }
+      if (!job || job.uploadId !== id) continue;
+      if (job.status !== 'uploading') {
+        if (job.updatedAt && now - job.updatedAt > UPLOAD_JOB_RETENTION_MS) {
+          removeFileQuietly(full);
+          removeFileQuietly(jobThumbFile(id));
+        }
+        continue;
+      }
+      if (!fs.existsSync(job.finalPath)) {
+        job.status = 'error';
+        job.error = 'The rendered 1080p video is no longer on disk. Render it again, then upload.';
+        job.errorCode = 'invalid_request';
+        job.updatedAt = now;
+        persistUploadJob(job);
+        continue;
+      }
+      uploadJobs.set(id, job);
+      console.log(
+        `[youtube] Resuming upload job ${id} at ${jobPercent(job.loaded, job.total)}% (${job.loaded}/${job.total} bytes committed)`
+      );
+      launchUploadJob(job);
+    }
+  } catch (err: any) {
+    console.warn('[youtube] Could not resume persisted upload jobs:', err?.message || err);
+  }
+}
 
 export function youtubeUploadProgressHandler(req: Request, res: Response) {
   const uploadId = String(req.params.uploadId || '');
-  const now = Date.now();
-  for (const [key, value] of renderUploadProgress) {
-    if (now - value.updatedAt > 2 * 60 * 60 * 1000) renderUploadProgress.delete(key);
-  }
-  return res.json({ progress: renderUploadProgress.get(uploadId) || null });
+  if (!isValidUploadId(uploadId)) return res.status(404).json({ progress: null });
+  const job = loadJobFromDisk(uploadId);
+  if (!job) return res.json({ progress: null });
+  return res.json({ progress: jobSnapshot(job) });
 }
 
 export async function youtubeUploadFromRenderHandler(req: Request, res: Response) {
   const uploadId = String(req.params.uploadId || '');
-  const pending = takePendingUpload(uploadId);
-  if (!pending) {
+  if (!isValidUploadId(uploadId)) {
     return res.status(404).json({ error: 'Upload session expired or was not found. Start the upload again.' });
   }
-  const { metadata, thumbnail } = pending;
   if (!isYouTubeConfigured()) {
     return res.status(400).json({
       error:
@@ -927,6 +1653,56 @@ export async function youtubeUploadFromRenderHandler(req: Request, res: Response
     });
   }
 
+  // 1. Existing persistent job: re-attach (or restart a failed one) instead of
+  //    starting over. This is what a refreshed browser / retry hits.
+  const existing = loadJobFromDisk(uploadId);
+  if (existing) {
+    if (existing.status === 'done' && existing.result) {
+      return res.json({
+        success: true,
+        uploadId,
+        done: true,
+        progress: jobSnapshot(existing),
+        ...existing.result
+      });
+    }
+    if (existing.status === 'error') {
+      const fatalAuth =
+        existing.errorCode === 'reauth_required' ||
+        existing.errorCode === 'not_connected' ||
+        existing.errorCode === 'not_configured';
+      if (fatalAuth) {
+        return res.status(401).json({
+          error: existing.error || 'YouTube authorization failed.',
+          code: existing.errorCode
+        });
+      }
+      // Retry the same job (keeps whatever YouTube already committed).
+      if (!fs.existsSync(existing.finalPath)) {
+        return res.status(404).json({
+          error: 'The rendered 1080p video is no longer on disk. Render it again, then upload.'
+        });
+      }
+      existing.status = 'uploading';
+      existing.error = undefined;
+      existing.errorCode = undefined;
+      existing.retrying = false;
+      existing.attempts = 0;
+      existing.updatedAt = Date.now();
+      persistUploadJob(existing);
+      launchUploadJob(existing);
+    } else {
+      launchUploadJob(existing);
+    }
+    return res.json({ success: true, started: true, uploadId, progress: jobSnapshot(existing) });
+  }
+
+  // 2. New job: consume the pending metadata handshake created by /upload/init.
+  const pending = takePendingUpload(uploadId);
+  if (!pending) {
+    return res.status(404).json({ error: 'Upload session expired or was not found. Start the upload again.' });
+  }
+  const { metadata, thumbnail } = pending;
   const projectId = String(req.body?.projectId || '');
   const renderId = String(req.body?.renderId || '');
   const finalPath = resolveFinalRenderPath(projectId, renderId);
@@ -945,78 +1721,36 @@ export async function youtubeUploadFromRenderHandler(req: Request, res: Response
     return res.status(404).json({ error: 'The rendered 1080p video file is empty. Render it again.' });
   }
 
-  let accessToken: string;
-  try {
-    ({ accessToken } = await getValidAccessToken(getYouTubeConfig()));
-  } catch (err: any) {
-    const status = err instanceof YouTubeError ? err.status : 500;
-    const code = err instanceof YouTubeError ? err.code : 'api_error';
-    return res.status(status).json({ error: err?.message || 'YouTube authorization failed.', code });
-  }
-
-  const nodeStream = fs.createReadStream(finalPath, { highWaterMark: 4 * 1024 * 1024 });
-  const iterator = nodeStream[Symbol.asyncIterator]() as AsyncIterator<Buffer>;
-  let loaded = 0;
-  renderUploadProgress.set(uploadId, { loaded: 0, total, percent: 0, updatedAt: Date.now() });
-
-  // pull()-driven stream: the file is only read as fast as YouTube accepts it.
-  const countedStream = new ReadableStream<Uint8Array>({
-    async pull(controller) {
-      try {
-        const { value, done } = await iterator.next();
-        if (done) {
-          controller.close();
-          return;
-        }
-        const chunk = Buffer.isBuffer(value) ? value : Buffer.from(value as any);
-        loaded += chunk.length;
-        renderUploadProgress.set(uploadId, {
-          loaded,
-          total,
-          percent: Math.min(99, Math.floor((loaded / total) * 100)),
-          updatedAt: Date.now()
-        });
-        controller.enqueue(new Uint8Array(chunk.buffer, chunk.byteOffset, chunk.byteLength));
-      } catch (err: any) {
-        controller.error(err);
-      }
-    },
-    async cancel() {
-      nodeStream.destroy();
+  const now = Date.now();
+  const job: UploadJob = {
+    uploadId,
+    status: 'uploading',
+    projectId,
+    renderId,
+    finalPath,
+    total,
+    loaded: 0,
+    percent: 0,
+    metadata,
+    contentType: 'video/mp4',
+    hasThumbnail: Boolean(thumbnail),
+    thumbnailContentType: thumbnail?.contentType,
+    uploadUrl: null,
+    createdAt: now,
+    updatedAt: now
+  };
+  if (thumbnail) {
+    try {
+      writeFileAtomic(jobThumbFile(uploadId), thumbnail.buffer);
+    } catch (err: any) {
+      job.hasThumbnail = false;
+      console.warn('[youtube] Could not persist upload thumbnail:', err?.message || err);
     }
-  });
-
-  try {
-    const result = await uploadVideo({
-      accessToken,
-      metadata,
-      video: countedStream as any,
-      videoLength: total,
-      contentType: 'video/mp4',
-      thumbnail
-    });
-    renderUploadProgress.set(uploadId, {
-      loaded: total,
-      total,
-      percent: 100,
-      updatedAt: Date.now(),
-      done: true
-    });
-    return res.json({ success: true, ...result });
-  } catch (err: any) {
-    nodeStream.destroy();
-    renderUploadProgress.set(uploadId, {
-      loaded,
-      total,
-      percent: total ? Math.min(99, Math.floor((loaded / total) * 100)) : 0,
-      updatedAt: Date.now(),
-      error: err?.message || 'YouTube upload failed.'
-    });
-    const status = err instanceof YouTubeError ? err.status : 500;
-    const code = err instanceof YouTubeError ? err.code : 'api_error';
-    if (!res.headersSent) {
-      return res.status(status).json({ error: err?.message || 'YouTube upload failed.', code });
-    }
-    return undefined;
   }
+  uploadJobs.set(uploadId, job);
+  persistUploadJob(job);
+  launchUploadJob(job);
+  // Respond immediately: the upload runs in the background and survives this
+  // browser tab (and a server restart); the client polls /progress.
+  return res.json({ success: true, started: true, uploadId, progress: jobSnapshot(job) });
 }

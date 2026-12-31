@@ -503,17 +503,38 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       // encoders. It owns the auto-upload when it finishes.
       renderDebug('export:ui-joined', { fromPipeline });
     }
+    // Refresh / retry while the server-side YouTube upload job exists: keep the
+    // same uploadId so the upload continues from its saved byte offset instead
+    // of starting over from 0 bytes. (The finished render is reused instantly,
+    // so handleStartExport just re-attaches and polls.)
+    const currentPipeline = pipelineRef.current;
+    // uploadId is only present while a server-side upload job is unfinished
+    // (it is cleared when the upload completes or a brand-new run starts), so
+    // it is safe to re-attach whenever the pipeline continues at render/upload.
+    const resumeUploadId = fromPipeline && currentPipeline?.uploadId ? currentPipeline.uploadId : undefined;
+    const resumingUpload = Boolean(resumeUploadId);
     setIsExporting(true);
     setExportProgress(null);
     setUploadedVideoUrl(null);
     setUploadedPrivacy(null);
     setUploadPercent(null);
     if (fromPipeline && !joiningSharedRun) {
-      onPipelineChange?.({
-        stage: 'render',
-        error: undefined,
-        message: 'Rendering the 1080p video in resumable low-memory parts, then uploading to YouTube as Unlisted...'
-      });
+      if (resumingUpload) {
+        onPipelineChange?.({
+          stage: 'uploading',
+          error: undefined,
+          message: 'Re-attaching to the saved YouTube upload - continuing from the last saved byte...'
+        });
+      } else {
+        onPipelineChange?.({
+          stage: 'render',
+          error: undefined,
+          // A fresh export starts a fresh render + upload job.
+          uploadId: undefined,
+          renderId: undefined,
+          message: 'Rendering the 1080p video in resumable low-memory parts, then uploading to YouTube as Unlisted...'
+        });
+      }
     }
 
     try {
@@ -542,11 +563,13 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
           onPipelineChange?.({
             stage: 'uploading',
             error: undefined,
-            message: 'Video rendered. Uploading it to YouTube as Unlisted...'
+            message: resumingUpload
+              ? 'Continuing the saved YouTube upload...'
+              : 'Video rendered. Uploading it to YouTube as Unlisted...'
           });
         }
         setTimeout(() => {
-          void handleDirectYouTubeUpload(render, privacy, { fromPipeline });
+          void handleDirectYouTubeUpload(render, privacy, { fromPipeline, resumeUploadId });
         }, 800);
       }
     } catch (e: any) {
@@ -579,10 +602,20 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
    * stored OAuth token and streams the bytes to Google's resumable session.
    * Privacy defaults to Unlisted.
    */
+  type ServerUploadResult = {
+    videoId: string;
+    url: string;
+    watchUrl: string;
+    privacyStatus: string;
+    title?: string;
+    thumbnailSet?: boolean;
+    thumbnailWarning?: string;
+  };
+
   const handleDirectYouTubeUpload = async (
     renderOverride?: ExportRenderRef,
     privacyOverride?: UploadPrivacy,
-    opts?: { fromPipeline?: boolean }
+    opts?: { fromPipeline?: boolean; resumeUploadId?: string }
   ) => {
     const fromPipeline = !!opts?.fromPipeline;
     const render = renderOverride ?? exportedRender;
@@ -622,6 +655,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       return;
     }
 
+    if (!mountedRef.current) return;
     setIsUploading(true);
     setUploadPercent(0);
     setUploadSuccessMessage(`Uploading to YouTube as ${privacyLabel(privacy)}...`);
@@ -629,78 +663,168 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       onPipelineChange?.({
         stage: 'uploading',
         error: undefined,
-        message: `Uploading the rendered video to YouTube as ${privacyLabel(privacy)}...`
+        message: `Uploading the rendered video to YouTube as ${privacyLabel(privacy)}... (progress is saved - safe to refresh)`
       });
     }
+
+    // The upload itself is owned by the Studio server as a persistent,
+    // resumable job (scratch/youtube_uploads/job-<uploadId>.json). Closing or
+    // refreshing this tab, or losing the network, only pauses this polling
+    // loop - the server keeps uploading / retries by itself, and a refreshed
+    // Studio re-attaches to the same job by uploadId.
+    const pollUntilDone = async (
+      id: string
+    ): Promise<
+      | { state: 'done'; result: ServerUploadResult }
+      | { state: 'missing' }
+      | { state: 'error'; message: string; code?: string }
+      | { state: 'aborted' }
+    > => {
+      while (true) {
+        if (!mountedRef.current) return { state: 'aborted' };
+        let data: any = null;
+        let reachable = false;
+        try {
+          const r = await fetch(`/api/youtube/upload/${encodeURIComponent(id)}/progress`, { cache: 'no-store' });
+          reachable = r.ok;
+          data = await r.json().catch(() => null);
+        } catch {
+          data = null;
+        }
+        if (!mountedRef.current) return { state: 'aborted' };
+        if (!reachable) {
+          // Studio server unreachable (e.g. restarting): the job is persisted on
+          // disk and resumes by itself; keep waiting for the server to return.
+          setUploadSuccessMessage(
+            'Studio server is unreachable - waiting for it to come back. Upload progress is saved.'
+          );
+        } else if (data && !data.progress) {
+          return { state: 'missing' };
+        } else if (data?.progress) {
+          const prog = data.progress;
+          if (prog.status === 'done' || prog.done) {
+            const result = prog.result || data.result;
+            if (result?.videoId) return { state: 'done', result };
+            return { state: 'error', message: 'YouTube finished the upload but returned no video id.' };
+          }
+          if (prog.status === 'error') {
+            return { state: 'error', message: prog.error || 'YouTube upload failed.', code: prog.errorCode };
+          }
+          const pct = typeof prog.percent === 'number' ? Math.min(99, Math.max(0, Math.floor(prog.percent))) : 0;
+          setUploadPercent(pct);
+          if (prog.retrying) {
+            setUploadSuccessMessage(
+              `Connection to YouTube was interrupted - reconnecting automatically (${pct}% saved${
+                prog.lastError ? `: ${String(prog.lastError).slice(0, 90)}` : ''
+              })...`
+            );
+          } else {
+            setUploadSuccessMessage(
+              `Uploading to YouTube as ${privacyLabel(privacy)}... ${pct}% - progress is saved, safe to refresh.`
+            );
+          }
+        }
+        await new Promise((resolve) => window.setTimeout(resolve, 2000));
+      }
+    };
+
+    const postFromRender = async (id: string) => {
+      const uploadRes = await fetch(`/api/youtube/upload/${encodeURIComponent(id)}/from-render`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ projectId: project.id || 'project', renderId: render.renderId })
+      });
+      const data = await uploadRes.json().catch(() => ({} as any));
+      return { uploadRes, data };
+    };
 
     try {
       // Title + description + tags travel with the video, and the generated
       // 1280x720 thumbnail is attached to the same upload when available.
       const meta = await resolveUploadMetadata();
-      const thumbnailDataUrl = await prepareYouTubeThumbnail(project.thumbnailUrl).catch(() => null);
-      const initRes = await fetch('/api/youtube/upload/init', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          title: meta.title,
-          description: meta.description,
-          tags: meta.tags,
-          privacyStatus: privacy,
-          ...(thumbnailDataUrl ? { thumbnailDataUrl } : {})
-        })
-      });
-      const initData = await initRes.json().catch(() => ({} as any));
-      if (!initRes.ok || !initData?.uploadId) {
-        throw new Error(initData?.error || `Could not start the YouTube upload (HTTP ${initRes.status}).`);
+      let uploadId = '';
+      let result: ServerUploadResult | null = null;
+      let attached = false;
+
+      // 1. Resume the persisted server-side job (refresh / reconnect / retry).
+      const resumeId = opts?.resumeUploadId;
+      if (resumeId) {
+        const { uploadRes, data } = await postFromRender(resumeId);
+        if (uploadRes.ok && (data?.started || data?.done || data?.videoId)) {
+          uploadId = resumeId;
+          attached = true;
+          if (data?.videoId) result = data as ServerUploadResult;
+          if (!result) {
+            setUploadSuccessMessage('Continuing the saved YouTube upload from the last saved byte...');
+          }
+        } else if (uploadRes.status === 401) {
+          throw new Error(data?.error || 'YouTube authorization failed. Click "Connect YouTube" to sign in again.');
+        }
+        // 404/410: the persisted job / pending session is gone -> fresh upload below.
       }
 
-      // The finished MP4 already lives on the Studio server, so the browser
-      // sends only a tiny JSON reference. The server streams the file from disk
-      // straight to YouTube (no 40 GB browser upload, no extra memory). The
-      // upload runs even if this tab is closed; we poll for its percentage.
-      const pollUploadProgress = async () => {
-        try {
-          const r = await fetch(`/api/youtube/upload/${encodeURIComponent(initData.uploadId)}/progress`, {
-            cache: 'no-store'
-          });
-          const d = await r.json().catch(() => ({} as any));
-          if (d?.progress && typeof d.progress.percent === 'number') {
-            setUploadPercent(Math.min(99, Math.max(0, d.progress.percent)));
-          }
-        } catch {
-          // progress is cosmetic; the upload itself continues server-side
+      // 2. Fresh upload: one-time metadata handshake, then start the job.
+      if (!attached) {
+        const thumbnailDataUrl = await prepareYouTubeThumbnail(project.thumbnailUrl).catch(() => null);
+        const initRes = await fetch('/api/youtube/upload/init', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: meta.title,
+            description: meta.description,
+            tags: meta.tags,
+            privacyStatus: privacy,
+            ...(thumbnailDataUrl ? { thumbnailDataUrl } : {})
+          })
+        });
+        const initData = await initRes.json().catch(() => ({} as any));
+        if (!initRes.ok || !initData?.uploadId) {
+          throw new Error(initData?.error || `Could not start the YouTube upload (HTTP ${initRes.status}).`);
         }
-      };
-      const progressTimer = setInterval(() => {
-        void pollUploadProgress();
-      }, 2000);
-      let result: {
-        videoId: string;
-        url: string;
-        watchUrl: string;
-        privacyStatus: string;
-        thumbnailSet?: boolean;
-        thumbnailWarning?: string;
-      };
-      try {
-        const uploadRes = await fetch(
-          `/api/youtube/upload/${encodeURIComponent(initData.uploadId)}/from-render`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ projectId: project.id || 'project', renderId: render.renderId })
-          }
-        );
-        const data = await uploadRes.json().catch(() => ({} as any));
-        if (!uploadRes.ok || !data?.videoId) {
+        uploadId = String(initData.uploadId);
+        if (fromPipeline) {
+          onPipelineChange?.({
+            stage: 'uploading',
+            error: undefined,
+            renderId: render.renderId,
+            uploadId,
+            message: `Uploading the rendered video to YouTube as ${privacyLabel(privacy)}... (progress is saved - safe to refresh)`
+          });
+        }
+        const { uploadRes, data } = await postFromRender(uploadId);
+        if (!uploadRes.ok) {
           throw new Error(data?.error || `YouTube upload failed (HTTP ${uploadRes.status}).`);
         }
-        setUploadPercent(100);
-        result = data;
-      } finally {
-        clearInterval(progressTimer);
+        attached = true;
+        if (data?.videoId) result = data as ServerUploadResult;
+      } else if (fromPipeline) {
+        // Make sure the refreshed / remounted Studio remembers which job to re-attach to.
+        const live = pipelineRef.current;
+        if (live?.uploadId !== uploadId) {
+          onPipelineChange?.({
+            stage: 'uploading',
+            error: undefined,
+            uploadId,
+            renderId: live?.renderId || render.renderId,
+            message: `Uploading the rendered video to YouTube as ${privacyLabel(privacy)}... (progress is saved - safe to refresh)`
+          });
+        }
       }
 
+      if (!result) {
+        const outcome = await pollUntilDone(uploadId);
+        if (outcome.state === 'aborted') return;
+        if (outcome.state === 'done') {
+          result = outcome.result;
+        } else if (outcome.state === 'missing') {
+          throw new Error('The upload job disappeared from the Studio server. Click upload again to restart it.');
+        } else {
+          throw new Error(outcome.message);
+        }
+      }
+      if (!mountedRef.current) return;
+
+      setUploadPercent(100);
       setUploadedVideoUrl(result.url);
       setUploadedPrivacy(result.privacyStatus || privacy);
       const thumbNote = result.thumbnailSet
@@ -715,7 +839,7 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       // The upload is the last step of Run Everything: mark the pipeline done
       // and keep the link on the project so the "Open on YouTube (Unlisted)"
       // button survives a refresh. Only flip a pipeline that is in its upload/
-      // render stage (or an explicit pipeline upload) — never one still prepping.
+      // render stage (or an explicit pipeline upload) - never one still prepping.
       const livePipeline = pipelineRef.current;
       if (fromPipeline || (livePipeline && livePipeline.stage !== 'prep')) {
         const uploadedPrivacyLabel = privacyLabel(result.privacyStatus || privacy);
@@ -724,18 +848,22 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
           error: undefined,
           uploadedUrl: result.url,
           uploadedAt: Date.now(),
+          uploadId: undefined,
           message: `Uploaded to YouTube as ${uploadedPrivacyLabel}: ${result.url}`
         });
       }
     } catch (err: any) {
+      if (!mountedRef.current) return;
       const message = err?.message || 'YouTube upload failed.';
       setUploadSuccessMessage(null);
       setUploadError(message);
       if (fromPipeline) onPipelineChange?.({ stage: 'error', error: message });
       void refreshYouTubeStatus();
     } finally {
-      setIsUploading(false);
-      setUploadPercent(null);
+      if (mountedRef.current) {
+        setIsUploading(false);
+        setUploadPercent(null);
+      }
     }
   };
 

@@ -26,7 +26,10 @@ async function startServer() {
   // Google OAuth redirect target (default http://localhost:3000/oauth2callback).
   // Mounted at the pathname of YOUTUBE_REDIRECT_URI so the registered redirect
   // URI in Google Cloud Console is all that needs to match.
-  const { youtubeOAuthCallbackHandler, getYouTubeConfig } = await import('./src/server/youtubeUpload.js');
+  const { youtubeOAuthCallbackHandler, getYouTubeConfig, resumePersistedUploadJobs } = await import('./src/server/youtubeUpload.js');
+  // Continue any YouTube upload that was in flight when the server last stopped
+  // (or is waiting for the network to come back), from its saved byte offset.
+  resumePersistedUploadJobs();
   let oauthCallbackPath = '/oauth2callback';
   try {
     oauthCallbackPath = new URL(getYouTubeConfig().redirectUri).pathname || '/oauth2callback';

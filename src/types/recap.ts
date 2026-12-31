@@ -645,6 +645,13 @@ export interface AutoPipelineState {
   error?: string;
   uploadedUrl?: string;
   uploadedAt?: number;
+  /**
+   * Render + server-side YouTube upload job ids while the video is rendering
+   * or uploading. Persisted so a browser refresh (or network loss) re-attaches
+   * to the same resumable upload instead of starting from 0 bytes.
+   */
+  renderId?: string;
+  uploadId?: string;
   updatedAt: number;
 }
 
