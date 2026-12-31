@@ -1860,6 +1860,10 @@ async function fetchRenderStatus(plan: RenderPlan, keys: string[]): Promise<Serv
 /** Mutable encoder choice so a hardware→software fallback sticks across chunks. */
 interface EncoderConfigHolder {
   current: EncoderConfigChoice;
+  /** Original fastest config, re-probed after a temporary fallback (see saveChunk). */
+  primary?: EncoderConfigChoice;
+  /** When the encoder last fell back, for the re-probe interval. */
+  switchedAt?: number;
 }
 
 function createRenderSession(plan: RenderPlan, cfgOrHolder: EncoderConfigChoice | EncoderConfigHolder) {
@@ -1961,6 +1965,23 @@ function createRenderSession(plan: RenderPlan, cfgOrHolder: EncoderConfigChoice 
     const uploadUrl = String(prepared.data?.uploadUrl || '');
     if (!uploadUrl) throw new Error(`Server did not return an upload URL for render chunk ${chunk.index + 1}.`);
     let activeCfg = holder.current;
+    // A fallback may have been triggered by a temporary condition (tab hidden /
+    // screen locked overnight). Once the tab is visible again, probe the
+    // original fastest encoder again at most every 10 minutes; if it is still
+    // slow/broken the retry below falls straight back to the reliable config.
+    if (holder.primary && holder.current !== holder.primary) {
+      const visible = typeof document !== 'undefined' && document.visibilityState === 'visible';
+      const sinceSwitch = Date.now() - (holder.switchedAt ?? 0);
+      if (visible && sinceSwitch > 10 * 60_000) {
+        renderDebug('chunk:encoder-reprobe', {
+          chunk: chunk.index,
+          from: holder.current.label || holder.current.codec,
+          to: holder.primary.label || holder.primary.codec
+        });
+        activeCfg = holder.primary;
+        holder.current = holder.primary;
+      }
+    }
     renderDebug('chunk:prepared', { chunk: chunk.index, key: chunk.key, enc: activeCfg.label || activeCfg.codec });
 
     hooks?.onEncoding?.();
@@ -1989,6 +2010,7 @@ function createRenderSession(plan: RenderPlan, cfgOrHolder: EncoderConfigChoice 
             console.warn('[Render] Switching to fallback H.264 encoder for retry and later chunks.');
             activeCfg = activeCfg.fallback;
             holder.current = activeCfg;
+            holder.switchedAt = Date.now();
           }
           worker.onFrame(0);
           await sleep(600);
@@ -2085,11 +2107,61 @@ function createRenderSession(plan: RenderPlan, cfgOrHolder: EncoderConfigChoice 
  * that is already rendered — including chunks rendered in the background while
  * blanking / TTS were still running (see renderReadyChunks).
  */
+/**
+ * Single-flight guard for a full export. Two exports running at once in the
+ * same tab (e.g. Step 5 unmounted and mounted again while the first render is
+ * still running) used to double the number of encoders, duplicate chunks and
+ * starve the CPU — every encoder then crawled and fell back to software.
+ * A second caller now joins the already-running export and receives the same
+ * progress and final result.
+ */
+let activeExportRun: Promise<ExportRenderRef> | null = null;
+const exportProgressListeners = new Set<(progress: ExportProgress) => void>();
+const EXPORT_LOCK_NAME = 'recap-export-1080p';
+
+/** True while this tab already has a 1080p export in progress. */
+export function isExportRunning(): boolean {
+  return activeExportRun !== null;
+}
+
+function runWithExportLock(fn: () => Promise<ExportRenderRef>): Promise<ExportRenderRef> {
+  // Web Locks also serialise exports across tabs/windows of the same origin:
+  // a second tab waits instead of rendering the same chunks in parallel, and
+  // takes over automatically if the rendering tab is closed/refreshed.
+  const locks = typeof navigator !== 'undefined' ? (navigator as any).locks : null;
+  if (locks && typeof locks.request === 'function') {
+    try {
+      return locks.request(EXPORT_LOCK_NAME, { mode: 'exclusive' }, () => fn()) as Promise<ExportRenderRef>;
+    } catch {
+      // fall through to the unlocked path
+    }
+  }
+  return fn();
+}
+
 export async function export1080pVideo(
   project: RecapProject,
   fps = 30,
   onProgress?: (progress: ExportProgress) => void
 ): Promise<ExportRenderRef> {
+  if (onProgress) exportProgressListeners.add(onProgress);
+  try {
+    let run = activeExportRun;
+    if (!run) {
+      run = runWithExportLock(() => runExport1080pVideo(project, fps)).finally(() => {
+        if (activeExportRun === run) activeExportRun = null;
+      });
+      activeExportRun = run;
+    } else {
+      renderDebug('export:shared-run', {});
+    }
+    return await run;
+  } finally {
+    if (onProgress) exportProgressListeners.delete(onProgress);
+  }
+}
+
+async function runExport1080pVideo(project: RecapProject, fps = 30): Promise<ExportRenderRef> {
   const plan = buildRenderPlan(project, fps);
   const { chunks, scenePlans, totalFrames, fps: safeFps, renderId } = plan;
   const totalChunks = chunks.length;
@@ -2105,13 +2177,20 @@ export async function export1080pVideo(
       forcePercent !== undefined
         ? forcePercent
         : Math.min(98, Math.max(1, Math.floor((framesDone / Math.max(1, totalFrames)) * 97) + 1));
-    onProgress?.({
+    const payload: ExportProgress = {
       currentFrame: Math.min(totalFrames, Math.max(0, Math.round(framesDone))),
       totalFrames,
       percent,
       currentSceneIndex: sceneIndex,
       status
-    });
+    };
+    for (const listener of exportProgressListeners) {
+      try {
+        listener(payload);
+      } catch {
+        // a listener must never break the render
+      }
+    }
   };
 
   const cfg = await chooseEncoderConfig(plan);
@@ -2149,8 +2228,11 @@ export async function export1080pVideo(
     );
   }
 
+  // Shared encoder holder for the whole export: remembers the primary fastest
+  // config so a temporary fallback can be retried once the tab is visible.
+  const encoderHolder: EncoderConfigHolder = { current: cfg, primary: cfg };
   if (pendingChunks.length > 0) {
-    const session = createRenderSession(plan, cfg);
+    const session = createRenderSession(plan, encoderHolder);
     let abortError: any = null;
     let nextPending = 0;
     const inFlightByWorker = new Map<number, number>();

@@ -23,7 +23,7 @@ import {
 } from 'lucide-react';
 import { AutoPipelineState, RecapProject, YouTubePackaging } from '../../types/recap';
 import { ThumbnailStudio } from '../ThumbnailStudio';
-import { export1080pVideo, ExportProgress, ExportRenderRef } from '../../utils/videoRenderer';
+import { export1080pVideo, isExportRunning, renderDebug, ExportProgress, ExportRenderRef } from '../../utils/videoRenderer';
 import { pickBestTitle, prepareYouTubeThumbnail } from '../../utils/packaging';
 
 interface YouTubeStatusInfo {
@@ -189,6 +189,15 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
   const pipelineRef = useRef<AutoPipelineState | undefined>(project.autoPipeline);
   pipelineRef.current = project.autoPipeline;
   const pipelineAutoStartedRef = useRef(false);
+  // False after this Step 5 instance unmounts (e.g. user peeks at Step 4 while
+  // a render is running): a stale instance must not kick off the upload.
+  const mountedRef = useRef(true);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   const stopOAuthPolling = useCallback(() => {
     if (oauthPollRef.current !== null) {
@@ -487,12 +496,19 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
       if (fromPipeline) onPipelineChange?.({ stage: 'paused', message: msg, error: msg });
       return;
     }
+    const joiningSharedRun = isExportRunning();
+    if (joiningSharedRun) {
+      // Another export (started before a Step 5 remount) is still encoding in
+      // this tab: attach to it for progress instead of spawning duplicate
+      // encoders. It owns the auto-upload when it finishes.
+      renderDebug('export:ui-joined', { fromPipeline });
+    }
     setIsExporting(true);
     setExportProgress(null);
     setUploadedVideoUrl(null);
     setUploadedPrivacy(null);
     setUploadPercent(null);
-    if (fromPipeline) {
+    if (fromPipeline && !joiningSharedRun) {
       onPipelineChange?.({
         stage: 'render',
         error: undefined,
@@ -502,8 +518,11 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
 
     try {
       const render = await export1080pVideo(project, 30, (prog) => {
-        setExportProgress(prog);
+        if (mountedRef.current) setExportProgress(prog);
       });
+      // If Step 5 was unmounted while the render ran, the component instance
+      // that started the auto-upload flow is gone: the live instance owns it.
+      if (!mountedRef.current) return;
       setExportedRender(render);
       // Download link asks the server for an attachment response.
       setExportedVideoUrl(`${render.url}&download=1`);
@@ -531,16 +550,17 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
         }, 800);
       }
     } catch (e: any) {
+      if (!mountedRef.current) return;
       const msg = `Export failed: ${e.message}`;
       setUploadError(msg);
       if (fromPipeline) {
         onPipelineChange?.({
           stage: 'error',
-          error: `${msg} Finished parts stay saved on the Studio server — click Continue Everything to resume from the first unfinished part.`
+          error: `${msg} Finished parts stay saved on the Studio server - click Continue Everything to resume from the first unfinished part.`
         });
       }
     } finally {
-      setIsExporting(false);
+      if (mountedRef.current) setIsExporting(false);
     }
   };
 
