@@ -813,3 +813,121 @@ renderRouter.get('/final', (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   return res.sendFile(abs);
 });
+
+/** Default folder for "Save 1080p Video": <drive of the Studio>:\RecapDownloads. */
+const DEFAULT_DOWNLOAD_DIR =
+  (process.env.STUDIO_DOWNLOAD_DIR || '').trim() || path.join(path.parse(process.cwd()).root, 'RecapDownloads');
+
+function sanitizeDownloadName(raw: unknown): string {
+  const cleaned = String(raw ?? '')
+    .trim()
+    .replace(/\.mp4$/i, '')
+    // eslint-disable-next-line no-control-regex
+    .replace(/[<>:"/\\|?*\x00-\x1f]+/g, '_')
+    .replace(/[. ]+$/g, '')
+    .trim()
+    .slice(0, 110);
+  return cleaned || 'recap_1080p';
+}
+
+/**
+ * POST /api/render/save-copy  Body: { projectId, renderId, name?, folder? }
+ *
+ * "Download" without pushing tens of GB through the browser (and onto the
+ * browser's often-full C: drive): saves the finished final.mp4 into a folder
+ * on this PC. Default is <Studio drive>:\RecapDownloads (override with
+ * STUDIO_DOWNLOAD_DIR or the request's folder).
+ *
+ * On the same volume the save is an NTFS hard link: instant and zero extra
+ * disk space. The link keeps the video bytes alive even if the render folder
+ * is pruned or replaced by a later render. On another volume it falls back to
+ * a real copy (atomic temp file + rename).
+ */
+renderRouter.post('/save-copy', async (req, res) => {
+  try {
+    const projectId = String(req.body?.projectId || '');
+    const renderId = renderIdOf(req.body?.renderId);
+    if (!renderId) return res.status(400).json({ error: 'renderId is required' });
+    const src = finalPath(renderDir(projectId, renderId));
+    let st: fs.Stats;
+    try {
+      st = await fsp.stat(src);
+    } catch {
+      return res.status(404).json({ error: 'Rendered video not found. Render it again.' });
+    }
+    if (!st.isFile() || st.size <= 0) {
+      return res.status(404).json({ error: 'Rendered video not found. Render it again.' });
+    }
+
+    const rawFolder = typeof req.body?.folder === 'string' ? req.body.folder.trim() : '';
+    const requested = rawFolder || DEFAULT_DOWNLOAD_DIR;
+    if (!path.isAbsolute(requested)) {
+      return res.status(400).json({ error: 'Download folder must be a full path like D:\\RecapDownloads' });
+    }
+    const folder = path.resolve(requested);
+    try {
+      await fsp.mkdir(folder, { recursive: true });
+      const fst = await fsp.stat(folder);
+      if (!fst.isDirectory()) {
+        return res.status(400).json({ error: `${folder} is not a folder.` });
+      }
+    } catch (err: any) {
+      return res.status(400).json({ error: `Could not open the download folder ${folder}: ${err?.message || err}` });
+    }
+
+    const base = sanitizeDownloadName(req.body?.name);
+    const dest = path.join(folder, `${base}.mp4`);
+    try {
+      const dst = await fsp.stat(dest);
+      if (dst.isFile() && dst.size === st.size) {
+        return res.json({
+          success: true,
+          path: dest,
+          folder,
+          fileName: `${base}.mp4`,
+          bytes: st.size,
+          method: 'existing'
+        });
+      }
+    } catch {
+      // not saved there yet
+    }
+
+    const tmp = path.join(folder, `.${base}.${process.pid}.${Date.now()}.saving`);
+    let method: 'hardlink' | 'copy' = 'hardlink';
+    try {
+      await fsp.link(src, tmp);
+    } catch (linkErr: any) {
+      if (linkErr?.code === 'EEXIST') await fsp.rm(tmp, { force: true }).catch(() => undefined);
+      method = 'copy';
+      try {
+        await fsp.copyFile(src, tmp);
+      } catch (copyErr: any) {
+        await fsp.rm(tmp, { force: true }).catch(() => undefined);
+        if (copyErr?.code === 'ENOSPC') {
+          return res.status(507).json({
+            error: `Not enough free space in ${folder} to save the video (~${(st.size / 1e9).toFixed(1)} GB needed). Pick a folder on a drive with enough free space.`
+          });
+        }
+        throw copyErr;
+      }
+    }
+    try {
+      await fsp.rename(tmp, dest);
+    } catch (renameErr) {
+      await fsp.rm(tmp, { force: true }).catch(() => undefined);
+      throw renameErr;
+    }
+    return res.json({
+      success: true,
+      path: dest,
+      folder,
+      fileName: `${base}.mp4`,
+      bytes: st.size,
+      method
+    });
+  } catch (err: any) {
+    console.error('[Render] save-copy failed:', err?.message || err);
+    return res.status(500).json({ error: `Could not save the video: ${err?.message || err}` });
+  }
+});

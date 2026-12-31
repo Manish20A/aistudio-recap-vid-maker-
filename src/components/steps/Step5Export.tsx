@@ -171,6 +171,19 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
   const [exportedVideoUrl, setExportedVideoUrl] = useState<string | null>(null);
   // Finished renders live on the Studio server (no multi-GB Blob in the tab).
   const [exportedRender, setExportedRender] = useState<ExportRenderRef | null>(null);
+  // "Download" saves the finished MP4 straight into this folder on the PC
+  // (server-side, instant hard link on the same drive) instead of streaming
+  // ~40 GB through the browser onto its download folder.
+  const [downloadFolder, setDownloadFolder] = useState<string>(() => {
+    try {
+      return localStorage.getItem('recap_download_folder') || 'D:\\RecapDownloads';
+    } catch {
+      return 'D:\\RecapDownloads';
+    }
+  });
+  const [isSavingDownload, setIsSavingDownload] = useState(false);
+  const [savedDownload, setSavedDownload] = useState<{ path: string; method: string; bytes: number } | null>(null);
+  const [downloadSaveError, setDownloadSaveError] = useState<string | null>(null);
 
   // YouTube Upload state
   const [isUploading, setIsUploading] = useState(false);
@@ -518,6 +531,8 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
     setUploadedVideoUrl(null);
     setUploadedPrivacy(null);
     setUploadPercent(null);
+    setSavedDownload(null);
+    setDownloadSaveError(null);
     if (fromPipeline && !joiningSharedRun) {
       if (resumingUpload) {
         onPipelineChange?.({
@@ -587,13 +602,58 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
     }
   };
 
-  const handleDirectDownload = () => {
+  // Browser download fallback (uses Chrome's own download folder).
+  const handleBrowserDownload = () => {
     if (!exportedVideoUrl) return;
     const a = document.createElement('a');
     a.href = exportedVideoUrl;
     const safeTitle = (selectedTitle || 'manga_recap').replace(/[^a-z0-9]/gi, '_').toLowerCase();
     a.download = `${safeTitle}_1080p_recap.mp4`;
     a.click();
+  };
+
+  // "Download 1080p Video" now saves the finished MP4 on the Studio server
+  // straight into the chosen folder (default D:\RecapDownloads): no ~40 GB
+  // stream through the browser and nothing written to the nearly-full C:.
+  const handleDirectDownload = async () => {
+    if (!exportedRender) {
+      handleBrowserDownload();
+      return;
+    }
+    const folder = downloadFolder.trim();
+    if (!folder) {
+      setDownloadSaveError('Enter a folder like D:\\RecapDownloads');
+      return;
+    }
+    setIsSavingDownload(true);
+    setDownloadSaveError(null);
+    setSavedDownload(null);
+    try {
+      const safeTitle = (selectedTitle || 'manga_recap').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+      const res = await fetch('/api/render/save-copy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectId: project.id || 'project',
+          renderId: exportedRender.renderId,
+          name: `${safeTitle}_1080p_recap`,
+          folder
+        })
+      });
+      const data = await res.json().catch(() => ({} as any));
+      if (!res.ok || !data?.path) {
+        throw new Error(data?.error || `Could not save the video (HTTP ${res.status}).`);
+      }
+      setSavedDownload({
+        path: String(data.path),
+        method: String(data.method || 'copy'),
+        bytes: Number(data.bytes) || 0
+      });
+    } catch (err: any) {
+      setDownloadSaveError(err?.message || 'Could not save the video.');
+    } finally {
+      setIsSavingDownload(false);
+    }
   };
 
   /**
@@ -1415,12 +1475,54 @@ export const Step5Export: React.FC<Step5ExportProps> = ({
                     <Check className="w-4 h-4 text-emerald-400" />
                     <span>1080p Video Ready for Publishing</span>
                   </div>
+                  <div className="flex flex-col gap-1">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-wide">
+                      Download location on this PC
+                    </label>
+                    <input
+                      type="text"
+                      value={downloadFolder}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setDownloadFolder(v);
+                        try {
+                          localStorage.setItem('recap_download_folder', v);
+                        } catch {
+                          // storage unavailable: the field still works for this session
+                        }
+                      }}
+                      spellCheck={false}
+                      placeholder="D:\RecapDownloads"
+                      title="Full folder path where the 1080p video is saved. Same drive as the Studio = instant link, no extra disk space."
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-gray-900 border border-gray-700 text-[11px] text-gray-200 font-mono focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
                   <button
-                    onClick={handleDirectDownload}
-                    className="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
+                    onClick={() => void handleDirectDownload()}
+                    disabled={isSavingDownload}
+                    className="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-black font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
                   >
                     <Download className="w-4 h-4" />
-                    Download 1080p Video (.mp4/.webm)
+                    {isSavingDownload ? 'Saving to folder...' : 'Save 1080p Video to Folder'}
+                  </button>
+                  {savedDownload && (
+                    <div className="p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-[11px] text-emerald-300 break-all">
+                      Saved: <span className="font-mono">{savedDownload.path}</span>
+                      {' — '}
+                      {savedDownload.method === 'copy' ? 'copied to the folder.' : 'instant link, no extra disk space used.'}
+                    </div>
+                  )}
+                  {downloadSaveError && (
+                    <div className="p-2 rounded-lg bg-red-950/40 border border-red-500/30 text-[11px] text-red-300 break-all">
+                      {downloadSaveError}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={handleBrowserDownload}
+                    className="text-[10px] text-gray-500 hover:text-gray-300 underline cursor-pointer text-left"
+                  >
+                    Or use the browser download instead (saves to Chrome's download folder)
                   </button>
                 </div>
               )}
