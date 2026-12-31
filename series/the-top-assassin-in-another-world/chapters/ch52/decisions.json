@@ -1,0 +1,49 @@
+{
+  "storyBible": {
+    "series": "The Top Assassin in Another World",
+    "chapter": "Chapter 52",
+    "setting": "Urugano Mountains front lines, reclaimed city of Neutrat, victory banquet hall, and demon-controlled forest west of Neutrat",
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Shuji Mido",
+      "Mirei Hashimoto",
+      "Ryoya Narumi",
+      "Reina Nagase",
+      "Rin Kanzaki",
+      "Shunsuke Arashi",
+      "Heinrich",
+      "Amelia",
+      "Stone Gaia",
+      "Winburg"
+    ],
+    "keyFacts": [
+      "The Holy Nation pushes past the Urugano Mountains and reclaims Neutrat because Winburg's secret death crippled the demon army's rear support.",
+      "At the victory banquet, Rin snaps her glass down and reveals Kai killed the Elite Four general who commanded Neutrat's rear forces.",
+      "Reina refuses to believe it, Mirei remains bitter over Leonora, and Shunsuke rips his meat in anger while recalling Kai's blade.",
+      "West of Neutrat, Kai tests Thunder Shock using Lightning Law Sorcery, botches the cast against an orc, and Maia rescues him with Salamander.",
+      "Maia reveals Kai's elemental affinity is Lightning, a rare and volatile attribute, and explains clear mental imagery drives Law Sorcery, Wizardry, and Demonism.",
+      "A horde of orcs, beast monsters, and a crimson armored ogre ambush Kai and Maia, turning into live sparring partners."
+    ]
+  },
+  "drops": [
+    { "sceneId": "S08", "reason": "Banquet crowd chatter filler duplicate of S07" },
+    { "sceneId": "S11", "reason": "Bubble-only wide strip; fold Mirei's scolding into S12" },
+    { "sceneId": "S25", "reason": "Bubble-only wide strip; fold Rin's agreement into S27" },
+    { "sceneId": "S26", "reason": "Wine glass stem close-up duplicate before S27 clack" },
+    { "sceneId": "S29", "reason": "Bubble-only wide strip; fold rear forces line into S28" },
+    { "sceneId": "S32", "reason": "Blank top speech bubble edge with no art" },
+    { "sceneId": "S53", "reason": "FWIP sound effect sliver before S54 cast" },
+    { "sceneId": "S63", "reason": "Bubble-only line; narrate on S64" },
+    { "sceneId": "S69", "reason": "Bubble-only line; narrate imagery rule on S68" },
+    { "sceneId": "S77", "reason": "Boots running on grass sliver with no dialogue" }
+  ],
+  "keyBeats": [
+    "S01-S06: Holy Nation reclaims Neutrat while Kai and Maia watch from a roof",
+    "S07-S24: Victory banquet banter turns serious as Shuji suspects Kai aided the rout",
+    "S27-S43: Rin shocks the hall by revealing Kai slew Neutrat's rear Elite Four general",
+    "S44-S60: West of Neutrat, Kai botches Thunder Shock and Maia saves him with Salamander",
+    "S61-S74: Maia explains Kai's rare Lightning affinity and mental imagery rule",
+    "S75-S80: Orcs, beast monsters, and a crimson armored ogre surround them"
+  ]
+}

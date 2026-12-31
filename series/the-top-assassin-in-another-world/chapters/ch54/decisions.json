@@ -1,0 +1,45 @@
+{
+  "storyBible": {
+    "series": "The Top Assassin in Another World",
+    "chapter": "Chapter 54",
+    "setting": "Holy Nation infirmary, royal war council chamber, palace hallway, and classmates' assembly hall",
+    "characters": [
+      "Shuji Mido",
+      "Mirei Hashimoto",
+      "Amelia",
+      "Heinrich",
+      "Yumi Kinoshita",
+      "Shunsuke Arashi",
+      "Reina Nagase",
+      "Ryoya Narumi",
+      "Elsa",
+      "Stone Gaia"
+    ],
+    "keyFacts": [
+      "After the retreat, Yumi Kinoshita heals wounded soldiers while the Holy Nation war council debates how to break the monster-filled border forest.",
+      "Because losses ran heavy, veteran commanders and Amelia push to hold the reclaimed border and train elite reinforcements for at least two years.",
+      "Shuji realizes the Holy Nation's goal differs from the classmates': humans are safe holding the line, whereas the students need the Demon Lord defeated to return home.",
+      "Heinrich reminds Shuji that rushing invites disaster and credits Shuji's squad with saving lives during the Stone Gaia battle.",
+      "When Shuji and Mirei announce the two-year delay to the classmates, Shunsuke Arashi snaps in fury and slams his boot down in protest."
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Sky title RUMBLE establishing beat merged into S03" },
+    { "sceneId": "S02", "reason": "Castle exterior duplicate before infirmary" },
+    { "sceneId": "S09", "reason": "Bubble-only fragment; narrate demon shift on S10" },
+    { "sceneId": "S15", "reason": "Bubble-only fragment; narrate heavy losses on S16" },
+    { "sceneId": "S30", "reason": "Purple bubble-only thought; narrate on S29 and S31" },
+    { "sceneId": "S44", "reason": "Chandelier hallway transition with STEP SFX" },
+    { "sceneId": "S50", "reason": "Blank STEP sound effect card" },
+    { "sceneId": "S52", "reason": "Silent eye sliver reaction duplicate" },
+    { "sceneId": "S55", "reason": "Bubble-only speech line; narrate training payoff on S54" },
+    { "sceneId": "S73", "reason": "Blank SLAM sound effect card before Shunsuke outburst" }
+  ],
+  "keyBeats": [
+    "S03-S18: Yumi heals survivors as the war council debates the stalemate and monster barrier",
+    "S19-S28: Mirei proposes more soldiers before Amelia and Shuji insist on elite reinforcements",
+    "S29-S43: Shuji realizes the kingdom wants safety while the students want a fast trip home",
+    "S45-S64: Heinrich counsels patience in the hallway and Shuji vows to protect everyone",
+    "S65-S76: Shuji announces the two-year delay, triggering Shunsuke's furious outburst"
+  ]
+}

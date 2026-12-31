@@ -2,10 +2,10 @@
   "seriesTitle": "The Top Assassin in Another World",
   "seriesSlug": "the-top-assassin-in-another-world",
   "trackedFolder": "series/the-top-assassin-in-another-world",
-  "updatedAt": 1798711903274,
+  "updatedAt": 1798713351605,
   "style": "YouTube monetization-safe: smooth story flow, grounded creator commentary, zero repetitive panel-captioning",
   "totalSourceChapters": 160,
-  "completedCount": 50,
+  "completedCount": 55,
   "chapters": [
     {
       "order": 1,
@@ -1161,7 +1161,19 @@
       "url": "https://weebcentral.com/chapters/01M5BEWNTENNH4MVDESFJKJED8",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch51",
+      "sessionId": "ag-mybf4zcu-7f9c",
+      "scenes": 78,
+      "kept": 68,
+      "dropped": 10,
+      "narrated": 68,
+      "words": 1181,
+      "estSeconds": 443,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 34,
+      "updatedAt": 1798713351605
     },
     {
       "order": 52,
@@ -1172,7 +1184,19 @@
       "url": "https://weebcentral.com/chapters/01M5XFK35BDEHJF7A7T26SFGQA",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch52",
+      "sessionId": "ag-mybf4zug-2b4d",
+      "scenes": 80,
+      "kept": 70,
+      "dropped": 10,
+      "narrated": 70,
+      "words": 1118,
+      "estSeconds": 419,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 22,
+      "updatedAt": 1798713351605
     },
     {
       "order": 53,
@@ -1183,7 +1207,19 @@
       "url": "https://weebcentral.com/chapters/01M6FR3T6M7A8NN756ZTG3Y18Y",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch53",
+      "sessionId": "ag-mybf50hm-699c",
+      "scenes": 91,
+      "kept": 78,
+      "dropped": 13,
+      "narrated": 78,
+      "words": 1261,
+      "estSeconds": 473,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 21,
+      "updatedAt": 1798713351605
     },
     {
       "order": 54,
@@ -1194,7 +1230,19 @@
       "url": "https://weebcentral.com/chapters/01M71M64ASESR2Q47SANFRXK62",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch54",
+      "sessionId": "ag-mybf513c-0571",
+      "scenes": 76,
+      "kept": 66,
+      "dropped": 10,
+      "narrated": 66,
+      "words": 1077,
+      "estSeconds": 404,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 29,
+      "updatedAt": 1798713351605
     },
     {
       "order": 55,
@@ -1205,7 +1253,19 @@
       "url": "https://weebcentral.com/chapters/01M7KN2G20FTSV9D9QXNFNG6RT",
       "source": "weebcentral",
       "quality": "official-clean (zero watermark/ads)",
-      "status": "pending"
+      "status": "finalized",
+      "folder": "chapters/ch55",
+      "sessionId": "ag-mybf51lt-d6ce",
+      "scenes": 76,
+      "kept": 67,
+      "dropped": 9,
+      "narrated": 67,
+      "words": 1066,
+      "estSeconds": 400,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 20,
+      "updatedAt": 1798713351605
     },
     {
       "order": 56,

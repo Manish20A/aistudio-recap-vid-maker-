@@ -1,0 +1,46 @@
+{
+  "storyBible": {
+    "series": "The Top Assassin in Another World",
+    "chapter": "Chapter 53",
+    "setting": "Border forest west of Neutrat, cliff overlooking the Demon Lord's domain, and forest battlefield where the Holy Nation retreats",
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Shuji Mido",
+      "Amelia",
+      "Heinrich",
+      "Elsa"
+    ],
+    "keyFacts": [
+      "Kai casts Thunder Shock successfully against charging orcs, yet concludes his Law Energy daggers still hit harder until he masters Lightning imagery.",
+      "After clearing waves of orcs, apes, gargoyles, and a horned demon boss with Maia's fire support, both reach the cliff overlooking the Demon Lord's monster-filled domain.",
+      "Meanwhile, the Holy Nation army marches into the borderlands and gets overwhelmed by endless coordinated monsters.",
+      "Elsa, a high-rank demon woman who swirls red wine on a high cliff, is revealed to be subjugating the endless monster waves to wear humanity down before deploying the demon army.",
+      "The demon army ambushes the exhausted humans, forcing Amelia to order a retreat while three demon commanders gloat that taking control of the Beastfolk Alliance will win the war.",
+      "Kai and Maia eavesdrop from the bushes, shocking Maia with the Beastfolk Alliance clue before Kai decides to gather more intel."
+    ]
+  },
+  "drops": [
+    { "sceneId": "S04", "reason": "Cropped DASH sound effect sliver" },
+    { "sceneId": "S11", "reason": "Boots tapping branch filler with no new action" },
+    { "sceneId": "S20", "reason": "Blank monochrome speed-line flash" },
+    { "sceneId": "S22", "reason": "Cloak corner transition sliver" },
+    { "sceneId": "S39", "reason": "Corner DA DUN sound effect jump" },
+    { "sceneId": "S41", "reason": "Bubble-only thought; narrate boss realization on S40 and S42" },
+    { "sceneId": "S48", "reason": "Bubble-only ALL RIGHT confirmation" },
+    { "sceneId": "S52", "reason": "Blank STEP STEP sound effect card" },
+    { "sceneId": "S55", "reason": "Bubble-only strip; narrate livability line on S54 and S57" },
+    { "sceneId": "S56", "reason": "STEP sound effect edge sliver" },
+    { "sceneId": "S65", "reason": "Knights legs marching duplicate of S64" },
+    { "sceneId": "S83", "reason": "Fallen soldiers zoom duplicate of S82" },
+    { "sceneId": "S87", "reason": "Silent pink demon commander close-up duplicate" }
+  ],
+  "keyBeats": [
+    "S01-S19: Kai tests Thunder Shock then wipes charging orcs with Law Energy daggers",
+    "S21-S37: Kai fights off ape beasts, gargoyles, and a crimson ogre in the treetops",
+    "S38-S46: Horned demon leader arrives, Kai's eyes flare red, and Maia blasts the wave with fire",
+    "S47-S62: Exhausted Kai and Maia reach the cliff overlooking the Demon Lord's miasma domain",
+    "S63-S81: Elsa traps the Holy Nation army with endless monsters before ordering a demon ambush and human retreat",
+    "S82-S91: Demon commanders boast about taking the Beastfolk Alliance while Kai and Maia eavesdrop"
+  ]
+}

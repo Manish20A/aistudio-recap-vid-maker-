@@ -1,0 +1,48 @@
+{
+  "storyBible": {
+    "series": "The Top Assassin in Another World",
+    "chapter": "Chapter 51",
+    "setting": "Holy Nation capital palace, tea parlor, and forest outside the city",
+    "characters": [
+      "Kai Shinjo",
+      "Maia",
+      "Shuji Mido",
+      "Mirei Hashimoto",
+      "Amelia",
+      "Heinrich",
+      "Rin Kanzaki",
+      "Leonora",
+      "Ryoya Narumi",
+      "Stone Gaia",
+      "Winburg",
+      "Isabelle Valdra"
+    ],
+    "keyFacts": [
+      "One week after Stone Gaia's defeat, the Holy Nation wins battle after battle and celebrates Shuji Mido as a knight and captain of the new Order of Heroes.",
+      "Amelia commands the 4th Order and Heinrich commands the 8th Order of the Holy Knighthood, and they confirm real power in the Holy Nation sits with the Church.",
+      "Kai warns Rin that the Church still views the hero candidates as disposable pawns like Leonora did, while asking her to stay inside the capital as his liaison.",
+      "Rin grows flustered meeting Maia the half-elf mage and blushes when Kai calls Rin his associate.",
+      "Kai and Maia admit they barely defeated Winburg, the Elite Four general of the Wind, on their own, and Kai warns that demon warriors even stronger than the Elite Four exist."
+    ]
+  },
+  "drops": [
+    { "sceneId": "S10", "reason": "Empty green curtain with sigh sound effect; fold relief into S11" },
+    { "sceneId": "S26", "reason": "Close-up of belt and gloves carrying no new plot beat" },
+    { "sceneId": "S32", "reason": "Bubble-only strip; narrate control point on S31" },
+    { "sceneId": "S35", "reason": "Bubble-only transition box; narrate Leonora comparison on S36" },
+    { "sceneId": "S51", "reason": "Chin close-up pause with HMM filler" },
+    { "sceneId": "S66", "reason": "Bubble-only thought; narrate Rin's inadequacy on S67" },
+    { "sceneId": "S70", "reason": "Bubble-only wide strip; narrate regular contact on S69" },
+    { "sceneId": "S73", "reason": "Boots walking away sliver with no dialogue" },
+    { "sceneId": "S77", "reason": "Bubble-only wide strip; narrate Rin's vow on S76" },
+    { "sceneId": "S78", "reason": "Blank credits sliver at chapter end" }
+  ],
+  "keyBeats": [
+    "S01-S09: Holy Nation celebrates and knights Shuji Mido after Stone Gaia's fall",
+    "S11-S25: Amelia and Heinrich warn Shuji about Church power and the Order of Heroes",
+    "S28-S36: Kai briefs Rin in the forest on why the Church treats candidates as pawns",
+    "S37-S46: Rin reacts jealously to Maia until Kai calls Rin his associate",
+    "S47-S62: Kai denies Rin's request to join and shocks her with news of Winburg's defeat",
+    "S63-S76: Kai warns of foes beyond the Elite Four and leaves Rin determined to grow stronger"
+  ]
+}

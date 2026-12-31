@@ -1,0 +1,50 @@
+{
+  "storyBible": {
+    "series": "The Top Assassin in Another World",
+    "chapter": "Chapter 55",
+    "setting": "Holy Nation castle assembly hall and castle courtyard gate at night",
+    "characters": [
+      "Shunsuke Arashi",
+      "Shuji Mido",
+      "Rin Kanzaki",
+      "Mirei Hashimoto",
+      "Reina Nagase",
+      "Satoshi Sasaki",
+      "Hideki Tachibana",
+      "Kaori Chinami",
+      "Yumi Kinoshita",
+      "Kou Ozaki",
+      "Ryoya Narumi",
+      "Kenta Togawa",
+      "Atsushi Muta",
+      "Akira Ninomiya",
+      "Kai Shinjo",
+      "Maia"
+    ],
+    "keyFacts": [
+      "Shunsuke Arashi (ID No. 1) rejects waiting two years and argues for assassinating the Demon Lord directly instead of obeying the Holy Nation.",
+      "When Shuji Mido (ID No. 35) pushes back, Shunsuke attacks with an explosion-charged punch; Shuji blocks it using Demon Slayer in Shield Mode before Rin Kanzaki (ID No. 8) binds both with pink Law Energy chains.",
+      "Shunsuke breaks free of Rin's binding chains through raw strength alone, startling her.",
+      "The class fractures in two: Mirei Hashimoto (No. 29), Reina Nagase (No. 22), Yumi Kinoshita (No. 9), Satoshi Sasaki (No. 13), Hideki Tachibana (No. 17), Ryoya Narumi (No. 23), and Rin stay with Shuji, while Kaori Chinami (No. 18, sick mother), Kou Ozaki (No. 6, younger sister), Kenta Togawa (No. 21), Atsushi Muta (No. 36), Akira Ninomiya (No. 25), and others walk out with Shunsuke.",
+      "That night, Shunsuke's breakaway faction prepares horses to sneak out of the castle when Kai Shinjo and Maia unexpectedly walk up out of the darkness."
+    ]
+  },
+  "drops": [
+    { "sceneId": "S10", "reason": "Bubble-only strip; narrate danger warning on S09" },
+    { "sceneId": "S12", "reason": "Bubble-only strip; narrate Shunsuke's dare on S11" },
+    { "sceneId": "S28", "reason": "Bubble-only wide strip; narrate Shuji apology on S29" },
+    { "sceneId": "S36", "reason": "Bubble-only wide strip; narrate Mirei's backing on S35" },
+    { "sceneId": "S57", "reason": "Bubble-only wide strip; narrate Shuji frustration on S56" },
+    { "sceneId": "S60", "reason": "SHUFFLE ceiling transition sliver" },
+    { "sceneId": "S65", "reason": "Silent closed-eyes sliver duplicate before S66 walkout" },
+    { "sceneId": "S71", "reason": "Bubble-only thought; fold Rin's loyalty conflict into S70" },
+    { "sceneId": "S76", "reason": "Boots walking forward fade-out after S75 cliffhanger" }
+  ],
+  "keyBeats": [
+    "S01-S13: Shunsuke confronts Shuji over the two-year wait and proposes hunting the Demon Lord directly",
+    "S14-S24: Shunsuke throws an explosive punch blocked by Shuji's Demon Slayer Shield Mode",
+    "S25-S34: Rin halts the brawl with pink binding chains that Shunsuke shatters with raw strength",
+    "S35-S67: The classmates split into two factions over family ties and fear of delay",
+    "S68-S75: Rin stays per Kai's plan while Kai and Maia intercept Shunsuke's midnight departure"
+  ]
+}
