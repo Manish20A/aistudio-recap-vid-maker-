@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "storyBible": {
+    "genreTone": "high-stakes tactical battle duel",
+    "synopsis": "As Forelist floods into chaos, Kai grades the surviving hero candidates for Isabelle while Water Heavenly King Aqualeia drops onto the plaza, duels Shuji Mido with Hydro Snakes and ice traps, and triggers Shuji blazing Shukuchi counterattack.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist",
+        "facts": "Evaluates the hero class roster atop the wall while refusing to interfere."
+      },
+      {
+        "name": "Isabelle Valdra",
+        "role": "Revolutionary Army leader",
+        "facts": "Learns 26 of 40 candidates remain combat-ready and watches Aqualeia attack."
+      },
+      {
+        "name": "Shina",
+        "role": "cat beastfolk princess",
+        "facts": "Observes the flooded city battle beside Kai."
+      },
+      {
+        "name": "Maia",
+        "role": "half-elf spirit mage",
+        "facts": "Chimes in on Reina hatred and Rin affection for Kai."
+      },
+      {
+        "name": "Aqualeia",
+        "role": "Water Heavenly King",
+        "facts": "Unleashes Hydro Snake, ice binds, and Water Shot against Shuji."
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "hero candidate leader",
+        "facts": "Uses Shield Mode, Rope Mode, and Shukuchi to charge straight at Aqualeia."
+      },
+      {
+        "name": "Mirei Hashimoto",
+        "role": "hero candidate",
+        "facts": "Screams in terror when Water Shot pierces Shuji thigh."
+      }
+    ],
+    "terms": [
+      "Tidal Wave",
+      "Hydro Snake",
+      "Evil-Breaking Sword",
+      "Shield Mode",
+      "Rope Mode",
+      "Water Shot",
+      "Shukuchi",
+      "Domination"
+    ],
+    "continuity": "Follows Ch. 88 tsunami. Ends mid-air as Shuji drops a holy finisher behind Aqualeia."
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Third-party scanlation disclaimer banner"
+    },
+    {
+      "sceneId": "S06",
+      "reason": "text-only speech bubble; artwork panel S05 carries the flood chaos"
+    },
+    {
+      "sceneId": "S09",
+      "reason": "narrow water splash sliver frame"
+    },
+    {
+      "sceneId": "S13",
+      "reason": "text-only speech bubble; artwork panel S12 carries Kai praise"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "text-only speech bubble; artwork panel S14 carries Isabelle note"
+    },
+    {
+      "sceneId": "S16",
+      "reason": "text-only speech bubble; artwork panel S14 carries Isabelle note"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "text-only speech bubble; artwork panel S18 carries Kai realization"
+    },
+    {
+      "sceneId": "S21",
+      "reason": "narrow red flash sliver frame"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "text-only speech bubble; artwork panel S23 carries Shunsuke rating"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "text-only speech bubble; artwork panel S27 carries Mirei rating"
+    },
+    {
+      "sceneId": "S30",
+      "reason": "text-only speech bubble; artwork panel S29 carries Ryoya rating"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "text-only speech bubble; artwork panel S31 carries Akira rating"
+    },
+    {
+      "sceneId": "S35",
+      "reason": "text-only speech bubble; artwork panel S34 carries Rin intro"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "text-only speech bubble; artwork panel S37 carries Domination praise"
+    },
+    {
+      "sceneId": "S38",
+      "reason": "text-only thought bubble; artwork panel S37 carries Maia teasing"
+    },
+    {
+      "sceneId": "S43",
+      "reason": "text-only speech bubble; artwork panel S42 carries Shuji rating"
+    },
+    {
+      "sceneId": "S44",
+      "reason": "text-only speech bubble; artwork panel S45 carries class count"
+    },
+    {
+      "sceneId": "S49",
+      "reason": "text-only speech bubble; artwork panel S48 carries dropout count"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "text-only speech bubble; artwork panel S50 carries Isabelle optimism"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "narrow water splash sliver frame"
+    },
+    {
+      "sceneId": "S55",
+      "reason": "narrow water splash sliver frame"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "text-only speech bubble; artwork panel S60 carries Aqualeia target"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "narrow cyan motion blur sliver frame"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "narrow beam sliver frame"
+    },
+    {
+      "sceneId": "S100",
+      "reason": "narrow slash sliver frame"
+    },
+    {
+      "sceneId": "S108",
+      "reason": "Third-party scanlation recruitment and Patreon banner"
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S23",
+      "beat": "Kai breaks down the combat strengths of the surviving hero candidates for Isabelle",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Isabelle Valdra"
+      ]
+    },
+    {
+      "sceneId": "S58",
+      "beat": "Aqualeia plunges onto the flooded battlefield targeting Shuji Mido",
+      "weight": "key",
+      "characters": [
+        "Aqualeia",
+        "Shuji Mido"
+      ]
+    },
+    {
+      "sceneId": "S84",
+      "beat": "Aqualeia freezes Shuji legs and blasts Water Shot through his thigh",
+      "weight": "key",
+      "characters": [
+        "Aqualeia",
+        "Shuji Mido"
+      ]
+    },
+    {
+      "sceneId": "S102",
+      "beat": "Shuji triggers Shukuchi and slips right behind Aqualeia",
+      "weight": "key",
+      "characters": [
+        "Shuji Mido",
+        "Aqualeia"
+      ]
+    },
+    {
+      "sceneId": "S107",
+      "beat": "Shuji dives downward with a blazing holy finisher aimed at Aqualeia",
+      "weight": "key",
+      "characters": [
+        "Shuji Mido",
+        "Aqualeia"
+      ]
+    }
+  ]
+}

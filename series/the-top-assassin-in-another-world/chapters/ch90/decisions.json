@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "storyBible": {
+    "genreTone": "dramatic triumph and cold betrayal cliffhanger",
+    "synopsis": "Natasha Aqualeia tragic backstory unfolds just before Shuji Mido kills her solo using Kai advice to trust his instincts, forcing Forelist to surrender\u2014while arriving Third Prince Leonhardt reveals he coldly considered her useless all along.",
+    "characters": [
+      {
+        "name": "Natasha Aqualeia",
+        "role": "Water Heavenly King",
+        "facts": "Inherited office reluctantly lacking full power; loved Third Prince Leonhardt before Shuji killed her."
+      },
+      {
+        "name": "Third Prince Leonhardt",
+        "role": "Demon Kingdom prince",
+        "facts": "Pretended to love Aqualeia, then coldly mocks her failure upon arriving."
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "hero candidate leader",
+        "facts": "Deliberately baited a leg hit to defeat Aqualeia solo and forces Forelist to surrender."
+      },
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist",
+        "facts": "Benched Shunsuke and advised Shuji to trust his own judgment."
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "hero candidate",
+        "facts": "Rages at being benched yet grudgingly admits Kai plan worked."
+      },
+      {
+        "name": "Akira Ninomiya",
+        "role": "hero candidate",
+        "facts": "Watches Shunsuke sulk after Shuji victory."
+      },
+      {
+        "name": "Mirei Hashimoto",
+        "role": "hero candidate",
+        "facts": "Cheers wildly and hugs Shuji after the battle."
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "hero candidate",
+        "facts": "Smirks claiming he expected Shuji victory."
+      },
+      {
+        "name": "Isabelle Valdra",
+        "role": "Revolutionary Army leader",
+        "facts": "Warns Shuji leg-bait gamble carried massive risk."
+      },
+      {
+        "name": "Maia",
+        "role": "half-elf spirit mage",
+        "facts": "Listens to Kai breakdown of Mido intuitive fighting."
+      },
+      {
+        "name": "Shina",
+        "role": "cat beastfolk princess",
+        "facts": "Watches the allied celebration atop the wall."
+      }
+    ],
+    "terms": [
+      "Aqualeia family",
+      "Flamerise family",
+      "Stongaia family",
+      "Winburg family",
+      "Shadow Unit",
+      "Saint Leonora",
+      "Forelist"
+    ],
+    "continuity": "Follows Ch. 89 climax. Forelist falls; Third Prince Leonhardt arrives immediately at the chapter cliffhanger."
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Third-party scanlation disclaimer banner"
+    },
+    {
+      "sceneId": "S08",
+      "reason": "text-only exposition card; artwork panels S07 and S09 carry the lore"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "legs and bubble-only crop; artwork panel S16 carries the confession"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "narrow sparkle sliver frame"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "sound-effect-only transition frame"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "text-only speech bubble; artwork panel S38 carries the plan"
+    },
+    {
+      "sceneId": "S42",
+      "reason": "text-only speech bubble; artwork panel S41 carries the question"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "chibi reaction bubble card; artwork panel S47 carries the clash"
+    },
+    {
+      "sceneId": "S54",
+      "reason": "floating hand thought card; artwork panel S53 carries the victory"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "floor and blood detail sliver; artwork panel S53 shows the aftermath"
+    },
+    {
+      "sceneId": "S62",
+      "reason": "text-only speech bubble; artwork panel S61 carries the lesson"
+    },
+    {
+      "sceneId": "S66",
+      "reason": "leg and fallen foe duplicate crop; artwork panel S67 shows the wound"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "text-only dark thought bubble; artwork panel S68 carries the gamble"
+    },
+    {
+      "sceneId": "S71",
+      "reason": "text-only thought bubble; artwork panel S70 carries his resolve"
+    },
+    {
+      "sceneId": "S74",
+      "reason": "text-only speech bubble; artwork panel S73 carries the surrender offer"
+    },
+    {
+      "sceneId": "S78",
+      "reason": "sound-effect-only cheer sliver frame"
+    },
+    {
+      "sceneId": "S82",
+      "reason": "text-only speech bubble; artwork panel S81 carries the explanation"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "text-only speech bubble; artwork panel S83 carries the tactical point"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "text-only bubble card; artwork panel S86 carries the Leonora flashback"
+    },
+    {
+      "sceneId": "S94",
+      "reason": "text-only speech bubble; artwork panel S93 carries Leonhardt disdain"
+    },
+    {
+      "sceneId": "S97",
+      "reason": "Third-party scanlation recruitment and Patreon banner"
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S14",
+      "beat": "Flashback shows Aqualeia engagement to Leonhardt reinforced her weak standing",
+      "weight": "key",
+      "characters": [
+        "Natasha Aqualeia",
+        "Third Prince Leonhardt"
+      ]
+    },
+    {
+      "sceneId": "S21",
+      "beat": "Aqualeia falls defeated in Forelist plaza ending the Water Heavenly King",
+      "weight": "key",
+      "characters": [
+        "Natasha Aqualeia",
+        "Shuji Mido"
+      ]
+    },
+    {
+      "sceneId": "S36",
+      "beat": "Flashback reveals Kai told Shunsuke to leave the next Heavenly King to Shuji",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Shunsuke Arashi"
+      ]
+    },
+    {
+      "sceneId": "S64",
+      "beat": "Kai challenges Shuji to gain confidence by defeating a Heavenly King solo",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Shuji Mido"
+      ]
+    },
+    {
+      "sceneId": "S73",
+      "beat": "Shuji announces Aqualeia defeat and forces the demon garrison to surrender",
+      "weight": "key",
+      "characters": [
+        "Shuji Mido"
+      ]
+    },
+    {
+      "sceneId": "S96",
+      "beat": "Arriving Third Prince Leonhardt smirks cruelly and dismisses Aqualeia as useless",
+      "weight": "key",
+      "characters": [
+        "Third Prince Leonhardt"
+      ]
+    }
+  ]
+}

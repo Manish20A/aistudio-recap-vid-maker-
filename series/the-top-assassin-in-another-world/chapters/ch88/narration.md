@@ -1,0 +1,79 @@
+# The Top Assassin in Another World — Chapter 88
+
+- Session: `ag-myd1b6fr-d8bf`
+- Scenes: 111 total / 71 kept / 40 dropped
+- Words: 803 (~301s / 5.0 min)
+
+With the shadow unit wiped out and Neutrat supplies restored, Akira Ninomiya pushes for an early strike on Forelist before Third Prince Leonhardt arrives, while panicked Water Heavenly King Aqualeia floods the entire city with a monstrous tsunami.
+
+- **S03**: Kai Shinjo drives his strike home while Maia and Shina box in the fleeing killers.
+- **S04**: Isabelle’s seven rebel demons close every gap across the blood-soaked woods.
+- **S05**: Kai and the rebels destroy the entire shadow unit before dawn.
+- **S06**: Without ambushers blocking the road, supply wagons from Neutrat roll safely into camp.
+- **S07**: Fresh grain crates lift a crushing dread off the exhausted frontline garrison.
+- **S08**: Frontline morale climbs as soldiers feast on fresh rations.
+- **S09**: Inside the command tent, Edgar questions why the masked killers suddenly vanished.
+- **S11**: No threat paralyzing sixty thousand fighters should evaporate overnight.
+- **S12**: Shuji sweats visibly while improvising a painfully clumsy excuse about luck.
+- **S13**: Shuji fails to convince anyone sitting around the command table.
+- **S14**: Heinrich suspects Kai secretly cleared the road without claiming credit.
+- **S18**: Flustered, Shuji quickly pivots and urges launching an assault on Forelist soon.
+- **S20**: Akira Ninomiya steps forward calmly to back that offensive with sharper reasoning.
+- **S21**: His composed voice settles the room as eyes lock onto the frontier map.
+- **S24**: Akira Ninomiya urges the leaders to strike Aqualeia before reinforcements arrive.
+- **S27**: Intelligence suggests Aqualeia specializes in espionage and covert sabotage over direct duels.
+- **S31**: In straight-up combat, she ranks far weaker than the empire’s feared frontline generals.
+- **S33**: Even so, stalling hands the demon crown enough time to tip every scale.
+- **S34**: Ninomiya warns Third Prince Leonhardt is rumored to be marching toward Forelist.
+- **S35**: Shuji realizes fighting a Heavenly King beside a prince invites ruin.
+- **S38**: Every commander agrees they must divide those threats and kill them separately.
+- **S40**: Shuji agrees grimly and fears the royal prince’s strength.
+- **S41**: Edgar reinforces that warning with a haunting memory from years earlier.
+- **S42**: He once stood across from First Prince Folker on an active battlefield.
+- **S43**: Sheer dread told the werewolf chief he could never defeat a royal heir.
+- **S45**: If Third Prince Leonhardt carries similar power, hesitation will slaughter their army.
+- **S49**: Ninomiya demands marching out at once before those royal reinforcements cross the horizon.
+- **S51**: Heinrich silently suspects Kai fed Ninomiya that exact timing through secret channels.
+- **S53**: Inside Forelist’s grand hall, Aqualeia spirals into panic over terrifying news.
+- **S54**: Her messengers report all ten elite shadow unit operatives lie dead.
+- **S56**: Shock buckles her knees as years of covert leverage collapse overnight.
+- **S57**: Nobody in the room understands how invisible killers died without leaving clues.
+- **S60**: Aqualeia clutches her face while dread replaces her refined noble composure.
+- **S61**: Demon scouts rush inside and report the allied army approaching fast.
+- **S62**: The allied human and beastfolk army already resumed its march on Forelist.
+- **S65**: They struck three full days before Prince Leonhardt’s carriage could arrive.
+- **S69**: Terror over ruining her engagement with Leonhardt finally breaks Aqualeia’s sanity.
+- **S70**: Aqualeia screams in panic because the assault threatens her engagement.
+- **S72**: Aqualeia loses control and floods the room with surging demonic water.
+- **S73**: Aides scramble blindly backward as crushing water pressure shakes the chamber.
+- **S74**: Blinded by rage, Aqualeia unleashes catastrophic magic inside her own castle.
+- **S75**: Massive currents smash through stone pillars and drown every corridor.
+- **S76**: Walls shatter outward under a monstrous tsunami rising straight from the keep.
+- **S77**: Water blasts higher than the ramparts with zero concern for demon lives.
+- **S78**: Forelist’s inner citadel vanishes beneath a deafening wall of swirling ocean.
+- **S81**: Seconds later, the violent floodwaters smash straight across the outer district.
+- **S82**: Aqualeia snaps out of her fury and looks around in dazed confusion.
+- **S83**: She asks aloud who flooded the hall around her.
+- **S84**: Outside the walls, sixty thousand allied warriors thunder toward the battered gates.
+- **S85**: War horns echo as Degaraste knights and Grandanas troops charge in unison.
+- **S87**: Human and beastfolk banners swarm Forelist’s outer perimeter together.
+- **S88**: Shunsuke Arashi leaps ahead, priming his devastating explosive barrage.
+- **S89**: He blasts apart fortified stone ramparts, blowing wide breaches for the vanguard.
+- **S90**: Shunsuke explosions blast demon guards straight off the broken ramparts.
+- **S91**: Ryoya Narumi and Reina Nagase tear through inner streets with wind and fire.
+- **S92**: Shuji cuts deeper toward the keep, searching frantically for high-ranking commanders.
+- **S94**: Shuji finds zero upper-class demons blocking the central street.
+- **S95**: Unnatural tremors rattle every drawn blade across the stone plaza.
+- **S96**: Looking upward, Shuji sees an impossible cliff of roaring blue water.
+- **S97**: Soldiers scream warnings before colossal waves smash over Forelist.
+- **S98**: Aqualeia’s colossal inland tsunami slams straight down across the entire city.
+- **S100**: Aqualeia tsunami crushes allied knights and demon defenders alike.
+- **S101**: Soldiers lose footing immediately as foaming surges slam bodies against brick walls.
+- **S102**: Both armies dissolve into frantic chaotic survival inside flooded avenues.
+- **S103**: Wreckage tumbles past submerged banners while mages scramble for high ground.
+- **S104**: Shuji braces himself inside the swirling tide as Forelist becomes a drowning trap.
+- **S105**: The whole siege threatens to drown before anyone even reaches the Heavenly King.
+- **S107**: High above the flooded city, Isabelle keeps her portal focused on the street.
+- **S108**: Shina tenses beside the wall, eager to dive into the flood and assist.
+- **S109**: Kai immediately bars her path and orders everyone to hold position.
+- **S110**: Shuji and his classmates must survive this Heavenly King crisis entirely by themselves.

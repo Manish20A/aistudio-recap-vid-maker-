@@ -1,0 +1,90 @@
+# The Top Assassin in Another World — Chapter 89
+
+- Session: `ag-myd1c00k-ab80`
+- Scenes: 108 total / 82 kept / 26 dropped
+- Words: 892 (~334s / 5.6 min)
+
+As Forelist floods into chaos, Kai grades the surviving hero candidates for Isabelle while Water Heavenly King Aqualeia drops onto the plaza, duels Shuji Mido with Hydro Snakes and ice traps, and triggers Shuji blazing Shukuchi counterattack.
+
+- **S02**: Aqualeia’s Tidal Wave turns every street in Forelist into a surging flood zone.
+- **S03**: Knights and demon infantry collide blindly inside waist-deep rushing currents.
+- **S04**: Broken formations crumble into desperate small-scale skirmishes across submerged rooftops.
+- **S05**: Officers shout orders while rushing water drags allied troops apart.
+- **S07**: Raw elemental suppression instantly neutralizes humanity’s massive numerical advantage.
+- **S08**: Kai observes the drowned city from atop a dry stone wall.
+- **S10**: Isabelle and Maia study the rushing currents beside Kai.
+- **S11**: Spray whips along the parapet as Aqualeia controls every alley from afar.
+- **S12**: Kai credits the Water Heavenly King for executing impressive battlefield denial.
+- **S14**: Isabelle answers that chaotic brawls actually suit the surviving hero candidates.
+- **S18**: Kai wonders quietly where Aqualeia’s missing upper-class demon aides vanished.
+- **S19**: Without elite lieutenants guarding her, the city hinges solely on her magic.
+- **S20**: Kai remembers destroying Aqualeia’s hidden spy web across Grandanas and the woods.
+- **S22**: Isabelle asks Kai to rate every hero candidate fighting below.
+- **S23**: Shunsuke Arashi commands explosive firepower backed by stubborn real-world guts.
+- **S25**: Reina Nagase hits hard with flames, though her shifting mood undermines discipline.
+- **S26**: Maia cheerfully notes Reina still despises Kai with fiery passion.
+- **S27**: Mirei Hashimoto wields versatile telekinesis but fights inside rigid predictable patterns.
+- **S29**: Ryoya Narumi delivers wide battlefield scouting despite modest direct attack power.
+- **S31**: Akira Ninomiya stays calm under crisis and makes an easy strategic ally.
+- **S33**: Shiori Honno anchors rear-line survival with dependable healing miracles.
+- **S34**: Kou Ozaki guards the flanks steadily behind impenetrable hardened steel.
+- **S37**: Rin Kanzaki dominates lower-rank demons effortlessly—Maia adds she clearly likes Kai.
+- **S39**: Finally, Kai narrows his focus onto Shuji Mido standing amid the currents.
+- **S40**: Among all classmates, Shuji carries genuine Heavenly King combat stature.
+- **S41**: Shuji fights boldly enough to turn the tide against elite demons.
+- **S42**: Kai considers him the indispensable pillar holding the allied front together.
+- **S45**: Kai confirms twenty-six of forty summoned candidates still fight on the front line.
+- **S46**: Fourteen non-combat students stepped away from active battles to stay alive.
+- **S47**: Every survivor left in Forelist carries battle-hardened instincts forged through loss.
+- **S48**: Battle-hardened survivors outmatch ordinary squads whenever fierce fights erupt.
+- **S50**: Isabelle gains confidence that their alliance can actually win Forelist.
+- **S52**: Kai stiffens suddenly as massive mana gathers high above the flooded square.
+- **S53**: Aqualeia finally stops hiding inside her keep and enters the fight personally.
+- **S56**: Plunging inside a churning water cocoon, she rockets straight toward the plaza.
+- **S57**: Aqualeia blasts spray outward and tears straight toward the stone square.
+- **S58**: She lands gracefully atop stone ruins, locking eyes across the flooded avenue.
+- **S59**: Nearby soldiers freeze as her icy aristocratic aura radiates across the rubble.
+- **S60**: Ignoring rank-and-file troops, Aqualeia singles out Shuji Mido as the army’s heart.
+- **S62**: Raising both arms swiftly, she conjures her trademark Hydro Snake spell.
+- **S63**: Giant translucent water serpents coil upward out of the swirling flood.
+- **S64**: Aqualeia’s water serpents strike with crushing speed.
+- **S65**: Multiple serpents converge around Shuji to swallow him whole.
+- **S66**: Shuji transforms the Evil-Breaking Sword into Shield Mode right before impact.
+- **S67**: Shuji blocks the roaring fangs and holds his stance inside violent foam.
+- **S68**: Pressure rattles his shoulders as continuous water currents shove his stance.
+- **S69**: Aqualeia keeps feeding mana into the barrage to overwhelm his guard.
+- **S70**: Stone tiles fracture directly beneath Shuji’s bracing boots.
+- **S71**: Broken stone snaps beneath Shuji and flings him toward the pit.
+- **S72**: Midair, Shuji refuses to lose elevation or hand her initiative.
+- **S73**: He switches forms swiftly without losing grip on the shifting blade.
+- **S74**: Water serpents lash past his cape as he tumbles beside a stone pillar.
+- **S75**: Activating Rope Mode, Shuji whips his extended blade around the column.
+- **S77**: He launches upward smoothly, rebounding off the anchor toward clearer footing.
+- **S78**: Arcs of foam trail behind him as he pivots straight into a countercharge.
+- **S79**: Aqualeia merely curves her lips into a smug knowing smirk.
+- **S80**: Her trap was already waiting beneath the shallow puddle at his landing spot.
+- **S81**: She snaps the water solid, encasing both of Shuji’s legs in jagged ice.
+- **S82**: Thick frozen shackles pin him helplessly atop the slippery stone.
+- **S83**: Aqualeia aims her raised fingertips and fires concentrated Water Shot streams.
+- **S84**: Aqualeia’s pressurized jets pierce straight toward Shuji’s trapped legs.
+- **S86**: Aqualeia’s Water Shot blasts straight through Shuji’s thigh.
+- **S87**: Pain flashes across his face as crimson tints the surrounding ice.
+- **S88**: Aqualeia smiles triumphantly, convinced the wounded hero just collapsed.
+- **S89**: Instead, Shuji grits his teeth and shatters the frozen snare with raw power.
+- **S90**: Ice shards burst outward as he forces weight squarely onto his injured leg.
+- **S91**: He raises the Evil-Breaking Sword steadily without conceding a single inch.
+- **S92**: Disbelief cracks Aqualeia’s smug expression when her prize prey refuses to fall.
+- **S93**: Across the plaza, Mirei screams anxiously upon spotting Shuji’s bleeding wound.
+- **S94**: Rattled slightly, Aqualeia floods the air with another swarm of Hydro Snakes.
+- **S95**: Massive coiled serpents blot out the sky directly above Shuji.
+- **S96**: She pours everything into ending the stubborn human before recovery sparks.
+- **S97**: Atop the wall, Isabelle frets the front line looks threatened while Kai stays calm.
+- **S98**: Shuji lowers his center of gravity beneath the descending fangs.
+- **S99**: Every drop of hesitation vanishes from his focused green eyes.
+- **S101**: Triggering Shukuchi, he explodes forward faster than Aqualeia’s tracking spell.
+- **S102**: Shuji slips past the snapping jaws and reaches Aqualeia’s blind spot.
+- **S103**: Aqualeia turns too late as cold realization locks her throat.
+- **S104**: Holy demon-slaying light floods Shuji’s raised blade high overhead.
+- **S105**: Shuji’s holy blade blazes bright light across the misty street.
+- **S106**: He locks both hands tightly around the hilt with total conviction.
+- **S107**: Shuji plunges straight downward with his decisive finisher aimed directly at Aqualeia.

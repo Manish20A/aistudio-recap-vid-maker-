@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "storyBible": {
+    "genreTone": "fast covert action and treason",
+    "synopsis": "Kai and Shina execute archer Marius while Mith corners the remaining death-row shadow assassins with seven Revolutionary Army demons, prompting rebel strategist Falco to defect to Isabelle and strike down Grave.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist",
+        "facts": "Eliminates sniper Marius cleanly and evaluates the rebel demons."
+      },
+      {
+        "name": "Shina",
+        "role": "cat beastfolk princess",
+        "facts": "Catches Marius arrow in her teeth before attacking."
+      },
+      {
+        "name": "Maia",
+        "role": "half-elf spirit mage",
+        "facts": "Stands ready with Shina to eliminate fleeing assassins."
+      },
+      {
+        "name": "Grave",
+        "role": "shadow unit temporary leader",
+        "facts": "Red-skinned fire demonic artist on death row for arson and murder."
+      },
+      {
+        "name": "Korn",
+        "role": "shadow unit fighter",
+        "facts": "Green-skinned club wielder nursing an injured right arm."
+      },
+      {
+        "name": "Falco",
+        "role": "shadow unit spearman",
+        "facts": "Treason criminal and Great Fall mastermind who defects to Isabelle."
+      },
+      {
+        "name": "Rocky",
+        "role": "shadow unit mage",
+        "facts": "Earth demonic artist recruited from death row."
+      },
+      {
+        "name": "Fred",
+        "role": "shadow unit assassin",
+        "facts": "Blond dagger specialist on death row."
+      },
+      {
+        "name": "Marius",
+        "role": "shadow unit archer",
+        "facts": "Bandaged-eye sniper killed by Kai after failing to relocate."
+      },
+      {
+        "name": "Mith",
+        "role": "Isabelle aide",
+        "facts": "Suited demon diplomat who summons the seven rebel elites."
+      },
+      {
+        "name": "Isabelle Valdra",
+        "role": "Revolutionary Army leader",
+        "facts": "Accepts Falco sworn loyalty after his defection."
+      }
+    ],
+    "terms": [
+      "shadow unit",
+      "Revolutionary Army",
+      "Great Fall civil war",
+      "Demonic Forest"
+    ],
+    "continuity": "Follows Ch. 86 campfire pact. Completes the purge of Aqualeia ten-member death-row shadow unit."
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Third-party scanlation link and Discord promo banner"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "Third-party scanlation promo banner"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "text-only speech bubble; artwork panel S14 carries the line"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "empty border sliver frame"
+    },
+    {
+      "sceneId": "S24",
+      "reason": "text-only speech bubble; artwork panel S23 carries the line"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "bubble-only mist panel; artwork panel S25 carries the tension"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "narrow arrow blur sliver frame"
+    },
+    {
+      "sceneId": "S33",
+      "reason": "text-only speech bubble; artwork panel S32 carries the reaction"
+    },
+    {
+      "sceneId": "S51",
+      "reason": "text-only speech bubble; artwork panel S50 carries the demand"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "text-only speech bubble; artwork panel S55 carries the fear"
+    },
+    {
+      "sceneId": "S57",
+      "reason": "text-only speech bubble; artwork panel S55 carries the fear"
+    },
+    {
+      "sceneId": "S59",
+      "reason": "text-only speech bubble; artwork panel S58 carries the mockery"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "text-only speech bubble; artwork panel S65 carries the retreat order"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "text-only speech bubble; artwork panel S66 carries the clash"
+    },
+    {
+      "sceneId": "S70",
+      "reason": "text-only thought bubble; artwork panel S69 carries Kai assessment"
+    },
+    {
+      "sceneId": "S76",
+      "reason": "sound-effect-only sliver frame"
+    },
+    {
+      "sceneId": "S84",
+      "reason": "Third-party scanlation recruitment banner"
+    },
+    {
+      "sceneId": "S85",
+      "reason": "Third-party scanlation promo banner"
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S31",
+      "beat": "Shina catches Marius speeding arrow directly between her teeth",
+      "weight": "key",
+      "characters": [
+        "Shina",
+        "Marius"
+      ]
+    },
+    {
+      "sceneId": "S39",
+      "beat": "Kai silently eliminates archer Marius after stepping right behind him",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Marius"
+      ]
+    },
+    {
+      "sceneId": "S61",
+      "beat": "Mith snaps his fingers and surrounds the assassins with seven rebel demons",
+      "weight": "key",
+      "characters": [
+        "Mith",
+        "Grave"
+      ]
+    },
+    {
+      "sceneId": "S72",
+      "beat": "Falco drops his spear and kneels before Isabelle Valdra",
+      "weight": "key",
+      "characters": [
+        "Falco",
+        "Isabelle Valdra"
+      ]
+    },
+    {
+      "sceneId": "S79",
+      "beat": "Defector Falco strikes down Grave to prove loyalty to Isabelle",
+      "weight": "key",
+      "characters": [
+        "Falco",
+        "Grave"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+# The Top Assassin in Another World — Chapter 87
+
+- Session: `ag-myd1b65h-bc2c`
+- Scenes: 85 total / 67 kept / 18 dropped
+- Words: 778 (~291s / 4.8 min)
+
+Kai and Shina execute archer Marius while Mith corners the remaining death-row shadow assassins with seven Revolutionary Army demons, prompting rebel strategist Falco to defect to Isabelle and strike down Grave.
+
+- **S03**: Grave gathers six surviving shadow assassins inside a dark forest camp.
+- **S04**: Red-skinned fire mage Grave steps into leadership after their disastrous convoy ambush.
+- **S05**: Death-row convictions for arson and murder made Grave ruthless enough to survive.
+- **S06**: He curses losing four veteran teammates alongside their original field commander.
+- **S07**: Beside him sits Korn, a club-wielding convict cradling a badly wounded right arm.
+- **S08**: Falco guards his spear silently after surviving treason during the Great Fall civil war.
+- **S09**: Grave rallies the fractured criminals before paranoia tears their camp apart.
+- **S10**: Every survivor still answers directly to the capital unless they finish this contract.
+- **S11**: Earth mage Rocky broods near the embers, another dangerous death-row criminal turned soldier.
+- **S12**: Blond dagger specialist Fred sharpens his steel with a cold expectant grin.
+- **S13**: Grave orders the team to keep hunting hero candidates and wrecking supply wagons.
+- **S14**: They need sustained harassment to bleed humanity dry before royal forces arrive.
+- **S16**: He cautions everyone not to underestimate Shuji Mido after their brutal last skirmish.
+- **S17**: Kai and Shina close quietly around the camp before the killers notice danger.
+- **S18**: Marius freezes on lookout duty and senses trained fighters stalking nearby.
+- **S19**: Years on death row honed his instincts for detecting dangerous rivals.
+- **S20**: Footsteps should echo across dry leaves, yet the forest remains unnaturally quiet.
+- **S21**: Marius deduces trained professionals are stalking their perimeter without revealing auras.
+- **S23**: Panic prickles along his neck as shadows shift between nearby trunks.
+- **S25**: Raising his bow steadily, Marius locks onto movement cutting through the mist.
+- **S27**: He pulls the bowstring taut to drop the intruder before alarms fail.
+- **S29**: His deadly shaft erupts forward across the dark clearing.
+- **S30**: Marius aims straight for the chest and forces an instant kill attempt.
+- **S31**: Shina darts forward and snaps the speeding arrow cleanly between her teeth.
+- **S32**: She grins completely unharmed, spitting splintered wood aside like a toy.
+- **S34**: Before Marius can nock a second arrow, Kai materializes right behind him.
+- **S35**: Pure surprise locks the sniper’s muscles as cold steel flashes beside his throat.
+- **S36**: Not a single branch cracked to betray the assassin’s lethal approach.
+- **S37**: Kai finishes Marius swiftly with ruthless economy and zero wasted motion.
+- **S38**: The fallen archer slumps motionless before a warning shout leaves his lips.
+- **S39**: Bloodless precision leaves the remaining camp entirely blind to their loss.
+- **S40**: Kai wipes his dagger calmly and checks the fallen archer.
+- **S41**: He delivers a dry lesson on the sniper’s cardinal rule to relocate after firing.
+- **S42**: Back at the campfire, sudden silence puts Grave on razor edge.
+- **S43**: Marius missed his check-in signal, confirming intruders breached their outer watch.
+- **S44**: Grave orders every surviving killer on guard as footsteps approach openly.
+- **S45**: Mith walks openly into the firelight and ignores every drawn weapon.
+- **S46**: The convicts bristle instantly at seeing a poised bureaucrat in their secret camp.
+- **S47**: Mith introduces himself cleanly as an emissary of the Revolutionary Army.
+- **S48**: He declares Fifth Princess Isabelle Valdra leads their rebellion against the throne.
+- **S49**: Isabelle intends to overthrow the Demon King and forge peaceful coexistence among races.
+- **S50**: Mith invites the shadow unit to abandon a doomed tyrant and join her cause.
+- **S52**: Shock silences the convicts as each killer weighs Mith’s offer.
+- **S53**: Mith orders them to lay down weapons and follow him without stalling.
+- **S54**: Surrender now offers freedom, whereas defiance guarantees swift annihilation.
+- **S55**: Grave barks a bitter refusal, fearing the Demon King’s wrath far more than rebels.
+- **S58**: He sneers that an idealistic princess could never command real military force.
+- **S60**: Mith merely answers with a calm snap of his gloved fingers.
+- **S61**: Seven high-ranking Revolutionary Army demons drop simultaneously around the clearing.
+- **S62**: Seven elite rebels lock the assassins inside a deadly circle of power.
+- **S63**: Grave’s smirk vanishes as elite blades gleam from every escape angle.
+- **S65**: Grave screams in panic and orders every assassin to escape immediately.
+- **S66**: Rebels intercept the fleeing convicts with sharp synchronized steel.
+- **S68**: Sparks erupt between frantic desperate parries and disciplined revolutionary strikes.
+- **S69**: From the treeline shadow, Kai observes the rebel squad execute every angle cleanly.
+- **S71**: Falco blocks two incoming rebel fighters with fierce spear control.
+- **S72**: Then Falco abruptly drops his spear and sinks to one knee before Isabelle.
+- **S73**: Shock ripples through both camps as the notorious traitor bows his head.
+- **S74**: Falco asks bluntly whether the princess truly commits to a full coup d’état.
+- **S75**: Isabelle meets his eyes steadily without flinching behind royal hesitation.
+- **S77**: Isabelle proves her resolve and wins over the Great Fall mastermind.
+- **S78**: Rising abruptly with renewed purpose, Falco chooses the winning rebellion over death.
+- **S79**: He pivots and drives his spear straight through Grave’s stunned guard.
+- **S80**: Grave falls dead and shatters every surviving killer’s morale.
+- **S81**: Fred, Rocky, and injured Korn scatter desperately into the surrounding forest.
+- **S82**: Kai refuses to let a single shadow operative report Isabelle’s presence.
+- **S83**: He signals Shina and Maia forward to hunt down and finish every survivor.

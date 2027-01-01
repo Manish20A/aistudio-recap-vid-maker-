@@ -1,0 +1,84 @@
+# The Top Assassin in Another World — Chapter 90
+
+- Session: `ag-myd1bzzv-3616`
+- Scenes: 97 total / 76 kept / 21 dropped
+- Words: 902 (~338s / 5.6 min)
+
+Natasha Aqualeia tragic backstory unfolds just before Shuji Mido kills her solo using Kai advice to trust his instincts, forcing Forelist to surrender—while arriving Third Prince Leonhardt reveals he coldly considered her useless all along.
+
+- **S02**: Her true name is Natasha Aqualeia, a noblewoman carrying impossible hereditary expectations.
+- **S03**: Raised inside prestigious water-magic lineage, she grew beneath the weight of legends.
+- **S04**: Proud horned parents cradled her as heir to their ancient noble house.
+- **S05**: Because the Four Heavenly Kings pass down by blood, Natasha inherited the office recently.
+- **S06**: Four noble crests—Aqualeia, Flamerise, Stongaia, and Winburg—anchor the Demon King’s executive council.
+- **S07**: Stongaia and Winburg fight over succession because both houses lack worthy heirs.
+- **S09**: Natasha fell into that exact crisis when the previous family head died of illness.
+- **S10**: She stepped reluctantly before the throne without possessing true Heavenly King power.
+- **S11**: Refusing to invite scorn, she turned espionage and covert plots into her weapon.
+- **S12**: She stationed operatives along the Demon Forest roads and inside Beastman Coalition politics.
+- **S13**: Her network handled Shina’s abduction mission and seeded cultists throughout the Holy Nation.
+- **S14**: Even her engagement to Third Prince Leonhardt began as political armor for her weak throne.
+- **S16**: Under quiet stars she once asked why he treated someone unworthy with tenderness.
+- **S17**: Leonhardt brushed her blushing cheek gently as she stared in fragile wonder.
+- **S18**: Smiling warmly, he promised his devotion came strictly from genuine love.
+- **S20**: She closed her eyes weeping happily, clinging tightly to that cherished illusion.
+- **S21**: Reality shatters instantly as Aqualeia collapses defeated onto Forelist’s cold stone.
+- **S22**: Silence drops across the plaza while horrified demon officers realize she is gone.
+- **S23**: Two armored horned commanders gape in disbelief at their fallen Heavenly King.
+- **S24**: Mirei Hashimoto jumps for joy shouting victory as cheering soldiers pump their fists.
+- **S25**: Ryoya Narumi rests his blade cleanly, grinning that he expected nothing less.
+- **S26**: Atop broken stone, Shunsuke Arashi scowls and boasts he could have crushed her effortlessly.
+- **S27**: Shunsuke bites his thumb in frustration while Akira studies his anger.
+- **S28**: Days earlier at the forest campfire, Kai announced he would coordinate through Rin.
+- **S29**: Kai explains his alliance beside the fire while classmates listen tensely.
+- **S30**: Mirei and Shuji blinked in surprise as Kai stepped away from the group.
+- **S31**: Akira and Ryoya glance cautiously toward each other after Kai leaves.
+- **S32**: Shunsuke brooded in shadowed silence, bristling over the assassin pulling every string.
+- **S34**: Kai stopped abruptly along the dark trail and called Arashi out by name.
+- **S35**: Sharp glare snapping sideways, Shunsuke demanded to know what Kai still wanted.
+- **S36**: Kai calmly instructed him to let Shuji Mido fight the next Heavenly King solo.
+- **S37**: Shunsuke snaps angrily and refuses to sit out the battle.
+- **S38**: Kai waited patiently without yielding a single inch of composure.
+- **S40**: Kai tells Shunsuke that Shuji urgently needs real confidence to win.
+- **S41**: Kai warns that rescuing Shuji constantly keeps him hesitating in crisis.
+- **S43**: Grudgingly, Shunsuke clicked his tongue and admitted that annoying flaw was real.
+- **S44**: Kai noted defeating a Heavenly King alone would finally break that self-doubt.
+- **S45**: Shunsuke squinted suspiciously while weighing the danger of that solitary duel.
+- **S47**: Flustered by teasing, Shunsuke shouted he was merely exposing flaws in the plan.
+- **S48**: Ice settled behind Kai’s purple eyes as the playful tone vanished.
+- **S49**: Shunsuke stiffened suddenly beneath that cold unwavering pressure.
+- **S50**: Pride flared briefly as he insisted he had zero reason to obey Kai.
+- **S51**: Walking into the trees, Kai reminded him he carries his comrades’ lives now.
+- **S52**: Left alone, Shunsuke clenched his fists bitterly realizing Kai steered everything again.
+- **S53**: Back inside Forelist’s sunlit square, Shuji breathes heavily over Aqualeia’s fallen body.
+- **S55**: Gratitude warms him as he realizes Kai’s blunt counsel won this duel.
+- **S57**: Memories flash back to Shuji chasing Kai along the quiet forest edge.
+- **S58**: Having spotted Arashi talking earlier, Shuji hurried forward seeking straight advice.
+- **S59**: Kai offered a single instruction: abandon hesitation and commit completely.
+- **S60**: Shuji froze startled as Kai told him to trust his own judgment.
+- **S61**: Unsure how an indecisive person builds faith, Shuji pressed for real answers.
+- **S63**: Kai answered coldly that only undeniable results forge true self-belief.
+- **S64**: He challenged Shuji directly to beat a Heavenly King completely alone.
+- **S65**: Wind sweeps over Shuji’s cape as that memory gives way to triumph.
+- **S67**: He gazes down at the deep gash slicing across his bruised white leg.
+- **S68**: Shuji took the leg wound on purpose to lure Aqualeia into complacency.
+- **S70**: Normally too cautious for desperate gambits, he dared it by trusting his instincts.
+- **S72**: Steeling his expression, Shuji lifts his glowing blue blade for the entire city.
+- **S73**: He announces Water Heavenly King Aqualeia’s defeat and demands the garrison surrender.
+- **S75**: Demon officers hesitate because Shuji holds the glowing sword over their lord.
+- **S76**: Metal clatters into the shallow water as demons drop their weapons.
+- **S77**: Human knights cheer wildly once defeated demons drop their arms.
+- **S79**: Kai observes the surrender from the wall beside Maia, Shina, and Isabelle.
+- **S80**: Kai points out Shuji usually suppresses instinctive judgment inside ordinary fights.
+- **S81**: Maia listens curiously as Kai notes he relies too heavily on textbook moves.
+- **S83**: Kai argues textbook fights lose badly against ruthless psychological traps.
+- **S86**: Earlier against Saint Leonora, Shuji proved sharp instincts already existed beneath hesitation.
+- **S87**: Isabelle warns taking that wound risked instant death had Aqualeia dodged.
+- **S88**: Kai agrees silently that refining balance belongs to future battles ahead.
+- **S89**: Down in the water, Mirei hugs a flustered Shuji while classmates celebrate.
+- **S90**: Far along the road, armored escorts march beside Third Prince Leonhardt’s carriage.
+- **S91**: Inside the shadowed cabin, Leonhardt taps his cheek hearing news of Forelist.
+- **S92**: One horned blue officer sweats nervously while reporting Aqualeia’s total defeat.
+- **S93**: Leonhardt turns cold and sneers at Aqualeia’s bitter defeat.
+- **S95**: The officer flinches helplessly under his master’s abrupt freezing hostility.
+- **S96**: Grinning cruelly, Leonhardt mocks her failure despite handing her the Shadow Unit.

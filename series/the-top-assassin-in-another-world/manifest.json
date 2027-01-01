@@ -2,10 +2,10 @@
   "seriesTitle": "The Top Assassin in Another World",
   "seriesSlug": "the-top-assassin-in-another-world",
   "trackedFolder": "series/the-top-assassin-in-another-world",
-  "updatedAt": "2027-01-01T12:04:33Z",
+  "updatedAt": 1798810977271,
   "style": "YouTube monetization-safe: smooth story flow, grounded creator commentary, zero repetitive panel-captioning",
   "totalSourceChapters": 160,
-  "completedCount": 85,
+  "completedCount": 90,
   "chapters": [
     {
       "order": 1,
@@ -1966,7 +1966,19 @@
       "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch86-53839/",
       "source": "roliascan",
       "quality": "high-quality (720px WebP strip)",
-      "status": "pending"
+      "status": "finalized",
+      "sessionId": "ag-myd1b5qp-3047",
+      "words": 864,
+      "estSeconds": 323,
+      "folder": "chapters/ch86",
+      "scenes": 106,
+      "kept": 72,
+      "dropped": 34,
+      "narrated": 72,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 19,
+      "updatedAt": 1798810974804
     },
     {
       "order": 87,
@@ -1977,7 +1989,19 @@
       "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch87-53840/",
       "source": "roliascan",
       "quality": "high-quality (720px WebP strip)",
-      "status": "pending"
+      "status": "finalized",
+      "sessionId": "ag-myd1b65h-bc2c",
+      "words": 778,
+      "estSeconds": 291,
+      "folder": "chapters/ch87",
+      "scenes": 85,
+      "kept": 67,
+      "dropped": 18,
+      "narrated": 67,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 15,
+      "updatedAt": 1798810975390
     },
     {
       "order": 88,
@@ -1988,7 +2012,19 @@
       "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch88-53841/",
       "source": "roliascan",
       "quality": "high-quality (720px WebP strip)",
-      "status": "pending"
+      "status": "finalized",
+      "sessionId": "ag-myd1b6fr-d8bf",
+      "words": 803,
+      "estSeconds": 301,
+      "folder": "chapters/ch88",
+      "scenes": 111,
+      "kept": 71,
+      "dropped": 40,
+      "narrated": 71,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 15,
+      "updatedAt": 1798810976016
     },
     {
       "order": 89,
@@ -1999,7 +2035,19 @@
       "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch89-53842/",
       "source": "roliascan",
       "quality": "high-quality (720px WebP strip)",
-      "status": "pending"
+      "status": "finalized",
+      "sessionId": "ag-myd1c00k-ab80",
+      "words": 892,
+      "estSeconds": 334,
+      "folder": "chapters/ch89",
+      "scenes": 108,
+      "kept": 82,
+      "dropped": 26,
+      "narrated": 82,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 16,
+      "updatedAt": 1798810976644
     },
     {
       "order": 90,
@@ -2010,7 +2058,19 @@
       "url": "https://roliascan.com/read/saikyou-ansatsusha-class-ten-039-i-de-isekai-e/ch90-53843/",
       "source": "roliascan",
       "quality": "high-quality (720px WebP strip)",
-      "status": "pending"
+      "status": "finalized",
+      "sessionId": "ag-myd1bzzv-3616",
+      "words": 902,
+      "estSeconds": 338,
+      "folder": "chapters/ch90",
+      "scenes": 97,
+      "kept": 76,
+      "dropped": 21,
+      "narrated": 76,
+      "validationOk": true,
+      "validationErrors": 0,
+      "validationWarnings": 18,
+      "updatedAt": 1798810977271
     },
     {
       "order": 91,

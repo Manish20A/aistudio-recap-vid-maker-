@@ -1,0 +1,80 @@
+# The Top Assassin in Another World — Chapter 86
+
+- Session: `ag-myd1b5qp-3047`
+- Scenes: 106 total / 72 kept / 34 dropped
+- Words: 864 (~323s / 5.4 min)
+
+Isabelle Valdra reveals Evil God Alvaresta will resurrect within a year, warps Kai, Maia, Shina, and seven rebel demons to the Demonic Forest, and joins Kai in forging a fragile pact with Shuji Mido and the hero candidates to crush Forelist.
+
+- **S03**: Isabelle Valdra gives Kai Shinjo a blunt one-year deadline to kill the Demon King.
+- **S04**: Her calm voice hardens as she warns of a far older nightmare rising behind the throne.
+- **S06**: She reveals Evil God Alvaresta will resurrect before the year ends if humanity fails.
+- **S08**: Kai recalls ancient scripture he studied inside Temple City Alpha before leaving the church.
+- **S11**: Those Genesis archives describe two rival pillar gods shaping the earliest age of the world.
+- **S13**: Creator God Degaraste shielded humans, elves, and beastfolk in an era of fragile peace.
+- **S14**: Alvaresta rejected that harmony and unleashed created demons across mortal lands.
+- **S15**: Their invasion plunged every surviving race into a brutal continental war.
+- **S16**: Battlefields burned across the realm until mortal armies nearly collapsed.
+- **S17**: Degaraste answered those prayers by granting Divine Protections to chosen heroes.
+- **S18**: Chosen heroes break through the demon legions and defeat the Demon King.
+- **S20**: Legends claim those heroes sealed Alvaresta away forever beneath forgotten chains.
+- **S21**: Isabelle scoffs that official history exaggerates humanity’s victory.
+- **S23**: Modern demon bloodlines grow stronger with each generation while mortal kingdoms stagnate.
+- **S24**: Within twelve months the Demon King will finish the ritual freeing the sealed god.
+- **S26**: Isabelle insists her secret network already confirmed the countdown.
+- **S27**: Once those ancient bonds shatter, every mortal alliance faces total annihilation.
+- **S28**: Humanity holds zero chance of surviving a resurrected god walking the battlefield.
+- **S29**: Kai realizes the crushing stakes hiding beneath this war.
+- **S30**: Even so, Kai studies Isabelle’s expression and doubts her honesty.
+- **S31**: His instincts warn the princess still buries her true personal motive out of sight.
+- **S33**: Still, mutual exploitation suits him just fine as long as their goals align.
+- **S34**: Kai asks what first move she intends to launch against her father’s empire.
+- **S36**: Isabelle targets Forelist to shatter the Demon King’s frontline army.
+- **S37**: Three days later, her covert unit prepares for the longest jump of the campaign.
+- **S38**: Isabelle activates Space Demonism, dragging Kai, Maia, and Shina through folded darkness.
+- **S41**: Seven elite Revolutionary Army demons materialize beside them inside the Demonic Forest.
+- **S42**: Exhaustion hits Isabelle hard, forcing her to collapse against a wooden staff.
+- **S44**: Isabelle exhausts her demonic energy by warping across half a year of distance.
+- **S45**: Sweat beads along her brow while she fights to steady her breathing.
+- **S46**: Kai scans the dark trees and checks for enemy scouts nearby.
+- **S48**: Shina questions whether these seven rebel demons deserve any trust.
+- **S49**: Kai keeps his answer cold, reminding her loyalty matters less than usefulness.
+- **S50**: Kai tells her these soldiers matter only until Forelist falls.
+- **S51**: Stepping into the brush, Kai initiates a covert link to the allied camp.
+- **S52**: He calls out to Rin Kanzaki across the dark canopy without lighting a single flare.
+- **S53**: Miles away, Rin freezes the instant his familiar voice echoes inside her skull.
+- **S54**: Her Divine Protection of Shared Sense relays his exact coordinates and warning.
+- **S58**: Kai winces at Rin’s frantic volume while calmly requesting an immediate private meeting.
+- **S60**: Night settles thick across the forest as he waits beneath ancient trunks.
+- **S62**: Following the magic thread straight through the mist, Rin reaches his clearing.
+- **S63**: Rin stops sharply when she spots the horned princess beside Kai.
+- **S65**: Kai introduces Fifth Princess Isabelle Valdra as their newest temporary partner.
+- **S66**: Disbelief freezes Rin as she grasps how wildly the odds shifted.
+- **S67**: Panic spikes as she demands to know why Kai switched sides.
+- **S68**: Kai shrugs off betrayal claims, reminding her he never swore allegiance to any crown.
+- **S70**: Business comes first, so he asks Rin to assemble the class leadership after dark.
+- **S71**: Shuji Mido, Shunsuke Arashi, Mirei Hashimoto, Ryoya Narumi, and Akira Ninomiya make the list.
+- **S74**: Rin swallows her shock and promises to deliver them safely tonight.
+- **S75**: Later, orange firelight flickers between suspicious classmates gathered in a hidden clearing.
+- **S76**: Kai proposes a joint operation combining hero candidates with Isabelle’s rebels.
+- **S79**: Shunsuke glares at Kai and refuses to trust an assassin or demon princess.
+- **S80**: Shina tracks Shunsuke’s fists and prepares to guard Kai.
+- **S82**: Kai warns their current crawl will never reach the Demon King in time.
+- **S84**: He points directly to the masked assassins wrecking their supply lines.
+- **S85**: Ryoya admits those killers repeatedly butchered escort squads and burned critical food carts.
+- **S88**: Shunsuke snaps in anger and challenges Kai right beside the campfire.
+- **S89**: Isabelle steps forward cleanly to seize control of the heated council.
+- **S90**: Her guerrilla fighters will hunt and erase the masked assassin unit themselves.
+- **S91**: Isabelle dares Shuji and his class to earn equal rank by winning fast.
+- **S93**: Victory at Forelist must come fast before the demon empire reinforces the border.
+- **S95**: Isabelle warns Third Prince Leonhardt is already marching with overwhelming royal reinforcements.
+- **S96**: Once Leonhardt arrives, the window to crush Forelist slams shut completely.
+- **S97**: His raw strength dwarfs every ordinary commander they encountered so far.
+- **S98**: Shunsuke narrows his eyes at the implied comparison to his own firepower.
+- **S99**: Isabelle pushes harder, noting Shunsuke currently lacks the strength to beat Leonhardt.
+- **S100**: Silence tightens around the fire until pride cracks the standoff.
+- **S101**: Shunsuke flashes a fierce grin and accepts her dare without blinking.
+- **S102**: Mirei turns quietly toward Shuji, waiting for the leader’s final verdict.
+- **S103**: Shuji exhales sharply and reluctantly agrees to follow Kai’s plan once more.
+- **S104**: Deal sealed, Kai rises and promises all future orders will travel through Rin.
+- **S106**: He vanishes into the dark treeline as both sides brace for Forelist’s bloodiest strike.

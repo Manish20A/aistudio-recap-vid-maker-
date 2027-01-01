@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "storyBible": {
+    "genreTone": "tense dark fantasy intrigue",
+    "synopsis": "Isabelle Valdra reveals Evil God Alvaresta will resurrect within a year, warps Kai, Maia, Shina, and seven rebel demons to the Demonic Forest, and joins Kai in forging a fragile pact with Shuji Mido and the hero candidates to crush Forelist.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist",
+        "facts": "Assassin working alongside Isabelle while suspecting she hides secrets."
+      },
+      {
+        "name": "Isabelle Valdra",
+        "role": "Demon Kingdom Fifth Princess",
+        "facts": "Revolutionary Army leader wielding Space Demonism; hides a deeper motive."
+      },
+      {
+        "name": "Maia",
+        "role": "half-elf spirit mage",
+        "facts": "Kai partner who warps with him to the Demonic Forest."
+      },
+      {
+        "name": "Shina",
+        "role": "cat beastfolk princess",
+        "facts": "Distrusts the seven rebel demons accompanying them."
+      },
+      {
+        "name": "Rin Kanzaki",
+        "role": "hero candidate",
+        "facts": "Uses Divine Protection of Shared Sense to link Kai with the class."
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "hero candidate leader",
+        "facts": "Reluctantly agrees to cooperate with Kai and Isabelle."
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "hero candidate",
+        "facts": "Suspicious explosive brawler who welcomes Isabelle challenge."
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "hero candidate",
+        "facts": "Confirms masked assassins keep wiping out supply convoys."
+      },
+      {
+        "name": "Mirei Hashimoto",
+        "role": "hero candidate",
+        "facts": "Turns to Shuji for direction during the campfire negotiation."
+      },
+      {
+        "name": "Akira Ninomiya",
+        "role": "hero candidate",
+        "facts": "Attends the secret forest meeting with the combat core."
+      }
+    ],
+    "terms": [
+      "Evil God Alvaresta",
+      "Creator God Degaraste",
+      "Temple City Alpha",
+      "Forelist",
+      "Demonic Forest",
+      "Space Demonism",
+      "Divine Protection of Shared Sense",
+      "Third Prince Leonhardt"
+    ],
+    "continuity": "Follows Ch. 85 telepathy hook. Three-day warp jump puts Kai and Isabelle near Forelist."
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Third-party scanlation link and Discord promo banner"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "Third-party scanlation promo banner"
+    },
+    {
+      "sceneId": "S05",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S07",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S09",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S12",
+      "reason": "text-only sparkle caption; artwork panel S11 carries the lore"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "narrow watermark sliver frame"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S25",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "text-only thought strip; artwork panel S31 carries the suspicion"
+    },
+    {
+      "sceneId": "S35",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S40",
+      "reason": "narrow boot sliver frame"
+    },
+    {
+      "sceneId": "S43",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S47",
+      "reason": "text-only speech bubble; artwork panel carries the line"
+    },
+    {
+      "sceneId": "S55",
+      "reason": "text-only telepathy bubble; artwork panel S54 carries the line"
+    },
+    {
+      "sceneId": "S56",
+      "reason": "text-only telepathy bubble; artwork panel S54 carries the line"
+    },
+    {
+      "sceneId": "S57",
+      "reason": "text-only telepathy bubble; artwork panel S58 carries the line"
+    },
+    {
+      "sceneId": "S59",
+      "reason": "text-only reaction bubble; artwork panel S58 carries the line"
+    },
+    {
+      "sceneId": "S61",
+      "reason": "sound-effect-only thread transition frame"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "dark cloak sliver frame"
+    },
+    {
+      "sceneId": "S69",
+      "reason": "text-only speech bubble; artwork panel S68 carries the line"
+    },
+    {
+      "sceneId": "S72",
+      "reason": "text-only speech bubble; artwork panel S71 carries the line"
+    },
+    {
+      "sceneId": "S73",
+      "reason": "text-only speech bubble; artwork panel S74 carries the line"
+    },
+    {
+      "sceneId": "S77",
+      "reason": "text-only speech bubble; artwork panel S76 carries the line"
+    },
+    {
+      "sceneId": "S78",
+      "reason": "text-only speech bubble; artwork panel S76 carries the line"
+    },
+    {
+      "sceneId": "S81",
+      "reason": "text-only speech bubble; artwork panel S82 carries the line"
+    },
+    {
+      "sceneId": "S83",
+      "reason": "text-only speech bubble; artwork panel S84 carries the line"
+    },
+    {
+      "sceneId": "S86",
+      "reason": "text-only speech bubble; artwork panel S85 carries the line"
+    },
+    {
+      "sceneId": "S87",
+      "reason": "text-only speech bubble; artwork panel S85 carries the line"
+    },
+    {
+      "sceneId": "S92",
+      "reason": "narrow pink sliver frame"
+    },
+    {
+      "sceneId": "S94",
+      "reason": "text-only speech bubble; artwork panel S93 carries the line"
+    },
+    {
+      "sceneId": "S105",
+      "reason": "text-only speech bubble; artwork panel S104 carries the line"
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S06",
+      "beat": "Isabelle reveals Evil God Alvaresta will awaken within one year",
+      "weight": "key",
+      "characters": [
+        "Isabelle Valdra"
+      ]
+    },
+    {
+      "sceneId": "S36",
+      "beat": "Isabelle names Forelist as the first target to weaken the Demon King army",
+      "weight": "key",
+      "characters": [
+        "Isabelle Valdra",
+        "Kai Shinjo"
+      ]
+    },
+    {
+      "sceneId": "S41",
+      "beat": "Isabelle warps Kai, Maia, Shina, and seven rebel demons to the Demonic Forest",
+      "weight": "key",
+      "characters": [
+        "Isabelle Valdra",
+        "Kai Shinjo",
+        "Maia",
+        "Shina"
+      ]
+    },
+    {
+      "sceneId": "S68",
+      "beat": "Kai shocks Rin by introducing Demon Princess Isabelle as his ally",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Rin Kanzaki",
+        "Isabelle Valdra"
+      ]
+    },
+    {
+      "sceneId": "S103",
+      "beat": "Shuji Mido reluctantly agrees to cooperate with Kai and Isabelle",
+      "weight": "key",
+      "characters": [
+        "Shuji Mido",
+        "Kai Shinjo"
+      ]
+    }
+  ]
+}

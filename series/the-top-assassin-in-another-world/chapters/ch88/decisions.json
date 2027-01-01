@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "storyBible": {
+    "genreTone": "military strategy and catastrophic magic",
+    "synopsis": "With the shadow unit wiped out and Neutrat supplies restored, Akira Ninomiya pushes for an early strike on Forelist before Third Prince Leonhardt arrives, while panicked Water Heavenly King Aqualeia floods the entire city with a monstrous tsunami.",
+    "characters": [
+      {
+        "name": "Kai Shinjo",
+        "role": "protagonist",
+        "facts": "Destroys the shadow unit and watches Forelist flood while leaving the fight to Shuji."
+      },
+      {
+        "name": "Isabelle Valdra",
+        "role": "Revolutionary Army leader",
+        "facts": "Observes the siege beside Kai through a spatial vantage."
+      },
+      {
+        "name": "Shina",
+        "role": "cat beastfolk princess",
+        "facts": "Urged by Kai not to interfere with Shuji battle."
+      },
+      {
+        "name": "Maia",
+        "role": "half-elf spirit mage",
+        "facts": "Helps clear the shadow unit before watching Forelist."
+      },
+      {
+        "name": "Shuji Mido",
+        "role": "hero candidate leader",
+        "facts": "Stumbles through a bad lie hiding Kai aid and leads the siege."
+      },
+      {
+        "name": "Heinrich",
+        "role": "Eighth Order captain",
+        "facts": "Quietly deduces Kai orchestrated the vanishing assassins and tip-off."
+      },
+      {
+        "name": "Edgar",
+        "role": "Werewolf Tribe chief",
+        "facts": "Recalls First Prince Folker terrifying royal power."
+      },
+      {
+        "name": "Akira Ninomiya",
+        "role": "hero candidate tactician",
+        "facts": "Proposes attacking Forelist before Leonhardt returns."
+      },
+      {
+        "name": "Aqualeia",
+        "role": "Water Heavenly King",
+        "facts": "Panics over her lost assassins and floods Forelist in a tantrum."
+      },
+      {
+        "name": "Shunsuke Arashi",
+        "role": "hero candidate",
+        "facts": "Blasts open the outer wall defenses."
+      },
+      {
+        "name": "Ryoya Narumi",
+        "role": "hero candidate",
+        "facts": "Slices through demon defenders alongside Reina."
+      },
+      {
+        "name": "Reina Nagase",
+        "role": "hero candidate",
+        "facts": "Clears wall guards with fire magic."
+      }
+    ],
+    "terms": [
+      "Forelist",
+      "Neutrat",
+      "Third Prince Leonhardt",
+      "First Prince Folker",
+      "shadow unit",
+      "Water Heavenly King Aqualeia"
+    ],
+    "continuity": "Follows Ch. 87 purge. Ends with Aqualeia inland tsunami engulfing both armies inside Forelist."
+  },
+  "drops": [
+    {
+      "sceneId": "S01",
+      "reason": "Third-party scanlation disclaimer banner"
+    },
+    {
+      "sceneId": "S02",
+      "reason": "Third-party scanlation domain banner"
+    },
+    {
+      "sceneId": "S10",
+      "reason": "text-only speech bubble; artwork panel S09 carries Edgar question"
+    },
+    {
+      "sceneId": "S15",
+      "reason": "text-only thought bubble; artwork panel S14 carries Heinrich smirk"
+    },
+    {
+      "sceneId": "S16",
+      "reason": "text-only speech bubble; artwork panel S18 carries Shuji push"
+    },
+    {
+      "sceneId": "S17",
+      "reason": "text-only speech bubble; artwork panel S18 carries Shuji push"
+    },
+    {
+      "sceneId": "S19",
+      "reason": "text-only speech bubble; artwork panel S18 carries Shuji push"
+    },
+    {
+      "sceneId": "S22",
+      "reason": "text-only speech bubble; artwork panel S21 carries Akira entrance"
+    },
+    {
+      "sceneId": "S23",
+      "reason": "text-only speech bubble; artwork panel S24 carries the assault plan"
+    },
+    {
+      "sceneId": "S25",
+      "reason": "text-only speech bubble; artwork panel S24 carries Aqualeia profile"
+    },
+    {
+      "sceneId": "S26",
+      "reason": "text-only speech bubble; artwork panel S27 carries covert ops note"
+    },
+    {
+      "sceneId": "S28",
+      "reason": "text-only speech bubble; artwork panel S27 carries covert ops note"
+    },
+    {
+      "sceneId": "S29",
+      "reason": "text-only speech bubble; artwork panel S31 carries weakness claim"
+    },
+    {
+      "sceneId": "S30",
+      "reason": "text-only speech bubble; artwork panel S31 carries weakness claim"
+    },
+    {
+      "sceneId": "S32",
+      "reason": "text-only speech bubble; artwork panel S33 carries Aqualeia weakness"
+    },
+    {
+      "sceneId": "S36",
+      "reason": "text-only speech bubble; artwork panel S35 carries Leonhardt rumor"
+    },
+    {
+      "sceneId": "S37",
+      "reason": "text-only speech bubble; artwork panel S35 carries Leonhardt rumor"
+    },
+    {
+      "sceneId": "S39",
+      "reason": "text-only speech bubble; artwork panel S38 carries royal threat"
+    },
+    {
+      "sceneId": "S44",
+      "reason": "text-only speech bubble; artwork panel S43 carries Folker memory"
+    },
+    {
+      "sceneId": "S46",
+      "reason": "text-only speech bubble; artwork panel S45 carries royal strength warning"
+    },
+    {
+      "sceneId": "S47",
+      "reason": "text-only speech bubble; artwork panel S45 carries royal strength warning"
+    },
+    {
+      "sceneId": "S48",
+      "reason": "text-only speech bubble; artwork panel S49 carries decision"
+    },
+    {
+      "sceneId": "S50",
+      "reason": "text-only speech bubble; artwork panel S49 carries early attack plan"
+    },
+    {
+      "sceneId": "S52",
+      "reason": "text-only thought bubble; artwork panel S51 carries Heinrich suspicion"
+    },
+    {
+      "sceneId": "S55",
+      "reason": "text-only speech bubble; artwork panel S54 carries Aqualeia shock"
+    },
+    {
+      "sceneId": "S58",
+      "reason": "narrow bloodied bodies sliver frame"
+    },
+    {
+      "sceneId": "S59",
+      "reason": "text-only speech bubble; artwork panel S60 carries Aqualeia panic"
+    },
+    {
+      "sceneId": "S63",
+      "reason": "text-only speech bubble; artwork panel S62 carries scout report"
+    },
+    {
+      "sceneId": "S64",
+      "reason": "text-only speech bubble; artwork panel S62 carries scout report"
+    },
+    {
+      "sceneId": "S66",
+      "reason": "text-only speech bubble; artwork panel S65 carries three-day gap"
+    },
+    {
+      "sceneId": "S67",
+      "reason": "text-only speech bubble; artwork panel S65 carries three-day gap"
+    },
+    {
+      "sceneId": "S68",
+      "reason": "text-only speech bubble; artwork panel S69 carries Aqualeia tantrum"
+    },
+    {
+      "sceneId": "S71",
+      "reason": "text-only speech bubble; artwork panel S70 carries Aqualeia rage"
+    },
+    {
+      "sceneId": "S79",
+      "reason": "narrow water burst sliver frame"
+    },
+    {
+      "sceneId": "S80",
+      "reason": "narrow water burst sliver frame"
+    },
+    {
+      "sceneId": "S86",
+      "reason": "text-only speech bubble; artwork panel S85 carries advance order"
+    },
+    {
+      "sceneId": "S93",
+      "reason": "narrow slash sliver frame"
+    },
+    {
+      "sceneId": "S99",
+      "reason": "text-only speech bubble; artwork panel S98 carries flood chaos"
+    },
+    {
+      "sceneId": "S106",
+      "reason": "text-only speech bubble; artwork panel S107 carries Kai order"
+    },
+    {
+      "sceneId": "S111",
+      "reason": "Third-party scanlation recruitment and Patreon banner"
+    }
+  ],
+  "beats": [
+    {
+      "sceneId": "S05",
+      "beat": "Kai, Maia, Shina, and the rebels finish off the Demon King shadow unit",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Maia",
+        "Shina"
+      ]
+    },
+    {
+      "sceneId": "S24",
+      "beat": "Akira Ninomiya urges striking Forelist before Third Prince Leonhardt arrives",
+      "weight": "key",
+      "characters": [
+        "Akira Ninomiya",
+        "Shuji Mido",
+        "Edgar"
+      ]
+    },
+    {
+      "sceneId": "S78",
+      "beat": "Aqualeia snaps in panic and unleashes a castle-flooding tsunami",
+      "weight": "key",
+      "characters": [
+        "Aqualeia"
+      ]
+    },
+    {
+      "sceneId": "S100",
+      "beat": "A colossal inland tsunami engulfs both allied and demon armies in Forelist",
+      "weight": "key",
+      "characters": [
+        "Aqualeia",
+        "Shuji Mido"
+      ]
+    },
+    {
+      "sceneId": "S109",
+      "beat": "Kai bars Shina from intervening so Shuji squad handles Aqualeia alone",
+      "weight": "key",
+      "characters": [
+        "Kai Shinjo",
+        "Shina"
+      ]
+    }
+  ]
+}
