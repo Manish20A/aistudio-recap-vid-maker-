@@ -1,0 +1,51 @@
+{
+  "chapterSummary": "Kai infiltrates Forelist disguised as a demon traveling with Maia and Shina posed as collared slaves, learning local fear over Winburg and Stone Gaia's deaths. In Siltbrücke, Isabelle rallies her underground revolutionary army—privately revealing Alice is the Vessel of the Evil God and swearing to betray the kingdom to save her.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Assassin infiltrating Forelist with fake demon horns while posing Maia and Shina as slaves." },
+      { "name": "Maia", "role": "Half-elf forced into a slave-collar disguise after Kai bluntly says she is too beautiful to pass unseen." },
+      { "name": "Shina", "role": "Cat beastfolk princess happily playing along with the disguise and almost exposing Maia's secret wish." },
+      { "name": "Isabelle Valdra", "role": "Revolutionary leader in Siltbrücke swearing to overthrow the kingdom to save Alice, the Vessel of the Evil God." },
+      { "name": "Alice", "role": "Locked away in Eisenhart as the Vessel of the Evil God." }
+    ],
+    "terms": [
+      { "term": "Siltbrücke", "meaning": "City in Isabelle's territory housing her underground revolutionary army." },
+      { "term": "Vessel of the Evil God", "meaning": "Alice's grim role inside the Demonic Kingdom that drives Isabelle's rebellion." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation credits and warning banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S08", "reason": "Near-duplicate INN sign repeating S07" },
+    { "sceneId": "S12", "reason": "Bubble-only frontline line carried onto S13" },
+    { "sceneId": "S14", "reason": "Bubble-only reassurance carried onto S15" },
+    { "sceneId": "S18", "reason": "Partial bubble sliver carried onto S17" },
+    { "sceneId": "S19", "reason": "Bubble-only remark carried onto S20" },
+    { "sceneId": "S23", "reason": "Bubble-only chores remark carried onto S24" },
+    { "sceneId": "S29", "reason": "Thin doorway sliver repeating S27" },
+    { "sceneId": "S35", "reason": "Bubble-only slave disguise rationale carried onto S34" },
+    { "sceneId": "S36", "reason": "Bubble-only mixed-race slave note carried onto S34" },
+    { "sceneId": "S48", "reason": "Bubble-only warning carried onto S49" },
+    { "sceneId": "S50", "reason": "Bubble-only pretend line carried onto S49" },
+    { "sceneId": "S51", "reason": "Giant scanlation promo banner over bubble" },
+    { "sceneId": "S56", "reason": "Bubble-only plea carried onto S55" },
+    { "sceneId": "S66", "reason": "Thin mouth sliver" },
+    { "sceneId": "S68", "reason": "Dark staircase light sliver" },
+    { "sceneId": "S71", "reason": "Kneeling rebel armor sliver" },
+    { "sceneId": "S73", "reason": "SFX-only katakana sliver" },
+    { "sceneId": "S74", "reason": "Thin lip close-up sliver" },
+    { "sceneId": "S76", "reason": "Bubble-only question carried onto S77" },
+    { "sceneId": "S80", "reason": "SFX-only cheer sliver" },
+    { "sceneId": "S88", "reason": "Partial ad-banner sliver" },
+    { "sceneId": "S89", "reason": "Third-party scanlation domain banner" },
+    { "sceneId": "S90", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S91", "reason": "Third-party scanlation Discord banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S05", "beat": "Disguised Kai slips directly through Forelist's demon crowds" },
+    { "sceneId": "S38", "beat": "Kai bluntly tells Maia she is too beautiful to pass undisguised, flustering her completely" },
+    { "sceneId": "S61", "beat": "Isabelle steps through a spatial rift into Siltbrücke" },
+    { "sceneId": "S78", "beat": "Isabelle tells her underground army that revolution draws near" },
+    { "sceneId": "S87", "beat": "Isabelle vows to betray the Demonic Kingdom to save Alice" }
+  ]
+}

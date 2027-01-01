@@ -1,0 +1,31 @@
+{
+  "chapterSummary": "In Forelist, Kai observes Count Castro parading collared Holy Kingdom prisoners while criticizing Aqualeia. That night Kai infiltrates Castro's manor and kills the careless count in his bed while Shina cuts down two hallway guards, then both slip down to the stone dungeon holding terrified human prisoners.",
+  "storyBible": {
+    "characters": [
+      { "name": "Count Castro", "role": "Strict ruling noble of Forelist under Third Prince Leonhardt; assassinated in his bed by Kai." },
+      { "name": "Kai Shinjo", "role": "Assassin who scouts Castro's prisoner parade, executes him silently, and opens the manor dungeon." },
+      { "name": "Shina", "role": "Feline warrior who cuts down two giant horned manor guards using Partial Beastification." }
+    ],
+    "terms": [
+      { "term": "Forelist Dungeon", "meaning": "Stone cells beneath Castro's manor holding collared Holy Kingdom soldiers." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation credits and warning banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S05", "reason": "Purple SFX sliver" },
+    { "sceneId": "S08", "reason": "SFX-only katakana sliver" },
+    { "sceneId": "S15", "reason": "Bubble-only remark carried onto S16" },
+    { "sceneId": "S20", "reason": "Bubble-only note carried onto S19" },
+    { "sceneId": "S21", "reason": "Iron-chain SFX sliver" },
+    { "sceneId": "S23", "reason": "Third-party scanlation night-sky promo banner" },
+    { "sceneId": "S27", "reason": "Near-duplicate corpse close-up repeating S25" },
+    { "sceneId": "S34", "reason": "Metal-gate SFX sliver" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S07", "beat": "Count Castro rules Forelist strictly under Third Prince Leonhardt" },
+    { "sceneId": "S25", "beat": "Kai kills Count Castro silently in his manor bedroom" },
+    { "sceneId": "S30", "beat": "Shina eliminates two giant horned guards inside the corridor" },
+    { "sceneId": "S35", "beat": "Chained Holy Kingdom prisoners tremble inside Castro's dungeon cell" }
+  ]
+}

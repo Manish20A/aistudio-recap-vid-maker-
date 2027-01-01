@@ -1,0 +1,31 @@
+{
+  "chapterSummary": "Learning Elsa was slain, Heavenly King of Water Aqualeia contacts her fiance, Third Prince Leonhardt, who dispatches the Demonic Kingdom's hidden assassins to Forelist. In royal capital Eisenhart, Isabelle warmly visits her younger sister Alice—who innocently asks when the Evil God ritual will let her go outside—before brushing past smirking Leonhardt.",
+  "storyBible": {
+    "characters": [
+      { "name": "Aqualeia", "role": "Heavenly King of Water guarding Forelist; fiancee of Third Prince Leonhardt who admits weak direct combat skill." },
+      { "name": "Leonhardt", "role": "3rd Prince of the Demonic Kingdom, Aqualeia's fiance, sending hidden assassins to Forelist and keeping friendly masks around Isabelle." },
+      { "name": "Isabelle Valdra", "role": "Demon princess who warmly visits her sheltered sister Alice while coldly distrusting Leonhardt." },
+      { "name": "Alice", "role": "Isabelle's younger white-haired sister (labeled 5th Princess in Ch. 78's scanlation) longing to see the outside world when the Evil God ritual begins." }
+    ],
+    "terms": [
+      { "term": "Forelist", "meaning": "Frontline demon fortress city defended by Heavenly King of Water Aqualeia." },
+      { "term": "Eisenhart", "meaning": "Lava-veined royal capital of the Demonic Kingdom." },
+      { "term": "Demonic Kingdom Assassins", "meaning": "Hidden black-cloaked elite killers Leonhardt dispatches to Forelist." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S16", "reason": "Bubble-only assassin note carried onto S17" },
+    { "sceneId": "S41", "reason": "Bubble-only exclamation carried onto S42" },
+    { "sceneId": "S50", "reason": "Bubble-only laugh carried onto S51" },
+    { "sceneId": "S63", "reason": "Thin jawline sliver" },
+    { "sceneId": "S73", "reason": "Near-duplicate eye slice repeating S72" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S04", "beat": "Heavenly King of Water Aqualeia learns Edgar killed Elsa" },
+    { "sceneId": "S17", "beat": "Leonhardt sends the Demonic Kingdom's hidden assassins to Forelist" },
+    { "sceneId": "S31", "beat": "Isabelle visits her sheltered little sister Alice inside Eisenhart" },
+    { "sceneId": "S53", "beat": "Alice innocently asks when the Evil God summoning ritual will let her go outside" },
+    { "sceneId": "S67", "beat": "Third Prince Leonhardt greets Isabelle warmly before dropping a sinister smirk" }
+  ]
+}

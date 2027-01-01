@@ -1,0 +1,43 @@
+{
+  "chapterSummary": "Degaraste and Grandanas launch their joint invasion into the Demonic Forest, where beastfolk tracking completely neutralizes Elsa's monster ambushes. After Edgar slays her demon scouts, the allied army shatters Demonic Forest Castle's gate and Shuji joins Edgar inside to confront High-Ranking Demon Elsa.",
+  "storyBible": {
+    "characters": [
+      { "name": "Edgar", "role": "Werewolf Tribe captain whose scent tracking shuts down Elsa's ambushes and who teams up with Shuji inside her castle." },
+      { "name": "Elsa", "role": "High-Ranking Demon commanding Demonic Forest Castle after her forest monster squads get wiped out." },
+      { "name": "Shuji", "role": "Hero candidate advancing alongside Heinrich and teaming up with Edgar against Elsa." },
+      { "name": "Heinrich", "role": "8th Order commander authorizing the rapid assault on Elsa's fortress." },
+      { "name": "Amelia", "role": "4th Order captain pushing to capture the castle to stop rear ambushes." },
+      { "name": "Shunsuke Arashi", "role": "Frontline powerhouse blazing through the breached castle gate laughing off demon defenders." }
+    ],
+    "terms": [
+      { "term": "Demonic Forest", "meaning": "First defensive gate into Demonic Kingdom territory where monsters normally crippled human armies." },
+      { "term": "Demonic Forest Castle", "meaning": "Elsa's stronghold breached by allied mages, Shunsuke, Shuji, and Edgar." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation credits and warning banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S25", "reason": "Thin sword-hilt close-up sliver" },
+    { "sceneId": "S27", "reason": "Giant scanlation promo banner over bubble; boast carried onto S26" },
+    { "sceneId": "S30", "reason": "Bubble-only narration box carried onto S29" },
+    { "sceneId": "S43", "reason": "Pure slash-effect sliver repeating S42" },
+    { "sceneId": "S44", "reason": "Third-party scanlation domain banner sliver" },
+    { "sceneId": "S46", "reason": "Truncated bubble sliver carried onto S48" },
+    { "sceneId": "S49", "reason": "Bubble-only report carried onto S48" },
+    { "sceneId": "S55", "reason": "Near-duplicate messenger reaction repeating S53" },
+    { "sceneId": "S57", "reason": "Wine-droplet SFX sliver" },
+    { "sceneId": "S60", "reason": "Giant scanlation promo banner over sky" },
+    { "sceneId": "S64", "reason": "Bubble-only remark carried onto S63" },
+    { "sceneId": "S65", "reason": "Horse-hooves close-up sliver" },
+    { "sceneId": "S77", "reason": "Wine-sip close-up sliver" },
+    { "sceneId": "S83", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S84", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S85", "reason": "Third-party scanlation Discord banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S09", "beat": "Edgar detects hidden monsters on the right flank long before human scouts" },
+    { "sceneId": "S39", "beat": "Edgar sneaks behind Elsa's demon scouts and cuts both down" },
+    { "sceneId": "S71", "beat": "Allied mages shatter Demonic Forest Castle's main gate" },
+    { "sceneId": "S81", "beat": "Shuji and Edgar confront High-Ranking Demon Elsa inside her chamber" }
+  ]
+}

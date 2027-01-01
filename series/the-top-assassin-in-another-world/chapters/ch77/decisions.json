@@ -1,0 +1,43 @@
+{
+  "chapterSummary": "Shuji and Edgar duel High-Ranking Demon Elsa inside her trapped castle hall. After both escape her spike pit and Elsa counters Shuji's Instant Movement with a ceiling blade trap and manipulative words, she flings Shuji through a stone wall—only to face Edgar's terrifying Full Beastification dire wolf form.",
+  "storyBible": {
+    "characters": [
+      { "name": "Shuji", "role": "Hero candidate using Transformation and Instant Movement before getting thrown through a stone wall by Elsa." },
+      { "name": "Edgar", "role": "Werewolf Tribe captain who leaps unharmed out of the spike pit and triggers Full Beastification into a dire wolf." },
+      { "name": "Elsa", "role": "High-Ranking Demon wielding twin thorny whips, hidden traps, and sharp psychological taunts." }
+    ],
+    "terms": [
+      { "term": "Transformation", "meaning": "Shuji's skill reshaping his cyan glowing sword into a grappling blade." },
+      { "term": "Instant Movement", "meaning": "Shuji's high-speed blink attack that Elsa anticipates with a ceiling trap." },
+      { "term": "Full Beastification", "meaning": "Edgar's towering dire wolf transformation draped in blue aura." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation credits and warning banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S05", "reason": "Duplicate overhead footing angle repeating S04" },
+    { "sceneId": "S07", "reason": "Thin armor-blade edge sliver" },
+    { "sceneId": "S10", "reason": "Bubble-only remark carried onto S11" },
+    { "sceneId": "S13", "reason": "Whip motion sliver between strikes" },
+    { "sceneId": "S19", "reason": "Thin falling-boot sliver" },
+    { "sceneId": "S22", "reason": "Tiny cyan glow sliver" },
+    { "sceneId": "S24", "reason": "Giant scanlation promo banner over Elsa; reaction carried onto S27" },
+    { "sceneId": "S25", "reason": "Tiny SFX curve sliver" },
+    { "sceneId": "S31", "reason": "Tiny SFX sliver" },
+    { "sceneId": "S33", "reason": "Bubble-only shock line carried onto S34" },
+    { "sceneId": "S39", "reason": "Speed-streak blur sliver" },
+    { "sceneId": "S43", "reason": "White speed-line sliver" },
+    { "sceneId": "S45", "reason": "Tiny edge sliver" },
+    { "sceneId": "S62", "reason": "Purple whip SFX sliver" },
+    { "sceneId": "S64", "reason": "Cape-edge motion sliver" },
+    { "sceneId": "S70", "reason": "Purple whip slash sliver" },
+    { "sceneId": "S90", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S91", "reason": "Third-party scanlation Discord banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S23", "beat": "Shuji uses Transformation to hook the chandelier and clear Elsa's spike pit" },
+    { "sceneId": "S44", "beat": "Shuji blinks behind Elsa with Instant Movement but hits her ceiling blade trap" },
+    { "sceneId": "S68", "beat": "Elsa feigns surrender and binds Shuji's ankle to hurl him through a stone wall" },
+    { "sceneId": "S85", "beat": "Edgar unleashes Full Beastification into a towering dire wolf" }
+  ]
+}
