@@ -1,0 +1,62 @@
+{
+  "chapterSummary": "Inside Niels's mansion, High-Ranking Demon Bright plots to control Grandanas using brainwashed Niels after Jaganda's failure to keep Shina captive. By day, Shuji and Alto win a fair hearing from Fishmen Chief Max while Ryoya and Rin are barred from Camilla's Harpy estate. That night, Kai and Shina infiltrate Niels's mansion—Shina escapes guards after confronting Niels over his brainwashing, while Kai slips directly behind Bright and slashes his throat.",
+  "storyBible": {
+    "characters": [
+      { "name": "Bright", "role": "High-Ranking Demon mastermind behind Niels's brainwashing" },
+      { "name": "Niels", "role": "Brainwashed Canine Tribe Chief serving Bright" },
+      { "name": "Kai Shinjo", "role": "Infiltrates Niels's mansion and ambushes Bright" },
+      { "name": "Shina", "role": "Discovers the kidnapper's scent in Niels's office and escapes guards" },
+      { "name": "Shuji Mido", "role": "Negotiates with Fishmen Chief Max" },
+      { "name": "Heinrich", "role": "Accompanies Shuji and Alto to Max's estate" },
+      { "name": "Alto", "role": "Supports diplomatic visits across Mainsleia" },
+      { "name": "Reina Nagase", "role": "Joins Shuji's delegation to the Fishmen estate" },
+      { "name": "Max", "role": "Fishmen Tribe Chief persuaded to listen" },
+      { "name": "Ryoya Narumi", "role": "Barred from the Harpy Chief's mansion gate" },
+      { "name": "Rin Kanzaki", "role": "Refrains from using Mind Control on the Harpy guard" }
+    ],
+    "terms": [
+      "Bright",
+      "Fishmen Tribe",
+      "Harpy Tribe",
+      "Mind Control",
+      "Mainsleia"
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation promo and staff credit banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation QR code banner" },
+    { "sceneId": "S03", "reason": "Third-party scanlation advertisement" },
+    { "sceneId": "S08", "reason": "Bubble-only panel; Bright's frustration carried on S09" },
+    { "sceneId": "S14", "reason": "Bubble-only panel; Niels's refusal carried on S13" },
+    { "sceneId": "S17", "reason": "Bubble-only panel; federation influence line carried on S16" },
+    { "sceneId": "S19", "reason": "Blank morning sky transition sliver" },
+    { "sceneId": "S21", "reason": "Empty roof tile sliver with no characters" },
+    { "sceneId": "S29", "reason": "Bubble-only panel; guard bark carried on S30" },
+    { "sceneId": "S32", "reason": "Bubble-only panel; Alto's audience request carried on S31" },
+    { "sceneId": "S35", "reason": "Bubble-only panel; Mind Control risk carried on S34" },
+    { "sceneId": "S38", "reason": "Bubble-only panel; antagonizing federation risk carried on S37" },
+    { "sceneId": "S41", "reason": "SFX-only knock bubble" },
+    { "sceneId": "S42", "reason": "Duplicate SFX-only knock bubble" },
+    { "sceneId": "S45", "reason": "Scanlation banner cutting over legs sliver" },
+    { "sceneId": "S47", "reason": "Bubble-only panel; eerie mood carried on S48" },
+    { "sceneId": "S49", "reason": "Bubble-only panel; soldier unrest carried on S50" },
+    { "sceneId": "S52", "reason": "Third-party scanlation promo banner over city" },
+    { "sceneId": "S54", "reason": "Bubble-only panel; investigation line carried on S53" },
+    { "sceneId": "S56", "reason": "Bubble-only panel; beastfolk instinct warning carried on S55" },
+    { "sceneId": "S69", "reason": "Bubble-only panel; Niels's insult carried on S68" },
+    { "sceneId": "S73", "reason": "Tiny clipped bubble fragment" },
+    { "sceneId": "S75", "reason": "Bubble-only panel; arrest threat carried on S74" },
+    { "sceneId": "S77", "reason": "Scanlation banner over tiny leg sliver" },
+    { "sceneId": "S90", "reason": "Bubble-only panel; brainwashing detection thought carried on S89" },
+    { "sceneId": "S91", "reason": "Bubble-only panel; disbelief thought carried on S89" },
+    { "sceneId": "S96", "reason": "Third-party scanlation promo banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S07", "beat": "High-Ranking Demon Bright is introduced controlling Niels" },
+    { "sceneId": "S24", "beat": "Shuji wins Fishmen Chief Max's willingness to listen" },
+    { "sceneId": "S34", "beat": "Rin chooses not to abuse Mind Control at the Harpy gate" },
+    { "sceneId": "S65", "beat": "Shina detects the kidnapper's scent on Niels's chair" },
+    { "sceneId": "S82", "beat": "Shina shatters out through glass to evade Niels's guards" },
+    { "sceneId": "S93", "beat": "Kai ambushes Bright from behind and slashes his throat" }
+  ]
+}

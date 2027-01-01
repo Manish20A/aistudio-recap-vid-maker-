@@ -1,0 +1,57 @@
+{
+  "chapterSummary": "Just as Kai and Maia finish Bright's elite demon unit, Harpy Tribe Chief Camilla descends with thirty winged elites—not brainwashed, siding willingly with demons out of hatred for humans. Elsewhere, Alto thrashes Niels and waits for the caster's defeat while Shuji, Edgar, and Rune head toward the explosions. On the rooftops, Rin awakens a new telepathic Divine Protection connecting her directly to Kai's voice, pinpointing his northern battlefield so she, Ryoya, and Reina can rush to assist.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Deduces Camilla's willing alliance with demons and telepathically guides Rin" },
+      { "name": "Maia", "role": "Stands beside Kai facing thirty Harpy elites" },
+      { "name": "Camilla", "role": "Harpy Tribe Chief willingly allied with Bright against humanity" },
+      { "name": "Bright", "role": "Orders Camilla to wipe out Kai and Maia quietly" },
+      { "name": "Alto", "role": "Overwhelms brainwashed Niels in close combat" },
+      { "name": "Niels", "role": "Knocked down by Alto's superior fighting power" },
+      { "name": "Shuji Mido", "role": "Moves to locate Kai alongside Edgar and Rune" },
+      { "name": "Edgar", "role": "Learns Niels is brainwashed and follows Shuji toward the fighting" },
+      { "name": "Rune", "role": "Senses trouble and guides attention to the distant blasts" },
+      { "name": "Rin Kanzaki", "role": "Awakens telepathic Divine Protection linking her mind straight to Kai" },
+      { "name": "Ryoya Narumi", "role": "Shocked by Rin's new telepathy skill, prepares to back her move" },
+      { "name": "Reina Nagase", "role": "Stunned hearing Rin communicate silently with Kai" }
+    ],
+    "terms": [
+      "Harpy Tribe",
+      "Divine Protection",
+      "Appraisal",
+      "Grandanas Parliament",
+      "Mainsleia"
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation QR and promo banner" },
+    { "sceneId": "S05", "reason": "Bubble-only thought; Bright's shock carried on S04" },
+    { "sceneId": "S08", "reason": "Cropped black cloak shoulder sliver" },
+    { "sceneId": "S15", "reason": "Bubble-only line; willing alliance carried on S14" },
+    { "sceneId": "S19", "reason": "Cropped narrow leg sliver under scanlation bar" },
+    { "sceneId": "S23", "reason": "Third-party scanlation banner with bubble-only order; carried on S22" },
+    { "sceneId": "S33", "reason": "Broken wall glass SFX sliver redundant with S32" },
+    { "sceneId": "S34", "reason": "Tree rustle transition sliver" },
+    { "sceneId": "S53", "reason": "Bubble-only line; Kai still fighting carried on S52" },
+    { "sceneId": "S54", "reason": "Blank black spacer sliver" },
+    { "sceneId": "S56", "reason": "Third-party scanlation banner with bubble-only line; carried on S55" },
+    { "sceneId": "S65", "reason": "Blank spiky thought border" },
+    { "sceneId": "S69", "reason": "Third-party scanlation banner with bubble-only question; carried on S68" },
+    { "sceneId": "S74", "reason": "Bubble-only line; Kai not invincible carried on S73" },
+    { "sceneId": "S93", "reason": "Bubble-only line; new telepathy skill carried on S92" },
+    { "sceneId": "S97", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S98", "reason": "Third-party scanlation recruitment text" },
+    { "sceneId": "S99", "reason": "Third-party scanlation recruitment text" },
+    { "sceneId": "S100", "reason": "Third-party scanlation recruitment text" },
+    { "sceneId": "S101", "reason": "Third-party scanlation Discord promo image" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S10", "beat": "Thirty Harpy elites descend led by Camilla" },
+    { "sceneId": "S14", "beat": "Kai's Appraisal confirms Camilla willingly sides with demons" },
+    { "sceneId": "S17", "beat": "Kai exposes Bright's scheme to seize a parliament majority" },
+    { "sceneId": "S40", "beat": "Alto overwhelms Niels and knocks him out cold" },
+    { "sceneId": "S79", "beat": "Rin awakens her telepathic Divine Protection linking to Kai" },
+    { "sceneId": "S86", "beat": "Kai tells Rin he fights demons and harpies in northern Mainsleia" },
+    { "sceneId": "S95", "beat": "Rin rallies Ryoya and Reina to rush straight to Kai's aid" }
+  ]
+}

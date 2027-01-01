@@ -1,0 +1,67 @@
+{
+  "chapterSummary": "As Shina leaps clear of Niels's mansion into Rune's waiting Feline Tribe escort, Kai wounds High-Ranking Demon Bright and chases him into the night alleys. Bright begs Niels for telepathic aid, only for Alto to intercept Niels with a ferocious clash while Ryoya, Rin, and Reina watch from the rooftops and Shuji sprints toward the battle. Kai outsmarts Bright with a knife feint and spinning axe kick—prompting the bleeding demon to grin about one final trump card.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Wounds Bright, pursues him down the alleys, and lands a decisive feint kick" },
+      { "name": "Bright", "role": "High-Ranking Demon wounded in the shoulder who murders two maid witnesses" },
+      { "name": "Shina", "role": "Escapes Niels's mansion and urges restraint during the tribe standoff" },
+      { "name": "Rune", "role": "Loyal Feline Tribe captain protecting Shina outside the mansion" },
+      { "name": "Alto", "role": "Intercepts brainwashed Niels before he can reinforce Bright" },
+      { "name": "Niels", "role": "Brainwashed Canine Chief held back by Alto" },
+      { "name": "Ryoya Narumi", "role": "Observes the night flare from the rooftops with Rin and Reina" },
+      { "name": "Rin Kanzaki", "role": "Worries about Kai and urges helping" },
+      { "name": "Reina Nagase", "role": "Covers her ears from the courtyard shockwave" },
+      { "name": "Shuji Mido", "role": "Rushes straight toward the clash despite the political risk" }
+    ],
+    "terms": [
+      "Feline Tribe",
+      "Canine Tribe",
+      "Mainsleia",
+      "Hero Candidate",
+      "Appraisal"
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credit banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation warning banner" },
+    { "sceneId": "S03", "reason": "Third-party scanlation QR code banner" },
+    { "sceneId": "S04", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S05", "reason": "Third-party scanlation text banner" },
+    { "sceneId": "S10", "reason": "Bubble-only thought sliver; Shina noticing Kai's disappearance carried on S09" },
+    { "sceneId": "S11", "reason": "Bubble-only thought; finding demons carried on S09" },
+    { "sceneId": "S13", "reason": "Empty light glow SFX sliver" },
+    { "sceneId": "S15", "reason": "Cropped torso sliver redundant with S14 reveal" },
+    { "sceneId": "S18", "reason": "Bubble-only clipped tail; Rune's protection order carried on S17" },
+    { "sceneId": "S22", "reason": "Pure blood spray transition redundant with S23 clash" },
+    { "sceneId": "S26", "reason": "Motion slash sliver redundant with S25 and S27" },
+    { "sceneId": "S36", "reason": "Eye close-up sliver redundant with S35" },
+    { "sceneId": "S38", "reason": "Empty lightning telepathy connector" },
+    { "sceneId": "S39", "reason": "Bubble-only telepathy line carried on S37" },
+    { "sceneId": "S41", "reason": "Bubble-only telepathy line carried on S40" },
+    { "sceneId": "S56", "reason": "Blank cropped speech bubble tail" },
+    { "sceneId": "S60", "reason": "Bubble-only line; commotion carried on S59" },
+    { "sceneId": "S63", "reason": "Bubble-only line; unfamiliarity carried on S62" },
+    { "sceneId": "S67", "reason": "Empty cloak shadow sliver redundant with S66" },
+    { "sceneId": "S74", "reason": "Blade slash motion sliver redundant with S73" },
+    { "sceneId": "S84", "reason": "Pure SFX lettering sliver" },
+    { "sceneId": "S91", "reason": "Bubble-only thought; Bright realizing he is losing carried on S90" },
+    { "sceneId": "S92", "reason": "Bubble-only thought; non-combat demon carried on S93" },
+    { "sceneId": "S93", "reason": "Bubble-only thought; rank boast carried on S94" },
+    { "sceneId": "S100", "reason": "Blank spiky thought border" },
+    { "sceneId": "S102", "reason": "Cropped chin/collar sliver redundant with S101" },
+    { "sceneId": "S103", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S104", "reason": "Third-party scanlation recruitment text" },
+    { "sceneId": "S105", "reason": "Third-party scanlation recruitment text" },
+    { "sceneId": "S106", "reason": "Third-party scanlation Discord promo image" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S14", "beat": "Rune leads Feline Tribe soldiers to protect Shina" },
+    { "sceneId": "S23", "beat": "Bright reels back wounded after Kai's ambush" },
+    { "sceneId": "S44", "beat": "Alto intercepts Niels to stop him reinforcing Bright" },
+    { "sceneId": "S66", "beat": "Shuji sprints toward the battle while Ryoya stays back" },
+    { "sceneId": "S73", "beat": "Bright slaughters two cat-eared maid witnesses while fleeing" },
+    { "sceneId": "S85", "beat": "Kai lands a spinning axe kick after feinting with his blade" },
+    { "sceneId": "S97", "beat": "Kai reveals his Appraisal eyes tracked Bright's position" },
+    { "sceneId": "S99", "beat": "Bleeding Bright smiles darkly teasing one last trump card" }
+  ]
+}

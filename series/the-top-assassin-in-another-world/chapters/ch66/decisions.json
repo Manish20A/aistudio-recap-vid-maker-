@@ -1,0 +1,61 @@
+{
+  "chapterSummary": "At Alto's welcome banquet in Mainsleia, Shina insists demons already infiltrated the capital, prompting Heinrich and Alto to realize a high-ranking insider—possibly one of the tribal chiefs—may be manipulating intelligence. Later on the balcony, Kai uses Appraisal on Shina to confirm Canine Tribe Chief Niels is brainwashed; Alto overhears everything thanks to beastfolk hearing and pledges full backing to expose the traitor inside the Grandanas Alliance.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Shadow assassin / hero candidate investigating the beastfolk traitor via Appraisal" },
+      { "name": "Shina", "role": "Feline Tribe princess who survived the demon forest ambush" },
+      { "name": "Alto", "role": "Chief of the Feline Tribe, Shina's father, backs the human alliance" },
+      { "name": "Shuji Mido", "role": "Captain of the Order of Heroes leading diplomatic talks" },
+      { "name": "Heinrich", "role": "Captain of the Eighth Order" },
+      { "name": "Rin Kanzaki", "role": "Honor student wielding Mind Control" },
+      { "name": "Reina Nagase", "role": "Pink-haired fire mage accompanying the envoy" },
+      { "name": "Ryoya Narumi", "role": "Blond wind mage accompanying the envoy" },
+      { "name": "Maia", "role": "Half-elf spirit mage traveling with Kai" },
+      { "name": "Niels", "role": "Canine Tribe Chief secretly exposed as brainwashed" }
+    ],
+    "terms": [
+      "Mainsleia",
+      "Grandanas Beastfolk Alliance",
+      "Appraisal",
+      "BRAINWASHED",
+      "Canine Tribe"
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation promo and staff credit banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation QR code banner" },
+    { "sceneId": "S03", "reason": "Third-party scanlation recruitment advertisement" },
+    { "sceneId": "S11", "reason": "SFX-only motion sliver redundant with peeling meat shot" },
+    { "sceneId": "S21", "reason": "Bubble-only panel; ambush dialogue carried on S20" },
+    { "sceneId": "S26", "reason": "Bubble-only panel; scent security logic carried on S25" },
+    { "sceneId": "S28", "reason": "Third-party scanlation banner overlay" },
+    { "sceneId": "S32", "reason": "Bubble-only panel; Alto's warning carried on S31" },
+    { "sceneId": "S33", "reason": "Bubble-only panel; Alto's calming order carried on S31" },
+    { "sceneId": "S36", "reason": "Bubble-only panel; Alto's search suspicion carried on S35" },
+    { "sceneId": "S42", "reason": "Empty dish sliver with blank speech tail" },
+    { "sceneId": "S44", "reason": "Scanlation banner cutting over eyes close-up" },
+    { "sceneId": "S48", "reason": "Bubble-only panel; Shuji's treaty question carried on S47" },
+    { "sceneId": "S54", "reason": "Empty cropped shoulder sliver" },
+    { "sceneId": "S61", "reason": "Bubble-only panel; scent warning carried on S60" },
+    { "sceneId": "S63", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S67", "reason": "Zoomed duplicate of Niels status screen already shown on S66" },
+    { "sceneId": "S73", "reason": "Scanlation banner overlay cutting off dialogue" },
+    { "sceneId": "S76", "reason": "Bubble-only panel; confession question carried on S75" },
+    { "sceneId": "S82", "reason": "Bubble-only panel; Alto's entrance line carried on S84" },
+    { "sceneId": "S83", "reason": "SFX slash sliver redundant with S84 reveal" },
+    { "sceneId": "S90", "reason": "Bubble-only panel; Alto's counter-request carried on S89" },
+    { "sceneId": "S93", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S94", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S95", "reason": "Third-party scanlation Discord recruitment banner" },
+    { "sceneId": "S96", "reason": "Third-party scanlation Discord promo image" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S07", "beat": "Alto hosts a celebratory feast for rescuing Shina" },
+    { "sceneId": "S29", "beat": "Kai argues an insider passed intel to the demons" },
+    { "sceneId": "S40", "beat": "Ryoya realizes one of the tribal chiefs could be the traitor" },
+    { "sceneId": "S50", "beat": "Alto admits only he and Edgar back the human treaty" },
+    { "sceneId": "S66", "beat": "Kai reveals Niels's Appraisal card showing status BRAINWASHED" },
+    { "sceneId": "S84", "beat": "Alto reveals he overheard the balcony confession" },
+    { "sceneId": "S91", "beat": "Kai volunteers to investigate the Canine Tribe starting tomorrow" }
+  ]
+}

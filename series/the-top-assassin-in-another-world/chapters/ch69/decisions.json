@@ -1,0 +1,57 @@
+{
+  "chapterSummary": "Shuji and Werewolf Chief Edgar cleave the courtyard to halt the clash between Feline and Canine guards. In the alleys, Kai uses Detailed Appraisal to read Bright's full status and Brainwashing trigger—only to be ambushed by middle-ranking demon elites. Revealing he brought Maia along as backup, Kai pairs his knife work and Appraisal with Maia's Sylph wind and earth spells to dismantle the demon squad.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Reads Bright's status via Detailed Appraisal and dismantles demon ambushers" },
+      { "name": "Maia", "role": "Kai's hidden reinforcement wielding Sylph wind magic and earth boulders" },
+      { "name": "Bright", "role": "High-Ranking Demon exposed via Appraisal, summons elite demon subordinates" },
+      { "name": "Shuji Mido", "role": "Stops the tribal guard clash with one glowing sword slash" },
+      { "name": "Edgar", "role": "Silver-haired Werewolf Tribe Chief backing Shuji to restore order" },
+      { "name": "Shina", "role": "Tells Canine guards Niels is brainwashed" },
+      { "name": "Rune", "role": "Feline Tribe captain shielding Shina during the skirmish" }
+    ],
+    "terms": [
+      "Detailed Appraisal",
+      "Brainwashing Demonic Arts",
+      "Demonic Arts of Water Element",
+      "Cloning Demonic Arts",
+      "Sylph",
+      "Wind Lance"
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credit banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation warning banner" },
+    { "sceneId": "S03", "reason": "Third-party scanlation QR code banner" },
+    { "sceneId": "S04", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S05", "reason": "Third-party scanlation text banner" },
+    { "sceneId": "S07", "reason": "Bubble-only captain shout" },
+    { "sceneId": "S09", "reason": "Bubble-only line; Canine refusal carried on S08" },
+    { "sceneId": "S12", "reason": "Bubble-only line; Shina's question carried on S11" },
+    { "sceneId": "S16", "reason": "Tiny clipped bubble fragment" },
+    { "sceneId": "S40", "reason": "Tiny motion sliver redundant with S39" },
+    { "sceneId": "S41", "reason": "Bubble-only laugh; Bright's taunt carried on S42" },
+    { "sceneId": "S44", "reason": "Bubble-only line; regroup deduction carried on S43" },
+    { "sceneId": "S51", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S54", "reason": "Bubble-only thought; elite power boast carried on S53" },
+    { "sceneId": "S57", "reason": "Bubble-only spell chant; Maia's hurricane carried on S60" },
+    { "sceneId": "S58", "reason": "White green-slash motion sliver" },
+    { "sceneId": "S66", "reason": "Boot sliver redundant with S65 descent" },
+    { "sceneId": "S76", "reason": "Blurred shoulder motion sliver" },
+    { "sceneId": "S82", "reason": "Bubble-only exclamation; shock carried on S83" },
+    { "sceneId": "S87", "reason": "Green beam SFX sliver redundant with S86 and S88" },
+    { "sceneId": "S94", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S95", "reason": "Third-party scanlation recruitment text" },
+    { "sceneId": "S96", "reason": "Third-party scanlation recruitment text" },
+    { "sceneId": "S97", "reason": "Third-party scanlation Discord promo image" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S29", "beat": "Shuji and Werewolf Chief Edgar halt the courtyard clash" },
+    { "sceneId": "S32", "beat": "Kai's Detailed Appraisal reveals Bright's full status card" },
+    { "sceneId": "S34", "beat": "Kai uncovers the activation trigger for Brainwashing Demonic Arts" },
+    { "sceneId": "S39", "beat": "Horned middle-ranking demons drop in to rescue Bright" },
+    { "sceneId": "S65", "beat": "Maia descends on emerald wind as Kai's secret reinforcement" },
+    { "sceneId": "S81", "beat": "Kai instantly stabs the real demon straight through Cloning Demonic Arts" },
+    { "sceneId": "S92", "beat": "Maia finishes the last attacker with Sylph wind lances" }
+  ]
+}
