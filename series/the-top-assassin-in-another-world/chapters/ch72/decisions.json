@@ -1,0 +1,45 @@
+{
+  "chapterSummary": "Kai unveils his Illusionary Level 1 skill and updated Appraisal stats, blinds Bright to kill him, and watches Rin, Ryoya, and Reina neutralize the remaining demons. Enraged, Camilla unleashes Full Beastification into a crimson hawk, forcing Kai to pair Foresight, Weak-Point Detection, and point-blank Thunder Shock to cut her down.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Assassin whose updated status reveals Agility S, Defense A, and Illusionary Level 1." },
+      { "name": "Bright", "role": "Demon operative blinded and killed by Kai after trying to avert his gaze from illusions." },
+      { "name": "Camilla", "role": "Harpy leader who triggers Full Beastification before falling to Thunder Shock and Kai's blades." },
+      { "name": "Rin", "role": "Classmate who binds the last demon with Mind Control chains." },
+      { "name": "Ryoya", "role": "Classmate wind mage defeating the demon squad alongside Reina." },
+      { "name": "Reina", "role": "Classmate fire mage burning through the demon reinforcements." }
+    ],
+    "terms": [
+      { "term": "Illusionary", "meaning": "Eye-contact illusion skill Kai unlocked after defeating Winburg; currently Level 1." },
+      { "term": "Full Beastification", "meaning": "Camilla's reckless transformation trading sanity for explosive hawk-form power." },
+      { "term": "Foresight", "meaning": "Level 2 prediction skill revealing red silhouettes of Camilla's imminent attacks at high mana cost." },
+      { "term": "Weak-Point Detection", "meaning": "Level 2 skill letting Kai exploit openings during Camilla's dive." },
+      { "term": "Thunder Shock", "meaning": "Point-blank lightning spell Kai detonates to stun beast-form Camilla." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credits banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation warning banner" },
+    { "sceneId": "S11", "reason": "Thin boot-step sliver during Bright's stagger" },
+    { "sceneId": "S23", "reason": "SFX-only slash sliver" },
+    { "sceneId": "S25", "reason": "Leap dust sliver without key subject" },
+    { "sceneId": "S32", "reason": "Bubble-only remark carried onto S31" },
+    { "sceneId": "S44", "reason": "Wing-edge motion sliver" },
+    { "sceneId": "S56", "reason": "Bubble-only skill note carried onto S55" },
+    { "sceneId": "S57", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S68", "reason": "SFX-only feather sliver" },
+    { "sceneId": "S75", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S85", "reason": "SFX-only slash sliver" },
+    { "sceneId": "S94", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S95", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S96", "reason": "Third-party scanlation Discord banner" },
+    { "sceneId": "S97", "reason": "Third-party scanlation promo banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S15", "beat": "Kai's Appraisal card reveals Agility S, Defense A, and Illusionary Level 1" },
+    { "sceneId": "S29", "beat": "Kai slashes both of Bright's eyes and kills him" },
+    { "sceneId": "S51", "beat": "Rin traps the last demon in Mind Control chains as Ryoya and Reina finish the squad" },
+    { "sceneId": "S59", "beat": "Camilla activates Full Beastification into a towering crimson hawk" },
+    { "sceneId": "S82", "beat": "Kai gambles a close-range Thunder Shock and carves down beast-form Camilla" }
+  ]
+}

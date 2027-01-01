@@ -1,0 +1,55 @@
+{
+  "chapterSummary": "While Maia uses Sylph and Gnome to hold off Camilla's Harpy elites in an alley, Kai battles Gustav's demon squad alongside Camilla and Bright until Rin, Ryoya, and Reina arrive. Rin casts Mind Control on Kai first so Bright's brainwashing demonic arts cannot seize him, while Edgar and Shuji reach Maia and learn Camilla betrayed the beastfolk.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Otherworlder assassin fighting Camilla, Bright, and mid-rank demons." },
+      { "name": "Maia", "role": "Spirit mage stalling Camilla's Harpy ambush with Sylph and Gnome." },
+      { "name": "Camilla", "role": "Harpy Tribe leader attacking both Kai and Maia with razor feathers." },
+      { "name": "Bright", "role": "Demon operative wielding Brainwashing Demonic Arts." },
+      { "name": "Gustav", "role": "Horned demon wounded by Kai at the start of the clash." },
+      { "name": "Rin", "role": "Classmate who casts Mind Control on Kai to block Bright's brainwashing." },
+      { "name": "Ryoya", "role": "Classmate wind mage supporting Kai against the demon squad." },
+      { "name": "Reina", "role": "Classmate fire mage fighting alongside Ryoya." },
+      { "name": "Shuji", "role": "Classmate hero candidate arriving to shield Maia." },
+      { "name": "Edgar", "role": "Werewolf Tribe chief who rushes to reinforce Kai." },
+      { "name": "Shina", "role": "Feline Tribe heir accompanying Shuji and Edgar." },
+      { "name": "Rune", "role": "Beastfolk ally guiding Shuji and Edgar to the ambush." }
+    ],
+    "terms": [
+      { "term": "Sylph", "meaning": "Wind spirit magic Maia summons to deflect Harpy arrows and hold enemies back." },
+      { "term": "Gnome", "meaning": "Earth spirit magic Maia casts to drop boulders on swooping Harpies." },
+      { "term": "Thunder Shock", "meaning": "Lightning spell Kai fires point-blank against Bright." },
+      { "term": "Brainwashing Demonic Arts", "meaning": "Bright's touch-based demon skill that overrides a target's will." },
+      { "term": "Mind Control", "meaning": "Rin's domination skill cast early on Kai to lock out rival brainwashing." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation QR and promo banner" },
+    { "sceneId": "S03", "reason": "Thin hair-motion sliver between attack frames" },
+    { "sceneId": "S06", "reason": "Bubble-only command carried onto S05" },
+    { "sceneId": "S20", "reason": "Bubble-only thought carried onto S19" },
+    { "sceneId": "S22", "reason": "Bubble-only tactic line carried onto S21" },
+    { "sceneId": "S24", "reason": "SFX-only impact sliver after Gustav's wound" },
+    { "sceneId": "S32", "reason": "Motion-blur feather sliver carried onto S31" },
+    { "sceneId": "S45", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S49", "reason": "Bubble-only brainwashing warning carried onto S48" },
+    { "sceneId": "S50", "reason": "Bubble-only shout carried onto S51" },
+    { "sceneId": "S54", "reason": "Bubble-only reaction carried onto S53" },
+    { "sceneId": "S64", "reason": "Motion sliver during Mind Control activation" },
+    { "sceneId": "S70", "reason": "Slash-effect sliver between scene cuts" },
+    { "sceneId": "S80", "reason": "Bubble-only Harpy threat carried onto S79" },
+    { "sceneId": "S86", "reason": "Bubble-only explanation carried onto S85" },
+    { "sceneId": "S90", "reason": "Duplicate eye sliver repeating S89" },
+    { "sceneId": "S92", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S93", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S94", "reason": "Third-party scanlation Discord banner" },
+    { "sceneId": "S95", "reason": "Third-party scanlation promo banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S05", "beat": "Maia invokes Sylph and Gnome to hold off Harpy elites" },
+    { "sceneId": "S34", "beat": "Camilla slices Kai's left shoulder with a purple feather" },
+    { "sceneId": "S40", "beat": "Kai blasts Bright with Thunder Shock to stop a brainwashing grab" },
+    { "sceneId": "S62", "beat": "Rin casts Mind Control on Kai first so Bright's brainwashing cannot land" },
+    { "sceneId": "S87", "beat": "Shuji holds Maia's alley and sends Edgar north to reinforce Kai" }
+  ]
+}

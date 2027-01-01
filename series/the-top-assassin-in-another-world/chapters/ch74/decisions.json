@@ -1,0 +1,44 @@
+{
+  "chapterSummary": "Shuji's envoy returns to the frontline fort with Edgar leading the beastfolk contingent. That night Mirei probes why Shuji wants to go home before jealous Reina storms in, and the next morning Edgar spars fiercely with Shunsuke Arashi until Amelia summons everyone to the war council.",
+  "storyBible": {
+    "characters": [
+      { "name": "Edgar", "role": "Beastfolk warrior captain accompanying Shuji's envoy to the frontline fort." },
+      { "name": "Amelia", "role": "Captain of the 4th Order commanding the frontline operation fort." },
+      { "name": "Shuji", "role": "Hero candidate admitting his fear of casualties and wondering why he wants to return home." },
+      { "name": "Mirei", "role": "Telekinesis mage comforting Shuji, defending Kai, and asking why Shuji fights to go home." },
+      { "name": "Reina", "role": "Classmate who bursts in furious when she catches Mirei leaning over Shuji's bed." },
+      { "name": "Shunsuke Arashi", "role": "Fierce frontline classmate who blocks Edgar's wooden sword barehanded during their spar." }
+    ],
+    "terms": [
+      { "term": "4th Order", "meaning": "Amelia's frontline unit holding the border fort against demon offensives." },
+      { "term": "Telekinesis", "meaning": "Mirei's psychic skill she used to carry sleeping Shuji back to his room." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credits banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation warning banner" },
+    { "sceneId": "S03", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S04", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S18", "reason": "Bubble-only remark carried onto S17" },
+    { "sceneId": "S20", "reason": "Thin transition sliver" },
+    { "sceneId": "S24", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S32", "reason": "Bubble-only thought carried onto S31" },
+    { "sceneId": "S40", "reason": "Bubble-only defense of Kai carried onto S39" },
+    { "sceneId": "S43", "reason": "Bubble-only remark carried onto S42" },
+    { "sceneId": "S47", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S49", "reason": "Bubble-only lead-in carried onto S50" },
+    { "sceneId": "S67", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S83", "reason": "Third-party scanlation ad banner" },
+    { "sceneId": "S93", "reason": "Bubble-only clap interruption carried onto S94" },
+    { "sceneId": "S100", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S101", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S102", "reason": "Third-party scanlation Discord banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S10", "beat": "Edgar and Amelia shake hands uniting beastfolk troops with the 4th Order" },
+    { "sceneId": "S35", "beat": "Shuji admits he fears either stalling the class or causing casualties" },
+    { "sceneId": "S51", "beat": "Mirei asks Shuji directly why he wants to return to Earth" },
+    { "sceneId": "S59", "beat": "Reina bursts into the room assuming Mirei ambushed Shuji in bed" },
+    { "sceneId": "S86", "beat": "Shunsuke blocks Edgar's wooden sword barehanded using golden aura" }
+  ]
+}

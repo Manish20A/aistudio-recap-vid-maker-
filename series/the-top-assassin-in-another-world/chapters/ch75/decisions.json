@@ -1,0 +1,47 @@
+{
+  "chapterSummary": "Kai spars harshly with Shina using sand to expose her openings before Rune confirms the alliance treaty is sealed and both beastfolk leave with the army. One month later, Kai tests mana-formed Magic Bullets on an orc and saves Maia from an armored tiger with Thunder Lance, while Shina kills an orc alone and Kai sets course for the Demonic Kingdom.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Assassin training Shina, testing mana Magic Bullets, and casting Thunder Lance." },
+      { "name": "Shina", "role": "Feline Tribe captain who trains under Kai, joins the alliance army, and defeats an orc solo." },
+      { "name": "Maia", "role": "Spirit mage watching Kai's experiments before facing an armored tiger ambush." },
+      { "name": "Rune", "role": "Beastfolk ally confirming the Grandanas treaty concluded cleanly." }
+    ],
+    "terms": [
+      { "term": "Partial Beastification", "meaning": "Shina's combat form turning her arms into sharp beast claws." },
+      { "term": "Magic Bullet", "meaning": "Kai's handgun magic materializing bullets out of mana through modern-world imagination." },
+      { "term": "Thunder Lance", "meaning": "Intermediate lightning spell Kai fires to pierce stone-armored beasts." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credits banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation warning banner" },
+    { "sceneId": "S03", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S07", "reason": "Pure white slash-line transition sliver" },
+    { "sceneId": "S09", "reason": "Awkward low-angle framing with bottom ad watermark" },
+    { "sceneId": "S18", "reason": "Motion spark sliver between claw parries" },
+    { "sceneId": "S29", "reason": "Giant scanlation promo banner covering panel; question carried onto S30" },
+    { "sceneId": "S41", "reason": "Giant scanlation promo banner over time skip; skip carried onto S42" },
+    { "sceneId": "S57", "reason": "Blood-burst sky sliver repeating S56" },
+    { "sceneId": "S59", "reason": "Bubble-only firepower remark carried onto S60" },
+    { "sceneId": "S61", "reason": "Bubble-only Magic Bullet note carried onto S62" },
+    { "sceneId": "S63", "reason": "Bubble-only imagination note carried onto S62" },
+    { "sceneId": "S65", "reason": "Bubble-only thunder imagination note carried onto S64" },
+    { "sceneId": "S66", "reason": "Bubble-only transition carried onto S67" },
+    { "sceneId": "S68", "reason": "Bubble-only technology note carried onto S67" },
+    { "sceneId": "S71", "reason": "Giant scanlation promo banner; alarm carried onto S72" },
+    { "sceneId": "S78", "reason": "Lightning blur sliver around tiger paws" },
+    { "sceneId": "S81", "reason": "Bubble-only lightning tier note carried onto S82" },
+    { "sceneId": "S85", "reason": "SFX-only sky flash sliver" },
+    { "sceneId": "S92", "reason": "HykeComic external promo banner" },
+    { "sceneId": "S93", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S94", "reason": "Third-party scanlation Discord banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S22", "beat": "Kai blinds Shina with tossed sand mid-spar to teach ruthless defense" },
+    { "sceneId": "S35", "beat": "Rune announces the alliance treaty finished and she marches with the Holy Kingdom army" },
+    { "sceneId": "S49", "beat": "Kai debuts mana-formed Magic Bullets fired from a modern handgun" },
+    { "sceneId": "S77", "beat": "Kai obliterates an armored tiger with intermediate lightning spell Thunder Lance" },
+    { "sceneId": "S86", "beat": "Bloodied Shina slays an orc solo before Kai heads for the Demonic Kingdom" }
+  ]
+}

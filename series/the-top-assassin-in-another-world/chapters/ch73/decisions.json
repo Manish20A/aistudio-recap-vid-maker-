@@ -1,0 +1,45 @@
+{
+  "chapterSummary": "After Bright's death frees Niels from brainwashing, the Grandanas Federation unanimously approves an alliance with Degaraste. Max pledges the Fishmen Tribe, the envoy rides back, Shina decides to join Kai and Maia, and Isabelle Valdra signals her coming revolution inside the Demonic Kingdom.",
+  "storyBible": {
+    "characters": [
+      { "name": "Niels", "role": "Preliminary Canine Tribe chief freed from Bright's brainwashing and advocating the alliance." },
+      { "name": "Alto", "role": "Grandanas chief who approves the treaty and trusts Shina to travel with Kai." },
+      { "name": "Max", "role": "Fishmen Tribe chief who embraces Ryoya and pledges full support against the demons." },
+      { "name": "Edgar", "role": "Werewolf Tribe chief handling sentencing for Camilla's inner circle." },
+      { "name": "Shina", "role": "Feline Tribe heir who declares she will travel with Kai to grow worthy as chief." },
+      { "name": "Isabelle Valdra", "role": "Fifth Princess of Valdra Demonic Kingdom and supreme leader of its Revolutionary Army." }
+    ],
+    "terms": [
+      { "term": "Grandanas Alliance", "meaning": "Formal treaty uniting the Grandanas Federation of Beastmen with Degaraste against the demons." },
+      { "term": "Valdra Demonic Kingdom", "meaning": "Lava-lit demon capital where Fifth Princess Isabelle plans an internal revolution." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credits banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation warning banner" },
+    { "sceneId": "S11", "reason": "Bubble-only question carried onto S10" },
+    { "sceneId": "S13", "reason": "Bubble-only remark carried onto S12" },
+    { "sceneId": "S15", "reason": "Bubble-only labor ruling carried onto S14" },
+    { "sceneId": "S16", "reason": "Bubble-only extension carried onto S14" },
+    { "sceneId": "S20", "reason": "Empty table sliver with no subject" },
+    { "sceneId": "S21", "reason": "Bubble-only line carried onto S22" },
+    { "sceneId": "S26", "reason": "Empty bubble sliver" },
+    { "sceneId": "S31", "reason": "Bubble-only panic line carried onto S30" },
+    { "sceneId": "S43", "reason": "Bubble-only transition carried onto S42" },
+    { "sceneId": "S45", "reason": "Bubble-only confession carried onto S44" },
+    { "sceneId": "S46", "reason": "Bubble-only alliance plea carried onto S44" },
+    { "sceneId": "S54", "reason": "Tiny chin sliver duplicating S53" },
+    { "sceneId": "S55", "reason": "Third-party scanlation ad banner over spire" },
+    { "sceneId": "S77", "reason": "Bubble-only danger note carried onto S76" },
+    { "sceneId": "S88", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S89", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S90", "reason": "Third-party scanlation Discord banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S06", "beat": "Bright's death snaps the brainwashing holding Niels" },
+    { "sceneId": "S33", "beat": "Max bear-hugs Ryoya and commits the Fishmen Tribe to humanity" },
+    { "sceneId": "S49", "beat": "Alto declares the Grandanas Federation formally allied with Degaraste" },
+    { "sceneId": "S68", "beat": "Shina asks to accompany Kai and Maia on their journey" },
+    { "sceneId": "S87", "beat": "Isabelle Valdra announces the demon revolution is almost ready" }
+  ]
+}
