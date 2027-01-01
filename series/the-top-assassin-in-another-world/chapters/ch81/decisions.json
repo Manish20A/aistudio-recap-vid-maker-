@@ -1,0 +1,40 @@
+{
+  "chapterSummary": "Near Forelist, sixty thousand Holy Kingdom and Grandanas soldiers clash against eighty thousand demons. Edgar unleashes a beastfolk morale howl that swings momentum until masked Demonic Kingdom assassins ambush Shuji, Shunsuke, and Edgar, then gravely wound Commander Amelia. Heinrich orders a retreat while Shiori keeps Amelia alive, and Aqualeia dispatches her masked killers to sever allied supply lines from the shadows.",
+  "storyBible": {
+    "characters": [
+      { "name": "Edgar", "role": "Werewolf Chief of Grandanas whose morale howl triggers beastification and pushes back demon forces before clashing with a bandaged-eye assassin." },
+      { "name": "Amelia", "role": "Commander of the allied vanguard who rallies the push on Forelist before a diamond-masked assassin gravely wounds her chest." },
+      { "name": "Aqualeia", "role": "Heavenly King of Water commanding the demon defense who shifts from open battle to covert attacks against allied supply lines." },
+      { "name": "Masked Assassins", "role": "Elite black-cloaked Demonic Kingdom killers wearing distinct white masks capable of rivaling hero candidates." }
+    ],
+    "terms": [
+      { "term": "Forelist", "meaning": "Strategic demon-held city inside Third Prince Leonhardt's territory where sixty thousand allies face eighty thousand demons." },
+      { "term": "Morale Howl", "meaning": "Edgar's resonant roar that rattles enemy troops while igniting fierce beastification and courage across allied ranks." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credits and warning banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S07", "reason": "Bubble-only narration box carried onto S08" },
+    { "sceneId": "S09", "reason": "Bubble-only narration box carried onto S10" },
+    { "sceneId": "S22", "reason": "Small howl sound-effect sliver" },
+    { "sceneId": "S32", "reason": "Bubble-only narration box carried onto S33" },
+    { "sceneId": "S49", "reason": "Sound-effect-only sliver" },
+    { "sceneId": "S50", "reason": "Motion-blur blade-clash sliver" },
+    { "sceneId": "S59", "reason": "Slash sound-effect sliver" },
+    { "sceneId": "S70", "reason": "Bubble-only shout carried onto S71" },
+    { "sceneId": "S79", "reason": "Bubble-only narration box carried onto S80" },
+    { "sceneId": "S86", "reason": "Narrow dark eye sliver repeating S85" },
+    { "sceneId": "S87", "reason": "Low-angle tent corner sliver" },
+    { "sceneId": "S88", "reason": "Bubble-only narration box carried onto S89" },
+    { "sceneId": "S92", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S93", "reason": "Third-party scanlation Discord recruitment banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S08", "beat": "Eighty thousand demon troops mobilize against sixty thousand allied soldiers near Forelist" },
+    { "sceneId": "S17", "beat": "Edgar unleashes a booming morale howl triggering beastfolk transformation across the front line" },
+    { "sceneId": "S42", "beat": "White-masked Demonic Kingdom assassins ambush Shuji, Shunsuke, and Edgar mid-battle" },
+    { "sceneId": "S68", "beat": "A diamond-masked assassin slips past guards and slashes gravely across Amelia's chest" },
+    { "sceneId": "S89", "beat": "Aqualeia orders her masked assassins to sever allied supply routes from the shadows" }
+  ]
+}

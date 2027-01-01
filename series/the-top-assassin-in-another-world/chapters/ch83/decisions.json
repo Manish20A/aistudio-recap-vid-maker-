@@ -1,0 +1,41 @@
+{
+  "chapterSummary": "Isabelle Valdra teleports Kai to her secret stronghold Siltbrucke, where her demon aide Mith serves tea. Kai reveals he tracked down her revolutionary weapons cache, then proposes a practical alliance: Isabelle aims to overthrow the current Demon King and unite demons, humans, and beastfolk in peace, while the hero candidates merely want to finish the contract and return home. They shake hands targeting the Demon King within the year. Far off inside the Demonic Forest, Aqualeia's masked assassins ambush Captain Henry's 7th Knight Corps supply convoy and kill Henry with a bolt to the brow.",
+  "storyBible": {
+    "characters": [
+      { "name": "Isabelle Valdra", "role": "Fifth Princess and Revolutionary leader aiming to replace her father as Demon King to foster peace among races; allies secretly with Kai." },
+      { "name": "Mith", "role": "Suited horned demon attendant serving Isabelle Valdra at her Siltbrucke headquarters." },
+      { "name": "Kai Shinjo", "role": "Assassin who uncovers Isabelle's hidden weapons warehouse and seals an alliance to kill the Demon King within a year." },
+      { "name": "Captain Henry", "role": "Honored commander of Degaraste's 7th Knight Corps killed by masked assassins while escorting supplies through the Demonic Forest." }
+    ],
+    "terms": [
+      { "term": "Siltbrucke", "meaning": "Isabelle Valdra's regional domain city connected to Eisenhart via her Space Demonism teleportation." },
+      { "term": "7th Knight Corps", "meaning": "Elite Degaraste escort division wiped out by Aqualeia's masked killers while guarding Neutrat-to-Forelist supplies." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credits and warning banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S20", "reason": "Bubble-only dialogue strip carried onto S21" },
+    { "sceneId": "S31", "reason": "Bubble-only dialogue strip carried onto S30" },
+    { "sceneId": "S42", "reason": "Bubble-only dialogue strip carried onto S43" },
+    { "sceneId": "S44", "reason": "Bubble-only dialogue strip carried onto S45" },
+    { "sceneId": "S49", "reason": "Bubble-only dialogue strip carried onto S48" },
+    { "sceneId": "S51", "reason": "Bubble-only dialogue strip carried onto S50" },
+    { "sceneId": "S52", "reason": "Bubble-only dialogue strip carried onto S53" },
+    { "sceneId": "S55", "reason": "Bubble-only dialogue strip carried onto S54" },
+    { "sceneId": "S64", "reason": "Black sound-effect transition sliver" },
+    { "sceneId": "S73", "reason": "Dark cloak sliver before ambush" },
+    { "sceneId": "S76", "reason": "Bubble-only shout strip carried onto S77" },
+    { "sceneId": "S85", "reason": "Thin arrow-tip close-up repeating S84 and S86" },
+    { "sceneId": "S87", "reason": "Red splatter scanlation promo banner" },
+    { "sceneId": "S88", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S89", "reason": "Third-party scanlation Discord recruitment banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S05", "beat": "Isabelle teleports Kai instantly from Eisenhart straight to Siltbrucke" },
+    { "sceneId": "S17", "beat": "Kai reveals he tracked three of Isabelle's soldiers straight to her hidden revolutionary arms depot" },
+    { "sceneId": "S40", "beat": "Isabelle shares her dream of replacing the Demon King to achieve lasting peace across races" },
+    { "sceneId": "S59", "beat": "Kai and Isabelle seal a handshake alliance to overthrow the Demon King within the year" },
+    { "sceneId": "S86", "beat": "Masked Demonic Kingdom assassins wipe out the 7th Knight Corps and kill Captain Henry" }
+  ]
+}

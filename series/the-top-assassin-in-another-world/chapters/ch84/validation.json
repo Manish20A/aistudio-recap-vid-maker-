@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 21,
+  "stats": {
+    "scenes": 105,
+    "kept": 83,
+    "dropped": 22,
+    "narrated": 83,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 977,
+    "estSeconds": 366,
+    "estMinutes": 6.1
+  },
+  "warnings": [
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 21,
+      "sceneIds": [
+        "S14",
+        "S20",
+        "S22",
+        "S24",
+        "S27",
+        "S37",
+        "S40",
+        "S43",
+        "S46",
+        "S48",
+        "S50",
+        "S51",
+        "S54",
+        "S57",
+        "S58",
+        "S73",
+        "S74",
+        "S79",
+        "S84",
+        "S102",
+        "S103"
+      ],
+      "items": [
+        {
+          "sceneId": "S14",
+          "detail": "Opens with the same word as the previous line (\"heinrich\")."
+        },
+        {
+          "sceneId": "S20",
+          "detail": "Opens with the same word as the previous line (\"shiori\")."
+        },
+        {
+          "sceneId": "S22",
+          "detail": "Opens with the same word as the previous line (\"shuji\")."
+        },
+        {
+          "sceneId": "S24",
+          "detail": "Opens with the same word as the previous line (\"edgar\")."
+        },
+        {
+          "sceneId": "S27",
+          "detail": "Opens with the same word as the previous line (\"heinrich\")."
+        },
+        {
+          "sceneId": "S37",
+          "detail": "Line opens on \"heinrich\" for the 6th time."
+        }
+      ],
+      "moreItems": 15
+    }
+  ]
+}

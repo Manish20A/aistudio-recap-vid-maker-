@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 26,
+  "stats": {
+    "scenes": 84,
+    "kept": 71,
+    "dropped": 13,
+    "narrated": 71,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 908,
+    "estSeconds": 341,
+    "estMinutes": 5.7
+  },
+  "warnings": [
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 26,
+      "sceneIds": [
+        "S16",
+        "S28",
+        "S30",
+        "S31",
+        "S33",
+        "S34",
+        "S35",
+        "S37",
+        "S41",
+        "S42",
+        "S45",
+        "S47",
+        "S49",
+        "S50",
+        "S52",
+        "S56",
+        "S58",
+        "S59",
+        "S62",
+        "S65",
+        "S71",
+        "S72",
+        "S74",
+        "S75"
+      ],
+      "items": [
+        {
+          "sceneId": "S16",
+          "detail": "Opens with the same word as the previous line (\"shina\")."
+        },
+        {
+          "sceneId": "S28",
+          "detail": "Line opens on \"maia\" for the 5th time."
+        },
+        {
+          "sceneId": "S30",
+          "detail": "Line opens on \"maia\" for the 6th time."
+        },
+        {
+          "sceneId": "S31",
+          "detail": "Line opens on \"kai\" for the 5th time."
+        },
+        {
+          "sceneId": "S33",
+          "detail": "Line opens on \"kai\" for the 6th time."
+        },
+        {
+          "sceneId": "S34",
+          "detail": "Line opens on \"maia\" for the 7th time."
+        }
+      ],
+      "moreScenes": 2,
+      "moreItems": 20
+    }
+  ]
+}

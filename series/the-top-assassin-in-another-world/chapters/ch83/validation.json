@@ -1,0 +1,96 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 26,
+  "stats": {
+    "scenes": 89,
+    "kept": 72,
+    "dropped": 17,
+    "narrated": 72,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 896,
+    "estSeconds": 336,
+    "estMinutes": 5.6
+  },
+  "warnings": [
+    {
+      "code": "quality_name_consistency",
+      "severity": "warning",
+      "count": 2,
+      "sceneIds": [
+        "S09",
+        "S39"
+      ],
+      "items": [
+        {
+          "sceneId": "S09",
+          "detail": "Possible identity swap: names \"Isabelle Valdra\" although this panel's evidence does not mention them and the next line continues with the lead."
+        },
+        {
+          "sceneId": "S39",
+          "detail": "Possible identity swap: names \"Isabelle Valdra\" although this panel's evidence does not mention them and the next line continues with the lead."
+        }
+      ]
+    },
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 24,
+      "sceneIds": [
+        "S18",
+        "S21",
+        "S22",
+        "S24",
+        "S25",
+        "S26",
+        "S27",
+        "S28",
+        "S33",
+        "S35",
+        "S36",
+        "S38",
+        "S39",
+        "S41",
+        "S45",
+        "S46",
+        "S50",
+        "S54",
+        "S56",
+        "S58",
+        "S59",
+        "S60",
+        "S61",
+        "S86"
+      ],
+      "items": [
+        {
+          "sceneId": "S18",
+          "detail": "Line opens on \"kai\" for the 5th time."
+        },
+        {
+          "sceneId": "S21",
+          "detail": "Line opens on \"kai\" for the 6th time."
+        },
+        {
+          "sceneId": "S22",
+          "detail": "Opens with the same word as the previous line (\"kai\")."
+        },
+        {
+          "sceneId": "S24",
+          "detail": "Line opens on \"kai\" for the 8th time."
+        },
+        {
+          "sceneId": "S25",
+          "detail": "Opens with the same word as the previous line (\"kai\")."
+        },
+        {
+          "sceneId": "S26",
+          "detail": "Line opens on \"isabelle\" for the 5th time."
+        }
+      ],
+      "moreItems": 18
+    }
+  ]
+}

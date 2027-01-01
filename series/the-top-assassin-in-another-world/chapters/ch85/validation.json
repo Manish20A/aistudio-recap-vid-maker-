@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 20,
+  "stats": {
+    "scenes": 99,
+    "kept": 80,
+    "dropped": 19,
+    "narrated": 80,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 901,
+    "estSeconds": 338,
+    "estMinutes": 5.6
+  },
+  "warnings": [
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 20,
+      "sceneIds": [
+        "S06",
+        "S10",
+        "S11",
+        "S15",
+        "S22",
+        "S25",
+        "S28",
+        "S29",
+        "S31",
+        "S36",
+        "S63",
+        "S64",
+        "S68",
+        "S69",
+        "S70",
+        "S71",
+        "S72",
+        "S78",
+        "S87",
+        "S91"
+      ],
+      "items": [
+        {
+          "sceneId": "S06",
+          "detail": "Opens with the same word as the previous line (\"rin\")."
+        },
+        {
+          "sceneId": "S10",
+          "detail": "Opens with the same word as the previous line (\"ryoya\")."
+        },
+        {
+          "sceneId": "S11",
+          "detail": "Opens with the same word as the previous line (\"ryoya\")."
+        },
+        {
+          "sceneId": "S15",
+          "detail": "Line opens on \"ryoya\" for the 5th time."
+        },
+        {
+          "sceneId": "S22",
+          "detail": "Line opens on \"ryoya\" for the 6th time."
+        },
+        {
+          "sceneId": "S25",
+          "detail": "Line opens on \"ryoya\" for the 7th time."
+        }
+      ],
+      "moreItems": 14
+    }
+  ]
+}

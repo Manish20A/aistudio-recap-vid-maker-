@@ -1,0 +1,43 @@
+{
+  "chapterSummary": "Rin Kanzaki halts the six-dot mace assassin with Domination chains while Ryoya rescues Mirei and awakens Wind Search—relaying assassin positions through Rin's telepathy so Reina, Shuji, Shunsuke, Edgar, and classmates eliminate four of roughly ten masked killers. The survivors teleport out after burning eighty percent of the food supplies. Around camp that night, morale drops as Rin silently fears losing next time—until Kai Shinjo speaks directly inside her mind.",
+  "storyBible": {
+    "characters": [
+      { "name": "Rin Kanzaki", "role": "Classmate (No. 8) who binds the six-dot killer with Domination chains and relays Ryoya's wind-search intel telepathically." },
+      { "name": "Ryoya Narumi", "role": "Wind mage (No. 23) who rescues Mirei, awakens Wind Search sensing airflow, and finishes the wind assassin with Wind Lance." },
+      { "name": "Reina Nagase", "role": "Fire mage (No. 22) who blasts the hidden archer using Ryoya's relayed wind coordinates." },
+      { "name": "Kai Shinjo", "role": "Reaches straight into Rin Kanzaki's mind telepathically at chapter's end while the allied army runs low on food." }
+    ],
+    "terms": [
+      { "term": "Wind Search", "meaning": "Airflow-tracking skill newly awakened by Ryoya Narumi, resembling the late Winburg's signature ability." },
+      { "term": "Wind Lance", "meaning": "High-speed compressed emerald spear spell Ryoya fires to pierce the masked wind assassin." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation link and Discord promo banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S20", "reason": "Bubble-only telepathy strip carried onto S19 and S21" },
+    { "sceneId": "S23", "reason": "Bubble-only thought strip carried onto S24" },
+    { "sceneId": "S32", "reason": "Bubble-only telepathy strip carried onto S31" },
+    { "sceneId": "S33", "reason": "Empty telepathy border ring sliver" },
+    { "sceneId": "S34", "reason": "Bubble-only telepathy reply carried onto S35" },
+    { "sceneId": "S41", "reason": "Bubble-only thought strip carried onto S40" },
+    { "sceneId": "S42", "reason": "Bubble-only chibi telepathy bubble carried onto S43" },
+    { "sceneId": "S44", "reason": "Bubble-only telepathy strip carried onto S43" },
+    { "sceneId": "S49", "reason": "Empty spiky black thought-border sliver" },
+    { "sceneId": "S56", "reason": "Tiny cropped speech-bubble bottom sliver with watermark" },
+    { "sceneId": "S58", "reason": "Dark cloak motion-blur sliver" },
+    { "sceneId": "S88", "reason": "Bubble-only thought strip carried onto S89" },
+    { "sceneId": "S95", "reason": "Third-party scanlation domain banner" },
+    { "sceneId": "S96", "reason": "External Hexatoon logo promo card" },
+    { "sceneId": "S97", "reason": "External Japanese manga promo card" },
+    { "sceneId": "S98", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S99", "reason": "Third-party scanlation Discord recruitment banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S06", "beat": "Rin Kanzaki wraps the six-dot mace assassin in glowing magenta Domination chains" },
+    { "sceneId": "S29", "beat": "Ryoya Narumi awakens Wind Search, sensing every incoming strike through airflow" },
+    { "sceneId": "S71", "beat": "Ryoya fires Wind Lance straight through the masked wind assassin's chest" },
+    { "sceneId": "S81", "beat": "Edgar confirms eighty percent of the convoy's food burned despite killing four masked demons" },
+    { "sceneId": "S94", "beat": "Kai Shinjo calls directly inside Rin Kanzaki's mind from afar" }
+  ]
+}

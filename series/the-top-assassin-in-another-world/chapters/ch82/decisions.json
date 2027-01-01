@@ -1,0 +1,37 @@
+{
+  "chapterSummary": "Kai, Maia, and Shina approach Valdra's lava-ringed capital Eisenhart, where Isabelle Valdra maintains a massive miasma detection barrier. Using Count Castro's stolen flute charged with spirit magic by Maia, they bypass the barrier and infiltrate Eisenhart disguised as a demon noble with two chained attendants. One week later Kai confronts Isabelle inside her castle study, where she credits him for defeating Winburg and agrees to test him as an equal partner for her revolution.",
+  "storyBible": {
+    "characters": [
+      { "name": "Kai Shinjo", "role": "Assassin infiltrating Eisenhart disguised with demon horns who confronts Fifth Princess Isabelle Valdra inside her castle office." },
+      { "name": "Maia", "role": "Half-elf spirit mage who channels magic through Castro's flute to spoof demon miasma and bypass the capital barrier." },
+      { "name": "Shina", "role": "Feline beastfolk warrior accompanying Kai and Maia through Eisenhart disguised as a chained servant." },
+      { "name": "Isabelle Valdra", "role": "Fifth Princess commanding the spatial barrier over Eisenhart who thanks Kai for removing Winburg and judges him a worthy partner." }
+    ],
+    "terms": [
+      { "term": "Eisenhart", "meaning": "Lava-encircled capital city of the Valdra Demonic Kingdom protected by an expansive miasma detection barrier." },
+      { "term": "Castro's Flute", "meaning": "Demon-crafted miasma flute looted from Count Castro's manor that emits demonic signatures when charged with magic." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credits and warning banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S13", "reason": "Bubble-only narration strip carried onto S14" },
+    { "sceneId": "S25", "reason": "Tiny ear-twitch SFX close-up sliver" },
+    { "sceneId": "S38", "reason": "Bubble-only narration strip carried onto S40" },
+    { "sceneId": "S43", "reason": "Bubble-only narration strip carried onto S44" },
+    { "sceneId": "S61", "reason": "Bubble-only narration strip carried onto S62" },
+    { "sceneId": "S63", "reason": "Bubble-only narration strip carried onto S62" },
+    { "sceneId": "S67", "reason": "Nearly blank haze transition with watermark" },
+    { "sceneId": "S79", "reason": "Bubble-only narration strip carried onto S81" },
+    { "sceneId": "S82", "reason": "Blank lower cape sliver beneath speech bubble tail" },
+    { "sceneId": "S83", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S84", "reason": "Third-party scanlation Discord recruitment banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S04", "beat": "Lava fissures surround Eisenhart, capital city of the Valdra Demonic Kingdom" },
+    { "sceneId": "S29", "beat": "A colossal purple spatial barrier blankets all of Eisenhart to detect outsiders lacking miasma" },
+    { "sceneId": "S40", "beat": "Kai pulls out Count Castro's stolen miasma flute to spoof demon signatures" },
+    { "sceneId": "S55", "beat": "Kai, Maia, and Shina slip inside Eisenhart disguised as a demon lord and chained attendants" },
+    { "sceneId": "S77", "beat": "Isabelle Valdra thanks Kai for eliminating Winburg and elevates him from pawn to partner" }
+  ]
+}

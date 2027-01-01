@@ -1,0 +1,46 @@
+{
+  "chapterSummary": "Inside Elsa's captured castle, Shiori Honno stabilizes Commander Amelia, needing two weeks of regular healing while supplies dwindle to a single week. Hearing Neutrat has readied a fresh convoy after the 7th Knight Corps fell, Heinrich sends Shuji, Edgar, and the hero candidates to guard it and hunt the masked killers. Inside the Demonic Forest, the assassins ambush the wagons, set rations ablaze, shoot Yumi, and clash with Shuji, Shunsuke, Edgar, Reina, and Ryoya—ending with a six-dot mace killer towering over Mirei.",
+  "storyBible": {
+    "characters": [
+      { "name": "Shiori Honno", "role": "Healer (No. 34, Divine Protection of Healing) who pulls Amelia out of mortal danger and maintains steady recovery treatments." },
+      { "name": "Heinrich", "role": "Acting commander overseeing the defense at Elsa's castle who orders Shuji and Edgar to escort Neutrat's replacement supply unit." },
+      { "name": "Yumi Kinoshita", "role": "Water-magic classmate (No. 9) who extinguishes burning supply wagons before taking a hidden arrow straight into her back." },
+      { "name": "Mirei Hashimoto", "role": "Classmate earth-spike mage nearly overwhelmed by the six-dot masked assassin's spiked mace." }
+    ],
+    "terms": [
+      { "term": "Demonic Forest Castle", "meaning": "Elsa's former stronghold now serving as the battered allied field base and infirmary." },
+      { "term": "Six-Dot Mace Assassin", "meaning": "Heavy-hitting masked Demonic Kingdom fighter who shatters Mirei's earth barrage with a spiked mace." }
+    ]
+  },
+  "drops": [
+    { "sceneId": "S01", "reason": "Third-party scanlation staff credits and warning banner" },
+    { "sceneId": "S02", "reason": "Third-party scanlation promo banner" },
+    { "sceneId": "S13", "reason": "Bubble-only dialogue strip carried onto S12" },
+    { "sceneId": "S15", "reason": "Bubble-only dialogue strip carried onto S14" },
+    { "sceneId": "S16", "reason": "Bubble-only dialogue strip carried onto S17" },
+    { "sceneId": "S18", "reason": "Bubble-only dialogue strip carried onto S17" },
+    { "sceneId": "S26", "reason": "Bubble-only dialogue strip carried onto S27" },
+    { "sceneId": "S33", "reason": "Bubble-only dialogue strip carried onto S32" },
+    { "sceneId": "S36", "reason": "Bubble-only exclamation strip carried onto S37" },
+    { "sceneId": "S38", "reason": "Bubble-only dialogue strip carried onto S37" },
+    { "sceneId": "S39", "reason": "Bubble-only dialogue strip carried onto S40" },
+    { "sceneId": "S41", "reason": "Bubble-only dialogue strip carried onto S40" },
+    { "sceneId": "S42", "reason": "Bubble-only dialogue strip carried onto S43" },
+    { "sceneId": "S44", "reason": "Blank sky treetop transition sliver" },
+    { "sceneId": "S55", "reason": "Sound-effect impact burst sliver" },
+    { "sceneId": "S61", "reason": "Motion-blur blade-swing sliver" },
+    { "sceneId": "S62", "reason": "Motion-blur blade-swing sliver" },
+    { "sceneId": "S66", "reason": "Bubble-only shout over speed lines carried onto S65" },
+    { "sceneId": "S67", "reason": "Flame SFX burst sliver" },
+    { "sceneId": "S78", "reason": "Narrow stab SFX sliver carried onto S77 and S79" },
+    { "sceneId": "S104", "reason": "Third-party scanlation recruitment banner" },
+    { "sceneId": "S105", "reason": "Third-party scanlation Discord recruitment banner" }
+  ],
+  "keyBeats": [
+    { "sceneId": "S08", "beat": "Shiori Honno confirms Amelia survived yet needs two full weeks of regular healing" },
+    { "sceneId": "S29", "beat": "Heinrich confirms masked assassins wiped out the 7th Knight Corps and killed Captain Henry" },
+    { "sceneId": "S50", "beat": "Masked assassins ambush the replacement supply convoy inside the Demonic Forest" },
+    { "sceneId": "S70", "beat": "A cloaked fire mage sets allied food wagons blazing with flame circles" },
+    { "sceneId": "S102", "beat": "A six-dot masked assassin raises his spiked mace directly over a cornered Mirei" }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "errorCount": 0,
+  "warningCount": 13,
+  "stats": {
+    "scenes": 93,
+    "kept": 77,
+    "dropped": 16,
+    "narrated": 77,
+    "silent": 0,
+    "silentWithEvidence": 0,
+    "silentNoEvidence": 0,
+    "words": 925,
+    "estSeconds": 347,
+    "estMinutes": 5.8
+  },
+  "warnings": [
+    {
+      "code": "quality_repeated_opening",
+      "severity": "warning",
+      "count": 13,
+      "sceneIds": [
+        "S16",
+        "S17",
+        "S29",
+        "S30",
+        "S36",
+        "S39",
+        "S41",
+        "S44",
+        "S53",
+        "S65",
+        "S69",
+        "S71",
+        "S73"
+      ],
+      "items": [
+        {
+          "sceneId": "S16",
+          "detail": "Opens with the same word as the previous line (\"edgar\")."
+        },
+        {
+          "sceneId": "S17",
+          "detail": "Opens with the same word as the previous line (\"edgar\")."
+        },
+        {
+          "sceneId": "S29",
+          "detail": "Opens with the same word as the previous line (\"shuji\")."
+        },
+        {
+          "sceneId": "S30",
+          "detail": "Line opens on \"edgar\" for the 5th time."
+        },
+        {
+          "sceneId": "S36",
+          "detail": "Opens with the same word as the previous line (\"shunsuke\")."
+        },
+        {
+          "sceneId": "S39",
+          "detail": "Line opens on \"shuji\" for the 6th time."
+        }
+      ],
+      "moreItems": 7
+    }
+  ]
+}
